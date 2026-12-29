@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates one standalone C project per solution variant, plus both indexes.
+"""Generates one standalone C project per solution variant, plus both indexes and the guide RUNNING.md / .html.
 
   tools/content/NNNN.json   statement, explanations and animation trace (see import_content.py)
   tools/solutions/NNNN.c    the C code: sections "//// h", "//// v1" ..., "//// test" and, if needed, "//// sub"
@@ -439,6 +439,58 @@ def generate_problem(p):
     write(d / "README.md", problem_readme(p))
 
 
+def inline_html(text):
+    """Code, bold and links of one line of the guide."""
+    parts = re.split(r"`([^`]*)`", text)
+    for i, part in enumerate(parts):
+        part = html.escape(part)
+        if i % 2:
+            parts[i] = f"<code>{part}</code>"
+        else:
+            parts[i] = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", re.sub(r"\[([^]]*)\]\(([^)]*)\)", r'<a href="\2">\1</a>', part))
+    return "".join(parts)
+
+
+def guide_html(text):
+    """Turns the few kinds of Markdown blocks that the guide uses into HTML."""
+    out = []
+    for block in re.findall(r"^```.*?^```$|(?:^(?!```)[^\n]+\n?)+", text, re.S | re.M):
+        lines = block.strip().split("\n")
+        if lines[0].startswith("```"):
+            out.append(f"<pre><code>{html.escape(chr(10).join(lines[1:-1]))}</code></pre>")
+        elif m := re.match(r"(#+) (.*)", lines[0]):
+            level, title = len(m[1]), m[2]
+            anchor = re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
+            out.append(f'<h{level} id="{anchor}">{inline_html(title)}</h{level}>')
+        elif lines[0].startswith("|"):
+            head, *rows = [[c.strip() for c in line.strip("|").split("|")] for line in lines if not line.startswith("|-")]
+            out.append("<table><thead><tr>" + "".join(f"<th>{inline_html(c)}</th>" for c in head) + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td>{inline_html(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>")
+        elif m := re.match(r"(\d+)\. ", lines[0]):
+            items = "".join(f"<li>{inline_html(i)}</li>" for i in re.split(r"(?:^|\n)\d+\. ", "\n".join(lines))[1:])
+            out.append(f'<ol start="{m[1]}">{items}</ol>')
+        else:
+            out.append(f"<p>{inline_html(' '.join(lines))}</p>")
+    return "\n".join(out)
+
+
+def generate_guide(probs):
+    """RUNNING.md and RUNNING.html: how to run every project. tools/make_pdf.js prints the PDF from the HTML."""
+    text = (TOOLS / "engine" / "running_template.md").read_text(encoding="utf-8")
+    text = text.replace("__PROBLEMS__", f"{len(probs):,}").replace("__VARIANTS__", f"{sum(len(p['variants']) for p in probs):,}")
+    md, page = [], []
+    for p in sorted(probs, key=lambda p: p["num"]):
+        d = dir_name(p)
+        commands = [(v, f"(cd {d}/{v['dir']} && make test)") for v in p["variants"]]
+        md.append(f"**{p['num']}. {p['title']}**\n\n```bash\n" + "\n".join(c for _, c in commands) + "\n```")
+        page.append(f'<div class="p"><h3>{p["num"]}. {html.escape(p["title"])}</h3>' + "".join(
+            f'<div class="v"><a href="{d}/{v["dir"]}/animation/index.html">{v["v"]} · {html.escape(v["name"])}</a><code>{html.escape(c)}</code></div>'
+            for v, c in commands) + "</div>")
+    write(ROOT / "RUNNING.md", text.replace("__PROJECTS__", "\n\n".join(md)))
+    template = (TOOLS / "engine" / "running_template.html").read_text(encoding="utf-8")
+    write(ROOT / "RUNNING.html", template.replace("__GUIDE__", guide_html(text.replace("__PROJECTS__", ""))).replace("__PROJECTS__", "\n".join(page)))
+
+
 def generate_root(probs):
     ordered = learning_order(probs)
     data = [{"i": i, "num": p["num"], "title": p["title"], "diff": p["diff"], "topic": p["topic"], "dir": dir_name(p),
@@ -475,6 +527,7 @@ def main():
         except AssertionError as e:
             print("left out of the index:", e, file=sys.stderr)
     generate_root(probs)
+    generate_guide(probs)
     print(f"generated {len(only)} of {len(done)} problems, {sum(len(p['variants']) for p in probs)} variants in all")
 
 

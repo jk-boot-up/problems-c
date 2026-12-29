@@ -8,6 +8,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* GCC cannot know that an int length is never negative, and warns about huge sizes after inlining. */
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic ignored "-Walloc-size-larger-than="
+#endif
+
 extern long mem_live;
 
 static inline void *mem_malloc(size_t n) {

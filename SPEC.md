@@ -1,0 +1,59 @@
+# Specification: LeetCode problem collection in C
+
+What every problem in this collection must contain, and how the collection is kept. It mirrors the Java collection `gradle-java`:
+the same 1,100 problems with the same versions, written in C.
+
+## 1. One problem
+
+* Each problem has its own folder, `NNNN-slug/`, with a README holding the statement, examples, constraints and a table of its versions.
+* Different solutions are separate versions (v1, v2, v3 …), ordered from the simplest to the most efficient, at most five.
+* Every version is a standalone project: solution, tests, Makefile, README and animation.
+
+## 2. Code
+
+* C11, built with `make`, GCC or Clang. Only the standard library; 468 v1 also uses the POSIX header `regex.h`.
+* Hash tables, heaps, growable arrays and string buffers are written from scratch (`tools/helpers/`) and copied into the projects that use them.
+* Every header says what its functions do and who frees the memory.
+* Tests cover the examples from the statement and edge cases, and all versions of a problem pass the same tests. They run with the
+  address and undefined-behaviour sanitizers, and fail if memory leaks.
+* Every version states its time and space complexity.
+
+## 3. Animation
+
+Every version has `animation/index.html`, a single file that works offline: a step-by-step walkthrough with narration that can be turned
+off, a complexity chart, and Light, Medium and Dark themes.
+
+## 4. Index
+
+`index.html` (searchable) and `README.md` list every problem, version and animation in the best order for learning.
+
+## 5. How to run each project
+
+* A step-by-step guide explains how to run every project and every version of it.
+* It exists in three formats with the same content: `RUNNING.html`, `RUNNING.pdf` and `RUNNING.md`.
+* It covers installing the tools, getting the code, finding a project, running one version and reading its output, watching the animation,
+  using your own input, running many projects at once, and solving common problems.
+* It lists the exact command for **every** project and version. When a version is added, all three files are renewed.
+* Steps are included only where they apply: the projects are tested solutions, not programs that ask for input.
+
+## 6. Generating and checking
+
+| What | Where |
+|------|-------|
+| C solutions and tests | `tools/solutions/NNNN.c` |
+| Statements, explanations and animation traces | `tools/content/NNNN.json` |
+| Text of the run guide | `tools/engine/running_template.md` |
+| Page of the run guide | `tools/engine/running_template.html` |
+
+```bash
+python3 tools/generate.py              # rebuild every project, the indexes, RUNNING.md and RUNNING.html
+node tools/make_pdf.js                 # renew RUNNING.pdf (needs Playwright and Google Chrome)
+make test                              # test the helpers and every project
+node tools/check_animations.js DIR...  # play every step of the animations (needs Playwright)
+```
+
+A problem is done when its tests pass, every step of its animations plays without errors, and the run guide lists all its versions.
+
+## 7. Git
+
+* Commits and pushes carry no AI attribution.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to run the C projects, step by step</title>
+<style>
+:root,[data-theme="dark"]{--bg:#0b1020;--panel:#151c2f;--panel2:#1c2540;--line:#2c3757;--fg:#e6ebf5;--mut:#93a0bd;--accent:#6d8cff;--ok:#2fc46b;--okbg:#103d24;--cur:#f5a524;--curbg:#5a3a06;--bad:#f0525b;--badbg:#4a1418}
+[data-theme="medium"]{--bg:#2a3142;--panel:#353d51;--panel2:#3f485e;--line:#566079;--fg:#eef1f7;--mut:#b5bdd0;--accent:#7f9cff;--ok:#45d483;--okbg:#1f5236;--cur:#ffb340;--curbg:#6b4a14;--bad:#ff6b73;--badbg:#622a2f}
+[data-theme="light"]{--bg:#f4f6fb;--panel:#fff;--panel2:#eef2fa;--line:#d5dbe8;--fg:#1b2333;--mut:#5d6880;--accent:#3d63f2;--ok:#138a45;--okbg:#d3f5e1;--cur:#c77700;--curbg:#ffe9c2;--bad:#cc2b35;--badbg:#fde0e2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:12px 20px}
+header .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{flex:1;min-width:220px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.themes{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.themes button{background:var(--panel);color:var(--mut);border:0;padding:7px 11px;cursor:pointer}
+.themes button.on{background:var(--accent);color:#fff}
+h1{font-size:28px;margin:18px 0 8px}h2{font-size:21px;margin:34px 0 8px;scroll-margin-top:70px}h3{font-size:15px;margin:0 0 4px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--panel2);border-radius:5px;padding:1px 5px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0;font-size:13px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{padding:8px 10px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}th{background:var(--panel2)}
+li{margin:4px 0}
+.p{border-bottom:1px solid var(--line);padding:9px 0}
+.v{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:13px;margin:2px 0}.v a{flex:0 0 270px}.v code{overflow-wrap:anywhere;cursor:copy}
+.v code.copied{outline:2px solid var(--ok)}
+#none{color:var(--mut);display:none}
+@media print{body{background:#fff}header{display:none}.wrap{max-width:none;padding:0}body{font-size:11pt}.p,pre,tr{break-inside:avoid}h2,h3{break-after:avoid}
+.p{padding:3pt 0}h3{font-size:8.5pt;margin:0}.v{font-size:7.5pt;margin:0;flex-wrap:nowrap}.v a{flex:0 0 165pt}.v code{font-size:6.8pt;background:none;padding:0}#hint{display:none}pre{overflow:visible;white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <input id="q" placeholder="Find a project by number, title or version…" aria-label="Find a project">
+  <div class="themes"><button data-theme="light">☀ Light</button><button data-theme="medium">◐ Medium</button><button data-theme="dark">☾ Dark</button></div>
+</div></header>
+<main class="wrap">
+__GUIDE__
+<p id="hint">Click a command to copy it. The name of a version opens its animation.</p>
+<div id="list">
+__PROJECTS__
+</div>
+<p id="none">No project matches.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), items = [...document.querySelectorAll('.p')].map(e => [e, e.textContent.toLowerCase()]);
+$('q').oninput = () => {
+  const q = $('q').value.trim().toLowerCase(), number = /^\d+$/.test(q);
+  let shown = 0;
+  for (const [e, text] of items) { const hit = number ? text.startsWith(q + '.') : text.includes(q); e.hidden = !hit; shown += hit; }
+  $('none').style.display = shown ? 'none' : 'block';
+  if (q) $('every-project-and-version').scrollIntoView();
+};
+$('list').onclick = async e => {
+  if (e.target.tagName !== 'CODE') return;
+  try { await navigator.clipboard.writeText(e.target.textContent); e.target.classList.add('copied'); setTimeout(() => e.target.classList.remove('copied'), 800); }
+  catch (error) { getSelection().selectAllChildren(e.target); }
+};
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('algo-theme', t); } catch (e) { } document.querySelectorAll('.themes button').forEach(b => b.classList.toggle('on', b.dataset.theme === t)); }
+document.querySelectorAll('.themes button').forEach(b => (b.onclick = () => setTheme(b.dataset.theme)));
+let saved = 'dark'; try { saved = localStorage.getItem('algo-theme') || saved; } catch (e) { }
+setTheme(saved);
+</script>
+</body>
+</html>

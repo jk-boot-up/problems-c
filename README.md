@@ -30,6 +30,8 @@ Open [`index.html`](index.html) in a browser for a searchable index of every pro
 
 ## Build and test
 
+**Step-by-step guide for every project and version:** [HTML](RUNNING.html) · [PDF](RUNNING.pdf) · [Markdown](RUNNING.md)
+
 ```bash
 cd 0001-two-sum/v2-one-pass-hash-map && make test   # one standalone project
 make test P=1                                       # one problem, all approaches (from this folder)
@@ -41,6 +43,8 @@ undefined-behaviour sanitizers and fail if a solution leaks memory.
 
 ## Regenerating
 
+The rules for the collection are in [`SPEC.md`](SPEC.md).
+
 The project folders are generated; edit the sources in `tools/` instead.
 
 | What | Where |
@@ -51,8 +55,9 @@ The project folders are generated; edit the sources in `tools/` instead.
 | Animation player and themes | `tools/engine/` |
 
 ```bash
-python3 tools/generate.py              # rebuild every project and both indexes
+python3 tools/generate.py              # rebuild every project, both indexes and the run guide
 python3 tools/generate.py 1 146        # rebuild some of them
+node tools/make_pdf.js                 # renew RUNNING.pdf (needs Playwright and Google Chrome)
 node tools/check_animations.js DIR...  # play every step of the animations (needs Playwright)
 ```
 

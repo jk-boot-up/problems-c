@@ -1,0 +1,31 @@
+{
+ "num": 1832,
+ "slug": "check-if-the-sentence-is-pangram",
+ "title": "Check if the Sentence Is Pangram",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "Pangram",
+ "order": 857,
+ "companies": 6,
+ "spec": "Return whether `sentence` contains every letter from `a` to `z` at least once.\n\n**Example**\n```\n\"thequickbrownfoxjumpsoverthelazydog\" → true\n\"leetcode\"                            → false\n```\n\n**Constraints**\n* `1 <= sentence.length <= 1000`, lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search each letter",
+   "idea": "Look for all 26 letters one after another.",
+   "approach": "**26 searches.** `indexOf` stops at the first occurrence; the first missing letter ends the check.\n\n* Time: **O(26 · n)** — at most 26 passes.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  A.step('Search the letters from a to z.', A.chars('sentence', s)); for (const c of 'abcdefghijklmnopqrstuvwxyz') { const i = s.indexOf(c); A.step(i < 0 ? `${c} does not occur.` : `${c} is at index ${i}.`, A.chars('sentence', s, { hl: { [i]: 'ok' } })); if (i < 0) { A.step('Not a pangram.', A.text('Result', false, 'bad')); return; } } A.step('Every letter occurs.', A.text('Result', true, 'ok'));\n}\nA.scenario('Stops early', '\"abcdxyz\"', () => run('abcdxyz'));\nA.scenario('Pangram', 'the quick brown fox', () => run('thequickbrownfoxjumpsoverthelazydog'));"
+  },
+  {
+   "v": "v2",
+   "name": "One bit per letter",
+   "idea": "Set a bit for each letter; in the end, all 26 must be set.",
+   "approach": "**Bit mask.** Setting a bit twice changes nothing, so an `int` is a perfect set for 26 letters. Compare with `2^26 - 1`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — one number.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const Z = [...'abcdefghijklmnopqrstuvwxyz'], S = new Set(); const V = c => A.chars('letters', Z, { hl: Object.fromEntries(Z.map((x, i) => [i, x === c ? 'cur' : S.has(x) ? 'ok' : ''])) }); A.step('Every letter has its own bit.', A.chars('sentence', s), V()); [...s].forEach((c, i) => { const n = !S.has(c); S.add(c); if (n) A.step(`${c} is new: ${S.size} of 26.`, A.chars('sentence', s, { hl: { [i]: 'cur' } }), V(c)); }); const o = S.size === 26; A.step(o ? 'All bits are set.' : `Missing: ${Z.filter(c => !S.has(c)).join(' ')}.`, V(), A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Pangram', 'the quick brown fox', () => run('thequickbrownfoxjumpsoverthelazydog'));\nA.scenario('Letters missing', '\"leetcode\"', () => run('leetcode'));"
+  }
+ ]
+}

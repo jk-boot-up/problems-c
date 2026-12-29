@@ -1,0 +1,64 @@
+# 1233. Remove Sub-Folders from the Filesystem — v2: Sort and compare with the last kept
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Trie &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/)
+
+## Problem
+
+Remove every folder that lies inside another folder of the list. Return the remaining ones in any order.
+
+**Example**
+```
+["/a","/a/b","/c/d","/c/d/e","/c/f"] → ["/a","/c/d","/c/f"]
+["/a","/a/b/c","/a/b/d"]             → ["/a"]
+["/a/b/c","/a/b/ca","/a/b/d"]        → all three
+```
+
+**Constraints**
+* up to `4 * 10^4` folders of length up to 100
+
+## Approach: Sort and compare with the last kept
+
+> After sorting, a parent comes directly before its sub-folders.
+
+**Alphabetical order.** Sort the paths. A sub-folder starts with its parent plus `/`, so compare each path only with the last folder kept.
+
+* Time: **O(n log n · L)** — sorting strings of length up to `L`.
+* Space: **O(n)** — the answer and the sort buffer.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/remove_sub_folders.h` | Interface, with who frees what |
+| `src/remove_sub_folders.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_remove_sub_folders.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-look-up-all-parents](../v1-look-up-all-parents/README.md): Look up all parents (`O(n · L²)` time, `O(n · L)` space)
+* [v3-trie-of-folder-names](../v3-trie-of-folder-names/README.md): Trie of folder names (`O(C)` time, `O(C)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 989,
+ "slug": "add-to-array-form-of-integer",
+ "title": "Add to Array-Form of Integer",
+ "diff": "Easy",
+ "topic": "Array",
+ "cls": "AddToArrayForm",
+ "order": 1040,
+ "companies": 5,
+ "spec": "`num` holds the digits of an integer from left to right. Return the digits of `num + k`.\n\n**Example**\n```\n[1,2,0,0], k = 34 → [1,2,3,4]\n[2,7,4], k = 181  → [4,5,5]\n[2,1,5], k = 806  → [1,0,2,1]\n```\n\n**Constraints**\n* up to `10^4` digits, `1 <= k <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Large integers",
+   "idea": "Convert to a BigInteger, add, and split it into digits.",
+   "approach": "**Library class.** Converting between decimal text and `BigInteger` is the expensive part.\n\n* Time: **O(n²)** — conversion of a long number in both directions.\n* Space: **O(n)** — text and number.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const t = a.join(''), s = String(BigInt(t) + BigInt(k)); A.step('Join the digits to a text.', A.arr('num', a)); A.step(`\"${t}\" becomes a large integer.`, A.vars({ num: t })); A.step(`${t} + ${k} = ${s}.`, A.vars({ num: t, k, sum: s })); A.step('Split the sum into digits.', A.chars('sum', s)); A.step('Done.', A.arr('Result', [...s].map(Number)));\n}\nA.scenario('One digit more', 'k = 806', () => run([2, 1, 5], 806));"
+  },
+  {
+   "v": "v2",
+   "name": "The number is the carry",
+   "idea": "Add the whole number k at the last digit and carry the rest to the left.",
+   "approach": "**One variable.** `k` itself is used as the carry: add the current digit to `k`, write `k % 10` and keep `k / 10`. The loop ends when both the digits and the carry are used up. The digits come out from right to left, so reverse the list at the end.\n\n* Time: **O(n + log k)** — one step per digit.\n* Space: **O(1)** — besides the result.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  const O = []; A.step(`Add ${k} at the last digit.`, A.arr('num', a), A.vars({ k })); for (let i = a.length - 1; i >= 0 || k > 0; i--) { const s = k + (i >= 0 ? a[i] : 0); O.unshift(s % 10); A.step(i >= 0 ? `${a[i]} + ${k} = ${s}: write ${s % 10}, carry ${Math.floor(s / 10)}.` : `No digit left, only the carry ${k}: write ${s % 10}.`, A.arr('num', a, { hl: { [i]: 'cur' } }), A.arr('result', O, { noIdx: true, hl: { 0: 'ok' } }), A.vars({ k: Math.floor(s / 10) })); k = Math.floor(s / 10); } A.step(`${O.join('')}.`, A.arr('Result', O));\n}\nA.scenario('Same length', 'k = 34', () => run([1, 2, 0, 0], 34));\nA.scenario('One digit more', 'k = 806', () => run([2, 1, 5], 806));"
+  }
+ ]
+}

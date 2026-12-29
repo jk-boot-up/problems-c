@@ -1,0 +1,31 @@
+{
+ "num": 769,
+ "slug": "max-chunks-to-make-sorted",
+ "title": "Max Chunks To Make Sorted",
+ "diff": "Medium",
+ "topic": "Array",
+ "cls": "MaxChunksToSorted",
+ "order": 745,
+ "companies": 7,
+ "spec": "`arr` is a permutation of `0 … n - 1`. Divide it into as many chunks as possible so that sorting each chunk separately sorts the whole array. Return their number.\n\n**Example**\n```\n[4,3,2,1,0] → 1\n[1,0,2,3,4] → 4\n```\n\n**Constraints**\n* `1 <= n <= 10`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Monotonic stack of chunk maxima",
+   "idea": "Keep the maximum of each chunk; a smaller value merges chunks.",
+   "approach": "**General method.** A new value starts its own chunk. If earlier chunks have a larger maximum, the value must move in front of them, so all these chunks are merged into one with the largest maximum. This also works for arbitrary numbers with duplicates.\n\n* Time: **O(n)** — each chunk is pushed and removed once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = []; A.step('The stack holds the maximum of each chunk.', A.arr('arr', a)); a.forEach((x, i) => { let m = x, n = 0; while (s.length && s.at(-1) > x) { m = Math.max(m, s.pop()); n++; } s.push(m); A.step(n ? `${x} is smaller than ${n} chunk maxim${n > 1 ? 'a' : 'um'}: merge into one chunk with maximum ${m}.` : `${x} starts a new chunk.`, A.arr('arr', a, { hl: { [i]: 'cur' } }), A.stack('chunk maxima', s)); }); A.step(`${s.length} chunks.`, A.text('Result', s.length, 'ok'));\n}\nA.scenario('Two chunks', '[2,0,1,4,3]', () => run([2, 0, 1, 4, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Maximum equals index",
+   "idea": "A chunk can end where the largest value so far equals the index.",
+   "approach": "**All needed values are there.** Up to index `i`, the first `i + 1` values are `0..i` exactly if their maximum is `i`. Then the rest can be handled separately, so a chunk ends here.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let m = 0, c = 0, f = 0; A.step('Watch the largest value so far.', A.arr('arr', a)); a.forEach((x, i) => { m = Math.max(m, x); const e = m === i; if (e) c++; A.step(e ? `The maximum ${m} equals the index: positions ${f} to ${i} form a chunk.` : `The maximum is ${m}, but the index is ${i}: value ${m} belongs further right.`, A.arr('arr', a, { range: [f, i], hl: { [i]: e ? 'ok' : 'cur' } }), A.vars({ max: m, chunks: c })); if (e) f = i + 1; }); A.step(`${c} chunks.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Four chunks', '[1,0,2,3,4]', () => run([1, 0, 2, 3, 4]));\nA.scenario('Two chunks', '[2,0,1,4,3]', () => run([2, 0, 1, 4, 3]));"
+  }
+ ]
+}

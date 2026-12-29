@@ -1,0 +1,59 @@
+# 1342. Number of Steps to Reduce a Number to Zero — v2: Read the bits
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Bit Manipulation &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-to-zero/)
+
+## Problem
+
+Repeatedly halve `num` if it is even, or subtract 1 if it is odd, until it is 0. Return the number of steps.
+
+**Example**
+```
+14 → 6,   8 → 4,   123 → 12
+```
+
+**Constraints**
+* `0 <= num <= 10^6`
+
+## Approach: Read the bits
+
+> Each 1 costs a subtraction, each place after the first one a division.
+
+**Formula.** Dividing removes the last bit, which must be 0; subtracting turns a last 1 into 0. So the number of steps is the number of ones plus the length of the binary number minus 1. Zero needs no step.
+
+* Time: **O(1)** — at most 31 steps, one per bit.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/steps_to_zero.h` | Interface, with who frees what |
+| `src/steps_to_zero.c` | Solution |
+| `tests/test_steps_to_zero.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-simulation](../v1-simulation/README.md): Simulation (`O(log n)` time, `O(1)` space)

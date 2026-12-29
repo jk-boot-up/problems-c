@@ -1,0 +1,31 @@
+{
+ "num": 715,
+ "slug": "range-module",
+ "title": "Range Module",
+ "diff": "Hard",
+ "topic": "Design",
+ "cls": "RangeModule",
+ "order": 690,
+ "companies": 6,
+ "spec": "Track half-open ranges of numbers: `addRange(l, r)` tracks `[l, r)`, `removeRange(l, r)` stops tracking it, and `queryRange(l, r)` returns whether every number in `[l, r)` is tracked.\n\n**Example**\n```\naddRange(10, 20), removeRange(14, 16)\nqueryRange(10, 14) → true, queryRange(13, 15) → false, queryRange(16, 17) → true\n```\n\n**Constraints**\n* `1 <= l < r <= 10^9`, up to `10^4` calls",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "List of ranges",
+   "idea": "Rebuild the sorted list of ranges for every change.",
+   "approach": "**Linear scan.** To add, collect all overlapping ranges into one; to remove, split every range into the parts left and right of the hole.\n\n* Time: **O(n)** — per call.\n* Space: **O(n)** — the list.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(O) {\n  let R = []; const N = r => `[${r[0]}, ${r[1]})`, V = hl => A.arr('ranges', R.map(N), { noIdx: true, hl: hl || {} }); A.step('Scan the whole list for each call.', V()); for (const [o, l, r] of O) { if (o === 'add') { const t = R.map((x, i) => i).filter(i => R[i][1] >= l && R[i][0] <= r); A.step(`add [${l}, ${r}): ${t.length} range${t.length === 1 ? '' : 's'} overlap or touch.`, V(Object.fromEntries(t.map(i => [i, 'cur'])))); const a = Math.min(l, ...t.map(i => R[i][0])), b = Math.max(r, ...t.map(i => R[i][1])); R = [...R.filter((_, i) => !t.includes(i)), [a, b]]; A.step(`Now ${N([a, b])} is in the list.`, V({ [R.length - 1]: 'ok' })); } else if (o === 'remove') { R = R.flatMap(([a, b]) => [[a, Math.min(b, l)], [Math.max(a, r), b]].filter(x => x[0] < x[1])); A.step(`remove [${l}, ${r}): keep the parts left and right of it.`, V()); } else { const k = R.findIndex(x => x[0] <= l && x[1] >= r); A.step(`query [${l}, ${r}): ${k >= 0}.`, V(k >= 0 ? { [k]: 'ok' } : {})); } }\n}\nA.scenario('Merge, then cut', '5 calls', () => run([['add', 1, 5], ['add', 8, 12], ['add', 4, 9], ['remove', 6, 7], ['query', 5, 8]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Disjoint ranges in a sorted map",
+   "idea": "Keep merged ranges sorted by start; each operation touches only the neighbours it overlaps.",
+   "approach": "**TreeMap from start to end.** The stored ranges never touch. *Query*: the range with the largest start at most `l` must reach to `r`. *Add*: extend `l` and `r` by the overlapping or touching ranges and replace all of them by one. *Remove*: cut off what sticks out on both sides and delete the rest.\n\n* Time: **O(k log n)** — per call, `k` ranges are replaced; each added range is deleted only once, so O(log n) on average.\n* Space: **O(n)** — the ranges.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(O) {\n  let R = []; const V = hl => A.arr('ranges', R.map(r => `[${r[0]}, ${r[1]})`), { noIdx: true, hl: hl || {} }); A.step('No range is tracked.', V()); for (const [o, l, r] of O) { if (o === 'add') { const t = R.filter(x => x[1] >= l && x[0] <= r), a = Math.min(l, ...t.map(x => x[0])), b = Math.max(r, ...t.map(x => x[1])); R = [...R.filter(x => !t.includes(x)), [a, b]].sort((x, y) => x[0] - y[0]); A.step(`add [${l}, ${r}): ${t.length ? `merge with ${t.length} range${t.length > 1 ? 's' : ''} to [${a}, ${b})` : 'a new range'}.`, V({ [R.findIndex(x => x[0] === a)]: 'ok' })); } else if (o === 'remove') { R = R.flatMap(([a, b]) => (b <= l || a >= r ? [[a, b]] : [[a, l], [r, b]].filter(x => x[0] < x[1]))); A.step(`remove [${l}, ${r}): cut it out of all ranges.`, V()); } else { const k = R.findIndex(x => x[0] <= l && x[1] >= r); A.step(`query [${l}, ${r}): ${k >= 0 ? 'inside one range' : 'no range covers it'}.`, V(k >= 0 ? { [k]: 'ok' } : {}), A.text('Result', k >= 0, k >= 0 ? 'ok' : 'bad')); } }\n}\nA.scenario('Cut a hole', 'add, remove, three queries', () => run([['add', 10, 20], ['remove', 14, 16], ['query', 10, 14], ['query', 13, 15], ['query', 16, 17]]));\nA.scenario('Merge ranges', 'three ranges become one', () => run([['add', 1, 3], ['add', 6, 9], ['query', 2, 7], ['add', 3, 6], ['query', 2, 7]]));"
+  }
+ ]
+}

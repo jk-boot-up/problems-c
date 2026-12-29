@@ -1,0 +1,31 @@
+{
+ "num": 1071,
+ "slug": "greatest-common-divisor-of-strings",
+ "title": "Greatest Common Divisor of Strings",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "GcdOfStrings",
+ "order": 251,
+ "companies": 5,
+ "spec": "`t` divides `s` if `s` is `t` repeated some number of times. Return the largest string that divides both `str1` and `str2`, or `\"\"`.\n\n**Example**\n```\n\"ABCABC\", \"ABC\" → \"ABC\",   \"ABABAB\", \"ABAB\" → \"AB\",   \"LEET\", \"CODE\" → \"\"\n```\n\n**Constraints**\n* `1 <= str1.length, str2.length <= 1000`; uppercase letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all beginnings",
+   "idea": "Test every beginning of the shorter text, the longest one first.",
+   "approach": "**Brute force.** A beginning divides a text if its length fits and repeating it produces the text. The first beginning that divides both is the result.\n\n* Time: **O(min(m, n) · (m + n))** — each candidate is compared with both texts.\n* Space: **O(m + n)** — the repeated texts.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const D = (p, t) => t.length % p.length === 0 && p.repeat(t.length / p.length) === t; A.step('Test the longest beginning first.', A.chars('str1', a), A.chars('str2', b)); for (let l = Math.min(a.length, b.length); l; l--) { const p = a.slice(0, l), x = D(p, a), y = D(p, b); A.step(`\"${p}\": ${x && y ? 'divides both texts' : !x && !y ? 'divides none of them' : `does not divide ${x ? 'str2' : 'str1'}`}.`, A.chars('str1', a, { range: [0, l - 1], hl: { 0: x ? 'ok' : 'bad' } }), A.chars('str2', b, { range: [0, l - 1], hl: { 0: y ? 'ok' : 'bad' } })); if (x && y) { A.step(`\"${p}\".`, A.text('Result', `\"${p}\"`, 'ok')); return; } } A.step('No common part exists.', A.text('Result', '\"\"', 'bad'));\n}\nA.scenario('Common part', '\"ABABAB\" and \"ABAB\"', () => run('ABABAB', 'ABAB'));\nA.scenario('Nothing in common', '\"LEET\" and \"CODE\"', () => run('LEET', 'CODE'));"
+  },
+  {
+   "v": "v2",
+   "name": "Concatenation check + gcd",
+   "idea": "A common divisor exists only if s + t == t + s; then its length is gcd(|s|, |t|).",
+   "approach": "**Commuting strings.** If both are repetitions of some base `x`, then `str1 + str2` and `str2 + str1` are the same string; the converse\nalso holds. In that case the largest base has length `gcd(|str1|, |str2|)`.\n\n* Time: **O(m + n)** — one concatenation comparison plus a gcd.\n* Space: **O(m + n)** — the concatenations.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const ok = a + b === b + a;\n  A.step(`Compare str1 + str2 with str2 + str1. They are equal only if both strings repeat the same base.`, A.chars('str1 + str2', a + b, { hl: Object.fromEntries([...a].map((_, i) => [i, 'sel'])) }), A.chars('str2 + str1', b + a, { hl: Object.fromEntries([...b].map((_, i) => [i, 'alt'])) }));\n  if (!ok) { A.step('They differ, so no common divisor exists.', A.text('Result', '\"\"', 'bad')); return; }\n  const gcd = (x, y) => (y ? gcd(y, x % y) : x), g = gcd(a.length, b.length);\n  A.step(`They match. The base length is gcd(${a.length}, ${b.length}) = ${g}.`, A.chars('str1', a, { hl: Object.fromEntries([...Array(g)].map((_, i) => [i, 'ok'])) }), A.text('Result', a.slice(0, g), 'ok'));\n}\nA.scenario('Common base', 'str1 = \"ABABAB\", str2 = \"ABAB\"', () => run('ABABAB', 'ABAB'));\nA.scenario('None', 'str1 = \"LEET\", str2 = \"CODE\"', () => run('LEET', 'CODE'));"
+  }
+ ]
+}

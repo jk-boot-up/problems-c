@@ -1,0 +1,31 @@
+{
+ "num": 332,
+ "slug": "reconstruct-itinerary",
+ "title": "Reconstruct Itinerary",
+ "diff": "Hard",
+ "topic": "Graph General",
+ "cls": "ReconstructItinerary",
+ "order": 232,
+ "companies": 20,
+ "spec": "Given airline `tickets[i] = [from, to]`, use **all** tickets exactly once to build an itinerary starting at `\"JFK\"`. If several are valid,\nreturn the lexicographically smallest. At least one valid itinerary exists.\n\n**Example**\n```\n[[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]] → [\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]\n[[\"JFK\",\"SFO\"],[\"JFK\",\"ATL\"],[\"SFO\",\"ATL\"],[\"ATL\",\"JFK\"],[\"ATL\",\"SFO\"]] → [\"JFK\",\"ATL\",\"JFK\",\"SFO\",\"ATL\",\"SFO\"]\n```\n\n**Constraints**\n* `1 <= tickets.length <= 300`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try the tickets in order",
+   "idea": "Always take the smallest unused destination and go back when stuck.",
+   "approach": "**Backtracking.** Sort the tickets by destination. From the current airport, try every unused ticket in this order. The first way that uses all tickets is the smallest one. In a dead end, give the last ticket back.\n\n* Time: **O(d^E)** — `d` is the largest number of tickets from one airport; in the worst case, all ways are tried.\n* Space: **O(E)** — sorted tickets, marks and the way.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(T) {\n  T = T.slice().sort((a, b) => (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0)); const W = ['JFK'], U = {}; const V = h => [A.arr('tickets by destination', T.map(t => t.join('→')), { hl: { ...Object.fromEntries(Object.keys(U).map(k => [k, 'sel'])), ...h } }), A.arr('way', W, { noIdx: true })]; A.step('Sort the tickets by destination.', V({})); const f = () => { if (W.length === T.length + 1) return true; const c = W.at(-1); let any = false; for (let i = 0; i < T.length; i++) { if (U[i] || T[i][0] !== c) continue; any = true; U[i] = 1; W.push(T[i][1]); A.step(`Fly ${T[i].join(' to ')}.`, V({ [i]: 'ok' })); if (f()) return true; W.pop(); delete U[i]; A.step(`Give the ticket to ${T[i][1]} back.`, V({ [i]: 'bad' })); } if (!any) A.step(`${c} is a dead end, ${T.length - Object.keys(U).length} ticket${T.length - Object.keys(U).length > 1 ? 's are' : ' is'} unused.`, V({})); return false; }; f(); A.step('All tickets are used.', A.arr('Result', W, { noIdx: true }));\n}\nA.scenario('Dead end first', 'JFK→KUL, JFK→NRT, NRT→JFK', () => run([['JFK', 'KUL'], ['JFK', 'NRT'], ['NRT', 'JFK']]));\nA.scenario('Without going back', 'five tickets', () => run([['JFK', 'SFO'], ['JFK', 'ATL'], ['SFO', 'ATL'], ['ATL', 'JFK'], ['ATL', 'SFO']]));"
+  },
+  {
+   "v": "v2",
+   "name": "Hierholzer with sorted destinations",
+   "idea": "Hierholzer's algorithm: take the smallest unused ticket each time; airports are added when they run out of tickets, giving the route in reverse.",
+   "approach": "**Eulerian path.** Map each airport to a min-heap of destinations (`HashMap`). With an explicit stack,\nkeep flying the smallest unused ticket from the top airport; when an airport has no tickets left, pop it onto the front of the answer.\nDead ends are therefore placed last, which is why the greedy choice still uses every ticket.\n\n* Time: **O(E log E)** — each ticket is pushed and popped from a heap once.\n* Space: **O(E)** — the graph and the stack.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(tickets) {\n  const g = {}; tickets.forEach(([a, b]) => (g[a] = g[a] || []).push(b)); Object.values(g).forEach(l => l.sort());\n  const airports = [...new Set(tickets.flat())], nodes = airports.map(a => ({ id: a, label: a }));\n  const used = []; const stack = ['JFK'], route = [];\n  A.step('Always fly the alphabetically smallest unused ticket. When an airport has no tickets left, it goes to the front of the route.', A.graph('tickets', nodes, tickets.map(([a, b]) => [a, b]), { directed: true, hl: { JFK: 'cur' } }), A.stack('stack', stack));\n  while (stack.length) {\n    const top = stack[stack.length - 1];\n    if (g[top] && g[top].length) { const nx = g[top].shift(); used.push([top, nx]); stack.push(nx); A.step(`From ${top}, fly to ${nx}.`, A.graph('tickets', nodes, tickets.map(([a, b]) => [a, b, '', used.some(([x, y]) => x === a && y === b) ? 'ok' : '']), { directed: true, hl: { [nx]: 'cur' } }), A.stack('stack', stack), A.arr('route', route)); }\n    else { route.unshift(stack.pop()); A.step(`${top} has no tickets left: put it at the front of the route.`, A.stack('stack', stack), A.arr('route', route, { hl: { 0: 'ok' } })); }\n  }\n  A.step(`Itinerary: ${route.join(' → ')}.`, A.text('Result', route.join(' → '), 'ok'));\n}\nA.scenario('Dead end first', 'JFK→KUL, JFK→NRT, NRT→JFK', () => run([['JFK', 'KUL'], ['JFK', 'NRT'], ['NRT', 'JFK']]));"
+  }
+ ]
+}

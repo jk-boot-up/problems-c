@@ -1,0 +1,31 @@
+{
+ "num": 1584,
+ "slug": "min-cost-to-connect-all-points",
+ "title": "Min Cost to Connect All Points",
+ "diff": "Medium",
+ "topic": "Graph General",
+ "cls": "MinCostConnectPoints",
+ "order": 230,
+ "companies": 10,
+ "spec": "Connect all `points` (2-D, integer coordinates) so every pair is linked by some path; connecting two points costs their Manhattan distance\n`|x1 - x2| + |y1 - y2|`. Return the minimum total cost.\n\n**Example**\n```\n[[0,0],[2,2],[3,10],[5,2],[7,0]] → 20\n[[3,12],[-2,5],[-4,1]]           → 18\n```\n\n**Constraints**\n* `1 <= n <= 1000`; all points distinct.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort all connections",
+   "idea": "Kruskal's algorithm: take the shortest connection that joins two groups.",
+   "approach": "**Union-find.** List all pairs with their distance and sort them. A connection inside one group would be superfluous. After `n - 1` connections, all points belong together. The list of all pairs is large here, since every pair is possible.\n\n* Time: **O(n² log n)** — sorting `n(n-1)/2` pairs.\n* Space: **O(n²)** — the pairs.",
+   "tc": "nlogn",
+   "sc": "n2",
+   "trace": "function run(P) {\n  const n = P.length, E = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) E.push([Math.abs(P[i][0] - P[j][0]) + Math.abs(P[i][1] - P[j][1]), i, j]); E.sort((a, b) => a[0] - b[0]); const mx = Math.max(...P.map(p => p[0])), my = Math.max(...P.map(p => p[1])), nx = Math.min(...P.map(p => p[0])), ny = Math.min(...P.map(p => p[1])); const N = P.map((p, i) => ({ id: i, label: String(i), x: 40 + (p[0] - nx) / (mx - nx || 1) * 280, y: 170 - (p[1] - ny) / (my - ny || 1) * 130 })), T = [], F = P.map((_, i) => i), f = x => (F[x] === x ? x : f(F[x])); let t = 0; const V = (e, c) => A.graph('points', N, [...T, ...(e ? [[e[1], e[2], String(e[0]), c]] : [])], { hl: e ? { [e[1]]: c, [e[2]]: c } : {} }); A.step('Sort all pairs by distance.', V(null), A.arr('pairs', E.map(e => `${e[1]}–${e[2]}: ${e[0]}`))); for (let k = 0; k < E.length && T.length < n - 1; k++) { const e = E[k], a = f(e[1]), b = f(e[2]), o = a !== b; if (o) { F[a] = b; t += e[0]; } A.step(o ? `${e[1]}–${e[2]} with ${e[0]} joins two groups.` : `${e[1]} and ${e[2]} are already connected: skip.`, V(e, o ? 'ok' : 'bad'), A.vars({ total: t, connections: T.length + (o ? 1 : 0) })); if (o) T.push([e[1], e[2], String(e[0]), 'ok']); } A.step(`All points are connected with ${t}.`, V(null), A.text('Result', t, 'ok'));\n}\nA.scenario('Five points', '[[0,0],[2,2],[3,10],[5,2],[7,0]]', () => run([[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Prim's algorithm (dense O(n²))",
+   "idea": "Prim's algorithm on the complete graph: repeatedly attach the cheapest point not yet connected.",
+   "approach": "**Array-based Prim.** Keep `best[i]`, the cheapest edge from point `i` into the growing tree. Each round, pick the unconnected point with the\nsmallest `best`, add its cost, and lower `best[j]` for every other unconnected point through it. A dense graph makes this O(n²) version\nfaster than a heap.\n\n* Time: **O(n²)** — n rounds, each scanning all points.\n* Space: **O(n)** — the best and visited arrays.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(pts) {\n  const n = pts.length, best = new Array(n).fill(Infinity), inT = new Array(n).fill(false), from = new Array(n).fill(-1), edges = [];\n  const nodes = pts.map(([x, y], i) => ({ id: i, label: `${x},${y}`, x: 40 + x * 30, y: 330 - y * 30 }));\n  const d = (a, b) => Math.abs(pts[a][0] - pts[b][0]) + Math.abs(pts[a][1] - pts[b][1]);\n  best[0] = 0; let total = 0;\n  A.step('Grow a tree from the first point, always attaching the point that is cheapest to reach.', A.graph('points', nodes, []));\n  for (let r = 0; r < n; r++) {\n    let u = -1; for (let i = 0; i < n; i++) if (!inT[i] && (u < 0 || best[i] < best[u])) u = i;\n    inT[u] = true; total += best[u]; if (from[u] >= 0) edges.push([from[u], u, best[u], 'ok']);\n    for (let v = 0; v < n; v++) if (!inT[v] && d(u, v) < best[v]) { best[v] = d(u, v); from[v] = u; }\n    A.step(r ? `Attach (${pts[u]}) for ${best[u]}. Total: ${total}.` : `Start the tree at (${pts[u]}).`, A.graph('points', nodes, edges, { hl: Object.fromEntries(pts.map((_, i) => [i, i === u ? 'cur' : inT[i] ? 'ok' : ''])) }), A.arr('cheapest link to the tree', best.map((b, i) => (inT[i] ? '✓' : b))));\n  }\n  A.step(`Minimum total cost: ${total}.`, A.text('Result', total, 'ok'));\n}\nA.scenario('Five points', '[[0,0],[2,2],[3,10],[5,2],[7,0]]', () => run([[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]));"
+  }
+ ]
+}

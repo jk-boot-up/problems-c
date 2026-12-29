@@ -1,0 +1,31 @@
+{
+ "num": 347,
+ "slug": "top-k-frequent-elements",
+ "title": "Top K Frequent Elements",
+ "diff": "Medium",
+ "topic": "Arrays & Hashing",
+ "cls": "TopKFrequent",
+ "order": 151,
+ "companies": 47,
+ "spec": "Return the `k` most frequent elements of `nums`, in any order. The answer is guaranteed to be unique.\n\n**Example**\n```\nnums = [1,1,1,2,2,3], k = 2 → [1,2]\nnums = [1], k = 1            → [1]\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`; `1 <= k <=` number of distinct values\n\n**Follow-up:** better than O(n log n).",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Counting + min-heap of size k",
+   "idea": "Keep the k most frequent values in a min-heap ordered by count.",
+   "approach": "**Heap.** Count with `HashMap`, then push `(value, count)` into a min-heap by count, popping whenever it holds more than `k`.\n\n* Time: **O(n log k)** — each distinct value enters a heap of size k.\n* Space: **O(n)** — the map (plus the heap).",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const cnt = new Map(); a.forEach(x => cnt.set(x, (cnt.get(x) || 0) + 1));\n  const heap = [];\n  for (const [v, c] of cnt) { heap.push([v, c]); heap.sort((p, q) => p[1] - q[1]); let drop = null; if (heap.length > k) drop = heap.shift(); A.step(`Push ${v} (count ${c}).${drop ? ` Too many: drop ${drop[0]} (count ${drop[1]}).` : ''}`, A.arr('min-heap (value:count)', heap.map(([x, y]) => `${x}:${y}`), { hl: { 0: 'alt' } })); }\n  A.step(`The heap holds the top ${k}.`, A.text('Result', JSON.stringify(heap.map(h => h[0])), 'ok'));\n}\nA.scenario('k = 2', 'nums = [1,1,1,2,2,3]', () => run([1, 1, 1, 2, 2, 3], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Counting + bucket sort",
+   "idea": "Count with a hash map, then drop each value into a bucket indexed by its count and read buckets from the top.",
+   "approach": "**Bucket sort by frequency.** Count each value in a `HashMap`. A count is at most `n`, so put each value into `bucket[count]`.\nWalk the buckets from `n` down to 1, collecting values until `k` are found.\n\n* Time: **O(n)** — counting and bucketing are linear.\n* Space: **O(n)** — the map and the buckets.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const cnt = new Map();\n  a.forEach(x => cnt.set(x, (cnt.get(x) || 0) + 1));\n  A.step('Count every value in a hash map.', A.arr('nums', a), A.hashTable('count', cnt));\n  const bucket = [...Array(a.length + 1)].map(() => []);\n  for (const [v, c] of cnt) bucket[c].push(v);\n  A.step('Put each value into the bucket matching its count. Counts never exceed n, so there are n + 1 buckets.', A.arr('bucket[count]', bucket.map(b => (b.length ? b.join(',') : ''))));\n  const out = [];\n  for (let f = a.length; f > 0 && out.length < k; f--) if (bucket[f].length) { for (const v of bucket[f]) if (out.length < k) out.push(v); A.step(`Bucket ${f} holds ${bucket[f].join(', ')}. Take ${out.length < k ? 'them' : 'what we need'}.`, A.arr('bucket[count]', bucket.map(b => (b.length ? b.join(',') : '')), { hl: { [f]: 'ok' } }), A.arr('top k', out)); }\n  A.step(`The ${k} most frequent: [${out}].`, A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('k = 2', 'nums = [1,1,1,2,2,3]', () => run([1, 1, 1, 2, 2, 3], 2));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1963,
+ "slug": "minimum-number-of-swaps-to-make-the-string-balanced",
+ "title": "Minimum Number of Swaps to Make the String Balanced",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "MinSwapsBalanced",
+ "order": 593,
+ "companies": 9,
+ "spec": "`s` has as many `[` as `]`. You may swap any two characters. Return the minimum number of swaps to make it balanced.\n\n**Example**\n```\n\"][][\"   → 1\n\"]]][[[\" → 2\n\"[]\"     → 0\n```\n\n**Constraints**\n* `2 <= n <= 10^6`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Perform the swaps",
+   "idea": "Whenever the balance falls below zero, swap that bracket with the last opening one.",
+   "approach": "**Two pointers.** Scan with a balance. If a `]` makes it negative, search from the right for the last `[` and swap. The right pointer only moves left.\n\n* Time: **O(n)** — both pointers together pass the string once.\n* Space: **O(n)** — an array of characters.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const c = [...s]; let b = 0, r = c.length - 1, n = 0; A.step('Keep a balance; it must never go below zero.', A.chars('s', c.join(''))); for (let i = 0; i < c.length; i++) { b += c[i] === '[' ? 1 : -1; if (b < 0) { while (c[r] !== '[') r--; [c[i], c[r]] = ['[', ']']; n++; b = 1; A.step(`Below zero at ${i}: swap with the last '[' at ${r}.`, A.chars('s', c.join(''), { hl: { [i]: 'ok', [r]: 'ok' } }), A.vars({ balance: b, swaps: n })); } else A.step(`Balance ${b}.`, A.chars('s', c.join(''), { hl: { [i]: 'cur' } }), A.vars({ balance: b, swaps: n })); } A.step(`${n} swaps.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Three unmatched', '\"]]][[[\"', () => run(']]][[['));"
+  },
+  {
+   "v": "v2",
+   "name": "Count unmatched brackets",
+   "idea": "After removing all matched pairs only ]]]…[[[ is left, and one swap repairs two pairs.",
+   "approach": "**What is left over.** Count open brackets; a `]` without an open one is unmatched. With `u` unmatched closing brackets the rest looks like `]…][…[`. Swapping the first `]` with the last `[` fixes two of them, so `(u + 1) / 2` swaps are needed.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let o = 0, u = 0; const hl = {}; A.step('Match closing brackets with open ones.', A.chars('s', s)); [...s].forEach((c, i) => { let say; if (c === '[') { o++; say = `Open: ${o} waiting.`; } else if (o) { o--; say = 'Closes an open bracket.'; } else { u++; hl[i] = 'bad'; say = 'Nothing to close: unmatched.'; } A.step(say, A.chars('s', s, { hl: { ...hl, ...(hl[i] ? {} : { [i]: 'cur' }) } }), A.vars({ open: o, unmatched: u })); }); A.step(`${u} unmatched; each swap fixes two: ${Math.ceil(u / 2)} swap${Math.ceil(u / 2) === 1 ? '' : 's'}.`, A.text('Result', Math.ceil(u / 2), 'ok'));\n}\nA.scenario('Three unmatched', '\"]]][[[\"', () => run(']]][[['));\nA.scenario('One swap', '\"][][\"', () => run('][]['));"
+  }
+ ]
+}

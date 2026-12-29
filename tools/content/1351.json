@@ -1,0 +1,31 @@
+{
+ "num": 1351,
+ "slug": "count-negative-numbers-in-a-sorted-matrix",
+ "title": "Count Negative Numbers in a Sorted Matrix",
+ "diff": "Easy",
+ "topic": "Matrix",
+ "cls": "CountNegatives",
+ "order": 464,
+ "companies": 5,
+ "spec": "A matrix is sorted in **non-increasing** order along every row and every column. Count its negative numbers.\n\n**Example**\n```\n[[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]] → 8\n[[3,2],[1,0]] → 0\n```\n\n**Constraints**\n* `1 <= m, n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Binary search in each row",
+   "idea": "Find the first negative number of every row.",
+   "approach": "**Sorted rows.** Every row decreases, so all numbers behind the first negative one are negative, too. This does not use that the columns are sorted as well.\n\n* Time: **O(m · log n)** — one search per row; the chart shows the next larger class.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(G) {\n  const D = {}; let k = 0; A.step('Search the first negative number of each row.', A.grid('grid', G)); G.forEach((q, r) => { let l = 0, h = q.length; while (l < h) { const m = (l + h) >> 1, g = q[m] < 0; A.step(`Row ${r}, column ${m}: ${q[m]} is ${g ? 'negative, look on the left' : 'not negative, look on the right'}.`, A.grid('grid', G, { hl: { ...D, ...Object.fromEntries([...Array(h - l).keys()].map(i => [`${r},${l + i}`, 'sel'])), [`${r},${m}`]: 'cur' } }), A.vars({ count: k })); if (g) h = m; else l = m + 1; } for (let c = l; c < q.length; c++) D[`${r},${c}`] = 'ok'; k += q.length - l; A.step(`Row ${r} contains ${q.length - l} negative number${q.length - l === 1 ? '' : 's'}.`, A.grid('grid', G, { hl: { ...D } }), A.vars({ count: k })); }); A.step(`${k}.`, A.text('Result', k, 'ok'));\n}\nA.scenario('Four rows', '4 × 4 grid', () => run([[4, 3, 2, -1], [3, 2, 1, -1], [1, 1, -1, -2], [-1, -1, -2, -3]]));\nA.scenario('Two rows', '2 × 3 grid', () => run([[5, 1, 0], [-5, -5, -5]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Staircase walk",
+   "idea": "Rows and columns are non-increasing, so the boundary of the negatives is a staircase you can walk in m + n steps.",
+   "approach": "**Staircase.** Start at the bottom-left. If the value is negative, everything to its right in that row is too: add `n - col` and move up.\nOtherwise move right. Each step leaves a row or a column for good.\n\n* Time: **O(m + n)** — each step leaves a row or a column.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(g) {\n  const m = g.length, n = g[0].length, hl = {}; let r = m - 1, c = 0, count = 0;\n  A.step('Start at the bottom-left corner.', A.grid('grid', g, { hl: { [`${r},${c}`]: 'cur' } }));\n  while (r >= 0 && c < n) {\n    if (g[r][c] < 0) { for (let k = c; k < n; k++) hl[`${r},${k}`] = 'bad'; count += n - c; A.step(`${g[r][c]} is negative, so the rest of row ${r} is too: +${n - c}. Move up.`, A.grid('grid', g, { hl: { ...hl, [`${r},${c}`]: 'cur' } }), A.vars({ count })); r--; }\n    else { hl[`${r},${c}`] = 'dim'; A.step(`${g[r][c]} is not negative: move right.`, A.grid('grid', g, { hl: { ...hl, [`${r},${c}`]: 'cur' } }), A.vars({ count })); c++; }\n  }\n  A.step(`${count} negative numbers.`, A.grid('grid', g, { hl }), A.text('Result', count, 'ok'));\n}\nA.scenario('Example', '4 × 4', () => run([[4, 3, 2, -1], [3, 2, 1, -1], [1, 1, -1, -2], [-1, -1, -2, -3]]));"
+  }
+ ]
+}

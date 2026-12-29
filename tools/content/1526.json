@@ -1,0 +1,31 @@
+{
+ "num": 1526,
+ "slug": "minimum-number-of-increments-on-subarrays-to-form-a-target-array",
+ "title": "Minimum Number of Increments on Subarrays to Form a Target Array",
+ "diff": "Hard",
+ "topic": "Greedy",
+ "cls": "MinIncrementsOnSubarrays",
+ "order": 669,
+ "companies": 7,
+ "spec": "Starting from zeros, one operation adds 1 to every element of a chosen subarray. Return the fewest operations that produce `target`.\n\n**Example**\n```\n[1,2,3,2,1] → 3\n[3,1,1,2]   → 4\n[3,1,5,4,2] → 7\n```\n\n**Constraints**\n* `1 <= target.length <= 10^5`, values up to `10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Divide at the minimum",
+   "idea": "Raise the whole range to its smallest value, then solve the parts between the minima.",
+   "approach": "**Recursion.** A range needs `min - base` operations as a whole. The minimum splits it into two parts that start from this level. For sorted input, each split removes one element only.\n\n* Time: **O(n²)** — a scan per split in the worst case.\n* Space: **O(n)** — recursion depth.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  let s = 0; const cur = a.map(() => 0); A.step('Raise each range to its minimum.', A.arr('target', a), A.arr('current', cur)); (function f(l, r, b) { if (l >= r) return; let m = l; for (let i = l; i < r; i++) if (a[i] < a[m]) m = i; const d = a[m] - b; s += d; for (let i = l; i < r; i++) cur[i] = a[m]; A.step(`Range ${l} to ${r - 1}: minimum ${a[m]}, ${d} operation${d === 1 ? '' : 's'}.`, A.arr('target', a, { range: [l, r - 1], hl: { [m]: 'ok' } }), A.arr('current', cur, { range: [l, r - 1] }), A.vars({ operations: s })); f(l, m, a[m]); f(m + 1, r, a[m]); })(0, a.length, 0); A.step(`${s} operations.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Two hills', '[3,1,5,4,2]', () => run([3, 1, 5, 4, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sum of all rises",
+   "idea": "Operations continue from one element to the next; only a rise needs new ones.",
+   "approach": "**Count the starts.** At element `i`, `target[i]` operations are active. All that were active at `i - 1` can go on for free. If the target is higher, exactly the difference must start here; if lower, some just end.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  const H = Math.max(...a), G = [...Array(H).keys()].map(r => a.map(x => (x >= H - r ? '■' : ''))); let s = 0; A.step('Draw the target as columns. Each horizontal bar is one operation.', A.grid('target', G), A.arr('target', a)); a.forEach((x, i) => { const p = i ? a[i - 1] : 0, d = Math.max(0, x - p); s += d; const hl = {}; for (let h = p + 1; h <= x; h++) hl[`${H - h},${i}`] = 'ok'; A.step(d ? `From ${p} to ${x}: ${d} new bar${d > 1 ? 's' : ''} start${d > 1 ? '' : 's'}.` : `From ${p} to ${x}: nothing new.`, A.grid('target', G, { hl }), A.vars({ operations: s })); }); A.step(`${s} operations.`, A.text('Result', s, 'ok'));\n}\nA.scenario('One hill', '[1,2,3,2,1]', () => run([1, 2, 3, 2, 1]));\nA.scenario('Two hills', '[3,1,5,4,2]', () => run([3, 1, 5, 4, 2]));"
+  }
+ ]
+}

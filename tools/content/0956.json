@@ -1,0 +1,31 @@
+{
+ "num": 956,
+ "slug": "tallest-billboard",
+ "title": "Tallest Billboard",
+ "diff": "Hard",
+ "topic": "Dynamic Programming",
+ "cls": "TallestBillboard",
+ "order": 996,
+ "companies": 5,
+ "spec": "Weld rods together to two supports of equal height; not all rods must be used. Return the largest possible height, or 0.\n\n**Example**\n```\n[1,2,3,6]     → 6\n[1,2,3,4,5,6] → 10\n[1,2]         → 0\n```\n\n**Constraints**\n* up to `20` rods with a total length of at most `5000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Three choices per rod",
+   "idea": "Put each rod on the left, on the right, or leave it out.",
+   "approach": "**Brute force.** Ways that cannot beat the best height any more are cut off: the rods left must be able to bring both supports above it.\n\n* Time: **O(3^n)** — three choices per rod.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(R) {\n  let b = 0; const C = []; A.step('Each rod: left, right or unused.', A.arr('rods', R)); const f = (i, l, r, q) => { const n = l === r && l > b; if (n) b = l; if (i === R.length || l + r + q <= 2 * b) { A.step(`${C.join(', ') || 'Nothing'}: ${l} and ${r}${n ? ', a new best height' : i < R.length ? ', cannot get better' : ''}.`, A.arr('rods', R, { hl: Object.fromEntries(C.map((c, j) => [j, c === 'left' ? 'ok' : c === 'right' ? 'alt' : ''])) }), A.vars({ left: l, right: r, best: b })); return; } for (const [c, x, y] of [['left', R[i], 0], ['right', 0, R[i]], ['unused', 0, 0]]) { C.push(c); f(i + 1, l + x, r + y, q - R[i]); C.pop(); } }; f(0, 0, 0, R.reduce((x, y) => x + y)); A.step(`Height ${b}.`, A.text('Result', b, b ? 'ok' : 'bad'));\n}\nA.scenario('Two against one', '[3,1,2]', () => run([3, 1, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Best height for each difference",
+   "idea": "Only the difference of both supports matters; for each one, keep the tallest lower support.",
+   "approach": "**DP over differences.** `low[d]` is the largest height of the lower support if the other one is higher by `d`. A new rod can be left out, put on the higher support (`d + rod`), or on the lower one: then the difference is `|d - rod|`, and the lower height grows by `min(d, rod)`. At the end, `low[0]` is the answer.\n\n* Time: **O(n · S)** — `S` is the total length of all rods.\n* Space: **O(S)** — two arrays.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(R) {\n  let L = { 0: 0 }; A.step('Without rods: difference 0, lower height 0.', A.arr('rods', R), A.map('difference: lower height', L)); R.forEach((r, i) => { const B = { ...L }, C = new Set(); for (const [k, v] of Object.entries(B)) { const d = +k; for (const [e, h] of [[d + r, v], [Math.abs(d - r), v + Math.min(d, r)]]) if (!(e in L) || L[e] < h) { L[e] = h; C.add(e); } } A.step(`Rod ${r}: new or better for the differences ${[...C].sort((a, b) => a - b).join(', ') || 'none'}.`, A.arr('rods', R, { hl: { [i]: 'cur' } }), A.map('difference: lower height', L, { hl: 0 })); }); A.step(`Difference 0 allows height ${L[0]}.`, A.map('difference: lower height', L, { hl: 0 })); A.step(L[0] ? `Height ${L[0]}.` : 'No billboard is possible.', A.text('Result', L[0], L[0] ? 'ok' : 'bad'));\n}\nA.scenario('One rod against three', '[1,2,3,6]', () => run([1, 2, 3, 6]));\nA.scenario('Not possible', '[1,2,4]', () => run([1, 2, 4]));"
+  }
+ ]
+}

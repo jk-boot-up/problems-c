@@ -1,0 +1,31 @@
+{
+ "num": 438,
+ "slug": "find-all-anagrams-in-a-string",
+ "title": "Find All Anagrams in a String",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "FindAllAnagrams",
+ "order": 209,
+ "companies": 15,
+ "spec": "Return the start indices of all substrings of `s` that are anagrams of `p`, in any order.\n\n**Example**\n```\ns = \"cbaebabacd\", p = \"abc\" → [0,6]\ns = \"abab\", p = \"ab\"        → [0,1,2]\n```\n\n**Constraints**\n* `1 <= s.length, p.length <= 3 * 10^4`; lowercase letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort each part",
+   "idea": "Compare the sorted letters of every part with the sorted pattern.",
+   "approach": "**Brute force.** Two texts are anagrams if their sorted letters are equal. Cut out each part of the length of `p` and sort it. Neighbouring parts share almost all letters, but nothing is reused.\n\n* Time: **O(n · m log m)** — `m` is the length of `p`.\n* Space: **O(m)** — one part.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s, p) {\n  const m = p.length, w = [...p].sort().join(''), O = []; A.step(`Sorted pattern: ${w}.`, A.chars('s', s), A.text('sorted p', w)); for (let i = 0; i + m <= s.length; i++) { const q = s.slice(i, i + m), t = [...q].sort().join(''), o = t === w; if (o) O.push(i); A.step(`${q} sorted is ${t}${o ? ': an anagram' : ''}.`, A.chars('s', s, { range: [i, i + m - 1], hl: Object.fromEntries([...Array(m).keys()].map(k => [i + k, o ? 'ok' : 'bad'])) }), A.arr('found', O, { noIdx: true })); } A.step(`${O.length} anagram${O.length === 1 ? '' : 's'}.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two hits', '\"cbaebabacd\", \"abc\"', () => run('cbaebabacd', 'abc'));\nA.scenario('Overlapping hits', '\"abab\", \"ab\"', () => run('abab', 'ab'));"
+  },
+  {
+   "v": "v2",
+   "name": "Fixed sliding window with counts",
+   "idea": "Slide a window of length |p| and keep letter counts; a window is an anagram when every count matches.",
+   "approach": "**Counts + mismatch counter.** `need[c]` is `count_p(c) - count_window(c)`; `diff` is the number of letters with `need != 0`. Adding or\nremoving a letter changes one count and updates `diff` in O(1). A window with `diff == 0` is an anagram.\n\n* Time: **O(n)** — each letter enters and leaves the window once.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, p) {\n  const k = p.length, out = [], cnt = {}, need = {}; [...p].forEach(c => (need[c] = (need[c] || 0) + 1));\n  A.step(`Slide a window of ${k} letters over s, comparing its letter counts with those of \"${p}\".`, A.chars('s', s), A.map('counts in p', need));\n  for (let i = 0; i < s.length; i++) {\n    cnt[s[i]] = (cnt[s[i]] || 0) + 1;\n    if (i >= k) { cnt[s[i - k]]--; if (!cnt[s[i - k]]) delete cnt[s[i - k]]; }\n    if (i >= k - 1) {\n      const ok = Object.keys(need).every(c => need[c] === cnt[c]) && Object.keys(cnt).every(c => cnt[c] === need[c]);\n      if (ok) out.push(i - k + 1);\n      A.step(`Window \"${s.slice(i - k + 1, i + 1)}\" ${ok ? 'has the same counts: an anagram' : 'does not match'}.`, A.chars('s', s, { range: [i - k + 1, i], hl: ok ? Object.fromEntries([...Array(k)].map((_, t) => [i - k + 1 + t, 'ok'])) : {} }), A.map('window counts', cnt), A.arr('starts', out));\n    }\n  }\n}\nA.scenario('abc', 's = \"cbaebabacd\", p = \"abc\"', () => run('cbaebabacd', 'abc'));"
+  }
+ ]
+}

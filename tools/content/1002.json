@@ -1,0 +1,31 @@
+{
+ "num": 1002,
+ "slug": "find-common-characters",
+ "title": "Find Common Characters",
+ "diff": "Easy",
+ "topic": "Counting",
+ "cls": "CommonCharacters",
+ "order": 786,
+ "companies": 6,
+ "spec": "Return all letters that occur in every word, including repetitions, in any order.\n\n**Example**\n```\n[\"bella\",\"label\",\"roller\"] → [\"e\",\"l\",\"l\"]\n[\"cool\",\"lock\",\"cook\"]     → [\"c\",\"o\"]\n```\n\n**Constraints**\n* up to `100` words with up to `100` lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Cross out letters",
+   "idea": "Take each letter of the first word and cross it out in all others.",
+   "approach": "**Like on paper.** A letter of the first word is common if it can still be found in every other word; the found copies are removed, so that repetitions are counted correctly.\n\n* Time: **O(m · L)** — for each of the `m` letters of the first word, a search in all words.\n* Space: **O(L)** — the changeable copies.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(W) {\n  const R = W.map(w => [...w]), o = []; A.step('Take the letters of the first word one by one.', R.map((r, i) => A.chars(`word ${i + 1}`, r))); for (const c of W[0]) { const f = R.map(r => r.indexOf(c)), all = f.every(x => x >= 0); if (all) o.push(c); A.step(all ? `${c} is in every word: cross it out everywhere.` : `${c} is missing in \"${W[f.findIndex(x => x < 0)]}\"${f.filter(x => x < 0).length > 1 ? ' and others' : ''}.`, R.map((r, i) => A.chars(`word ${i + 1}`, r, { hl: { [f[i]]: all ? 'ok' : 'bad' } })), A.arr('common', o, { noIdx: true })); R.forEach((r, i) => { if (f[i] >= 0) r[f[i]] = '·'; }); } A.step(`${o.length} common letters.`, A.arr('Result', o, { noIdx: true }));\n}\nA.scenario('Repeated letter', 'bella, label, roller', () => run(['bella', 'label', 'roller']));"
+  },
+  {
+   "v": "v2",
+   "name": "Minimum of the letter counts",
+   "idea": "A letter is common as often as it occurs in the word where it is rarest.",
+   "approach": "**26 counters.** Count the letters of each word and keep the smallest count per letter over all words.\n\n* Time: **O(L)** — `L` is the total number of letters, plus 26 per word.\n* Space: **O(1)** — two arrays of 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(W) {\n  const C = w => { const c = {}; [...w].sort().forEach(x => (c[x] = (c[x] || 0) + 1)); return c; }; let m = C(W[0]); A.step(`Letters of \"${W[0]}\".`, A.map('common', m)); for (const w of W.slice(1)) { const c = C(w); A.step(`Count the letters of \"${w}\".`, A.map('this word', c), A.map('common', m)); m = Object.fromEntries(Object.entries(m).map(([k, v]) => [k, Math.min(v, c[k] || 0)]).filter(e => e[1])); A.step('Keep the smaller count of each letter.', A.map('common', m)); } const o = Object.entries(m).flatMap(([k, v]) => new Array(v).fill(k)); A.step(`${o.length} common letters.`, A.arr('Result', o, { noIdx: true }));\n}\nA.scenario('Repeated letter', 'bella, label, roller', () => run(['bella', 'label', 'roller']));\nA.scenario('Two common letters', 'cool, lock, cook', () => run(['cool', 'lock', 'cook']));"
+  }
+ ]
+}

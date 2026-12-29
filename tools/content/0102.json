@@ -1,0 +1,31 @@
+{
+ "num": 102,
+ "slug": "binary-tree-level-order-traversal",
+ "title": "Binary Tree Level Order Traversal",
+ "diff": "Medium",
+ "topic": "Binary Tree BFS",
+ "cls": "LevelOrderTraversal",
+ "order": 83,
+ "companies": 15,
+ "spec": "Return the level-order traversal of a binary tree's values: left to right, level by level, as a list of lists.\n\n**Example**\n```\nInput:  [3,9,20,null,null,15,7]\nOutput: [[3],[9,20],[15,7]]\n```\n\n**Constraints**\n* `0 <= n <= 2000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion with depth",
+   "idea": "Pass the depth along and append each value to the list of its level.",
+   "approach": "**Depth-first search.** The left subtree is visited before the right one, so the values of each level arrive from left to right. If a depth is reached for the first time, a new list is created.\n\n* Time: **O(n)** — each node is visited once.\n* Space: **O(h)** — recursion depth, up to `n` for a chain.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), L = [], D = {}; const M = () => A.map('levels', Object.fromEntries(L.map((l, i) => [i, l.join(', ')]))); A.step('Begin at the root with depth 0.', A.tree('tree', R)); const f = (x, d) => { if (!x) return; const n = !L[d]; (L[d] ??= []).push(x.val); A.step(`${x.val} has depth ${d}${n ? ': open a new list' : ''}.`, A.tree('tree', R, { hl: { ...D, [x.id]: 'cur' } }), M()); D[x.id] = 'ok'; f(x.left, d + 1); f(x.right, d + 1); }; f(R, 0); A.step('All levels are complete.', A.arr('Result', L.map(l => `[${l}]`), { noIdx: true }));\n}\nA.scenario('Three levels', '[3,9,20,null,null,15,7]', () => run([3, 9, 20, null, null, 15, 7]));\nA.scenario('Uneven depth', '[1,2,3,4,null,null,null,5]', () => run([1, 2, 3, 4, null, null, null, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Queue, level by level",
+   "idea": "A queue visits nodes in level order; cut it into levels by processing exactly the current queue size each round.",
+   "approach": "**BFS.** Each round, remember `size = queue.size()`; pop exactly `size` nodes into one list and enqueue their children.\n\n* Time: **O(n)** — each node is enqueued once.\n* Space: **O(w)** — the widest level (plus the output).",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), out = [], hl = {}; let q = [root];\n  A.step('Start with the root in the queue.', A.tree('tree', root), A.arr('queue', [root.val]));\n  while (q.length) {\n    out.push(q.map(n => n.val));\n    q.forEach(n => (hl[n.id] = 'cur'));\n    const nextQ = q.flatMap(n => [n.left, n.right].filter(Boolean));\n    A.step(`The queue holds exactly one level: [${out[out.length - 1]}]. Pop them all and queue their children: [${nextQ.map(n => n.val)}].`, A.tree('tree', root, { hl }), A.arr('levels', out.map(l => `[${l}]`), { hl: { [out.length - 1]: 'ok' } }), A.arr('next queue', nextQ.map(n => n.val)));\n    q.forEach(n => (hl[n.id] = 'ok'));\n    q = nextQ;\n  }\n  A.step(`Level order: ${JSON.stringify(out)}.`, A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Classic', '[3,9,20,null,null,15,7]', () => run([3, 9, 20, null, null, 15, 7]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1014,
+ "slug": "best-sightseeing-pair",
+ "title": "Best Sightseeing Pair",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "BestSightseeingPair",
+ "order": 774,
+ "companies": 6,
+ "spec": "The score of `i < j` is `values[i] + values[j] + i - j`. Return the largest score.\n\n**Example**\n```\n[8,1,5,2,6] → 11   (8 + 5 + 0 - 2)\n[1,2]       → 2\n```\n\n**Constraints**\n* `2 <= values.length <= 5 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Score all pairs",
+   "idea": "Compute the score for every pair.",
+   "approach": "**Brute force.** Two loops over all `i < j`.\n\n* Time: **O(n²)** — all pairs.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(v) {\n  let b = 0; A.step('Try all pairs.', A.arr('values', v)); for (let i = 0; i + 1 < v.length; i++) { const s = v.map((x, j) => (j > i ? v[i] + x + i - j : '')), m = Math.max(...s.slice(i + 1)); b = Math.max(b, m); A.step(`With ${v[i]} on the left, the best score is ${m}.`, A.arr('values', v, { hl: { [i]: 'cur' } }), A.arr('score with the right spot', s, { hl: { [s.indexOf(m)]: 'ok' } }), A.vars({ best: b })); } A.step(`Best score: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('The first spot is best', '[8,1,5,2,6]', () => run([8, 1, 5, 2, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Keep the best left spot",
+   "idea": "Split the score into a left part values[i] + i and a right part values[j] - j.",
+   "approach": "**One pass.** For every `j`, the best partner is the one with the largest `values[i] + i` before it. Keep this maximum while going through the array.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(v) {\n  let l = v[0], p = 0, b = 0; A.step('Left part: value plus index.', A.arr('values', v), A.vars({ 'best left': l })); for (let j = 1; j < v.length; j++) { const s = l + v[j] - j, w = s > b, q = p; b = Math.max(b, s); const n = v[j] + j > l; if (n) { l = v[j] + j; p = j; } A.step(`Spot ${j}: ${s - v[j] + j} + (${v[j]} − ${j}) = ${s}${w ? ', best so far' : ''}.${n ? ` ${v[j]} + ${j} = ${l} is the new best left part.` : ''}`, A.arr('values', v, { hl: { [q]: 'sel', [j]: w ? 'ok' : 'cur' } }), A.vars({ 'best left': l, best: b })); } A.step(`Best score: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('The first spot is best', '[8,1,5,2,6]', () => run([8, 1, 5, 2, 6]));\nA.scenario('The left spot changes', '[1,3,5,9,5]', () => run([1, 3, 5, 9, 5]));"
+  }
+ ]
+}

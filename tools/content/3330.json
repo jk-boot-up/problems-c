@@ -1,0 +1,31 @@
+{
+ "num": 3330,
+ "slug": "find-the-original-typed-string-i",
+ "title": "Find the Original Typed String I",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "PossibleOriginals",
+ "order": 913,
+ "companies": 6,
+ "spec": "While typing, at most one key was pressed too long, so that its character appears more often than intended. Return how many different texts may have been intended when `word` appeared.\n\n**Example**\n```\n\"abbcccc\" → 5\n\"abcd\"    → 1\n\"aaaa\"    → 4\n```\n\n**Constraints**\n* `1 <= word.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Generate all texts",
+   "idea": "Shorten each group in all ways and collect the results in a set.",
+   "approach": "**Explicit list.** Deleting the first 1, 2, … characters of a group produces all candidates. The set shows that they are all different.\n\n* Time: **O(n²)** — up to `n` texts of length `n`.\n* Space: **O(n²)** — the texts.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(w) {\n  const S = new Set([w]); A.step('The word itself.', A.chars('word', w), A.hashTable('texts', S)); for (let f = 0; f < w.length; f++) { if (f && w[f] === w[f - 1]) continue; let t = f + 1; if (w[t] !== w[f]) { A.step(`${w[f]} stands alone.`, A.chars('word', w, { hl: { [f]: 'cur' } })); continue; } for (; w[t] === w[f]; t++) { const x = w.slice(0, f) + w.slice(t); S.add(x); A.step(`Delete ${t - f} of the group ${w[f]}: ${x}.`, A.chars('word', w, { hl: Object.fromEntries([...Array(t - f).keys()].map(k => [f + k, 'bad'])) }), A.hashTable('texts', S, { hl: x })); } } A.step(`${S.size} possible texts.`, A.text('Result', S.size, 'ok'));\n}\nA.scenario('Two groups', '\"abbcccc\"', () => run('abbcccc'));"
+  },
+  {
+   "v": "v2",
+   "name": "Count equal neighbours",
+   "idea": "Each character that repeats the one before it could be one too many.",
+   "approach": "**One group at a time.** Either everything is as intended: 1 text. Or one group of `L` equal characters was meant to be shorter: `L - 1` possibilities. The sum of all `L - 1` is the number of equal neighbours.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(w) {\n  let c = 1; A.step('The word itself is one possibility.', A.chars('word', w), A.vars({ count: c })); for (let i = 1; i < w.length; i++) { const e = w[i] === w[i - 1]; if (e) c++; A.step(e ? `${w[i]} repeats its neighbour: one more possibility.` : `${w[i]} differs from ${w[i - 1]}.`, A.chars('word', w, { hl: { [i - 1]: e ? 'ok' : '', [i]: e ? 'ok' : 'cur' } }), A.vars({ count: c })); } A.step(`${c} possible text${c === 1 ? '' : 's'}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Two groups', '\"abbcccc\"', () => run('abbcccc'));\nA.scenario('No repetition', '\"abcd\"', () => run('abcd'));"
+  }
+ ]
+}

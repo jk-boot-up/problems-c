@@ -1,0 +1,60 @@
+# 3304. Find the K-th Character in String Game I — v2: Count the ones
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Bit Manipulation &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-the-k-th-character-in-string-game-i/)
+
+## Problem
+
+Begin with `"a"`. In each operation, append the string in which every letter is replaced by its successor (`z` by `a`): `a`, `ab`, `abbc`, … Return the `k`-th letter, counted from 1.
+
+**Example**
+```
+k = 5  → 'b'
+k = 10 → 'c'
+```
+
+**Constraints**
+* `1 <= k <= 500`
+
+## Approach: Count the ones
+
+> Each set bit of k − 1 means one jump from the second half to the first, which costs one letter.
+
+**Binary positions.** Count positions from 0. In a string of length `2^b`, position `p` in the second half is the successor of position `p - 2^(b-1)`. This removes the highest bit and adds 1 to the letter. So the letter is `a` plus the number of set bits of `k - 1`.
+
+* Time: **O(log k)** — one step per bit.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/string_game_character.h` | Interface, with who frees what |
+| `src/string_game_character.c` | Solution |
+| `tests/test_string_game_character.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-build-the-string](../v1-build-the-string/README.md): Build the string (`O(k)` time, `O(k)` space)

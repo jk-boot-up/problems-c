@@ -1,0 +1,31 @@
+{
+ "num": 1209,
+ "slug": "remove-all-adjacent-duplicates-in-string-ii",
+ "title": "Remove All Adjacent Duplicates in String II",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "RemoveAdjacentDuplicatesII",
+ "order": 498,
+ "companies": 20,
+ "spec": "Repeatedly remove `k` adjacent equal letters from `s` until no such group remains. Return the final string.\n\n**Example**\n```\ns = \"abcd\",                 k = 2 → \"abcd\"\ns = \"deeedbbcccbdaa\",       k = 3 → \"aa\"\ns = \"pbbcggttciiippooaais\", k = 2 → \"ps\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`, `2 <= k <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search the next group again and again",
+   "idea": "Find k equal neighbours, delete them, and begin from the front.",
+   "approach": "**Simulation.** After each deletion, new groups can arise at the joint, so the search starts again.\n\n* Time: **O(n² / k)** — up to `n / k` deletions with one pass each.\n* Space: **O(n)** — the text.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  A.step(`Search ${k} equal neighbours.`, A.chars('s', s)); for (;;) { let r = 0, f = -1; for (let i = 0; i < s.length && f < 0; i++) { r = i && s[i] === s[i - 1] ? r + 1 : 1; if (r === k) f = i - k + 1; } if (f < 0) break; A.step(`${s.slice(f, f + k)} begins at ${f}: delete it.`, A.chars('s', s, { hl: Object.fromEntries([...Array(k).keys()].map(i => [f + i, 'bad'])) })); s = s.slice(0, f) + s.slice(f + k); A.step(`${s.length} letter${s.length === 1 ? '' : 's'} left.`, A.chars('s', s || ' ', { hl: { [f - 1]: 'cur', [f]: 'cur' } })); } A.step('No group is left.', A.chars('s', s || ' ')); A.step(`\"${s}\".`, A.text('Result', `\"${s}\"`, 'ok'));\n}\nA.scenario('One group opens the next', '\"deeedbbcccbdaa\", k = 3', () => run('deeedbbcccbdaa', 3));\nA.scenario('Pairs', '\"abba\", k = 2', () => run('abba', 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Stack of runs",
+   "idea": "Keep a stack of (letter, run length); when a run reaches k, pop it.",
+   "approach": "**Runs on a stack.** Push each letter: if it matches the top run, increase that run's count, else push a new run of 1. When a count hits\n`k`, pop the run; the runs on either side can now merge naturally on the next push. Rebuild the string from the remaining runs.\n\n* Time: **O(n)** — each letter changes only the top of the stack.\n* Space: **O(n)** — the stack of runs.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  const st = [];\n  A.step(`Keep runs of equal letters on a stack. A run of ${k} disappears.`, A.chars('s', s), A.stack('runs', st));\n  [...s].forEach((c, i) => {\n    let say;\n    if (st.length && st[st.length - 1][0] === c) { st[st.length - 1][1]++; if (st[st.length - 1][1] === k) { st.pop(); say = `'${c}' completes a run of ${k}: remove it.`; } else say = `'${c}' extends the run to ${st[st.length - 1][1]}.`; }\n    else { st.push([c, 1]); say = `'${c}' starts a new run.`; }\n    A.step(say, A.chars('s', s, { hl: { [i]: say.includes('remove') ? 'bad' : 'cur' } }), A.stack('runs', st.map(([ch, n]) => `${ch} × ${n}`)));\n  });\n  const out = st.map(([c, n]) => c.repeat(n)).join('');\n  A.step(`What remains: \"${out}\".`, A.text('Result', `\"${out}\"`, 'ok'));\n}\nA.scenario('Cascade', '\"deeedbbcccbdaa\", k = 3', () => run('deeedbbcccbdaa', 3));"
+  }
+ ]
+}

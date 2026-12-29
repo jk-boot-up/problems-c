@@ -1,0 +1,31 @@
+{
+ "num": 934,
+ "slug": "shortest-bridge",
+ "title": "Shortest Bridge",
+ "diff": "Medium",
+ "topic": "Graph BFS",
+ "cls": "ShortestBridge",
+ "order": 509,
+ "companies": 16,
+ "spec": "An `n x n` grid contains exactly two islands of `1`s (4-directional). Return the smallest number of `0`s that must be flipped to join them.\n\n**Example**\n```\n[[0,1],[1,0]]             → 1\n[[0,1,0],[0,0,0],[0,0,1]] → 2\n[[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]] → 1\n```\n\n**Constraints**\n* `2 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all pairs of land cells",
+   "idea": "List the cells of both islands; the bridge between two cells needs |Δrow| + |Δcol| − 1 flips.",
+   "approach": "**Brute force.** Flood fill splits the land into two lists. A straight (Manhattan) path between a cell of each needs `distance - 1` flips; take the minimum\nover all pairs.\n\n* Time: **O(n^4)** — both islands can hold about n² / 2 cells.\n* Space: **O(n²)** — the two lists.",
+   "tc": "exp",
+   "sc": "n2",
+   "trace": "function run(g) {\n  const w = g.map(r => r.slice()), isl = []; g.forEach((r, i) => r.forEach((_, j) => { if (w[i][j] === 1) { const l = []; (function f(a, b) { if (w[a]?.[b] !== 1) return; w[a][b] = 2; l.push([a, b]); f(a + 1, b); f(a - 1, b); f(a, b + 1); f(a, b - 1); })(i, j); isl.push(l); } }));\n  const hl = {}; isl.forEach((l, k) => l.forEach(c => (hl[c] = k ? 'alt' : 'sel'))); A.step(`The islands have ${isl[0].length} and ${isl[1].length} cells.`, A.grid('grid', g, { hl })); let best = Infinity;\n  for (const a of isl[0]) for (const b of isl[1]) { const d = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) - 1; best = Math.min(best, d); A.step(`(${a}) to (${b}) needs ${d} flips. Best: ${best}.`, A.grid('grid', g, { hl: { ...hl, [a]: 'cur', [b]: 'cur' } }), A.vars({ best })); }\n  A.step(`The shortest bridge needs ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Diagonal islands', '3 × 3', () => run([[0, 1, 0], [0, 0, 0], [0, 0, 1]]));\nA.scenario('Longer gap', '4 × 4', () => run([[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "DFS one island, BFS outward",
+   "idea": "Mark one island with a flood fill, then expand it one ring of water at a time until it touches the other.",
+   "approach": "**Grow the island.** Find any land cell and flood its island, recoloring it to 2 and queueing every cell. Then run a BFS from all of them together: each\nlevel steps onto one more ring of water. The first time a step reaches a `1`, the number of completed rings is the bridge length.\n\n* Time: **O(n²)** — each cell is queued at most once.\n* Space: **O(n²)** — the queue.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(g) {\n  g = g.map(r => r.slice()); const n = g.length, hl = {}, q = []; const V = () => A.grid('grid', g, { hl });\n  A.step('Two islands of 1s are separated by water.', V());\n  outer: for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (g[i][j]) { const f = (r, c) => { if (g[r]?.[c] !== 1) return; g[r][c] = 2; hl[`${r},${c}`] = 'sel'; q.push([r, c]); f(r + 1, c); f(r - 1, c); f(r, c + 1); f(r, c - 1); }; f(i, j); break outer; }\n  A.step(`Flood the first island (${q.length} cells) and mark it 2.`, V());\n  let level = q;\n  for (let flips = 0; ; flips++) { const next = []; for (const [r, c] of level) for (const [a, b] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]]) { const v = g[a]?.[b]; if (v === undefined || v === 2) continue; if (v === 1) { hl[`${a},${b}`] = 'ok'; A.step(`The next ring touches the other island after ${flips} flip${flips === 1 ? '' : 's'}.`, V(), A.text('Result', flips, 'ok')); return; } g[a][b] = 2; hl[`${a},${b}`] = 'cur'; next.push([a, b]); } A.step(`Expand by one ring: ${next.length} water cells are ${flips + 1} away.`, V(), A.vars({ flips: flips + 1 })); level = next; }\n}\nA.scenario('Diagonal islands', '3 × 3', () => run([[0, 1, 0], [0, 0, 0], [0, 0, 1]]));\nA.scenario('Longer gap', '4 × 4', () => run([[1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]]));"
+  }
+ ]
+}

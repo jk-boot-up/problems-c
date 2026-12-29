@@ -1,0 +1,31 @@
+{
+ "num": 609,
+ "slug": "find-duplicate-file-in-system",
+ "title": "Find Duplicate File in System",
+ "diff": "Medium",
+ "topic": "Hashmap",
+ "cls": "DuplicateFiles",
+ "order": 660,
+ "companies": 7,
+ "spec": "Each entry of `paths` has the form `\"dir name1(content1) name2(content2) …\"`. Return all groups of at least two files with the same content, as full paths, in any order.\n\n**Example**\n```\n[\"root/a 1.txt(abcd) 2.txt(efgh)\", \"root/c 3.txt(abcd)\", \"root/c/d 4.txt(efgh)\"]\n→ [[\"root/a/2.txt\",\"root/c/d/4.txt\"], [\"root/a/1.txt\",\"root/c/3.txt\"]]\n```\n\n**Constraints**\n* up to `5 * 10^5` characters in total",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all files",
+   "idea": "Compare each file with all later ones that are not grouped yet.",
+   "approach": "**Brute force.** Parse all files first. For each file without a group, collect every later file with the same content.\n\n* Time: **O(f² · c)** — `f` files with contents of length `c`.\n* Space: **O(n)** — the parsed files.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(P) {\n  const F = P.flatMap(l => { const [d, ...f] = l.split(' '); return f.map(x => { const [n, c] = x.slice(0, -1).split('('); return [`${d}/${n}`, c]; }); }), L = F.map(f => `${f[0]}: ${f[1]}`), D = {}, g = []; A.step('List all files with their contents.', A.arr('files', L, { noIdx: true })); F.forEach((f, i) => { if (D[i]) { A.step(`${f[0]} already belongs to a group.`, A.arr('files', L, { noIdx: true, hl: { [i]: 'alt' } })); return; } const s = F.map((x, j) => j).filter(j => j > i && F[j][1] === f[1]); s.forEach(j => (D[j] = 1)); if (s.length) g.push([i, ...s].map(j => F[j][0]).join(', ')); A.step(`${f[0]}: ${s.length ? `same content as ${s.map(j => F[j][0]).join(', ')}` : 'no later file is equal'}.`, A.arr('files', L, { noIdx: true, hl: { [i]: 'cur', ...Object.fromEntries(s.map(j => [j, 'ok'])) } })); }); A.step('All files are compared.', A.arr('Result', g, { noIdx: true }));\n}\nA.scenario('Two groups', '3 directories', () => run(['root/a 1.txt(abcd) 2.txt(efgh)', 'root/c 3.txt(abcd)', 'root/c/d 4.txt(efgh)']));"
+  },
+  {
+   "v": "v2",
+   "name": "Group paths by content",
+   "idea": "Use the content of a file as the key and collect all paths with this key.",
+   "approach": "**Content as key.** Split each line at the spaces; the first part is the directory. For every file, cut out the name and the content between the brackets. Append the path to the list of this content. Lists with two or more paths are the answer.\n\n* Time: **O(n)** — `n` is the total number of characters.\n* Space: **O(n)** — contents and paths.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(P) {\n  const m = {}; A.step('Each line is a directory with its files.', A.arr('paths', P, { noIdx: true })); P.forEach((l, i) => { const [d, ...f] = l.split(' '); f.forEach(x => { const [n, c] = x.slice(0, -1).split('('); (m[c] ||= []).push(`${d}/${n}`); A.step(`${d}/${n} contains \"${c}\".`, A.arr('paths', P, { noIdx: true, hl: { [i]: 'cur' } }), A.map('files by content', Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.join(', ')])), { hl: c })); }); }); const g = Object.values(m).filter(v => v.length > 1); A.step(`${g.length} group${g.length === 1 ? '' : 's'} with at least two files.`, A.arr('Result', g.map(v => v.join(', ')), { noIdx: true }));\n}\nA.scenario('Two groups', '3 directories', () => run(['root/a 1.txt(abcd) 2.txt(efgh)', 'root/c 3.txt(abcd)', 'root/c/d 4.txt(efgh)']));\nA.scenario('One unique file', '2 directories', () => run(['home a.txt(hi) b.txt(yo)', 'home/x c.txt(hi) d.txt(hi)']));"
+  }
+ ]
+}

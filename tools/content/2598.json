@@ -1,0 +1,31 @@
+{
+ "num": 2598,
+ "slug": "smallest-missing-non-negative-integer-after-operations",
+ "title": "Smallest Missing Non-negative Integer After Operations",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "MaximumMex",
+ "order": 919,
+ "companies": 4,
+ "spec": "In one operation, add `value` to an element or subtract it. Any number of operations is allowed. Return the largest possible smallest missing non-negative integer.\n\n**Example**\n```\n[1,-10,7,13,6,8], value = 5 → 4\n[1,-10,7,13,6,8], value = 7 → 2\n```\n\n**Constraints**\n* `1 <= nums.length, value <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search an element for each number",
+   "idea": "For 0, 1, 2, …, look for an unused element that can become this number.",
+   "approach": "**Greedy without counting.** It does not matter which element of the same remainder is used.\n\n* Time: **O(n²)** — a search per produced number.\n* Space: **O(n)** — the marks.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, v) {\n  const U = {}; A.step(`Steps of ${v} are allowed.`, A.arr('nums', a)); for (let m = 0; ; m++) { const i = a.findIndex((x, k) => !U[k] && (x - m) % v === 0); if (i < 0) { A.step(`No free element can become ${m}.`, A.arr('nums', a, { hl: U })); A.step(`Largest possible missing number: ${m}.`, A.text('Result', m, 'ok')); return; } A.step(`${a[i]} becomes ${m}${a[i] === m ? ' without a change' : ''}.`, A.arr('nums', a, { hl: { ...U, [i]: 'ok' } }), A.vars({ mex: m + 1 })); U[i] = 'sel'; } }\nA.scenario('Each remainder used once', 'value = 5', () => run([1, -10, 7, 13, 6, 8], 5));"
+  },
+  {
+   "v": "v2",
+   "name": "Count the remainders",
+   "idea": "Adding or subtracting value keeps the remainder, so each number can become any number with its remainder.",
+   "approach": "**Supply per remainder.** Produce 0, 1, 2, … in this order; the number `m` uses one element with remainder `m mod value`. The first number without a supply is the answer. For negative numbers, `Math.floorMod` gives the right remainder.\n\n* Time: **O(n + value)** — counting, then at most `n + 1` numbers.\n* Space: **O(value)** — one counter per remainder.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, v) {\n  const R = a.map(x => ((x % v) + v) % v), C = new Array(v).fill(0); A.step(`Remainders modulo ${v}.`, A.arr('nums', a), A.arr('remainder', R)); R.forEach(r => C[r]++); A.step('Count them.', A.arr('supply', C)); let m = 0; while (C[m % v]) { C[m % v]--; A.step(`${m} uses an element with remainder ${m % v}.`, A.arr('supply', C, { hl: { [m % v]: 'ok' } }), A.vars({ mex: m + 1 })); m++; } A.step(`Nothing is left for ${m} (remainder ${m % v}).`, A.arr('supply', C, { hl: { [m % v]: 'bad' } })); A.step(`Largest possible missing number: ${m}.`, A.text('Result', m, 'ok'));\n}\nA.scenario('Each remainder used once', 'value = 5', () => run([1, -10, 7, 13, 6, 8], 5));\nA.scenario('Remainders used repeatedly', 'value = 2', () => run([4, 7, 2, 9, 5, 0], 2));"
+  }
+ ]
+}

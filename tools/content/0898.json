@@ -1,0 +1,31 @@
+{
+ "num": 898,
+ "slug": "bitwise-ors-of-subarrays",
+ "title": "Bitwise ORs of Subarrays",
+ "diff": "Medium",
+ "topic": "Bit Manipulation",
+ "cls": "SubarrayBitwiseOrs",
+ "order": 709,
+ "companies": 7,
+ "spec": "Return the number of different values of the bitwise OR over all non-empty subarrays of `arr`.\n\n**Example**\n```\n[0]     → 1\n[1,1,2] → 3   (1, 2, 3)\n[1,2,4] → 6\n```\n\n**Constraints**\n* `1 <= arr.length <= 5 * 10^4`, `0 <= arr[i] <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "All subarrays",
+   "idea": "Extend every start and put each OR value into a set.",
+   "approach": "**Brute force.** The OR of a longer subarray is the previous one OR the new element.\n\n* Time: **O(n²)** — all subarrays.\n* Space: **O(n · 31)** — the different values.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const S = new Set(); A.step('Extend every start.', A.arr('arr', a)); for (let i = 0; i < a.length; i++) { let o = 0; for (let j = i; j < a.length; j++) { o |= a[j]; const w = !S.has(o); S.add(o); A.step(`From ${i} to ${j}: ${o}${w ? ', new' : ', known'}.`, A.arr('arr', a, { range: [i, j] }), A.arr('all values', [...S], { noIdx: true, hl: { [[...S].indexOf(o)]: w ? 'ok' : 'alt' } })); } } A.step(`${S.size} different values.`, A.text('Result', S.size, 'ok'));\n}\nA.scenario('Shared bits', '[5,1,6,4]', () => run([5, 1, 6, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Values ending here",
+   "idea": "The subarrays that end at one place have at most 31 different OR values.",
+   "approach": "**Few values per end.** Extending a subarray to the left can only add bits, so for a fixed end there are at most 31 different values, one more per new bit. The values for the next end are `x` itself and every former value OR `x`. Equal ones are neighbours in this order, so a list without repeats is enough. A set collects all of them.\n\n* Time: **O(n · 31)** — up to 31 values per element.\n* Space: **O(n · 31)** — the collected values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  let e = []; const S = new Set(); A.step('Collect the OR values of all subarrays that end at each place.', A.arr('arr', a)); a.forEach((x, i) => { const n = [x]; e.forEach(y => { if ((y | x) !== n.at(-1)) n.push(y | x); }); const w = n.filter(y => !S.has(y)); n.forEach(y => S.add(y)); A.step(`Ending at ${x}: ${n.join(', ')}. ${w.length ? `New: ${w.join(', ')}.` : 'Nothing new.'}`, A.arr('arr', a, { hl: { [i]: 'cur' } }), A.arr('values ending here', n, { noIdx: true }), A.arr('all values', [...S], { noIdx: true, hl: Object.fromEntries([...S].map((y, k) => [k, w.includes(y) ? 'ok' : ''])) })); e = n; }); A.step(`${S.size} different values.`, A.text('Result', S.size, 'ok'));\n}\nA.scenario('Separate bits', '[1,2,4]', () => run([1, 2, 4]));\nA.scenario('Shared bits', '[5,1,6,4]', () => run([5, 1, 6, 4]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1044,
+ "slug": "longest-duplicate-substring",
+ "title": "Longest Duplicate Substring",
+ "diff": "Hard",
+ "topic": "String Matching",
+ "cls": "LongestDuplicateSubstring",
+ "order": 696,
+ "companies": 7,
+ "spec": "Return the longest substring that occurs at least twice in `s` (the occurrences may overlap), or `\"\"`.\n\n**Example**\n```\n\"banana\" → \"ana\"\n\"abcd\"   → \"\"\n```\n\n**Constraints**\n* `2 <= s.length <= 3 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all pairs of starts",
+   "idea": "Compute the common length of any two suffixes with dynamic programming.",
+   "approach": "**Common prefixes.** `same[j]` is the length of the common beginning of the suffixes at `i` and `j`: one more than for `i + 1` and `j + 1` if the letters are equal. Going from right to left, one row is enough. The largest value over `i < j` is the answer.\n\n* Time: **O(n²)** — all pairs.\n* Space: **O(n)** — one row.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length, D = [...Array(n)].map(() => new Array(n).fill('')); let b = 0, p = 0; A.step('Cell (i, j): common length of the texts starting at i and j.', A.chars('s', s), A.grid('common length', D)); for (let i = n - 2; i >= 0; i--) { const hl = {}; for (let j = i + 1; j < n; j++) { D[i][j] = s[i] === s[j] ? (D[i + 1]?.[j + 1] || 0) + 1 : 0; if (D[i][j]) hl[`${i},${j}`] = 'cur'; if (D[i][j] > b) { b = D[i][j]; p = i; hl[`${i},${j}`] = 'ok'; } } A.step(`Compare the text from ${i} ('${s[i]}') with all later ones.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.grid('common length', D, { hl }), A.vars({ best: s.slice(p, p + b) || '–' })); } A.step(`Longest: \"${s.slice(p, p + b)}\".`, A.text('Result', s.slice(p, p + b) || '\"\"', 'ok'));\n}\nA.scenario('Overlapping copies', '\"banana\"', () => run('banana'));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search with a rolling hash",
+   "idea": "If a length occurs twice, all shorter ones do too; test each length with a rolling hash.",
+   "approach": "**Search the length.** For a length, slide a window over `s` and update a hash value: remove the first letter, append the next. Equal hashes may be a chance hit, so compare the texts with all earlier starts of this hash. A 61-bit prime makes chance hits practically impossible.\n\n* Time: **O(n log n)** — on average; one linear pass per tested length, with one text comparison for the hit.\n* Space: **O(n)** — the hash values of a pass.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s) {\n  let l = 0, h = s.length - 1, r = ''; A.step('Search the longest length that occurs twice.', A.chars('s', s)); while (l < h) { const m = (l + h + 1) >> 1, S = new Map(); let f = -1; A.step(`Test length ${m}.`, A.chars('s', s), A.vars({ low: l, high: h })); for (let i = 0; i + m <= s.length; i++) { const w = s.slice(i, i + m), d = S.has(w); if (d) { f = i; A.step(`\"${w}\" was seen at ${S.get(w)} already.`, A.chars('s', s, { hl: Object.fromEntries([...Array(m).keys()].flatMap(k => [[S.get(w) + k, 'alt'], [i + k, 'ok']])) }), A.arr('seen (as hash values)', [...S.keys()], { noIdx: true })); break; } S.set(w, i); } if (f < 0) { A.step(`No text of length ${m} occurs twice: go shorter.`, A.arr('seen (as hash values)', [...S.keys()], { noIdx: true })); h = m - 1; } else { l = m; r = s.slice(f, f + m); } } A.step(`Longest: \"${r}\".`, A.text('Result', r || '\"\"', 'ok'));\n}\nA.scenario('Overlapping copies', '\"banana\"', () => run('banana'));\nA.scenario('Separate copies', '\"abcxabcy\"', () => run('abcxabcy'));"
+  }
+ ]
+}

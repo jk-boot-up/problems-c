@@ -1,0 +1,59 @@
+# 503. Next Greater Element II — v1: Walk around for each number
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Stack &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/next-greater-element-ii/)
+
+## Problem
+
+`nums` is **circular**. For each element, return the first greater value found by moving right (wrapping around), or `-1`.
+
+**Example**
+```
+[1,2,1] → [2,-1,2],   [1,2,3,4,3] → [2,3,4,-1,4]
+```
+
+**Constraints**
+* `1 <= n <= 10^4`
+
+## Approach: Walk around for each number
+
+> Go right from every index, around the end, until a larger number appears.
+
+**Brute force.** The remainder `% n` continues at the front after the last index. After `n - 1` steps, every other number was seen.
+
+* Time: **O(n²)** — up to `n` steps per number.
+* Space: **O(1)** — besides the result.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/next_greater_element_ii.h` | Interface, with who frees what |
+| `src/next_greater_element_ii.c` | Solution |
+| `tests/test_next_greater_element_ii.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-monotonic-stack-over-two-passes](../v2-monotonic-stack-over-two-passes/README.md): Monotonic stack over two passes (`O(n)` time, `O(n)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 141,
+ "slug": "linked-list-cycle",
+ "title": "Linked List Cycle",
+ "diff": "Easy",
+ "topic": "Linked List",
+ "cls": "LinkedListCycle",
+ "order": 56,
+ "companies": 21,
+ "spec": "Given the `head` of a linked list, return `true` if the list has a **cycle**: some node can be reached again by following `next`.\n\n**Example 1**\n```\nInput:  3 → 2 → 0 → -4 → (back to 2)\nOutput: true\n```\n\n**Example 2**\n```\nInput:  1 → 2 → NULL\nOutput: false\n```\n\n**Constraints**\n* `0 <= number of nodes <= 10^4`\n\n**Follow-up:** O(1) memory.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Visited-node set",
+   "idea": "Remember every node visited; meeting one again means there is a cycle.",
+   "approach": "**Hash set of nodes.** Walk the list and add each node (by identity) to a `HashMap`; if a node is already present, the list loops.\n\n* Time: **O(n)** — each node is visited once.\n* Space: **O(n)** — the set of visited nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(vals, pos) {\n  const n = vals.length, note = pos >= 0 ? `back to index ${pos} (${vals[pos]})` : 'null', seen = new Set();\n  for (let i = 0, steps = 0; i >= 0 && steps < 2 * n + 1; steps++) {\n    if (seen.has('node' + i)) { A.step(`Node ${vals[i]} was already visited, so there is a cycle.`, A.list('list', vals, { ptr: [[i, 'cur']], hl: { [i]: 'ok' }, note }), A.hashTable('visited nodes', seen, { hl: 'node' + i }), A.text('Result', 'true', 'ok')); return; }\n    seen.add('node' + i);\n    A.step(`Visit node ${vals[i]} and remember it.`, A.list('list', vals, { ptr: [[i, 'cur']], hl: [...seen].map(k => [+k.slice(4), 'sel']), note }), A.hashTable('visited nodes', seen, { hl: 'node' + i }));\n    i = i + 1 < n ? i + 1 : pos;\n  }\n  A.step('We reached null, so there is no cycle.', A.text('Result', 'false', 'bad'));\n}\nA.scenario('Cycle', '3 → 2 → 0 → -4 → back to 2', () => run([3, 2, 0, -4], 1));"
+  },
+  {
+   "v": "v2",
+   "name": "Floyd fast and slow pointers",
+   "idea": "A fast pointer (two steps) laps a slow pointer (one step) only if the list loops.",
+   "approach": "**Floyd's tortoise and hare.** Move `slow` one step and `fast` two steps. If `fast` reaches `NULL` there is no cycle. Inside a cycle,\nthe gap between them shrinks by one each step, so they must meet.\n\n* Time: **O(n)** — fast enters the cycle within n steps and catches slow within one lap.\n* Space: **O(1)** — two pointers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals, pos) {\n  const n = vals.length, next = i => (i + 1 < n ? i + 1 : pos >= 0 ? pos : -1);\n  const note = pos >= 0 ? `back to index ${pos} (${vals[pos]})` : 'null';\n  let slow = 0, fast = 0;\n  A.step(`The last node points ${pos >= 0 ? 'back to index ' + pos : 'to null'}. slow moves 1 step, fast moves 2.`, A.list('list', vals, { ptr: [[0, 'slow'], [0, 'fast']], note }));\n  while (true) {\n    const f1 = next(fast), f2 = f1 < 0 ? -1 : next(f1);\n    if (f1 < 0 || f2 < 0) { A.step('fast ran off the end of the list, so there is no cycle.', A.list('list', vals, { ptr: [[slow, 'slow']], note }), A.text('Result', 'false', 'bad')); return; }\n    slow = next(slow); fast = f2;\n    if (slow === fast) { A.step(`slow and fast meet at ${vals[slow]}. Only a loop lets fast catch up from behind, so there is a cycle.`, A.list('list', vals, { ptr: [[slow, 'slow'], [fast, 'fast']], hl: { [slow]: 'ok' }, note }), A.text('Result', 'true', 'ok')); return; }\n    A.step(`slow moves to ${vals[slow]}; fast jumps to ${vals[fast]}.`, A.list('list', vals, { ptr: [[slow, 'slow'], [fast, 'fast']], hl: { [slow]: 'cur', [fast]: 'alt' }, note }));\n  }\n}\nA.scenario('Cycle', '3 → 2 → 0 → -4 → back to 2', () => run([3, 2, 0, -4], 1));\nA.scenario('No cycle', '1 → 2 → 3 → 4 → 5', () => run([1, 2, 3, 4, 5], -1));"
+  }
+ ]
+}

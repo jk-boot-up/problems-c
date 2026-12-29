@@ -1,0 +1,31 @@
+{
+ "num": 242,
+ "slug": "valid-anagram",
+ "title": "Valid Anagram",
+ "diff": "Easy",
+ "topic": "Hashmap",
+ "cls": "ValidAnagram",
+ "order": 41,
+ "companies": 31,
+ "spec": "Return `true` if `t` is an **anagram** of `s`: it uses exactly the same letters, the same number of times, in any order.\n\n**Example 1**\n```\nInput:  s = \"anagram\", t = \"nagaram\"\nOutput: true\n```\n\n**Example 2**\n```\nInput:  s = \"rat\", t = \"car\"\nOutput: false\n```\n\n**Constraints**\n* `1 <= s.length, t.length <= 5 * 10^4`; lowercase letters.\n\n**Follow-up:** what if the inputs contain Unicode characters? (Use a hash map instead of a fixed array.)",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort both strings",
+   "idea": "Anagrams become identical strings once their letters are sorted.",
+   "approach": "**Sort and compare.** Sort the characters of both strings and compare the arrays.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the character arrays.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s, t) {\n  const a = [...s].sort(), b = [...t].sort();\n  A.step('Sort the letters of both strings.', A.chars('s', s), A.chars('t', t));\n  A.step('Compare the sorted letters position by position.', A.arr('sorted s', a, { hl: a.map((c, i) => [i, c === b[i] ? 'ok' : 'bad']) }), A.arr('sorted t', b, { hl: b.map((c, i) => [i, c === a[i] ? 'ok' : 'bad']) }));\n  const eq = a.join('') === b.join('');\n  A.step(eq ? 'They are identical, so these are anagrams.' : 'They differ, so these are not anagrams.', A.text('Result', String(eq), eq ? 'ok' : 'bad'));\n}\nA.scenario('Anagrams', 's = \"anagram\", t = \"nagaram\"', () => run('anagram', 'nagaram'));\nA.scenario('Not anagrams', 's = \"rat\", t = \"car\"', () => run('rat', 'car'));"
+  },
+  {
+   "v": "v2",
+   "name": "Letter counts",
+   "idea": "Two strings are anagrams exactly when every letter appears the same number of times in both.",
+   "approach": "**Counting.** Add 1 for each letter of `s`, subtract 1 for each letter of `t`. All 26 counters end at zero exactly for anagrams.\n\n* Time: **O(n)** — one pass over each string.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, t) {\n  const cnt = new Map();\n  A.step('Add one for each letter of s, subtract one for each letter of t.', A.chars('s', s), A.chars('t', t), A.map('count', cnt));\n  for (let i = 0; i < Math.max(s.length, t.length); i++) {\n    if (i < s.length) cnt.set(s[i], (cnt.get(s[i]) || 0) + 1);\n    if (i < t.length) cnt.set(t[i], (cnt.get(t[i]) || 0) - 1);\n    A.step(`+1 for '${s[i] ?? '-'}', −1 for '${t[i] ?? '-'}'.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.chars('t', t, { hl: { [i]: 'cur' } }), A.map('count', cnt));\n  }\n  const bad = [...cnt].filter(([, v]) => v !== 0);\n  A.step(bad.length ? `'${bad[0][0]}' has count ${bad[0][1]}, not zero, so these are not anagrams.` : 'Every count is zero, so these are anagrams.', A.map('count', cnt), A.text('Result', String(!bad.length), bad.length ? 'bad' : 'ok'));\n}\nA.scenario('Anagrams', 's = \"anagram\", t = \"nagaram\"', () => run('anagram', 'nagaram'));\nA.scenario('Not anagrams', 's = \"rat\", t = \"car\"', () => run('rat', 'car'));"
+  }
+ ]
+}

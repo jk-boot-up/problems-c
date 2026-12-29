@@ -1,0 +1,31 @@
+{
+ "num": 1146,
+ "slug": "snapshot-array",
+ "title": "Snapshot Array",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "SnapshotArray",
+ "order": 507,
+ "companies": 16,
+ "spec": "Implement an array of the given `length`, all zeros at first, with `set(index, val)`, `snap()` which returns the id of the snapshot just taken\n(0, 1, 2, …), and `get(index, snap_id)` which returns the value the index had in that snapshot.\n\n**Example**\n```\nlength = 3: set(0,5), snap() → 0, set(0,6), get(0,0) → 5\n```\n\n**Constraints**\n* `1 <= length <= 5 * 10^4`, up to `5 * 10^4` calls",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Copy the array on every snap",
+   "idea": "Take a full copy of the array each time; reading a snapshot is then a direct lookup.",
+   "approach": "**Full copies.** `snap()` clones the whole array into a list. Simple and fast to read, but `k` snapshots of a long array store `k · length` numbers even\nif nothing changed.\n\n* Time: **O(length)** — per snap; set and get are O(1).\n* Space: **O(length · snaps)** — one copy each.",
+   "tc": "n",
+   "sc": "n2",
+   "trace": "function run(n, ops) {\n  const cur = new Array(n).fill(0), c = []; const V = hl => [A.arr('current', cur), A.grid('copies (row = snap id)', c.length ? c : [['none']], { hl })];\n  A.step('Work on one array and copy it at every snapshot.', V());\n  for (const [op, a, b] of ops) { if (op === 'set') { cur[a] = b; A.step(`set(${a}, ${b}).`, V()); } else if (op === 'snap') { c.push(cur.slice()); A.step(`snap() copies all ${n} values and returns ${c.length - 1}.`, V()); } else A.step(`get(${a}, ${b}) reads copy ${b}: ${c[b][a]}.`, V({ [`${b},${a}`]: 'ok' })); }\n}\nA.scenario('LeetCode example', 'length 3', () => run(3, [['set', 0, 5], ['snap'], ['set', 0, 6], ['get', 0, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "History per index with binary search",
+   "idea": "Save only what changes: each index keeps its own list of (snapshot id, value) and reads binary search it.",
+   "approach": "**Versions per index.** Setting a value appends `(current snap id, value)` to that index's history, or overwrites the last entry if it belongs to the\nsame snapshot. A snapshot only increments a counter. To read, find the last entry whose id is at most `snap_id`.\n\n* Time: **O(log s)** — a get over `s` saved versions; set and snap are O(1).\n* Space: **O(length + sets)** — only changes are stored.",
+   "tc": "log",
+   "sc": "n",
+   "trace": "function run(n, ops) {\n  const h = Array.from({ length: n }, () => [[0, 0]]); let id = 0; const V = (r, c) => A.grid('history: snap id → value (row = index)', h.map((l, i) => [`[${i}]`, ...l.map(([s, v]) => `${s} → ${v}`)]), { hl: r === undefined ? {} : { [`${r},${c + 1}`]: 'ok' } });\n  A.step('Every index starts with value 0 at snapshot 0.', V(), A.vars({ snapId: id }));\n  for (const [op, a, b] of ops) {\n    if (op === 'set') { const l = h[a].at(-1); if (l[0] === id) l[1] = b; else h[a].push([id, b]); A.step(`set(${a}, ${b}): record it for snapshot ${id}.`, V(a, h[a].length - 1), A.vars({ snapId: id })); }\n    else if (op === 'snap') { id++; A.step(`snap() returns ${id - 1}. Nothing is copied.`, V(), A.vars({ snapId: id })); }\n    else { let k = 0; h[a].forEach((e, i) => { if (e[0] <= b) k = i; }); A.step(`get(${a}, ${b}): the last version with id at most ${b} holds ${h[a][k][1]}.`, V(a, k), A.text('Returned', h[a][k][1], 'ok')); }\n  }\n}\nA.scenario('LeetCode example', 'length 3', () => run(3, [['set', 0, 5], ['snap'], ['set', 0, 6], ['get', 0, 0]]));\nA.scenario('Unchanged between snapshots', 'length 2', () => run(2, [['set', 1, 7], ['snap'], ['snap'], ['snap'], ['set', 1, 8], ['get', 1, 2], ['get', 0, 1]]));"
+  }
+ ]
+}

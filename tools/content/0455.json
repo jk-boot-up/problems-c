@@ -1,0 +1,31 @@
+{
+ "num": 455,
+ "slug": "assign-cookies",
+ "title": "Assign Cookies",
+ "diff": "Easy",
+ "topic": "Greedy",
+ "cls": "AssignCookies",
+ "order": 425,
+ "companies": 7,
+ "spec": "Child `i` is content with a cookie of size at least `g[i]`. Cookie `j` has size `s[j]`. Each child gets at most one cookie. Return the\nmaximum number of content children.\n\n**Example**\n```\ng = [1,2,3], s = [1,1]   → 1\ng = [1,2],   s = [1,2,3] → 2\n```\n\n**Constraints**\n* `1 <= g.length <= 3 * 10^4`, `0 <= s.length <= 3 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Smallest fitting cookie by search",
+   "idea": "Search for each child the smallest free cookie that is large enough.",
+   "approach": "**Greedy without sorting.** The order of the children does not matter here. A child takes a cookie that is much too large only if all closer ones are gone already, so another assignment could not serve more children.\n\n* Time: **O(n · m)** — a search over all cookies per child.\n* Space: **O(m)** — marks for used cookies.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(g, s) {\n  const U = {}; let c = 0; A.step('Give each child the smallest cookie that is enough.', A.arr('greed', g), A.arr('cookies', s)); g.forEach((x, i) => { let b = -1; s.forEach((y, j) => { if (!U[j] && y >= x && (b < 0 || y < s[b])) b = j; }); if (b >= 0) c++; A.step(b < 0 ? `Greed ${x}: no free cookie is large enough.` : `Greed ${x}: take the cookie of size ${s[b]}.`, A.arr('greed', g, { hl: { [i]: b < 0 ? 'bad' : 'ok' } }), A.arr('cookies', s, { hl: { ...U, ...(b < 0 ? {} : { [b]: 'ok' }) } }), A.vars({ content: c })); if (b >= 0) U[b] = 'sel'; }); A.step(`${c} content child${c === 1 ? '' : 'ren'}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Not enough cookies', '[1,2,3] and [1,1]', () => run([1, 2, 3], [1, 1]));\nA.scenario('Large cookie is kept', '[7,10,8] and [9,12,5]', () => run([7, 10, 8], [9, 12, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort and two pointers",
+   "idea": "Sort both; give each cookie, smallest first, to the least greedy child it can satisfy.",
+   "approach": "**Greedy.** Sort both arrays. Walk the cookies from smallest; if the current cookie satisfies the least greedy unsatisfied child, give it\nand move to the next child. A cookie too small for that child is too small for everyone left, so skip it.\n\n* Time: **O(n log n + m log m)** — sorting.\n* Space: **O(1)** — besides sorting.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(g, s) {\n  const G = g.slice().sort((a, b) => a - b), S = s.slice().sort((a, b) => a - b), hlG = {}, hlS = {}; let child = 0;\n  A.step('Sort children by greed and cookies by size.', A.arr('greed', G), A.arr('cookies', S));\n  for (let j = 0; j < S.length && child < G.length; j++) {\n    if (S[j] >= G[child]) { hlG[child] = 'ok'; hlS[j] = 'ok'; A.step(`Cookie ${S[j]} ≥ greed ${G[child]}: that child is content.`, A.arr('greed', G, { hl: hlG }), A.arr('cookies', S, { hl: hlS }), A.vars({ content: child + 1 })); child++; }\n    else { hlS[j] = 'bad'; A.step(`Cookie ${S[j]} < greed ${G[child]}: too small for anyone left. Skip it.`, A.arr('greed', G, { hl: { ...hlG, [child]: 'cur' } }), A.arr('cookies', S, { hl: hlS }), A.vars({ content: child })); }\n  }\n  A.step(`${child} content child${child === 1 ? '' : 'ren'}.`, A.text('Result', child, 'ok'));\n}\nA.scenario('Not enough', 'g = [1,2,3], s = [1,1]', () => run([1, 2, 3], [1, 1]));\nA.scenario('Skip small cookies', 'g = [10,9,8,7], s = [5,6,7,8]', () => run([10, 9, 8, 7], [5, 6, 7, 8]));"
+  }
+ ]
+}

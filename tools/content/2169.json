@@ -1,0 +1,31 @@
+{
+ "num": 2169,
+ "slug": "count-operations-to-obtain-zero",
+ "title": "Count Operations to Obtain Zero",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "OperationsToZero",
+ "order": 1029,
+ "companies": 4,
+ "spec": "In each operation, subtract the smaller number from the larger one (`num2` from `num1` if they are equal). Return the number of operations until one of them is 0.\n\n**Example**\n```\n2, 3   → 3\n10, 10 → 1\n```\n\n**Constraints**\n* `0 <= num1, num2 <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Subtract step by step",
+   "idea": "Carry out every operation.",
+   "approach": "**Simulation.** With `num2 = 1`, every step only subtracts 1.\n\n* Time: **O(max(a, b))** — at most this many subtractions.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  let o = 0; A.step(`Begin with ${a} and ${b}.`, A.vars({ num1: a, num2: b })); while (a && b) { const f = a >= b, x = f ? a : b, y = f ? b : a; if (f) a -= b; else b -= a; o++; A.step(`${x} − ${y} = ${x - y}.`, A.vars({ num1: a, num2: b, operations: o })); } A.step('One number is 0.', A.vars({ num1: a, num2: b })); A.step(`${o} operations.`, A.text('Result', o, 'ok'));\n}\nA.scenario('Several rounds', '7 and 24', () => run(7, 24));\nA.scenario('Small numbers', '2 and 3', () => run(2, 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Euclid's algorithm",
+   "idea": "Subtracting the same number again and again is a division.",
+   "approach": "**Whole blocks.** The smaller number can be subtracted `a / b` times before the roles change; `a % b` is left. This is exactly the algorithm for the greatest common divisor, with the quotients added up.\n\n* Time: **O(log min(a, b))** — the smaller number is at least halved every two steps.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  let o = 0; A.step(`Begin with ${a} and ${b}.`, A.vars({ num1: a, num2: b })); while (a && b) { const q = Math.floor(a / b), r = a % b; o += q; A.step(q ? `${b} fits ${q} time${q > 1 ? 's' : ''} into ${a}: ${q} operation${q > 1 ? 's' : ''} at once.` : `${a} is smaller than ${b}: only swap.`, A.vars({ num1: a, num2: b, operations: o })); a = b; b = r; A.step(`Continue with ${a} and ${b}.`, A.vars({ num1: a, num2: b, operations: o })); } A.step('One number is 0.', A.vars({ operations: o })); A.step(`${o} operations.`, A.text('Result', o, 'ok'));\n}\nA.scenario('Several rounds', '7 and 24', () => run(7, 24));\nA.scenario('One is a multiple', '3 and 12', () => run(3, 12));"
+  }
+ ]
+}

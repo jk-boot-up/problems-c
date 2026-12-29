@@ -1,0 +1,31 @@
+{
+ "num": 108,
+ "slug": "convert-sorted-array-to-binary-search-tree",
+ "title": "Convert Sorted Array to Binary Search Tree",
+ "diff": "Easy",
+ "topic": "Divide & Conquer",
+ "cls": "SortedArrayToBST",
+ "order": 107,
+ "companies": 9,
+ "spec": "Given a strictly increasing array `nums`, build a **height-balanced** BST (the depths of the two subtrees of every node differ by at\nmost one). Any valid answer is accepted.\n\n**Example**\n```\nInput:  nums = [-10,-3,0,5,9]\nOutput: [0,-3,9,-10,null,5]   (one possible answer)\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^4`; strictly increasing.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Middle element as root",
+   "idea": "The middle element becomes the root; the left and right halves become balanced subtrees.",
+   "approach": "**Divide and conquer.** `build(lo, hi)`: the middle index `mid = (lo + hi) / 2` is the root; build the left subtree from `lo..mid-1`\nand the right from `mid+1..hi`. Halving keeps the tree balanced.\n\n* Time: **O(n)** — each element becomes exactly one node.\n* Space: **O(log n)** — the recursion depth.",
+   "tc": "n",
+   "sc": "log",
+   "trace": "function run(nums) {\n  let root = null;\n  A.step('The middle value becomes the root, so both sides get the same number of values (or one fewer).', A.arr('nums', nums));\n  (function build(lo, hi, attach) {\n    if (lo > hi) return;\n    const mid = (lo + hi) >> 1, node = A.node(nums[mid]);\n    if (!root) root = node; attach(node);\n    A.step(`Range ${lo}..${hi}: the middle is ${nums[mid]}. Its left half becomes the left subtree, its right half the right subtree.`, A.arr('nums', nums, { range: [lo, hi], hl: { [mid]: 'cur' } }), A.tree('BST', root, { hl: { [node.id]: 'cur' } }));\n    build(lo, mid - 1, c => (node.left = c)); build(mid + 1, hi, c => (node.right = c));\n  })(0, nums.length - 1, () => {});\n  A.step('The tree is height-balanced, and its in-order traversal is the sorted array.', A.tree('BST', root));\n}\nA.scenario('Five values', 'nums = [-10,-3,0,5,9]', () => run([-10, -3, 0, 5, 9]));\nA.scenario('Seven values', 'nums = [1..7]', () => run([1, 2, 3, 4, 5, 6, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Queue of ranges",
+   "idea": "Create the tree level by level without recursion.",
+   "approach": "**Iterative.** Each queue entry holds a node and the two borders of its range. The node gets the middle value; non-empty halves become new children with their own ranges.\n\n* Time: **O(n)** — one step per node.\n* Space: **O(n)** — the queue can hold half of all nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const R = A.node('?'), Q = [[R, 0, a.length - 1]]; const V = (h, r, m) => [A.arr('nums', a, { ...(r ? { range: r } : {}), hl: m === undefined ? {} : { [m]: 'cur' } }), A.tree('tree', R, { hl: h }), A.arr('waiting ranges', Q.map(q => `${q[1]}–${q[2]}`), { noIdx: true })]; A.step('An empty root stands for the whole array.', V({})); while (Q.length) { const [x, f, t] = Q.shift(), m = (f + t) >> 1; x.val = a[m]; const k = []; if (f < m) { x.left = A.node('?'); Q.push([x.left, f, m - 1]); k.push('left'); } if (m < t) { x.right = A.node('?'); Q.push([x.right, m + 1, t]); k.push('right'); } A.step(`${f} to ${t}: fill in ${a[m]}${k.length ? `, open ${k.join(' and ')}` : ', a leaf'}.`, V({ [x.id]: 'ok' }, [f, t], m)); } A.step('No range is left.', A.tree('Result', R));\n}\nA.scenario('Five values', '[-10,-3,0,5,9]', () => run([-10, -3, 0, 5, 9]));\nA.scenario('Seven values', '[1,2,3,4,5,6,7]', () => run([1, 2, 3, 4, 5, 6, 7]));"
+  }
+ ]
+}

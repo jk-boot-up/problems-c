@@ -1,0 +1,31 @@
+{
+ "num": 377,
+ "slug": "combination-sum-iv",
+ "title": "Combination Sum IV",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "CombinationSumIV",
+ "order": 408,
+ "companies": 5,
+ "spec": "Given distinct positive integers `nums` and a `target`, return the number of **ordered** sequences of numbers from `nums` (repeats allowed)\nthat add up to `target`. The answer fits in a 32-bit integer.\n\n**Example**\n```\nnums = [1,2,3], target = 4 → 7\n   (1,1,1,1) (1,1,2) (1,2,1) (1,3) (2,1,1) (2,2) (3,1)\nnums = [9], target = 3 → 0\n```\n\n**Constraints**\n* `1 <= nums.length <= 200`, `1 <= nums[i], target <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion with memory",
+   "idea": "Choose the first number and store the result for each rest.",
+   "approach": "**Top-down.** The number of sequences for a rest does not depend on the numbers chosen before. Without the memory, the number of calls would grow exponentially. Only rests that can be reached are computed.\n\n* Time: **O(target · n)** — `n` choices per rest.\n* Space: **O(target)** — memory and recursion depth.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, t) {\n  const M = Array(t + 1).fill(''), S = []; const V = r => [A.arr('nums', a), A.arr('memory', M, { hl: { [r]: 'cur' } }), A.stack('open rests', S)]; A.step(`In how many ways can ${t} be reached?`, V(t)); const f = r => { if (!r) return 1; if (M[r] !== '') { A.step(`Rest ${r}: ${M[r]} is already stored.`, V(r)); return M[r]; } S.push(r); A.step(`Rest ${r}: try ${a.filter(x => x <= r).join(', ') || 'nothing, all numbers are too large'}.`, V(r)); let w = 0; for (const x of a) if (x <= r) w += f(r - x); M[r] = w; A.step(`Rest ${r}: ${w} way${w === 1 ? '' : 's'}.`, V(r)); S.pop(); return w; }, r = f(t); A.step(`${r}.`, A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('Seven ways', '[1,2,3], target 4', () => run([1, 2, 3], 4));\nA.scenario('Unreachable', '[9], target 3', () => run([9], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "DP over the target",
+   "idea": "Order matters, so ways(t) sums ways(t − x) over every choice x of the last number.",
+   "approach": "**Last element.** `ways[0] = 1` (the empty sequence). For `t = 1..target`, every sequence summing to `t` ends in some `x`, so\n`ways[t] = Σ ways[t - x]` over `x <= t`. Some unused intermediate values can overflow an `int`; Java's wrap-around arithmetic is exact\nmodulo `2^32`, so the guaranteed-small final answer is still correct.\n\n* Time: **O(target · n)** — `n` choices for each sum up to the target.\n* Space: **O(target)** — one entry per sum.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(nums, target) {\n  const w = new Array(target + 1).fill(0); w[0] = 1;\n  A.step('ways[0] = 1: the empty sequence. Every longer sequence is a shorter one plus a last number.', A.arr('nums', nums), A.arr('ways', w, { hl: { 0: 'ok' } }));\n  for (let t = 1; t <= target; t++) {\n    const used = nums.filter(x => x <= t), hl = { [t]: 'ok' };\n    used.forEach(x => { w[t] += w[t - x]; hl[t - x] = 'cur'; });\n    A.step(`ways[${t}] = ${used.length ? used.map(x => `ways[${t - x}]`).join(' + ') : '0'} = ${w[t]}.`, A.arr('ways', w, { hl }));\n  }\n  A.step(`${w[target]} ordered sequences add up to ${target}.`, A.text('Result', w[target], 'ok'));\n}\nA.scenario('Example', '[1,2,3], target 4', () => run([1, 2, 3], 4));\nA.scenario('Unreachable', '[9], target 3', () => run([9], 3));"
+  }
+ ]
+}

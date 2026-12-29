@@ -1,0 +1,31 @@
+{
+ "num": 1436,
+ "slug": "destination-city",
+ "title": "Destination City",
+ "diff": "Easy",
+ "topic": "Hash Map",
+ "cls": "DestinationCity",
+ "order": 1034,
+ "companies": 4,
+ "spec": "Each entry `[a, b]` is a direct path from city `a` to city `b`; together they form one line without a loop. Return the city where the line ends.\n\n**Example**\n```\n[[\"London\",\"New York\"],[\"New York\",\"Lima\"],[\"Lima\",\"Sao Paulo\"]] → \"Sao Paulo\"\n```\n\n**Constraints**\n* up to `100` paths",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Follow the paths",
+   "idea": "Go from city to city and search the next path each time.",
+   "approach": "**No extra memory.** Begin with the first target. As long as a path begins there, move on to its target.\n\n* Time: **O(n²)** — one search per step.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(P) {\n  const L = P.map(p => p.join(' → ')); let c = P[0][1], n = 0; A.step(`Begin with the first target ${c}.`, A.arr('paths', L, { noIdx: true, hl: { 0: 'cur' } }), A.vars({ city: c })); for (let i = 0; i < P.length; i++) { n++; const o = P[i][0] === c; A.step(o ? `A path begins in ${c}: go on to ${P[i][1]}.` : `This path does not begin in ${c}.`, A.arr('paths', L, { noIdx: true, hl: { [i]: o ? 'ok' : 'cur' } }), A.vars({ city: o ? P[i][1] : c, comparisons: n })); if (o) { c = P[i][1]; i = -1; } } A.step(`No path begins in ${c}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Paths in mixed order', '3 paths', () => run([['B', 'C'], ['D', 'B'], ['C', 'A']]));"
+  },
+  {
+   "v": "v2",
+   "name": "Set of start cities",
+   "idea": "The destination is the only city from which no path begins.",
+   "approach": "**Two passes.** Put all starting cities into a set. The target city that is not in the set is the answer.\n\n* Time: **O(n)** — two passes, for names of limited length.\n* Space: **O(n)** — the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(P) {\n  const L = P.map(p => p.join(' → ')), S = new Set(); A.step('Collect all cities where a path begins.', A.arr('paths', L, { noIdx: true })); P.forEach(([a], i) => { S.add(a); A.step(`${a} is a start.`, A.arr('paths', L, { noIdx: true, hl: { [i]: 'cur' } }), A.hashTable('starts', S, { hl: a })); }); for (let i = 0; i < P.length; i++) { const b = P[i][1], o = !S.has(b); A.step(o ? `${b} is not a start: this is the end.` : `${b} is also a start.`, A.arr('paths', L, { noIdx: true, hl: { [i]: o ? 'ok' : 'bad' } }), A.hashTable('starts', S, { hl: b })); if (o) { A.step(`${b}.`, A.text('Result', b, 'ok')); return; } } }\nA.scenario('Paths in order', '3 paths', () => run([['London', 'New York'], ['New York', 'Lima'], ['Lima', 'Sao Paulo']]));\nA.scenario('Paths in mixed order', '3 paths', () => run([['B', 'C'], ['D', 'B'], ['C', 'A']]));"
+  }
+ ]
+}

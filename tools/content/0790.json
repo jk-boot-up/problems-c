@@ -1,0 +1,31 @@
+{
+ "num": 790,
+ "slug": "domino-and-tromino-tiling",
+ "title": "Domino and Tromino Tiling",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "DominoTrominoTiling",
+ "order": 291,
+ "companies": 6,
+ "spec": "Count the ways to tile a `2 × n` board with `2 × 1` dominoes and L-shaped trominoes (both may be rotated). Return the count modulo\n`10^9 + 7`.\n\n**Example**\n```\nn = 3 → 5,   n = 1 → 1\n```\n\n**Constraints**\n* `1 <= n <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Full and partial boards",
+   "idea": "Count complete boards and boards with one cell sticking out.",
+   "approach": "**Two states.** `full[i]` counts tilings of exactly `i` columns, `part[i]` those of `i` columns plus one more cell in the next column (for one fixed side). A full board ends with a vertical domino, two horizontal ones, or a tromino that closes a partial board on either side. A partial board ends with a tromino on a full one or a horizontal domino on a partial one.\n\n* Time: **O(n)** — two sums per column.\n* Space: **O(n)** — two tables.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n) {\n  const F = Array(n + 1).fill(''), P = Array(n + 1).fill(''); F[0] = F[1] = P[1] = 1; P[0] = 0; A.step('Begin with zero columns and one column.', A.arr('full', F, { hl: { 0: 'ok', 1: 'ok' } }), A.arr('part', P, { hl: { 0: 'ok', 1: 'ok' } })); for (let i = 2; i <= n; i++) { F[i] = F[i - 1] + F[i - 2] + 2 * P[i - 2]; A.step(`Full board with ${i} columns: ${F[i - 1]} + ${F[i - 2]} + 2 · ${P[i - 2]} = ${F[i]}.`, A.arr('full', F, { hl: { [i - 1]: 'sel', [i - 2]: 'sel', [i]: 'ok' } }), A.arr('part', P, { hl: { [i - 2]: 'sel' } })); if (i === n) break; P[i] = F[i - 1] + P[i - 1]; A.step(`Partial board: ${F[i - 1]} + ${P[i - 1]} = ${P[i]}.`, A.arr('full', F, { hl: { [i - 1]: 'sel' } }), A.arr('part', P, { hl: { [i - 1]: 'sel', [i]: 'ok' } })); } A.step(`${F[n]} tilings.`, A.text('Result', F[n], 'ok'));\n}\nA.scenario('Five columns', 'n = 5', () => run(5));\nA.scenario('Three columns', 'n = 3', () => run(3));"
+  },
+  {
+   "v": "v2",
+   "name": "Linear recurrence",
+   "idea": "Counting tilings of a 2×n board satisfies f(n) = 2·f(n−1) + f(n−3).",
+   "approach": "**Recurrence.** Tracking full and half-filled boards leads to `f(n) = 2·f(n-1) + f(n-3)` with `f(0) = 1, f(1) = 1, f(2) = 2`. Compute it\niteratively modulo `10^9 + 7` using `long long`.\n\n* Time: **O(n)** — one loop.\n* Space: **O(n)** — the table (three values would also do).",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n) {\n  const f = [1, 1, 2];\n  A.step('f(n) counts tilings of a 2 × n board. f(0) = 1 (empty board), f(1) = 1, f(2) = 2.', A.arr('f', f));\n  for (let i = 3; i <= n; i++) { f.push(2 * f[i - 1] + f[i - 3]); A.step(`f(${i}) = 2 × f(${i - 1}) + f(${i - 3}) = 2 × ${f[i - 1]} + ${f[i - 3]} = ${f[i]}.`, A.arr('f', f, { hl: { [i]: 'ok', [i - 1]: 'sel', [i - 3]: 'alt' } })); }\n  A.step(`${f[n]} tilings for n = ${n}.`, A.text('Result', f[n], 'ok'));\n}\nA.scenario('n = 6', 'board 2 × 6', () => run(6));"
+  }
+ ]
+}

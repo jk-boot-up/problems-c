@@ -1,0 +1,31 @@
+{
+ "num": 345,
+ "slug": "reverse-vowels-of-a-string",
+ "title": "Reverse Vowels of a String",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "ReverseVowels",
+ "order": 254,
+ "companies": 10,
+ "spec": "Reverse only the vowels (`a, e, i, o, u` in either case) of `s`.\n\n**Example**\n```\n\"IceCreAm\" → \"AceCreIm\",   \"leetcode\" → \"leotcede\"\n```\n\n**Constraints**\n* `1 <= s.length <= 3 * 10^5`; printable ASCII.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Collect the vowels",
+   "idea": "Take all vowels out and put them back in opposite order.",
+   "approach": "**Stack.** The first pass pushes all vowels. In the second pass, every place with a vowel gets the top of the stack, which is the last one not used yet.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — stack and result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const S = [], v = c => 'aeiouAEIOU'.includes(c); A.step('First collect the vowels.', A.chars('s', s)); [...s].forEach((c, i) => { if (!v(c)) return; S.push(c); A.step(`Push ${c}.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.stack('vowels', S.slice())); }); let o = ''; [...s].forEach((c, i) => { const w = v(c), x = w ? S.pop() : c; o += x; A.step(w ? `${c} is replaced by ${x}.` : `${c} stays.`, A.chars('s', s, { hl: { [i]: w ? 'ok' : 'sel' } }), A.chars('result', o), A.stack('vowels', S.slice())); }); A.step(`${o}.`, A.text('Result', o, 'ok'));\n}\nA.scenario('Four vowels', '\"leetcode\"', () => run('leetcode'));\nA.scenario('Large and small letters', '\"IceCreAm\"', () => run('IceCreAm'));"
+  },
+  {
+   "v": "v2",
+   "name": "Two pointers",
+   "idea": "Two pointers move inward, skipping consonants, and swap each pair of vowels they stop on.",
+   "approach": "**Swap vowels from both ends.** Move `l` right and `r` left until each points at a vowel, swap, repeat.\n\n* Time: **O(n)** — each character is visited once.\n* Space: **O(n)** — the character array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const a = [...s], v = c => 'aeiouAEIOU'.includes(c);\n  for (let l = 0, r = a.length - 1; l < r;) {\n    if (!v(a[l])) { l++; continue; } if (!v(a[r])) { r--; continue; }\n    [a[l], a[r]] = [a[r], a[l]];\n    A.step(`Swap the vowels at ${l} and ${r}.`, A.chars('s', a.join(''), { ptr: [[l, 'l'], [r, 'r']], hl: { [l]: 'ok', [r]: 'ok' } }));\n    l++; r--;\n  }\n  A.step(`Result: \"${a.join('')}\".`, A.text('Result', a.join(''), 'ok'));\n}\nA.scenario('leetcode', 's = \"leetcode\"', () => run('leetcode'));"
+  }
+ ]
+}

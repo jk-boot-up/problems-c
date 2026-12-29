@@ -1,0 +1,31 @@
+{
+ "num": 712,
+ "slug": "minimum-ascii-delete-sum-for-two-strings",
+ "title": "Minimum ASCII Delete Sum for Two Strings",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "MinimumDeleteSum",
+ "order": 444,
+ "companies": 2,
+ "spec": "Return the lowest total ASCII value of characters deleted from `s1` and `s2` to make the two strings equal.\n\n**Example**\n```\n\"sea\", \"eat\"      → 231   (delete 's' = 115 and 't' = 116)\n\"delete\", \"leet\"  → 403\n```\n\n**Constraints**\n* `1 <= length <= 1000`, lower-case letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Keep the most valuable common part",
+   "idea": "Maximise what stays instead of minimising what goes.",
+   "approach": "**Change the question.** The letters that stay form a common subsequence. It stays in both texts, so the cost is the sum of all letters minus twice the value of this subsequence. `keep[i][j]` is its best value for the first `i` and `j` letters.\n\n* Time: **O(m · n)** — one step per pair.\n* Space: **O(m · n)** — the table.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(a, b) {\n  const v = c => c.charCodeAt(0), K = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill('')); K[0].fill(0); K.forEach(r => (r[0] = 0)); A.step('An empty text has nothing in common.', A.chars('s1', a), A.chars('s2', b), A.grid('keep', K)); for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { const e = a[i - 1] === b[j - 1], m = Math.max(K[i - 1][j], K[i][j - 1]), d = K[i - 1][j - 1] + v(a[i - 1]); K[i][j] = e ? Math.max(m, d) : m; A.step(e ? `Both have ${a[i - 1]} (${v(a[i - 1])}): ${K[i - 1][j - 1]} + ${v(a[i - 1])} = ${d}.` : `${a[i - 1]} and ${b[j - 1]} are different: take over ${m}.`, A.chars('s1', a, { hl: { [i - 1]: 'cur' } }), A.chars('s2', b, { hl: { [j - 1]: 'cur' } }), A.grid('keep', K, { hl: { ...(e ? { [`${i - 1},${j - 1}`]: 'sel' } : { [`${i - 1},${j}`]: 'sel', [`${i},${j - 1}`]: 'sel' }), [`${i},${j}`]: 'ok' } })); } const s = [...a + b].reduce((x, c) => x + v(c), 0), k = K[a.length][b.length]; A.step(`All letters: ${s}. ${s} - 2 · ${k} = ${s - 2 * k}.`, A.text('Result', s - 2 * k, 'ok'));\n}\nA.scenario('Three letters each', '\"sea\" and \"eat\"', () => run('sea', 'eat'));\nA.scenario('Different lengths', '\"ab\" and \"bab\"', () => run('ab', 'bab'));"
+  },
+  {
+   "v": "v2",
+   "name": "DP over suffixes",
+   "idea": "Edit-distance style DP where deleting a character costs its ASCII code.",
+   "approach": "**DP.** `dp[i][j]` is the cost to make the prefixes `s1[0..i)` and `s2[0..j)` equal. Equal last characters cost nothing:\n`dp[i-1][j-1]`. Otherwise delete one of them: `min(dp[i-1][j] + s1[i-1], dp[i][j-1] + s2[j-1])`. The first row and column delete\neverything.\n\n* Time: **O(mn)** — one step for each pair of letters.\n* Space: **O(n)** — one row.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const m = a.length, n = b.length, dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n  for (let j = 1; j <= n; j++) dp[0][j] = dp[0][j - 1] + b.charCodeAt(j - 1);\n  for (let i = 1; i <= m; i++) dp[i][0] = dp[i - 1][0] + a.charCodeAt(i - 1);\n  A.step('dp[i][j]: cheapest deletions to make the first i letters of s1 equal the first j of s2. Edges delete everything.', A.chars('s1', a), A.chars('s2', b), A.grid('dp', dp));\n  for (let i = 1; i <= m; i++) {\n    const hl = {};\n    for (let j = 1; j <= n; j++) { const eq = a[i - 1] === b[j - 1]; dp[i][j] = eq ? dp[i - 1][j - 1] : Math.min(dp[i - 1][j] + a.charCodeAt(i - 1), dp[i][j - 1] + b.charCodeAt(j - 1)); hl[`${i},${j}`] = eq ? 'ok' : 'cur'; }\n    A.step(`Row '${a[i - 1]}' (${a.charCodeAt(i - 1)}): matches (green) keep the diagonal; otherwise pay for one deletion.`, A.grid('dp', dp, { hl }));\n  }\n  A.step(`Minimum delete sum: ${dp[m][n]}.`, A.grid('dp', dp, { hl: { [`${m},${n}`]: 'ok' } }), A.text('Result', dp[m][n], 'ok'));\n}\nA.scenario('Example', '\"sea\" and \"eat\"', () => run('sea', 'eat'));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 112,
+ "slug": "path-sum",
+ "title": "Path Sum",
+ "diff": "Easy",
+ "topic": "Binary Tree General",
+ "cls": "PathSum",
+ "order": 75,
+ "companies": 8,
+ "spec": "Return `true` if the tree has a **root-to-leaf** path whose values add up to `targetSum`. A leaf has no children.\n\n**Example 1**\n```\nInput:  root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22\nOutput: true   (5 → 4 → 11 → 2)\n```\n\n**Example 2**\n```\nInput:  root = [1,2,3], targetSum = 5\nOutput: false\n```\n\n**Constraints**\n* `0 <= n <= 5000`; `-1000 <= Node.val, targetSum <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Stack with sums",
+   "idea": "Walk through the tree without recursion and store the sum for each node.",
+   "approach": "**Iterative.** Two stacks run in parallel: one holds nodes, the other the sum from the root to this node. The order does not matter, since only the leaves are tested. Very deep trees cannot overflow the call stack.\n\n* Time: **O(n)** — each node is pushed and popped once.\n* Space: **O(n)** — both stacks, about the height in practice.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V, t) {\n  const R = A.mkTree(V), S = [[R, R.val]]; const W = () => A.stack('node: sum', S.map(([x, s]) => `${x.val}: ${s}`)); A.step(`Search a leaf with the sum ${t}.`, A.tree('tree', R), W()); while (S.length) { const [x, s] = S.pop(), leaf = !x.left && !x.right, o = leaf && s === t; for (const c of [x.right, x.left]) if (c) S.push([c, s + c.val]); A.step(leaf ? `Leaf ${x.val} with sum ${s}: ${o ? 'a hit' : 'no hit'}.` : `Node ${x.val} with sum ${s}: push its children.`, A.tree('tree', R, { hl: { [x.id]: o ? 'ok' : leaf ? 'bad' : 'cur' } }), W()); if (o) { A.step('A path exists.', A.text('Result', true, 'ok')); return; } } A.step('No leaf fits.', A.text('Result', false, 'bad'));\n}\nA.scenario('Path exists', 'sum 22', () => run([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1], 22));\nA.scenario('No path', '[1,2,3], sum 5', () => run([1, 2, 3], 5));"
+  },
+  {
+   "v": "v2",
+   "name": "Recursive DFS",
+   "idea": "Subtract each node's value from the target on the way down; a leaf must leave exactly zero.",
+   "approach": "**Remaining sum.** At each node subtract its value. At a leaf, check whether the remainder is 0. Otherwise ask either child.\n\n* Time: **O(n)** — each node is visited at most once.\n* Space: **O(h)** — the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, target) {\n  const root = A.mkTree(arr), path = [];\n  A.step(`Walk down, subtracting each value from ${target}. A leaf must leave exactly 0.`, A.tree('tree', root));\n  function dfs(n, rest) {\n    if (!n) return false;\n    path.push(n.id); rest -= n.val;\n    const hl = Object.fromEntries(path.map(id => [id, 'sel']));\n    if (!n.left && !n.right) {\n      const ok = rest === 0; hl[n.id] = ok ? 'ok' : 'bad';\n      A.step(`Leaf ${n.val}: ${rest} remains. ${ok ? 'Exactly zero, so this path works.' : 'Not zero, so backtrack.'}`, A.tree('tree', root, { hl }), A.vars({ remaining: rest }));\n      if (ok) return true;\n    } else {\n      hl[n.id] = 'cur';\n      A.step(`At ${n.val}: ${rest} remains for the rest of the path.`, A.tree('tree', root, { hl }), A.vars({ remaining: rest }));\n      if (dfs(n.left, rest) || dfs(n.right, rest)) return true;\n    }\n    path.pop(); return false;\n  }\n  const r = dfs(root, target);\n  A.step(r ? 'Found a root-to-leaf path with the target sum.' : 'No root-to-leaf path adds up to the target.', A.tree('tree', root, { hl: Object.fromEntries(path.map(id => [id, 'ok'])) }), A.text('Result', String(r), r ? 'ok' : 'bad'));\n}\nA.scenario('Path exists', 'target = 22', () => run([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1], 22));\nA.scenario('No path', '[1,2,3], target = 5', () => run([1, 2, 3], 5));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 442,
+ "slug": "find-all-duplicates-in-an-array",
+ "title": "Find All Duplicates in an Array",
+ "diff": "Medium",
+ "topic": "Arrays & Hashing",
+ "cls": "FindAllDuplicates",
+ "order": 302,
+ "companies": 7,
+ "spec": "`nums` has `n` values in `[1, n]`, each appearing once or twice. Return all values that appear twice, in O(n) time and O(1) extra space.\n\n**Example**\n```\n[4,3,2,7,8,2,3,1] → [2,3],   [1,1,2] → [1],   [1] → []\n```\n\n**Constraints**\n* `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Hash set",
+   "idea": "A number that is already in the set is a duplicate.",
+   "approach": "**Remember all numbers.** No number occurs more than twice, so each duplicate is found exactly once.\n\n* Time: **O(n)** — one set access per number.\n* Space: **O(n)** — the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const S = new Set(), O = []; A.step('Put each number into a set.', A.arr('nums', a)); a.forEach((x, i) => { const d = S.has(x); S.add(x); if (d) O.push(x); A.step(d ? `${x} is already there: a duplicate.` : `${x} is new.`, A.arr('nums', a, { hl: { [i]: d ? 'ok' : 'cur' } }), A.hashTable('seen', S, { hl: x }), A.arr('duplicates', O, { noIdx: true })); }); A.step(`${O.length} duplicate${O.length === 1 ? '' : 's'}.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two duplicates', '[4,3,2,7,8,2,3,1]', () => run([4, 3, 2, 7, 8, 2, 3, 1]));\nA.scenario('One duplicate', '[1,1,2]', () => run([1, 1, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sign marking in place",
+   "idea": "Flip the sign at index v−1 when you see v; finding it already negative means v is a duplicate.",
+   "approach": "**Signs as flags.** For each `v = |nums[i]|`: if `nums[v-1]` is already negative, `v` has been seen: record it; otherwise negate it.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — apart from the copy and output.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(nums) {\n  const a = nums.slice(), out = [];\n  a.forEach((_, k) => { const v = Math.abs(a[k]), i = v - 1; if (a[i] < 0) { out.push(v); A.step(`${v}: slot ${i} is already negative, so ${v} is a duplicate.`, A.arr('nums', a, { hl: { [k]: 'cur', [i]: 'bad' } }), A.arr('duplicates', out)); } else { a[i] = -a[i]; A.step(`${v}: mark slot ${i}.`, A.arr('nums', a, { hl: { [k]: 'cur', [i]: 'alt' } }), A.arr('duplicates', out)); } });\n  A.step(`Duplicates: [${out}].`, A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Classic', 'nums = [4,3,2,7,8,2,3,1]', () => run([4, 3, 2, 7, 8, 2, 3, 1]));"
+  }
+ ]
+}

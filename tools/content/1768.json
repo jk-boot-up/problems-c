@@ -1,0 +1,31 @@
+{
+ "num": 1768,
+ "slug": "merge-strings-alternately",
+ "title": "Merge Strings Alternately",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "MergeStringsAlternately",
+ "order": 250,
+ "companies": 9,
+ "spec": "Merge `word1` and `word2` by alternating their letters, starting with `word1`. If one is longer, append its remaining letters.\n\n**Example**\n```\n\"abc\", \"pqr\"  → \"apbqcr\"\n\"ab\", \"pqrs\"  → \"apbqrs\"\n```\n\n**Constraints**\n* `1 <= word1.length, word2.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Alternating pointers",
+   "idea": "Take one letter from each string in turn; append whatever is left of the longer one.",
+   "approach": "**One loop.** For `i` from 0 to the longer length, append `word1[i]` and `word2[i]` when they exist.\n\n* Time: **O(m + n)** — each letter once.\n* Space: **O(m + n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  let out = '';\n  for (let i = 0; i < Math.max(a.length, b.length); i++) {\n    if (i < a.length) out += a[i];\n    if (i < b.length) out += b[i];\n    A.step(`Position ${i}: take ${i < a.length ? `'${a[i]}'` : 'nothing'} from word1 and ${i < b.length ? `'${b[i]}'` : 'nothing'} from word2.`, A.chars('word1', a, { hl: { [i]: 'sel' } }), A.chars('word2', b, { hl: { [i]: 'alt' } }), A.chars('merged', out, { hl: { [out.length - 1]: 'ok' } }));\n  }\n  A.step(`Result: \"${out}\".`, A.text('Result', out, 'ok'));\n}\nA.scenario('Different lengths', 'word1 = \"ab\", word2 = \"pqrs\"', () => run('ab', 'pqrs'));"
+  },
+  {
+   "v": "v2",
+   "name": "One index for both",
+   "idea": "Take from each word as long as the index is inside.",
+   "approach": "**Common index.** Run up to the longer length. In each round, both words contribute their letter if they still have one. No separate loops for the rest are needed.\n\n* Time: **O(m + n)** — each letter is appended once.\n* Space: **O(m + n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  let o = ''; A.step('One index runs over both words.', A.chars('word1', a), A.chars('word2', b)); for (let i = 0; i < Math.max(a.length, b.length); i++) { const x = a[i] || '', y = b[i] || ''; o += x + y; A.step(`Index ${i}: ${x && y ? `append ${x} and ${y}` : `only ${x || y} is there`}.`, A.chars('word1', a, { hl: x ? { [i]: 'cur' } : {} }), A.chars('word2', b, { hl: y ? { [i]: 'cur' } : {} }), A.chars('merged', o)); } A.step(`${o}.`, A.text('Result', o, 'ok'));\n}\nA.scenario('Second word is longer', '\"ab\" and \"pqrs\"', () => run('ab', 'pqrs'));\nA.scenario('Equal lengths', '\"abc\" and \"pqr\"', () => run('abc', 'pqr'));"
+  }
+ ]
+}

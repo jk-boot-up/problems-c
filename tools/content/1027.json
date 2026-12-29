@@ -1,0 +1,31 @@
+{
+ "num": 1027,
+ "slug": "longest-arithmetic-subsequence",
+ "title": "Longest Arithmetic Subsequence",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "LongestArithmeticSubsequence",
+ "order": 635,
+ "companies": 7,
+ "spec": "Return the length of the longest arithmetic subsequence of `nums`: the differences of neighbours are all the same; elements may be skipped.\n\n**Example**\n```\n[3,6,9,12]          → 4\n[9,4,7,2,10]        → 3   (4, 7, 10)\n[20,1,15,3,10,5,8]  → 4   (20, 15, 10, 5)\n```\n\n**Constraints**\n* `2 <= nums.length <= 1000`, `0 <= nums[i] <= 500`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Fix the first two elements",
+   "idea": "Every pair fixes a difference; scan the rest for the elements that continue it.",
+   "approach": "**Follow each pair.** For `i < j`, the next expected value is known. Walk to the right and take the first match each time.\n\n* Time: **O(n³)** — a scan for every pair.\n* Space: **O(1)**",
+   "tc": "n3",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = 2; A.step('Every pair fixes the difference.', A.arr('nums', a)); for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { const d = a[j] - a[i]; let e = a[j] + d, n = 2; const hl = { [i]: 'cur', [j]: 'cur' }; for (let k = j + 1; k < a.length; k++) if (a[k] === e) { hl[k] = 'ok'; e += d; n++; } b = Math.max(b, n); A.step(`${a[i]}, ${a[j]}: difference ${d}, length ${n}.`, A.arr('nums', a, { hl }), A.vars({ best: b })); } A.step(`Longest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Rising by three', '[9,4,7,2,10]', () => run([9, 4, 7, 2, 10]));"
+  },
+  {
+   "v": "v2",
+   "name": "DP by last index and difference",
+   "idea": "For each element, remember for every difference how long a sequence ending there can be.",
+   "approach": "**Extend by one element.** `length[i][d]` is the longest sequence ending at `i` with difference `d`. Every earlier `j` gives `d = nums[i] - nums[j]` and extends `length[j][d]`, or starts a pair of length 2. Differences lie between -500 and 500, so an array works.\n\n* Time: **O(n²)** — all pairs.\n* Space: **O(n · D)** — `D` is the number of possible differences, 1001.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(a) {\n  const L = a.map(() => ({})); let b = 1; A.step('For each element, note the length for every difference.', A.arr('nums', a)); a.forEach((x, i) => { if (!i) return; for (let j = 0; j < i; j++) { const d = x - a[j]; L[i][d] = Math.max(L[i][d] || 0, (L[j][d] || 1) + 1); b = Math.max(b, L[i][d]); } const m = Math.max(...Object.values(L[i])), d = Object.keys(L[i]).find(k => L[i][k] === m), hl = { [i]: 'cur' }; if (m > 2) { let v = x - d; for (let j = i - 1; j >= 0; j--) if (a[j] === v) { hl[j] = 'ok'; v -= d; } } A.step(`Ending at ${x}: ${m > 2 ? `difference ${d} gives length ${m}` : 'only pairs so far'}.`, A.arr('nums', a, { hl }), A.map(`lengths at ${x} by difference`, L[i]), A.vars({ best: b })); }); A.step(`Longest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Falling by five', '[20,1,15,3,10,5,8]', () => run([20, 1, 15, 3, 10, 5, 8]));\nA.scenario('Rising by three', '[9,4,7,2,10]', () => run([9, 4, 7, 2, 10]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 950,
+ "slug": "reveal-cards-in-increasing-order",
+ "title": "Reveal Cards In Increasing Order",
+ "diff": "Medium",
+ "topic": "Queue",
+ "cls": "RevealCardsIncreasing",
+ "order": 451,
+ "companies": 4,
+ "spec": "A deck is revealed like this: reveal the top card and remove it, then move the next top card to the bottom; repeat until empty. Order the\ndeck so the cards are revealed in **increasing** order.\n\n**Example**\n```\n[17,13,11,2,3,5,7] → [2,13,3,11,5,17,7]\n```\n\n**Constraints**\n* `1 <= deck.length <= 1000`, distinct values",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Simulate on indices",
+   "idea": "Simulate the reveal process on positions instead of cards, then drop the sorted cards into the positions in reveal order.",
+   "approach": "**Positions.** Put positions `0..n-1` in a queue. Run the process on the queue: the position at the front is revealed next (give it the\nnext smallest card), then the following position moves to the back.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the queue.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(deck) {\n  const n = deck.length, s = deck.slice().sort((a, b) => a - b), out = new Array(n).fill('·'), q = [...Array(n).keys()];\n  A.step('Play the reveal process on positions. Whatever position is revealed k-th gets the k-th smallest card.', A.arr('sorted cards', s), A.arr('queue of positions', q));\n  s.forEach((c, k) => {\n    const p = q.shift(); out[p] = c; let moved = null;\n    if (q.length) { moved = q.shift(); q.push(moved); }\n    A.step(`Reveal position ${p}: it gets ${c}.${moved !== null ? ` Then position ${moved} goes to the back.` : ''}`, A.arr('sorted cards', s, { hl: { [k]: 'ok' } }), A.arr('deck', out, { hl: { [p]: 'ok' } }), A.arr('queue of positions', q));\n  });\n  A.step(`Deck order: [${out}].`, A.arr('deck', out));\n}\nA.scenario('Example', '[17,13,11,2,3,5,7]', () => run([17, 13, 11, 2, 3, 5, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Run the process backwards",
+   "idea": "Begin with the largest card and undo each step.",
+   "approach": "**Reverse simulation.** The last revealed card is the largest. Before each earlier step, the last card of the deck was on top and was moved to the end, so take it back to the front. Then put the next smaller card on top.\n\n* Time: **O(n log n)** — sorting; the rest is linear.\n* Space: **O(n)** — the deck.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(D) {\n  const S = D.slice().sort((a, b) => a - b), Q = []; A.step('Sort the cards and begin with the largest.', A.arr('sorted', S)); for (let i = S.length - 1; i >= 0; i--) { const m = Q.length ? Q.pop() : null; if (m !== null) Q.unshift(m); Q.unshift(S[i]); A.step(m === null ? `${S[i]} is the first card of the deck.` : `Move ${m} from the end to the front and put ${S[i]} on top.`, A.arr('sorted', S, { hl: { [i]: 'cur' } }), A.arr('deck', Q, { hl: { 0: 'ok', ...(m === null ? {} : { 1: 'sel' }) } })); } A.step('Done.', A.arr('Result', Q));\n}\nA.scenario('Seven cards', '[17,13,11,2,3,5,7]', () => run([17, 13, 11, 2, 3, 5, 7]));\nA.scenario('Two cards', '[1000,1]', () => run([1000, 1]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 2858,
+ "slug": "minimum-edge-reversals-so-every-node-is-reachable",
+ "title": "Minimum Edge Reversals So Every Node Is Reachable",
+ "diff": "Hard",
+ "topic": "Graph DFS",
+ "cls": "MinEdgeReversals",
+ "order": 561,
+ "companies": 10,
+ "spec": "A directed graph with `n` nodes would be a tree if its edges had no direction. For every node `i` on its own, return the minimum number of edges to reverse so that all nodes can be reached from `i`.\n\n**Example**\n```\nn = 4, [[2,0],[2,1],[1,3]] → [1,1,0,2]\nn = 3, [[1,2],[2,0]]       → [2,0,1]\n```\n\n**Constraints**\n* `2 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "One search per node",
+   "idea": "Walk the whole tree from each node and count the edges that point the wrong way.",
+   "approach": "**Brute force.** A depth-first search from every node adds 1 for each edge used against its direction.\n\n* Time: **O(n²)** — `n` walks over `n - 1` edges.\n* Space: **O(n)** — adjacency and recursion.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(n, E, pos) {\n  const N = pos.map(([x, y], i) => ({ id: i, x, y })), ans = []; A.step('Start a walk at every node.', A.graph('graph', N, E, { directed: true }));\n  for (let r = 0; r < n; r++) { const bad = []; (function f(u, p) { E.forEach(([a, b]) => { if (a === u && b !== p) f(b, u); if (b === u && a !== p) { bad.push(`${a}→${b}`); f(a, u); } }); })(r, -1); ans.push(bad.length); A.step(`From ${r}: ${bad.length ? `reverse ${bad.join(', ')}` : 'every edge already points away'}.`, A.graph('graph', N, E, { directed: true, hl: { [r]: 'cur' } }), A.arr('answer', ans)); }\n  A.step(`Answers: [${ans}].`, A.arr('Result', ans));\n}\nA.scenario('Four nodes', '2→0, 2→1, 1→3', () => run(4, [[2, 0], [2, 1], [1, 3]], [[80, 150], [260, 150], [170, 50], [260, 250]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Reroot the tree",
+   "idea": "Count reversals for one root; moving the root over an edge changes the count by exactly one.",
+   "approach": "**Rerooting.** With root 0, every edge must point away from the root; those that do not cost 1. If the root moves from `u` to its neighbour `v`, only the edge between them changes its role: if it is `u → v` it now points the wrong way (+1), otherwise it is\nnow right (−1).\n\n* Time: **O(n)** — two walks over the tree.\n* Space: **O(n)** — adjacency and queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, E, pos) {\n  const N = pos.map(([x, y], i) => ({ id: i, x, y })), ans = new Array(n).fill('·'), adj = i => E.flatMap(([a, b]) => (a === i ? [[b, 0]] : b === i ? [[a, 1]] : [])), par = { 0: -1 }, cost = {}, ord = [0]; let s = 0; const V = hl => [A.graph('graph', N, E, { directed: true, hl }), A.arr('answer', ans)];\n  A.step('First solve it for root 0: every edge must point away from it.', V({ 0: 'cur' })); for (let i = 0; i < ord.length; i++) for (const [v, c] of adj(ord[i])) if (v !== par[ord[i]]) { par[v] = ord[i]; cost[v] = c; s += c; ord.push(v); A.step(`Edge between ${ord[i]} and ${v} points ${c ? 'towards the root: one reversal' : 'away from the root: fine'}.`, V({ [ord[i]]: 'sel', [v]: c ? 'bad' : 'ok' }), A.vars({ reversals: s })); }\n  ans[0] = s; A.step(`Root 0 needs ${s}.`, V({ 0: 'ok' })); for (const v of ord.slice(1)) { ans[v] = ans[par[v]] + (cost[v] ? -1 : 1); A.step(`Move the root from ${par[v]} to ${v}: only their edge changes, ${cost[v] ? 'and it is right now (−1)' : 'and it is wrong now (+1)'}.`, V({ [par[v]]: 'sel', [v]: 'cur' })); }\n  A.step(`Answers: [${ans}].`, A.arr('Result', ans));\n}\nA.scenario('Four nodes', '2→0, 2→1, 1→3', () => run(4, [[2, 0], [2, 1], [1, 3]], [[80, 150], [260, 150], [170, 50], [260, 250]]));\nA.scenario('A chain', '1→2→0', () => run(3, [[1, 2], [2, 0]], [[340, 90], [60, 90], [200, 90]]));"
+  }
+ ]
+}

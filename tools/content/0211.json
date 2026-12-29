@@ -1,0 +1,31 @@
+{
+ "num": 211,
+ "slug": "design-add-and-search-words-data-structure",
+ "title": "Design Add and Search Words Data Structure",
+ "diff": "Medium",
+ "topic": "Trie",
+ "cls": "WordDictionary",
+ "order": 98,
+ "companies": 12,
+ "spec": "Design `WordDictionary`:\n* `addWord(word)`: add a lowercase word;\n* `search(word)`: `true` if any added word matches, where `.` matches **any one letter**.\n\n**Example**\n```\naddWord(\"bad\"); addWord(\"dad\"); addWord(\"mad\");\nsearch(\"pad\") → false; search(\"bad\") → true; search(\".ad\") → true; search(\"b..\") → true\n```\n\n**Constraints**\n* `1 <= word.length <= 25`; at most 2 dots per search; at most `10^4` calls.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Words by length",
+   "idea": "Compare the pattern with all words of the same length.",
+   "approach": "**Groups.** A point stands for exactly one letter, so only words with equal length can match. They stand in one list, which is scanned letter by letter.\n\n* Time: **O(k · L)** — for `search` with `k` words of length `L`; `addWord` takes O(L).\n* Space: **O(total letters)** — all words.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(W, Q) {\n  const G = {}; const M = k => A.map('words by length', Object.fromEntries(Object.entries(G).map(([a, b]) => [a, b.join(', ')])), { hl: String(k) }); A.step('Group the words by length.', M(0)); W.forEach(w => { (G[w.length] ??= []).push(w); A.step(`addWord ${w}: length ${w.length}.`, M(w.length)); }); for (const q of Q) { const L = G[q.length] || []; let hit = false; if (!L.length) A.step(`search ${q}: no word has length ${q.length}.`, M(q.length)); for (const w of L) { const k = [...q].findIndex((c, i) => c !== '.' && c !== w[i]); A.step(k < 0 ? `search ${q}: ${w} fits.` : `search ${q}: ${w} differs at ${k}.`, A.chars('pattern', q), A.chars('word', w, { hl: k < 0 ? Object.fromEntries([...w].map((_, i) => [i, 'ok'])) : { [k]: 'bad' } })); if (k < 0) { hit = true; break; } } A.step(`search ${q}: ${hit}.`, A.text('Returned', hit, hit ? 'ok' : 'bad')); }\n}\nA.scenario('Searches with points', 'bad, dad, me', () => run(['bad', 'dad', 'me'], ['.ad', 'd..', 'pad', 'b...']));"
+  },
+  {
+   "v": "v2",
+   "name": "Trie with wildcard DFS",
+   "idea": "A trie handles exact letters directly; a '.' wildcard branches into every existing child.",
+   "approach": "**Trie + DFS.** Insert as in a normal trie. `search(i, node)`: for a letter follow that child; for `.` try every non-NULL child\nrecursively. Succeed at the end only if the node marks a word end.\n\n* Time: **O(L)** — per add; search is O(26^d · L) with d dots (here at most 2).\n* Space: **O(total letters)** — the trie nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "A.scenario('bad, dad, mad', 'addWord bad, dad, mad · search .ad, b.., pad', () => {\n  let seq = 0; const root = { val: '•', id: seq++, kids: {} };\n  const draw = () => { const nodes = [], edges = [], pos = {}; let x = 0; (function walk(n, d) { nodes.push(n); const ks = Object.keys(n.kids).sort(); ks.forEach(k => { edges.push([n.id, n.kids[k].id, '']); walk(n.kids[k], d + 1); }); if (!ks.length) { pos[n.id] = [40 + x * 58, 30 + d * 62]; x++; } else { const xs = ks.map(k => pos[n.kids[k].id][0]); pos[n.id] = [(Math.min(...xs) + Math.max(...xs)) / 2, 30 + d * 62]; } })(root, 0); return [nodes.map(n => ({ id: n.id, label: n.val + (n.end ? '✓' : ''), x: pos[n.id][0], y: pos[n.id][1] })), edges]; };\n  const view = (hl, msg, ex = []) => { const [nodes, edges] = draw(); A.step(msg, A.graph('trie', nodes, edges, { hl, directed: true }), ...ex); };\n  for (const w of ['bad', 'dad', 'mad']) { let n = root; for (const c of w) { if (!n.kids[c]) n.kids[c] = { val: c, id: seq++, kids: {} }; n = n.kids[c]; } n.end = true; }\n  view({}, 'The trie after adding bad, dad and mad.');\n  for (const q of ['.ad', 'b..', 'pad']) {\n    const tried = {};\n    const dfs = (i, n) => { if (i === q.length) return !!n.end; const c = q[i]; const kids = c === '.' ? Object.values(n.kids) : n.kids[c] ? [n.kids[c]] : []; for (const k of kids) { tried[k.id] = 'sel'; if (dfs(i + 1, k)) { tried[k.id] = 'ok'; return true; } tried[k.id] = 'bad'; } return false; };\n    const r = dfs(0, root);\n    view(tried, `search(\"${q}\"): ${q.includes('.') ? 'a dot tries every child at that level. ' : ''}${r ? 'A full path to a ✓ node exists (green).' : 'Every branch fails (red), so false.'}`, [A.text('Result', String(r), r ? 'ok' : 'bad')]);\n  }\n});"
+  }
+ ]
+}

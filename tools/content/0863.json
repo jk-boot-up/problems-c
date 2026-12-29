@@ -1,0 +1,31 @@
+{
+ "num": 863,
+ "slug": "all-nodes-distance-k-in-binary-tree",
+ "title": "All Nodes Distance K in Binary Tree",
+ "diff": "Medium",
+ "topic": "Graph BFS",
+ "cls": "DistanceK",
+ "order": 448,
+ "companies": 17,
+ "spec": "Given the root of a binary tree, a `target` node in it and an integer `k`, return the values of all nodes exactly `k` edges away from\n`target`, in any order.\n\n**Example**\n```\nroot = [3,5,1,6,2,0,8,null,null,7,4], target = 5, k = 2 → [7,4,1]\nroot = [1], target = 1, k = 3 → []\n```\n\n**Constraints**\n* `1 <= n <= 500`, unique values, `0 <= k <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion with distances",
+   "idea": "Go down from the target, and from each ancestor to its other side.",
+   "approach": "**Without a parent map.** `search` returns the distance from a node to the target, or -1 if the target is not below it. At an ancestor with distance `d`, the nodes on the other side at depth `k - d - 1` belong to the result. The nodes below the target at depth `k` are found directly. The hits are sorted at the end so that the output has a fixed order.\n\n* Time: **O(n)** — each node is visited at most twice, plus sorting the hits.\n* Space: **O(n)** — recursion depth up to the height.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V, t, k) {\n  const R = A.mkTree(V), F = [], H = {}; const T = (h, ...x) => [A.tree('tree', R, { hl: { ...H, ...h } }), A.arr('found', F, { noIdx: true }), ...x]; A.step(`Search the target ${t}.`, T({})); const c = (x, d) => { if (!x || d < 0) return []; if (!d) { F.push(x.val); H[x.id] = 'ok'; return [x.val]; } return [...c(x.left, d - 1), ...c(x.right, d - 1)]; }; const f = x => { if (!x) return -1; if (x.val === t) { H[x.id] = 'alt'; const g = c(x, k); if (!k) H[x.id] = 'ok'; A.step(`Target found. ${g.length ? `${k} below it: ${g.join(' and ')}` : `Nothing lies ${k} below it`}.`, T({})); return 0; } A.step(`${x.val} is not the target.`, T({ [x.id]: 'cur' })); const l = f(x.left), r = l >= 0 ? -1 : f(x.right); if (l < 0 && r < 0) return -1; const d = Math.max(l, r) + 1; if (d === k) { F.push(x.val); H[x.id] = 'ok'; A.step(`${x.val} has distance ${d}: a hit.`, T({})); } else { const g = c(l >= 0 ? x.right : x.left, k - d - 1); A.step(d > k ? `${x.val} has distance ${d}: too far away.` : `${x.val} has distance ${d}, go ${k - d} down on the other side: ${g.length ? g.join(' and ') : 'nothing'}.`, T({ [x.id]: 'cur' })); } return d; }; f(R); F.sort((a, b) => a - b); A.step('Sort the hits.', A.arr('Result', F, { noIdx: true }));\n}\nA.scenario('Hits above and below', 'target 5, k = 2', () => run([3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 2));\nA.scenario('Target is a leaf', 'target 7, k = 3', () => run([3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 7, 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Parent map + BFS",
+   "idea": "Record each node's parent, then the tree is an undirected graph; BFS k steps from the target.",
+   "approach": "**Make it a graph.** One DFS stores each node's parent in a `HashMap` (keyed by node identity). Now every node has up to three\nneighbours: left, right and parent. Run BFS from `target` for `k` levels, with a visited set so no node is used twice; the last level is\nthe answer.\n\n* Time: **O(n)** — one pass for the parents and one search, each visiting a node once.\n* Space: **O(n)** — the parent map, visited set and queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, targetVal, k) {\n  const root = A.mkTree(arr), parent = new Map(), all = [];\n  (function walk(n, p) { if (!n) return; all.push(n); if (p) parent.set(n, p); walk(n.left, n); walk(n.right, n); })(root, null);\n  const target = all.find(n => n.val === targetVal);\n  A.step('First record every node\\'s parent, so we can also walk upward.', A.tree('tree', root), A.map('child → parent', Object.fromEntries([...parent].map(([c, p]) => [c.val, p.val]))));\n  const seen = new Set([target]), hl = { [target.id]: 'cur' }; let q = [target];\n  A.step(`Start the BFS at the target, ${targetVal}.`, A.tree('tree', root, { hl }), A.vars({ distance: 0 }));\n  for (let d = 1; d <= k && q.length; d++) {\n    const next = [];\n    q.forEach(n => [n.left, n.right, parent.get(n)].forEach(m => { if (m && !seen.has(m)) { seen.add(m); next.push(m); } }));\n    q.forEach(n => (hl[n.id] = 'dim')); next.forEach(n => (hl[n.id] = d === k ? 'ok' : 'cur'));\n    A.step(`Distance ${d}: ${next.length ? next.map(n => n.val).join(', ') : 'nothing new'} (children and parents of the last level).`, A.tree('tree', root, { hl }), A.vars({ distance: d }));\n    q = next;\n  }\n  A.step(`Nodes at distance ${k}: [${q.map(n => n.val)}].`, A.text('Result', `[${q.map(n => n.val)}]`, 'ok'));\n}\nA.scenario('Example', 'target 5, k = 2', () => run([3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 2));"
+  }
+ ]
+}

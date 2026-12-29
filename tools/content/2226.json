@@ -1,0 +1,31 @@
+{
+ "num": 2226,
+ "slug": "maximum-candies-allocated-to-k-children",
+ "title": "Maximum Candies Allocated to K Children",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "MaximumCandies",
+ "order": 731,
+ "companies": 7,
+ "spec": "Piles of candies may be divided but not merged. Give each of `k` children the same number of candies, each from a single pile. Return the largest possible number per child.\n\n**Example**\n```\n[5,8,6], k = 3 → 5\n[2,5], k = 11  → 0\n```\n\n**Constraints**\n* `1 <= candies.length <= 10^5`, `1 <= k <= 10^12`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try every share",
+   "idea": "Lower the share by one until enough children can be fed.",
+   "approach": "**Linear search.** Start with the largest pile and go down. The first share that is enough is the answer.\n\n* Time: **O(n · V)** — `V` is the largest pile.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  A.step(`Start with the largest pile and go down.`, A.arr('candies', a)); for (let m = Math.max(...a); m >= 0; m--) { if (!m) { A.step('Not even one candy each is possible.', A.text('Result', 0, 'bad')); return; } const c = a.map(x => Math.floor(x / m)), s = c.reduce((x, y) => x + y); A.step(`Share ${m}: ${s} child${s === 1 ? '' : 'ren'}${s >= k ? ', enough' : ''}.`, A.arr('candies', a), A.arr('children per pile', c)); if (s >= k) { A.step(`${m} per child.`, A.text('Result', m, 'ok')); return; } }\n}\nA.scenario('Three children', '[5,8,6]', () => run([5, 8, 6], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Search the share",
+   "idea": "A share of s feeds the sum of pile / s children; find the largest share that feeds k.",
+   "approach": "**Binary search on the answer.** The larger the share, the fewer children can be fed. Search between 0 (always possible) and the largest pile. The number of children needs `long long`.\n\n* Time: **O(n log V)** — `V` is the largest pile.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let l = 0, h = Math.max(...a); A.step(`Search the largest share for ${k} children.`, A.arr('candies', a), A.vars({ low: l, high: h })); while (l < h) { const m = (l + h + 1) >> 1, c = a.map(x => Math.floor(x / m)), s = c.reduce((x, y) => x + y), ok = s >= k; A.step(`Share ${m}: enough for ${s} child${s === 1 ? '' : 'ren'}. ${ok ? 'Try more.' : 'Too few, try less.'}`, A.arr('candies', a), A.arr('children per pile', c, { hl: Object.fromEntries(c.map((x, i) => [i, x ? 'ok' : 'bad'])) }), A.vars({ low: l, high: h })); if (ok) l = m; else h = m - 1; } A.step(`${l} per child.`, A.text('Result', l, 'ok'));\n}\nA.scenario('Three children', '[5,8,6]', () => run([5, 8, 6], 3));\nA.scenario('Too many children', '[2,5], k = 11', () => run([2, 5], 11));"
+  }
+ ]
+}

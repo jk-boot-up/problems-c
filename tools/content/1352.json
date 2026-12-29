@@ -1,0 +1,31 @@
+{
+ "num": 1352,
+ "slug": "product-of-the-last-k-numbers",
+ "title": "Product of the Last K Numbers",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "ProductOfNumbers",
+ "order": 662,
+ "companies": 8,
+ "spec": "`add(num)` appends a number to a stream. `getProduct(k)` returns the product of the last `k` numbers.\n\n**Example**\n```\nadd 3, 0, 2, 5, 4: getProduct(2) → 20, getProduct(3) → 40, getProduct(4) → 0\nadd 8:             getProduct(2) → 32\n```\n\n**Constraints**\n* `0 <= num <= 100`, up to `4 * 10^4` calls, products fit in an `int`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Multiply on demand",
+   "idea": "Store the numbers and multiply the last k for each question.",
+   "approach": "**Direct solution.** `add` is a list append; `getProduct` multiplies `k` numbers.\n\n* Time: **O(k)** — per question; adding is O(1).\n* Space: **O(n)** — the numbers.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  A.step('The numbers so far.', A.arr('numbers', a)); let p = 1; for (let i = a.length - k; i < a.length; i++) { p *= a[i]; A.step(`Multiply by ${a[i]}: ${p}.`, A.arr('numbers', a, { range: [a.length - k, a.length - 1], hl: { [i]: 'cur' } }), A.vars({ product: p })); } A.step(`getProduct(${k}) = ${p}.`, A.text('Result', p, 'ok'));\n}\nA.scenario('Last three numbers', '3, 0, 2, 5, 4', () => run([3, 0, 2, 5, 4], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefix products that restart at 0",
+   "idea": "A quotient of two prefix products gives any product; a zero wipes out everything before it.",
+   "approach": "**Prefix products.** Each entry is the product of all numbers since the last zero, with a 1 in front. The product of the last `k` is the last entry divided by the one `k` places earlier. A zero clears the list; if `k` reaches back to or beyond it, the product is 0.\n\n* Time: **O(1)** — per call.\n* Space: **O(n)** — the prefix products.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(ops) {\n  let p = [1]; A.step('Start with the empty product 1.', A.arr('prefix products', p)); const S = []; for (const [o, x] of ops) { if (o === 'add') { S.push(x); if (!x) p = [1]; else p.push(p.at(-1) * x); A.step(x ? `add(${x}): the new prefix product is ${p.at(-1)}.` : 'add(0): start again.', A.arr('stream', S, { hl: { [S.length - 1]: 'cur' } }), A.arr('prefix products', p, { hl: { [p.length - 1]: 'cur' } })); } else { const n = p.length, z = x >= n, r = z ? 0 : p[n - 1] / p[n - 1 - x]; A.step(z ? `getProduct(${x}): a zero is among them, so 0.` : `getProduct(${x}) = ${p[n - 1]} / ${p[n - 1 - x]} = ${r}.`, A.arr('stream', S, { range: [S.length - x, S.length - 1] }), A.arr('prefix products', p, { hl: z ? {} : { [n - 1]: 'ok', [n - 1 - x]: 'alt' } }), A.text('Result', r, 'ok')); } }\n}\nA.scenario('A zero in the stream', '3, 0, 2, 5, 4', () => run([['add', 3], ['add', 0], ['add', 2], ['add', 5], ['add', 4], ['get', 2], ['get', 3], ['get', 4], ['add', 8], ['get', 2]]));\nA.scenario('Without zeros', '2, 3, 7', () => run([['add', 2], ['add', 3], ['add', 7], ['get', 1], ['get', 3]]));"
+  }
+ ]
+}

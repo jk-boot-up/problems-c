@@ -1,0 +1,31 @@
+{
+ "num": 1254,
+ "slug": "number-of-closed-islands",
+ "title": "Number of Closed Islands",
+ "diff": "Medium",
+ "topic": "Graph DFS",
+ "cls": "NumberOfClosedIslands",
+ "order": 457,
+ "companies": 6,
+ "spec": "In this grid **`0` is land** and `1` is water. An island is a 4-connected group of `0`s; it is **closed** if it is completely surrounded\nby water (it does not touch the grid border). Return the number of closed islands.\n\n**Example**\n```\n1 1 1 1 1 1 1 0\n1 0 0 0 0 1 1 0\n1 0 1 0 1 1 1 0      → 2\n1 0 0 0 0 1 0 1\n1 1 1 1 1 1 1 0\n```\n\n**Constraints**\n* `1 <= rows, cols <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sink border islands, then count",
+   "idea": "Remove islands that touch the border, then count the islands that remain.",
+   "approach": "**Two flood fills.** First sink (turn into water) every island reachable from a border land cell; those are not closed. Then every\nremaining island is closed: count them, sinking each as it is found. Work on a copy so the input is untouched.\n\n* Time: **O(mn)** — each cell is sunk at most once.\n* Space: **O(mn)** — the copy and the fill stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(grid) {\n  const g = grid.map(r => r.slice()), m = g.length, n = g[0].length, hl = {};\n  const fill = (r0, c0, cls) => { const st = [[r0, c0]], cells = []; g[r0][c0] = 1; while (st.length) { const [r, c] = st.pop(); cells.push([r, c]); hl[`${r},${c}`] = cls; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => { const a = r + dr, b = c + dc; if (a >= 0 && b >= 0 && a < m && b < n && g[a][b] === 0) { g[a][b] = 1; st.push([a, b]); } }); } return cells; };\n  A.step('Here 0 is land. Islands touching the border are not closed, so remove them first.', A.grid('grid', grid));\n  for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) if ((r === 0 || c === 0 || r === m - 1 || c === n - 1) && g[r][c] === 0) { const cells = fill(r, c, 'bad'); A.step(`The island at (${r},${c}) touches the border (${cells.length} cell${cells.length === 1 ? '' : 's'}): not closed.`, A.grid('grid', grid, { hl })); }\n  let count = 0;\n  for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) if (g[r][c] === 0) { count++; const cells = fill(r, c, 'ok'); A.step(`Island #${count} at (${r},${c}) is surrounded by water: closed (${cells.length} cell${cells.length === 1 ? '' : 's'}).`, A.grid('grid', grid, { hl })); }\n  A.step(`Closed islands: ${count}.`, A.text('Result', count, 'ok'));\n}\nA.scenario('Example', '5 × 8', () => run([[1, 1, 1, 1, 1, 1, 1, 0], [1, 0, 0, 0, 0, 1, 1, 0], [1, 0, 1, 0, 1, 1, 1, 0], [1, 0, 0, 0, 0, 1, 0, 1], [1, 1, 1, 1, 1, 1, 1, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Ask each island once",
+   "idea": "The search of an island also reports whether it reached the border.",
+   "approach": "**One pass.** The search returns false if it leaves the grid. All four directions must be searched in any case, so that the whole island is marked; therefore, use `&` instead of `&&`.\n\n* Time: **O(m · n)** — each cell is marked once.\n* Space: **O(m · n)** — recursion depth in the worst case; the grid is used for the marks.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(G) {\n  G = G.map(r => r.slice()); const D = {}; let k = 0; const f = (r, c, L) => { if (G[r]?.[c] === undefined) return false; if (G[r][c]) return true; G[r][c] = 2; L.push(`${r},${c}`); let o = true; for (const [x, y] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]]) o = f(x, y, L) && o; return o; }; A.step('0 is land, 1 is water.', A.grid('grid', G)); for (let r = 0; r < G.length; r++) for (let c = 0; c < G[0].length; c++) if (!G[r][c]) { A.step(`Island found at (${r}, ${c}).`, A.grid('grid', G, { hl: { ...D, [`${r},${c}`]: 'cur' } }), A.vars({ closed: k })); const L = [], o = f(r, c, L); if (o) k++; L.forEach(p => (D[p] = o ? 'ok' : 'bad')); A.step(`${L.length} cell${L.length > 1 ? 's' : ''}: ${o ? 'closed' : 'the search left the grid, not closed'}.`, A.grid('grid', G, { hl: { ...D } }), A.vars({ closed: k })); } A.step(`${k}.`, A.text('Result', k, 'ok'));\n}\nA.scenario('Two closed islands', '5 × 8 grid', () => run([[1, 1, 1, 1, 1, 1, 1, 0], [1, 0, 0, 0, 0, 1, 1, 0], [1, 0, 1, 0, 1, 1, 1, 0], [1, 0, 0, 0, 0, 1, 0, 1], [1, 1, 1, 1, 1, 1, 1, 0]]));"
+  }
+ ]
+}

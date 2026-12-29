@@ -1,0 +1,63 @@
+# 2029. Stone Game IX — v2: Only the remainders count
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/stone-game-ix/)
+
+## Problem
+
+Alice and Bob remove one stone in turn; Alice begins. Whoever makes the sum of all removed stones divisible by 3 loses. If no stones are left, Bob wins. Both play perfectly. Return whether Alice wins.
+
+**Example**
+```
+[2,1]       → true
+[2]         → false
+[5,1,2,4,3] → false
+```
+
+**Constraints**
+* up to `10^5` stones
+
+## Approach: Only the remainders count
+
+> After the first stone, the safe moves are forced; count the stones by remainder and decide directly.
+
+**Forced sequence.** Only the remainders by 3 matter. Without zeros, the game after a first 1 must go `1, 1, 2, 1, 2, …`, and after a first 2 `2, 2, 1, 2, 1, …`. A stone with remainder 0 only passes the turn to the other player.
+**Even number of zeros.** They cancel out. Alice begins with the rarer kind and wins if both kinds exist.
+**Odd number of zeros.** The roles are swapped once. Alice needs one kind to be more than 2 stones ahead.
+
+* Time: **O(n)** — counting.
+* Space: **O(1)** — three counters.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/stone_game_nine.h` | Interface, with who frees what |
+| `src/stone_game_nine.c` | Solution |
+| `tests/test_stone_game_nine.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-play-all-games](../v1-play-all-games/README.md): Play all games (`O(n³)` time, `O(n³)` space)

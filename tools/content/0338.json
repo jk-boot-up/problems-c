@@ -1,0 +1,31 @@
+{
+ "num": 338,
+ "slug": "counting-bits",
+ "title": "Counting Bits",
+ "diff": "Easy",
+ "topic": "Bit Manipulation",
+ "cls": "CountingBits",
+ "order": 201,
+ "companies": 8,
+ "spec": "For every `i` in `0..n`, return the number of `1` bits in its binary representation.\n\n**Example**\n```\nn = 5 → [0,1,1,2,1,2]\n```\n\n**Constraints**\n* `0 <= n <= 10^5`\n\n**Follow-up:** O(n) without a built-in bit count.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count each number alone",
+   "idea": "Delete the lowest set bit until nothing is left.",
+   "approach": "**Kernighan's trick.** `x & (x - 1)` removes the lowest one, so the loop runs once per set bit. Results of smaller numbers are not used.\n\n* Time: **O(n log n)** — up to `log n` ones per number.\n* Space: **O(1)** — besides the result.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(n) {\n  const C = [], w = n.toString(2).length; A.step('Remove ones until 0 is left.', A.vars({ n })); for (let i = 0; i <= n; i++) { const S = [i.toString(2).padStart(w, '0')]; let x = i, c = 0; while (x) { x &= x - 1; c++; S.push(x.toString(2).padStart(w, '0')); } C.push(c); A.step(`${i}: ${c} step${c === 1 ? '' : 's'} to 0.`, A.arr('bits', S, { noIdx: true }), A.arr('count', C, { hl: { [i]: 'ok' } })); } A.step('Done.', A.arr('Result', C));\n}\nA.scenario('Up to eight', 'n = 8', () => run(8));"
+  },
+  {
+   "v": "v2",
+   "name": "DP on i >> 1",
+   "idea": "bits(i) = bits(i >> 1) + (i & 1): drop the last bit, which you already counted, then add it back.",
+   "approach": "**Reuse smaller answers.** `i >> 1` is `i` without its last bit and is smaller than `i`, so `ans[i] = ans[i >> 1] + (i & 1)`.\n\n* Time: **O(n)** — O(1) per number.\n* Space: **O(1)** — apart from the output.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  const ans = [0];\n  A.step('ans[0] = 0. Every larger number reuses the answer for itself shifted right by one.', A.arr('ans', ans));\n  for (let i = 1; i <= n; i++) { ans.push(ans[i >> 1] + (i & 1)); A.step(`${i} = ${i.toString(2)}: ans[${i >> 1}] (${(i >> 1).toString(2) || 0}) + last bit ${i & 1} = ${ans[i]}.`, A.arr('ans', ans, { hl: { [i]: 'ok', [i >> 1]: 'sel' } })); }\n}\nA.scenario('n = 8', '0..8', () => run(8));"
+  }
+ ]
+}

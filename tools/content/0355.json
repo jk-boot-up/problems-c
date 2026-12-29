@@ -1,0 +1,31 @@
+{
+ "num": 355,
+ "slug": "design-twitter",
+ "title": "Design Twitter",
+ "diff": "Medium",
+ "topic": "Heap",
+ "cls": "Twitter",
+ "order": 237,
+ "companies": 10,
+ "spec": "Design a simplified Twitter:\n* `postTweet(userId, tweetId)`;\n* `getNewsFeed(userId)`: the 10 most recent tweet ids posted by the user or anyone they follow, newest first;\n* `follow(followerId, followeeId)` and `unfollow(followerId, followeeId)`.\n\n**Example**\n```\npostTweet(1,5); getNewsFeed(1) → [5]; follow(1,2); postTweet(2,6);\ngetNewsFeed(1) → [6,5]; unfollow(1,2); getNewsFeed(1) → [5]\n```\n\n**Constraints**\n* At most `3 * 10^4` calls.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "One list of all posts",
+   "idea": "Scan all posts from the newest until ten fit.",
+   "approach": "**Simple storage.** All posts stand in one list in order of time. For a news feed, go backwards and take posts of the user and of followed people. If these rarely post, almost the whole list is read.\n\n* Time: **O(T)** — for the feed with `T` posts; the other functions take O(1).\n* Space: **O(T + E)** — posts and `E` follow relations.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(O) {\n  const P = [], F = {}; const V = h => [A.arr('posts, oldest first', P.map(p => `${p[1]} by ${p[0]}`), { hl: h }), A.map('follows', Object.fromEntries(Object.entries(F).map(([a, b]) => [a, [...b].join(', ') || 'nobody'])))]; A.step('One list for all posts.', V({})); for (const [o, a, b] of O) { if (o === 'post') { P.push([a, b]); A.step(`User ${a} posts ${b}.`, V({ [P.length - 1]: 'ok' })); } else if (o === 'follow') { (F[a] ??= new Set()).add(b); A.step(`User ${a} follows user ${b}.`, V({})); } else if (o === 'unfollow') { F[a]?.delete(b); A.step(`User ${a} no longer follows user ${b}.`, V({})); } else { const H = {}, R = []; for (let i = P.length - 1; i >= 0 && R.length < 10; i--) { const k = P[i][0] === a || F[a]?.has(P[i][0]); H[i] = k ? 'ok' : 'bad'; if (k) R.push(P[i][1]); } A.step(`Feed of user ${a}, from the newest: ${R.join(', ') || 'empty'}.`, V(H), A.arr('feed', R, { noIdx: true })); } }\n}\nA.scenario('Follow and unfollow', 'three users', () => run([['post', 1, 5], ['post', 3, 9], ['feed', 1], ['follow', 1, 2], ['post', 2, 6], ['feed', 1], ['unfollow', 1, 2], ['feed', 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Hash maps + k-way merge",
+   "idea": "Each user's tweets are a newest-first list; a news feed merges the lists of the user and their followees with a heap.",
+   "approach": "**Own hash maps.** `HashMap` (tweets stored with a global timestamp) and `HashMap`.\n`getNewsFeed` pushes the newest tweet of each relevant user into a max-heap by time, then pops up to 10 times, each time pushing that user's\nnext-older tweet.\n\n* Time: **O(F log F)** — per feed, where F is the number of followees (posting and following are O(1)).\n* Space: **O(T + E)** — all tweets and follow links.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "A.scenario('Two users', 'post · follow · feed · unfollow', () => {\n  let clock = 0; const tw = new Map(), fol = new Map();\n  const post = (u, id) => { (tw.get(u) || tw.set(u, []).get(u)).push([id, clock++]); A.step(`User ${u} posts tweet ${id} at time ${clock - 1}.`, A.hashTable('tweets by user', new Map([...tw].map(([k, v]) => [k, v.map(x => x[0]).join(',')])))); };\n  const feed = u => { const users = [u, ...(fol.get(u) || [])]; const all = users.flatMap(x => (tw.get(x) || []).map(t => t)); all.sort((a, b) => b[1] - a[1]); const r = all.slice(0, 10).map(t => t[0]); A.step(`getNewsFeed(${u}): merge the newest tweets of users ${users.join(', ')} with a heap: [${r}].`, A.hashTable('follows', new Map([...fol].map(([k, v]) => [k, [...v].join(',')]))), A.text('feed', JSON.stringify(r), 'ok')); };\n  post(1, 5); feed(1);\n  (fol.get(1) || fol.set(1, new Set()).get(1)).add(2); A.step('User 1 follows user 2.', A.hashTable('follows', new Map([[1, '2']])));\n  post(2, 6); feed(1);\n  fol.get(1).delete(2); A.step('User 1 unfollows user 2.', A.hashTable('follows', new Map([[1, '']])));\n  feed(1);\n});"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 867,
+ "slug": "transpose-matrix",
+ "title": "Transpose Matrix",
+ "diff": "Easy",
+ "topic": "Matrix",
+ "cls": "TransposeMatrix",
+ "order": 798,
+ "companies": 6,
+ "spec": "Return the transpose of `matrix`: rows become columns.\n\n**Example**\n```\n[[1,2,3],[4,5,6]] → [[1,4],[2,5],[3,6]]\n```\n\n**Constraints**\n* `1 <= m * n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Block by block",
+   "idea": "Copy small squares so that both matrices stay in the processor cache.",
+   "approach": "**Same work, better order.** Writing column by column jumps through the memory of a large result. Working in blocks of 32 × 32 touches only a few rows at a time, which is faster for big matrices.\n\n* Time: **O(m · n)** — each element once.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(M, b) {\n  const m = M.length, n = M[0].length, o = [...Array(n)].map(() => new Array(m).fill('')); A.step(`Copy blocks of ${b} × ${b} (32 × 32 in the program).`, A.grid('matrix', M), A.grid('result', o)); for (let t = 0; t < m; t += b) for (let l = 0; l < n; l += b) { const h = {}, g = {}; for (let r = t; r < Math.min(m, t + b); r++) for (let c = l; c < Math.min(n, l + b); c++) { o[c][r] = M[r][c]; h[`${r},${c}`] = 'cur'; g[`${c},${r}`] = 'ok'; } A.step(`Block at (${t}, ${l}) goes to (${l}, ${t}).`, A.grid('matrix', M, { hl: h }), A.grid('result', o, { hl: g })); } A.step('Rows have become columns.', A.grid('Result', o));\n}\nA.scenario('Six blocks', '4 × 6', () => run([[1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12], [13, 14, 15, 16, 17, 18], [19, 20, 21, 22, 23, 24]], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Swap row and column",
+   "idea": "The element at row r and column c moves to row c and column r.",
+   "approach": "**New matrix.** The result has `n` rows and `m` columns. Copy each element to its mirrored place.\n\n* Time: **O(m · n)** — each element once.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(M) {\n  const m = M.length, n = M[0].length, o = [...Array(n)].map(() => new Array(m).fill('')); A.step(`${m} × ${n} becomes ${n} × ${m}.`, A.grid('matrix', M), A.grid('result', o)); M.forEach((r, i) => r.forEach((x, j) => { o[j][i] = x; A.step(`${x}: from (${i}, ${j}) to (${j}, ${i}).`, A.grid('matrix', M, { hl: { [`${i},${j}`]: 'cur' } }), A.grid('result', o, { hl: { [`${j},${i}`]: 'ok' } })); })); A.step('Rows have become columns.', A.grid('Result', o));\n}\nA.scenario('Two rows', '2 × 3', () => run([[1, 2, 3], [4, 5, 6]]));\nA.scenario('Square', '3 × 3', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));"
+  }
+ ]
+}

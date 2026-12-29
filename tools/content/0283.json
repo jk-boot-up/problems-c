@@ -1,0 +1,31 @@
+{
+ "num": 283,
+ "slug": "move-zeroes",
+ "title": "Move Zeroes",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "MoveZeroes",
+ "order": 154,
+ "companies": 37,
+ "spec": "Move all `0`s in `nums` to the end **in place**, keeping the relative order of the non-zero values.\n\n**Example**\n```\n[0,1,0,3,12] → [1,3,12,0,0]\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Copy to a second array",
+   "idea": "Collect the other numbers in order; the rest of a new array is zero anyway.",
+   "approach": "**Extra array.** Write all numbers except zeros one after the other into a new array, then copy it back.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the second array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const R = a.map(() => 0); let k = 0; A.step('A new array contains only zeros.', A.arr('nums', a), A.arr('result', R)); a.forEach((x, i) => { if (x) R[k++] = x; A.step(x ? `Write ${x} to index ${k - 1}.` : 'Skip the zero.', A.arr('nums', a, { hl: { [i]: x ? 'cur' : 'bad' } }), A.arr('result', R, { hl: x ? { [k - 1]: 'ok' } : {} })); }); A.step('Copy everything back.', A.arr('Result', R));\n}\nA.scenario('Two zeros', '[0,1,0,3,12]', () => run([0, 1, 0, 3, 12]));\nA.scenario('Zeros at the end already', '[4,2,0,0]', () => run([4, 2, 0, 0]));"
+  },
+  {
+   "v": "v2",
+   "name": "Swap with write pointer",
+   "idea": "Swap each non-zero value forward to the write pointer; zeros drift to the back.",
+   "approach": "**Read/write pointers.** `k` is where the next non-zero belongs. For each non-zero `nums[i]`, swap it with `nums[k]` and advance `k`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — in place.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let k = 0;\n  A.step('k marks where the next non-zero value goes.', A.arr('nums', a, { ptr: [[0, 'i,k']] }));\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] !== 0) { [a[k], a[i]] = [a[i], a[k]]; A.step(`${a[k]} is non-zero: swap it to index ${k}.`, A.arr('nums', a, { ptr: [[i, 'i'], [k + 1 < a.length ? k + 1 : k, 'k']], hl: { [k]: 'ok', [i]: i !== k ? 'alt' : 'ok' } })); k++; }\n    else A.step(`Index ${i} is 0. Leave it; it will be swapped back later.`, A.arr('nums', a, { ptr: [[i, 'i'], [k, 'k']], hl: { [i]: 'dim' } }));\n  }\n  A.step('All non-zero values are at the front in their original order.', A.arr('nums', a, { hl: a.map((v, i) => [i, v ? 'ok' : 'dim']) }));\n}\nA.scenario('Classic', 'nums = [0,1,0,3,12]', () => run([0, 1, 0, 3, 12]));"
+  }
+ ]
+}

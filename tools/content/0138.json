@@ -1,0 +1,31 @@
+{
+ "num": 138,
+ "slug": "copy-list-with-random-pointer",
+ "title": "Copy List with Random Pointer",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "CopyRandomList",
+ "order": 59,
+ "companies": 19,
+ "spec": "Each node of a linked list has `val`, `next`, and `random`, which points to any node in the list or `NULL`. Return a **deep copy**:\nnew nodes with the same values whose `next` and `random` pointers mirror the original structure, never pointing into the original list.\n\n**Example**\n```\nInput:  [[7,null],[13,0],[11,4],[10,2],[1,0]]   ([val, index of random])\nOutput: [[7,null],[13,0],[11,4],[10,2],[1,0]]   (a separate copy)\n```\n\n**Constraints**\n* `0 <= n <= 1000`; `-10^4 <= Node.val <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Old-to-new hash map",
+   "idea": "First create a copy of every node in a map, then wire next and random through the map.",
+   "approach": "**Hash map from original to copy.** Pass 1 creates every copy and stores `original → copy` in a `HashMap`. Pass 2 sets\n`copy.next = map.get(original.next)` and `copy.random = map.get(original.random)`.\n\n* Time: **O(n)** — two passes with O(1) average lookups.\n* Space: **O(n)** — the map.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(spec) {\n  const vals = spec.map(s => s[0]), m = new Map();\n  vals.forEach((v, i) => { m.set(`#${i}:${v}`, v + \"'\"); A.step(`Pass 1: create a copy of node #${i} (${v}) and store original → copy.`, A.list('original', vals, { hl: { [i]: 'cur' } }), A.hashTable('original → copy', m, { hl: `#${i}:${v}` })); });\n  const cr = spec.map(s => (s[1] < 0 ? 'null' : vals[s[1]] + \"'\"));\n  A.step(\"Pass 2: copy.next = map[original.next] and copy.random = map[original.random].\", A.list('copy', vals.map(v => v + \"'\"), { hl: vals.map((_, i) => [i, 'ok']) }), A.arr('copy random →', cr, { noIdx: true }));\n}\nA.scenario('Five nodes', '[[7,null],[13,0],[11,4],[10,2],[1,0]]', () => run([[7, -1], [13, 0], [11, 4], [10, 2], [1, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Interleaved copies",
+   "idea": "Weave each copy right after its original, wire randoms via original.random.next, then unweave.",
+   "approach": "**Three passes, no map.** (1) Insert a copy after every node: `A → A' → B → B' …`. (2) For each original, set\n`copy.random = original.random == NULL ? NULL : original.random.next`. (3) Split the woven list into the original and the copy.\n\n* Time: **O(n)** — three linear passes.\n* Space: **O(1)** — apart from the copied nodes themselves.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(spec) {\n  const n = spec.length, vals = spec.map(s => s[0]);\n  const rnd = spec.map(s => (s[1] < 0 ? 'null' : vals[s[1]]));\n  A.step('Each node has a next pointer (the arrows) and a random pointer (listed below it).', A.list('original', vals), A.arr('random →', rnd, { noIdx: true }));\n  const woven = []; vals.forEach(v => woven.push(v, v + \"'\"));\n  A.step(\"Pass 1: insert a copy right after each original: A → A' → B → B' → …\", A.list('woven list', woven, { hl: woven.map((_, i) => [i, i % 2 ? 'alt' : '']) }));\n  const crnd = [];\n  for (let i = 0; i < n; i++) {\n    crnd.push(spec[i][1] < 0 ? 'null' : vals[spec[i][1]] + \"'\");\n    A.step(`Pass 2: ${vals[i]}'.random = ${vals[i]}.random.next = ${crnd[i]}. Each original's next is its copy, so no map is needed.`, A.list('woven list', woven, { hl: { [2 * i]: 'cur', [2 * i + 1]: 'alt', ...(spec[i][1] >= 0 ? { [2 * spec[i][1] + 1]: 'ok' } : {}) } }), A.arr(\"copy random →\", crnd, { noIdx: true }));\n  }\n  A.step('Pass 3: unweave. The originals get their old next pointers back, and the copies link to each other.', A.list('original', vals, { hl: vals.map((_, i) => [i, 'sel']) }), A.list('copy', vals.map(v => v + \"'\"), { hl: vals.map((_, i) => [i, 'ok']) }), A.arr('copy random →', crnd, { noIdx: true }));\n}\nA.scenario('Five nodes', '[[7,null],[13,0],[11,4],[10,2],[1,0]]', () => run([[7, -1], [13, 0], [11, 4], [10, 2], [1, 0]]));"
+  }
+ ]
+}

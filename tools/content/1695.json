@@ -1,0 +1,40 @@
+{
+ "num": 1695,
+ "slug": "maximum-erasure-value",
+ "title": "Maximum Erasure Value",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "MaximumErasureValue",
+ "order": 816,
+ "companies": 6,
+ "spec": "Return the largest sum of a subarray whose elements are all different.\n\n**Example**\n```\n[4,2,4,5,6]         → 17   (2 + 4 + 5 + 6)\n[5,2,1,2,5,2,1,2,5] → 8\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`, `1 <= nums[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Start at every index",
+   "idea": "Extend from each start until a value repeats.",
+   "approach": "**Brute force.** A new set for each start.\n\n* Time: **O(n²)** — up to `n` elements per start.\n* Space: **O(n)** — the set.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  let b = 0; A.step('Extend from every start.', A.arr('nums', a)); a.forEach((_, f) => { const S = new Set(); let i = f, s = 0; while (i < a.length && !S.has(a[i])) { S.add(a[i]); s += a[i++]; } b = Math.max(b, s); A.step(`From index ${f}: sum ${s}${i < a.length ? `, then ${a[i]} repeats` : ', up to the end'}.`, A.arr('nums', a, { range: [f, i - 1], hl: i < a.length ? { [i]: 'bad' } : {} }), A.vars({ best: b })); }); A.step(`Largest sum: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('One repetition', '[4,2,4,5,6]', () => run([4, 2, 4, 5, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Jump with last positions",
+   "idea": "Prefix sums and the last position of each value make single removals unnecessary.",
+   "approach": "**Direct jump.** The start moves at once behind the last occurrence of the current value. The sum is a difference of two prefix sums.\n\n* Time: **O(n)** — constant work per element.\n* Space: **O(n + V)** — prefix sums and positions for `V = 10^4` values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const p = [0], L = {}; let b = 0, f = 0; A.step('Keep prefix sums and the last position of each value.', A.arr('nums', a)); a.forEach((x, i) => { p.push(p[i] + x); const o = f; f = Math.max(f, (L[x] ?? -1) + 1); const s = p[i + 1] - p[f]; b = Math.max(b, s); A.step(`${f > o ? `${x} was at ${L[x]}: jump to ${f}. ` : ''}${p[i + 1]} − ${p[f]} = ${s}.`, A.arr('nums', a, { range: [f, i], hl: { [i]: 'cur' } }), A.arr('prefix', p, { hl: { [i + 1]: 'ok', [f]: 'alt' } }), A.vars({ best: b })); L[x] = i; }); A.step(`Largest sum: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('One repetition', '[4,2,4,5,6]', () => run([4, 2, 4, 5, 6]));"
+  },
+  {
+   "v": "v3",
+   "name": "Longest window without repetition by sum",
+   "idea": "All numbers are positive, so for every right end the longest valid window has the largest sum.",
+   "approach": "**Set of the window.** Before adding an element, remove elements on the left until it is no longer in the set.\n\n* Time: **O(n)** — each element is added and removed at most once.\n* Space: **O(n)** — the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const S = new Set(); let s = 0, b = 0, f = 0; A.step('Grow the window to the right.', A.arr('nums', a)); a.forEach((x, i) => { const d = []; while (S.has(x)) { S.delete(a[f]); d.push(a[f]); s -= a[f++]; } S.add(x); s += x; b = Math.max(b, s); A.step(`${d.length ? `${x} is in the window: remove ${d.join(', ')}. ` : ''}Add ${x}: sum ${s}.`, A.arr('nums', a, { range: [f, i], hl: { [i]: s === b ? 'ok' : 'cur' } }), A.hashTable('window', S, { hl: x }), A.vars({ sum: s, best: b })); }); A.step(`Largest sum: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('One repetition', '[4,2,4,5,6]', () => run([4, 2, 4, 5, 6]));\nA.scenario('Many repetitions', '9 numbers', () => run([5, 2, 1, 2, 5, 2, 1, 2, 5]));"
+  }
+ ]
+}

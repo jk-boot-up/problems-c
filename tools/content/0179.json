@@ -1,0 +1,31 @@
+{
+ "num": 179,
+ "slug": "largest-number",
+ "title": "Largest Number",
+ "diff": "Medium",
+ "topic": "Sorting",
+ "cls": "LargestNumber",
+ "order": 373,
+ "companies": 17,
+ "spec": "Given non-negative integers `nums`, arrange them so they form the largest possible number, and return it as a string.\n\n**Example**\n```\n[10,2]          → \"210\"\n[3,30,34,5,9]   → \"9534330\"\n[0,0]           → \"0\"\n```\n\n**Constraints**\n* `1 <= nums.length <= 100`, `0 <= nums[i] <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Select the best number each time",
+   "idea": "Search the number that should come next and move it to the front.",
+   "approach": "**Selection sort.** `a` belongs before `b` if the text `a + b` is larger than `b + a`. In each round, go through the remaining numbers and keep the best one. The order rule is the same as with a library sort, only the sorting is slower.\n\n* Time: **O(n² · L)** — `n` rounds, texts of length `L`.\n* Space: **O(n · L)** — the numbers as texts.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(a) {\n  const R = a.map(String); let o = ''; A.step('Which number should be the first?', A.arr('rest', R)); while (R.length) { let b = R[0]; const C = []; for (const s of R) if (s + b > b + s) { C.push(`${s} before ${b}`); b = s; } A.step(`Best number: ${b}${C.length ? ` (${C.join(', ')})` : ''}.`, A.arr('rest', R, { hl: { [R.indexOf(b)]: 'ok' } }), A.text('result', o || '(empty)')); R.splice(R.indexOf(b), 1); o += b; A.step(`Append ${b}.`, A.arr('rest', R, { noIdx: true }), A.text('result', o)); } if (o[0] === '0') o = '0'; A.step(`${o}.`, A.text('Result', o, 'ok'));\n}\nA.scenario('Five numbers', '[3,30,34,5,9]', () => run([3, 30, 34, 5, 9]));\nA.scenario('Smaller number first', '[10,2]', () => run([10, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort by concatenation order",
+   "idea": "Put a before b exactly when the string a+b beats b+a.",
+   "approach": "**Custom order.** Compare two numbers by trying both orders: `a` goes first if `a + b > b + a` as strings. This order is transitive, so a\nnormal sort produces the best arrangement. If the biggest piece is `\"0\"`, every piece is zero: return `\"0\"`, not `\"00\"`.\n\n* Time: **O(n log n · L)** — sorting with comparisons of length `L` (at most 20 characters).\n* Space: **O(n · L)** — the strings.",
+   "tc": "nlogn",
+   "sc": "n2",
+   "trace": "function run(nums) {\n  const a = nums.map(String);\n  A.step('Turn the numbers into strings. Instead of comparing values, compare the two ways of gluing a pair together.', A.arr('pieces', a));\n  for (let i = 1; i < a.length; i++) {\n    let j = i;\n    while (j > 0 && a[j] + a[j - 1] > a[j - 1] + a[j]) {\n      A.step(`\"${a[j]}${a[j - 1]}\" > \"${a[j - 1]}${a[j]}\", so ${a[j]} should come before ${a[j - 1]}: swap.`, A.arr('pieces', a, { hl: { [j - 1]: 'bad', [j]: 'cur' } }));\n      [a[j], a[j - 1]] = [a[j - 1], a[j]]; j--;\n    }\n    if (j > 0) A.step(`\"${a[j - 1]}${a[j]}\" ≥ \"${a[j]}${a[j - 1]}\": ${a[j]} stays after ${a[j - 1]}.`, A.arr('pieces', a, { hl: { [j - 1]: 'ok', [j]: 'cur' } }));\n  }\n  const res = a[0] === '0' ? '0' : a.join('');\n  A.step(`Sorted in concatenation order. Joined: ${res}.`, A.arr('pieces', a, { hl: Object.fromEntries(a.map((_, i) => [i, 'ok'])) }), A.text('Result', res, 'ok'));\n}\nA.scenario('Classic', '[3,30,34,5,9]', () => run([3, 30, 34, 5, 9]));\nA.scenario('Prefix trap', '[10,2]', () => run([10, 2]));"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+# 792. Number of Matching Subsequences — v1: Scan s for each word
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Strings &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/number-of-matching-subsequences/)
+
+## Problem
+
+Return how many of the `words` are subsequences of `s`.
+
+**Example**
+```
+"abcde", ["a","bb","acd","ace"]                          → 3
+"dsahjpjauf", ["ahjpjau","ja","ahbwzgqnuk","tnmlanowax"] → 2
+```
+
+**Constraints**
+* `s.length <= 5 * 10^4`, up to `5000` words with up to `50` letters
+
+## Approach: Scan s for each word
+
+> Use two pointers for every word.
+
+**One word at a time.** Walk through `s` and move on in the word whenever the letters match.
+
+* Time: **O(w · |s|)** — `w` words, one scan each.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/matching_subsequences.h` | Interface, with who frees what |
+| `src/matching_subsequences.c` | Solution |
+| `tests/test_matching_subsequences.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-binary-search-in-letter-positions](../v2-binary-search-in-letter-positions/README.md): Binary search in letter positions (`O(|s| + L log |s|)` time, `O(|s|)` space)
+* [v3-words-waiting-for-a-letter](../v3-words-waiting-for-a-letter/README.md): Words waiting for a letter (`O(|s| + L)` time, `O(w)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 2193,
+ "slug": "minimum-number-of-moves-to-make-palindrome",
+ "title": "Minimum Number of Moves to Make Palindrome",
+ "diff": "Hard",
+ "topic": "Fenwick Tree",
+ "cls": "PalindromeMoves",
+ "order": 900,
+ "companies": 5,
+ "spec": "In one move, two neighbouring characters are swapped. Return the fewest moves that turn `s` into a palindrome (always possible).\n\n**Example**\n```\n\"aabb\"   → 2\n\"letelt\" → 2\n```\n\n**Constraints**\n* `1 <= s.length <= 2000`, lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Really swap",
+   "idea": "Bring the partner of the first character to the end, then shrink the text.",
+   "approach": "**Greedy with two pointers.** Search from the right for the partner of the left character and move it outwards step by step. If there is none, the character belongs in the middle: add its distance to the middle, but leave it where it is and continue with the next one.\n\n* Time: **O(n²)** — a search and shifts for every pair.\n* Space: **O(n)** — the characters.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  let t = [...s], m = 0; A.step('Look at the first character.', A.chars('text', t)); while (t.length > 1) { const e = t.length - 1, p = t.lastIndexOf(t[0]); if (!p) { m += e / 2; A.step(`${t[0]} has no partner: ${e / 2} moves to the middle later.`, A.chars('text', t, { hl: { 0: 'alt' } }), A.vars({ moves: m })); } else { m += e - p; A.step(`The last ${t[0]} is at ${p}: ${e - p} move${e - p === 1 ? '' : 's'} to the end.`, A.chars('text', t, { hl: { 0: 'ok', [p]: 'ok' } }), A.vars({ moves: m })); t.splice(p, 1); } t.shift(); A.step('Continue with the rest.', A.chars('text', t)); } A.step(`${m} moves.`, A.text('Result', m, 'ok'));\n}\nA.scenario('Even length', '\"letelt\"', () => run('letelt'));\nA.scenario('Character in the middle', '\"caabb\"', () => run('caabb'));"
+  },
+  {
+   "v": "v2",
+   "name": "Target positions and inversions",
+   "idea": "Decide where each character has to go; the number of swaps is the number of inversions.",
+   "approach": "**Pairs from outside to inside.** The first character without a partner is matched with its last remaining copy; they get the next outer places on both sides. A character without a partner goes to the middle. This yields a target for each position. Sorting by neighbouring swaps takes as many swaps as there are pairs in the wrong order; a Fenwick tree counts them.\n\n* Time: **O(n log n)** — one update and one query per character.\n* Space: **O(n)** — targets, position lists and tree.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length, T = new Array(n).fill(''); let p = 0; A.step('Match characters from outside to inside.', A.chars('s', s), A.arr('target', T)); for (let i = 0; i < n; i++) { if (T[i] !== '') continue; let j = n - 1; while (s[j] !== s[i] || T[j] !== '') j--; if (j === i) { T[i] = Math.floor(n / 2); A.step(`${s[i]} at ${i} has no partner: it goes to the middle, ${T[i]}.`, A.chars('s', s, { hl: { [i]: 'alt' } }), A.arr('target', T, { hl: { [i]: 'alt' } })); } else { T[i] = p; T[j] = n - 1 - p++; A.step(`${s[i]} at ${i} and its last copy at ${j}: targets ${T[i]} and ${T[j]}.`, A.chars('s', s, { hl: { [i]: 'ok', [j]: 'ok' } }), A.arr('target', T, { hl: { [i]: 'ok', [j]: 'ok' } })); } } let m = 0; for (let i = 1; i < n; i++) { const L = T.slice(0, i).flatMap((x, k) => (x > T[i] ? [k] : [])); m += L.length; A.step(`Target ${T[i]}: ${L.length} earlier target${L.length === 1 ? ' is' : 's are'} larger.`, A.arr('target', T, { range: [0, i], hl: { [i]: 'cur', ...Object.fromEntries(L.map(k => [k, 'bad'])) } }), A.vars({ moves: m })); } A.step(`${m} moves.`, A.text('Result', m, 'ok'));\n}\nA.scenario('Even length', '\"letelt\"', () => run('letelt'));\nA.scenario('Character in the middle', '\"caabb\"', () => run('caabb'));"
+  }
+ ]
+}

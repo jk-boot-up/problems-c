@@ -1,0 +1,31 @@
+{
+ "num": 670,
+ "slug": "maximum-swap",
+ "title": "Maximum Swap",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "MaximumSwap",
+ "order": 595,
+ "companies": 8,
+ "spec": "Swap two digits of `num` at most once to get the largest possible number.\n\n**Example**\n```\n2736 → 7236\n9973 → 9973\n```\n\n**Constraints**\n* `0 <= num <= 10^8`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all swaps",
+   "idea": "Swap each pair of digits and keep the largest number.",
+   "approach": "**Brute force.** At most nine digits, so at most 36 pairs. Swap, compare, swap back.\n\n* Time: **O(n³)** — n² pairs, each building a number of n digits.\n* Space: **O(n)** — the digits.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(n) {\n  const s = String(n); let b = n; A.step('Try every pair of positions.', A.chars('digits', s)); for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) { const d = [...s]; [d[i], d[j]] = [d[j], d[i]]; const v = +d.join(''), w = v > b; if (w) b = v; A.step(`Swap positions ${i} and ${j}: ${d.join('')}${w ? ', new best' : ''}.`, A.chars('digits', d.join(''), { hl: { [i]: w ? 'ok' : 'cur', [j]: w ? 'ok' : 'cur' } }), A.vars({ best: b })); } A.step(`Largest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Swap to the front', '2736', () => run(2736));"
+  },
+  {
+   "v": "v2",
+   "name": "Last position of each digit",
+   "idea": "For the first digit that has a larger one after it, swap with the last occurrence of the largest.",
+   "approach": "**Leftmost improvement.** Record the last position of every digit 0–9. Go from left to right; for each digit check from 9 downwards whether a larger digit still follows. The first hit is the best swap, and its last occurrence is best because the small digit then moves furthest right.\n\n* Time: **O(n)** — up to nine checks for each of the `n` digits.\n* Space: **O(n)** — the digits, at most nine.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(num) {\n  const d = [...String(num)], l = {}; d.forEach((x, i) => (l[x] = i)); A.step('Note the last position of each digit.', A.chars('digits', d.join('')), A.map('last', l)); for (let i = 0; i < d.length; i++) for (let b = 9; b >= +d[i]; b--) { if (b === +d[i]) { A.step(`No digit after position ${i} is larger than ${d[i]}.`, A.chars('digits', d.join(''), { hl: { [i]: 'sel' } }), A.map('last', l)); break; } if (l[b] > i) { A.step(`${d[i]} at ${i}: the largest later digit is ${b}, last at ${l[b]}.`, A.chars('digits', d.join(''), { hl: { [i]: 'cur', [l[b]]: 'ok' } }), A.map('last', l)); d[l[b]] = d[i]; d[i] = String(b); A.step('Swap them.', A.chars('digits', d.join(''), { hl: { [i]: 'ok', [l[b]]: 'cur' } })); A.step(`Result: ${d.join('')}.`, A.text('Result', d.join(''), 'ok')); return; } } A.step('The digits never rise: nothing to gain.', A.text('Result', num, 'ok'));\n}\nA.scenario('Swap with the last 9', '1993', () => run(1993));\nA.scenario('Already the largest', '9973', () => run(9973));\nA.scenario('Improve inside', '98368', () => run(98368));"
+  }
+ ]
+}

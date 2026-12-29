@@ -1,0 +1,31 @@
+{
+ "num": 118,
+ "slug": "pascals-triangle",
+ "title": "Pascal's Triangle",
+ "diff": "Easy",
+ "topic": "1D DP",
+ "cls": "PascalsTriangle",
+ "order": 182,
+ "companies": 14,
+ "spec": "Return the first `numRows` rows of Pascal's triangle.\n\n**Example**\n```\nnumRows = 5 → [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]\n```\n\n**Constraints**\n* `1 <= numRows <= 30`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Row by row",
+   "idea": "Each inner value is the sum of the two values above it; every row starts and ends with 1.",
+   "approach": "**Build from the previous row.** Row `i` has `i + 1` values: 1 at both ends, `prev[j-1] + prev[j]` in between.\n\n* Time: **O(n²)** — n rows of up to n values.\n* Space: **O(1)** — apart from the output.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(n) {\n  const g = [...Array(n)].map(() => new Array(n).fill(''));\n  for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {\n    g[i][j] = j === 0 || j === i ? 1 : g[i - 1][j - 1] + g[i - 1][j];\n    A.step(j === 0 || j === i ? `Row ${i}: the edge value is 1.` : `Row ${i}, position ${j}: ${g[i - 1][j - 1]} + ${g[i - 1][j]} = ${g[i][j]}.`, A.grid('triangle', g, { hl: { [`${i},${j}`]: 'cur', ...(j && j < i ? { [`${i - 1},${j - 1}`]: 'sel', [`${i - 1},${j}`]: 'sel' } : {}) } }));\n  }\n}\nA.scenario('Five rows', 'numRows = 5', () => run(5));"
+  },
+  {
+   "v": "v2",
+   "name": "Direct formula",
+   "idea": "Compute each entry from its left neighbour in the same row.",
+   "approach": "**Binomial coefficients.** Entry `k` in row `n` is `C(n, k)`, and `C(n, k) = C(n, k-1) · (n - k + 1) / k`. The division always comes out even. No previous row is needed, so a single row can also be computed alone.\n\n* Time: **O(n²)** — one step per entry.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(m) {\n  const T = []; A.step('Each row begins with 1.', A.vars({ rows: m })); for (let n = 0; n < m; n++) { const r = [1]; T.push(r); let v = 1; const M = () => A.map('triangle', Object.fromEntries(T.map((q, i) => [i, q.join('  ')])), { hl: String(n) }); if (!n) A.step('Row 0 is complete.', M()); for (let k = 1; k <= n; k++) { const w = v * (n - k + 1) / k; r.push(w); A.step(`Row ${n}, entry ${k}: ${v} · ${n - k + 1} / ${k} = ${w}.`, A.arr(`row ${n}`, r, { hl: { [k - 1]: 'sel', [k]: 'ok' } }), M()); v = w; } } A.step(`${m} rows.`, A.arr('Result', T.map(r => `[${r}]`), { noIdx: true }));\n}\nA.scenario('Five rows', 'numRows = 5', () => run(5));"
+  }
+ ]
+}

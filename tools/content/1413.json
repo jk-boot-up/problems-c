@@ -1,0 +1,31 @@
+{
+ "num": 1413,
+ "slug": "minimum-value-to-get-positive-step-by-step-sum",
+ "title": "Minimum Value to Get Positive Step by Step Sum",
+ "diff": "Easy",
+ "topic": "Prefix Sum",
+ "cls": "MinimumStartValue",
+ "order": 601,
+ "companies": 8,
+ "spec": "Starting from a positive `startValue`, add the numbers of `nums` one after another. Return the smallest start value for which the sum is never below 1.\n\n**Example**\n```\n[-3,2,-3,4,2] → 5\n[1,2]         → 1\n[1,-2,-3]     → 5\n```\n\n**Constraints**\n* `1 <= nums.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try start values",
+   "idea": "Test 1, 2, 3 … until the sum stays positive.",
+   "approach": "**Trial.** For each start value, walk through the numbers and stop if the sum falls below 1.\n\n* Time: **O(n · V)** — `V` is the answer.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  A.step('Try start values from 1 upwards.', A.arr('nums', a)); for (let v = 1; ; v++) { const p = []; let s = v; for (const x of a) { s += x; p.push(s); if (s < 1) break; } const ok = p.length === a.length && s >= 1; A.step(ok ? `Start ${v}: never below 1.` : `Start ${v}: falls to ${s} after ${p.length} number${p.length > 1 ? 's' : ''}.`, A.arr('nums', a), A.arr('sum', p, { hl: { [p.length - 1]: ok ? 'ok' : 'bad' } })); if (ok) { A.step(`Smallest start value: ${v}.`, A.text('Result', v, 'ok')); return; } }\n}\nA.scenario('Falling', '[1,-2,-3]', () => run([1, -2, -3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Lowest prefix sum",
+   "idea": "The start value only has to lift the lowest running sum up to 1.",
+   "approach": "**The deepest point decides.** Compute the running sum from 0 and its minimum `low` (including the 0 at the start). The start value must satisfy `start + low >= 1`, so it is `1 - low`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let s = 0, l = 0; const P = []; A.step('Track the running sum and its lowest value.', A.arr('nums', a)); a.forEach((x, i) => { s += x; const w = s < l; l = Math.min(l, s); P.push(s); A.step(`Running sum ${s}${w ? ': a new low' : ''}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('running sum', P, { hl: { [i]: w ? 'bad' : 'ok' } }), A.vars({ lowest: l })); }); A.step(`Start with 1 − (${l}) = ${1 - l}.`, A.arr('sums with this start', P.map(x => x + 1 - l)), A.text('Result', 1 - l, 'ok'));\n}\nA.scenario('Goes below zero twice', '[-3,2,-3,4,2]', () => run([-3, 2, -3, 4, 2]));\nA.scenario('Falling', '[1,-2,-3]', () => run([1, -2, -3]));"
+  }
+ ]
+}

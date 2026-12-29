@@ -1,0 +1,31 @@
+{
+ "num": 307,
+ "slug": "range-sum-query-mutable",
+ "title": "Range Sum Query - Mutable",
+ "diff": "Medium",
+ "topic": "Fenwick Tree",
+ "cls": "NumArray",
+ "order": 397,
+ "companies": 4,
+ "spec": "Implement `NumArray` supporting both updates and range sums:\n\n* `NumArray(int[] nums)`\n* `void update(int index, int val)` — set `nums[index] = val`.\n* `int sumRange(int left, int right)` — the sum of `nums[left..right]`.\n\n**Example**\n```\nnums = [1,3,5]\nsumRange(0,2) → 9, update(1,2), sumRange(0,2) → 8\n```\n\n**Constraints**\n* `1 <= nums.length <= 3 * 10^4`, up to `3 * 10^4` calls",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Plain array, sum on demand",
+   "idea": "Updates are a single assignment; a range sum loops over the range.",
+   "approach": "**Direct.** Store the array. `update` assigns one cell; `sumRange` adds up `right - left + 1` cells.\n\n* Time: **O(n)** — per query (updates are O(1)).\n* Space: **O(n)** — the array copy.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(nums) {\n  A.step('Keep the numbers as they are.', A.arr('nums', nums));\n  let s = 0; for (let i = 0; i < nums.length; i++) s += nums[i];\n  A.step(`sumRange(0, ${nums.length - 1}) loops over every cell: ${s}.`, A.arr('nums', nums, { range: [0, nums.length - 1] }), A.vars({ sum: s }));\n  nums[1] = 2;\n  A.step('update(1, 2) is a single write.', A.arr('nums', nums, { hl: { 1: 'cur' } }));\n  s = nums.reduce((a, b) => a + b, 0);\n  A.step(`sumRange again loops over every cell: ${s}. Many large queries make this slow.`, A.arr('nums', nums, { range: [0, nums.length - 1] }), A.text('Result', s, 'ok'));\n}\nA.scenario('Example', '[1,3,5]', () => run([1, 3, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Fenwick (binary indexed) tree",
+   "idea": "A Fenwick tree stores partial sums over power-of-two blocks, so both update and prefix sum take log n steps.",
+   "approach": "**Fenwick tree.** Slot `i` (1-based) stores the sum of the `i & -i` elements ending at `i`. A prefix sum walks `i -= i & -i`, collecting\nat most `log n` slots; an update by `delta` walks `i += i & -i`, touching every slot that covers that index. A range sum is the difference\nof two prefix sums. Keep a copy of the values to turn `update` into a delta.\n\n* Time: **O(log n)** — per update or query.\n* Space: **O(n)** — the tree.",
+   "tc": "log",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const n = nums.length, t = new Array(n + 1).fill(0), lab = Array.from({ length: n + 1 }, (_, i) => (i ? `${i - (i & -i) + 1}..${i}` : '—'));\n  const add = (i, d) => { const touched = []; for (; i <= n; i += i & -i) { t[i] += d; touched.push(i); } return touched; };\n  nums.forEach((v, i) => add(i + 1, v));\n  A.step('Slot i holds the sum of the (i & −i) elements ending at i. The labels show which positions each slot covers (1-based).', A.arr('nums (1-based)', [0, ...nums]), A.arr('tree', t), A.arr('covers', lab));\n  const prefix = i => { let s = 0; const used = []; for (; i > 0; i -= i & -i) { s += t[i]; used.push(i); } return [s, used]; };\n  let [s, used] = prefix(n);\n  A.step(`Sum of all ${n}: add slots ${used.join(', ')} (strip the lowest bit each time) = ${s}.`, A.arr('tree', t, { hl: Object.fromEntries(used.map(i => [i, 'ok'])) }), A.vars({ sum: s }));\n  const idx = 2, val = nums[idx] + 4, touched = add(idx + 1, val - nums[idx]); nums[idx] = val;\n  A.step(`update(${idx}, ${val}): add +4 to slots ${touched.join(', ')} (add the lowest bit each time). Only these cover position ${idx + 1}.`, A.arr('nums (1-based)', [0, ...nums], { hl: { [idx + 1]: 'cur' } }), A.arr('tree', t, { hl: Object.fromEntries(touched.map(i => [i, 'cur'])) }));\n  const [a, ua] = prefix(5), [b, ub] = prefix(1);\n  A.step(`sumRange(1, 4) = prefix(5) − prefix(1) = (${ua.map(i => t[i]).join(' + ')}) − ${ub.map(i => t[i]).join(' + ')} = ${a - b}.`, A.arr('tree', t, { hl: Object.fromEntries([...ua.map(i => [i, 'ok']), ...ub.map(i => [i, 'bad'])]) }), A.text('Result', a - b, 'ok'));\n}\nA.scenario('Eight values', '[2,1,5,3,4,2,6,1]', () => run([2, 1, 5, 3, 4, 2, 6, 1]));"
+  }
+ ]
+}

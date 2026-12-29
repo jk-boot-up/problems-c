@@ -1,0 +1,40 @@
+{
+ "num": 1696,
+ "slug": "jump-game-vi",
+ "title": "Jump Game VI",
+ "diff": "Medium",
+ "topic": "Queue",
+ "cls": "JumpGameSix",
+ "order": 703,
+ "companies": 7,
+ "spec": "Start at index 0 and jump at most `k` steps forward each time until the last index. The score is the sum of all visited numbers. Return the largest score.\n\n**Example**\n```\n[1,-1,-2,4,-7,3], k = 2 → 7   (1, -1, 4, 3)\n[10,-5,-2,4,0,3], k = 3 → 17\n```\n\n**Constraints**\n* `1 <= nums.length, k <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Plain DP",
+   "idea": "Look at all k positions before each index.",
+   "approach": "**Direct recurrence.** For each index, scan the reachable positions before it for the best score.\n\n* Time: **O(n · k)** — `k` candidates per index.\n* Space: **O(n)** — the scores.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const s = [a[0]]; A.step(`Start with ${a[0]}.`, A.arr('nums', a), A.arr('score', s)); for (let i = 1; i < a.length; i++) { const f = Math.max(0, i - k), b = Math.max(...s.slice(f)); s.push(a[i] + b); A.step(`Index ${i}: the best score among ${f} to ${i - 1} is ${b}, plus ${a[i]} makes ${s[i]}.`, A.arr('nums', a, { range: [f, i - 1], hl: { [i]: 'cur' } }), A.arr('score', s, { hl: { [s.lastIndexOf(b, i - 1)]: 'ok' } })); } A.step(`Largest score: ${s.at(-1)}.`, A.text('Result', s.at(-1), 'ok'));\n}\nA.scenario('Avoid large losses', 'k = 2', () => run([1, -1, -2, 4, -7, 3], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Max-heap",
+   "idea": "Take the best score from a heap and throw away tops that are out of reach.",
+   "approach": "**Lazy deletion.** The heap may contain old indices. Remove them only when they are on top; the first reachable top is the maximum.\n\n* Time: **O(n log n)** — each index is added and removed at most once.\n* Space: **O(n)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  let h = [[a[0], 0]], s = a[0]; const V = () => A.arr('heap: score (index)', h.map(x => `${x[0]} (${x[1]})`), { noIdx: true, hl: { 0: 'ok' } }); A.step(`Start with ${s}.`, A.arr('nums', a, { hl: { 0: 'cur' } }), V()); for (let i = 1; i < a.length; i++) { const o = []; while (h[0][1] < i - k) o.push(h.shift()[1]); const t = h[0]; s = t[0] + a[i]; h.push([s, i]); h.sort((x, y) => y[0] - x[0]); A.step(`${o.length ? `Remove index ${o.join(', ')}, out of reach. ` : ''}Index ${i}: ${t[0]} + ${a[i]} = ${s}.`, A.arr('nums', a, { hl: { [t[1]]: 'ok', [i]: 'cur' } }), V()); } A.step(`Largest score: ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Avoid large losses', 'k = 2', () => run([1, -1, -2, 4, -7, 3], 2));"
+  },
+  {
+   "v": "v3",
+   "name": "Monotonic deque",
+   "idea": "Keep the best scores of the last k positions in a deque; the front is always the maximum.",
+   "approach": "**DP with a sliding maximum.** `score[i] = nums[i] + max(score[i - k .. i - 1])`. A deque holds indices with falling scores. Drop the front when it is out of reach, and drop scores at the back that are not better than the new one: they can never be the maximum again.\n\n* Time: **O(n)** — each index enters and leaves the deque once.\n* Space: **O(n)** — scores; the deque holds up to `k` indices.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const s = [], q = []; A.step(`Each position uses the best of the last ${k} scores.`, A.arr('nums', a)); a.forEach((x, i) => { let o = -1; if (q.length && q[0] < i - k) o = q.shift(); const f = q[0]; s.push(x + (q.length ? s[f] : 0)); const v = s[i]; const d = []; while (q.length && s[q.at(-1)] <= v) d.push(q.pop()); q.push(i); A.step(`${o >= 0 ? `Index ${o} is out of reach. ` : ''}${f === undefined ? `Start with ${v}` : `Best reachable is index ${f} with ${s[f]}: ${s[f]} + ${x} = ${v}`}.${d.length ? ` It beats index ${d.join(', ')} in the deque.` : ''}`, A.arr('nums', a, { hl: { [i]: 'cur', ...(f === undefined ? {} : { [f]: 'ok' }) } }), A.arr('score', s), A.arr('deque: index (score)', q.map(j => `${j} (${s[j]})`), { noIdx: true })); }); A.step(`Largest score: ${s.at(-1)}.`, A.text('Result', s.at(-1), 'ok'));\n}\nA.scenario('Avoid large losses', 'k = 2', () => run([1, -1, -2, 4, -7, 3], 2));\nA.scenario('Longer jumps', 'k = 3', () => run([10, -5, -2, 4, 0, 3], 3));"
+  }
+ ]
+}

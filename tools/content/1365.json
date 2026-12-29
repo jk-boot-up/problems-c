@@ -1,0 +1,40 @@
+{
+ "num": 1365,
+ "slug": "how-many-numbers-are-smaller-than-the-current-number",
+ "title": "How Many Numbers Are Smaller Than the Current Number",
+ "diff": "Easy",
+ "topic": "Arrays & Hashing",
+ "cls": "SmallerThanCurrent",
+ "order": 347,
+ "companies": 6,
+ "spec": "For each `nums[i]`, return how many other values in `nums` are strictly smaller.\n\n**Example**\n```\n[8,1,2,2,3] → [4,0,1,1,3],   [6,5,4,8] → [2,1,0,3],   [7,7,7,7] → [0,0,0,0]\n```\n\n**Constraints**\n* `2 <= nums.length <= 500`; `0 <= nums[i] <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all pairs",
+   "idea": "Count the smaller numbers for each number separately.",
+   "approach": "**Brute force.** Equal numbers do not count.\n\n* Time: **O(n²)** — `n` comparisons per number.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  const O = a.map(() => ''); A.step('Compare each number with all others.', A.arr('nums', a)); a.forEach((x, i) => { const S = a.map((_, j) => j).filter(j => a[j] < x); O[i] = S.length; A.step(`${x}: ${S.length} smaller number${S.length === 1 ? '' : 's'}.`, A.arr('nums', a, { hl: { ...Object.fromEntries(S.map(j => [j, 'ok'])), [i]: 'cur' } }), A.arr('result', O, { hl: { [i]: 'ok' } })); }); A.step('Done.', A.arr('Result', O));\n}\nA.scenario('Repeated number', '[8,1,2,2,3]', () => run([8, 1, 2, 2, 3]));\nA.scenario('Different numbers', '[6,5,4,8]', () => run([6, 5, 4, 8]));"
+  },
+  {
+   "v": "v2",
+   "name": "Position in sorted order",
+   "idea": "The first position of a number in the sorted array is its result.",
+   "approach": "**Sorting.** Exactly the smaller numbers stand before the first occurrence. A map stores this position for each value.\n\n* Time: **O(n log n)** — sorting a copy.\n* Space: **O(n)** — copy and map.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  const S = a.slice().sort((x, y) => x - y), F = new Map(), O = a.map(() => ''); A.step('Sort a copy.', A.arr('nums', a), A.arr('sorted', S)); S.forEach((x, i) => { const n = !F.has(x); if (n) F.set(x, i); A.step(n ? `${x} is first at ${i}.` : `${x} is already stored.`, A.arr('sorted', S, { hl: { [i]: n ? 'ok' : 'cur' } }), A.hashTable('first', F, { hl: x })); }); a.forEach((x, i) => { O[i] = F.get(x); A.step(`${x}: ${O[i]} smaller number${O[i] === 1 ? '' : 's'}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.hashTable('first', F, { hl: x }), A.arr('result', O, { hl: { [i]: 'ok' } })); }); A.step('Done.', A.arr('Result', O));\n}\nA.scenario('Repeated number', '[8,1,2,2,3]', () => run([8, 1, 2, 2, 3]));"
+  },
+  {
+   "v": "v3",
+   "name": "Counting sort prefix sums",
+   "idea": "Values are small (0–100): count them, then prefix-sum the counts.",
+   "approach": "**Counting.** `count[v]` holds how many times `v` appears; turn it into \"how many values are less than v\" with a running sum.\n\n* Time: **O(n + R)** — R = 101 possible values.\n* Space: **O(R)** — the count array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const mx = Math.max(...a), cnt = new Array(mx + 1).fill(0); a.forEach(x => cnt[x]++);\n  A.step('Count how many times each value appears.', A.arr('nums', a), A.arr('count (index = value)', cnt));\n  const less = []; let run = 0; cnt.forEach((c, v) => { less.push(run); run += c; });\n  A.step('Running total: less[v] = how many values are below v.', A.arr('less (index = value)', less));\n  const out = a.map(x => less[x]);\n  A.step(`Look up each number: [${out}].`, A.arr('nums', a), A.arr('answer', out, { hl: Object.fromEntries(out.map((_, i) => [i, 'ok'])) }));\n}\nA.scenario('Classic', 'nums = [8,1,2,2,3]', () => run([8, 1, 2, 2, 3]));"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+# 1366. Rank Teams by Votes — v1: Stable sort from the last place
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sorting &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/rank-teams-by-votes/)
+
+## Problem
+
+Each vote ranks all teams from best to worst. The team with the most first places wins; ties are broken by second places, and so on; if everything ties, alphabetically. Return the teams in order.
+
+**Example**
+```
+["ABC","ACB","ABC","ACB","ACB"] → "ACB"
+["WXYZ","XYZW"]                 → "XWYZ"
+```
+
+**Constraints**
+* up to `1000` votes with up to 26 teams
+
+## Approach: Stable sort from the last place
+
+> Sort alphabetically, then by the last place, and so on up to the first.
+
+**Radix idea.** A stable sort keeps earlier results on ties. Sorting by the least important key first and by first places last gives the right order without a complicated comparison function.
+
+* Time: **O(v · n + n³)** — one insertion sort for each of the `n` places.
+* Space: **O(n²)** — the counts.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/rank_teams.h` | Interface, with who frees what |
+| `src/rank_teams.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_rank_teams.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sort-by-vote-counts](../v2-sort-by-vote-counts/README.md): Sort by vote counts (`O(v · n + n² log n)` time, `O(n²)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 621,
+ "slug": "task-scheduler",
+ "title": "Task Scheduler",
+ "diff": "Medium",
+ "topic": "Heap",
+ "cls": "TaskScheduler",
+ "order": 233,
+ "companies": 25,
+ "spec": "CPU tasks are letters; each takes one interval. The same task must be separated by at least `n` intervals (idle intervals allowed).\nReturn the minimum number of intervals to finish all tasks.\n\n**Example**\n```\ntasks = [A,A,A,B,B,B], n = 2 → 8   (A B idle A B idle A B)\ntasks = [A,C,A,B,D,B], n = 1 → 6\n```\n\n**Constraints**\n* `1 <= tasks.length <= 10^4`; `0 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Greedy simulation with a max-heap",
+   "idea": "Each round of n + 1 slots, run the most frequent remaining tasks first.",
+   "approach": "**Simulation.** Keep counts in a max-heap. Each round, pop up to `n + 1` tasks, run them, and push back the ones with work left. A round\nthat is not the last counts `n + 1` intervals.\n\n* Time: **O(N log 26)** — one heap operation per executed task.\n* Space: **O(1)** — at most 26 heap entries.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(tasks, n) {\n  const cnt = {}; [...tasks].forEach(t => (cnt[t] = (cnt[t] || 0) + 1));\n  let time = 0, round = 0;\n  while (Object.values(cnt).some(c => c > 0)) {\n    const pick = Object.keys(cnt).filter(t => cnt[t] > 0).sort((a, b) => cnt[b] - cnt[a]).slice(0, n + 1);\n    pick.forEach(t => cnt[t]--);\n    const last = !Object.values(cnt).some(c => c > 0);\n    time += last ? pick.length : n + 1; round++;\n    A.step(`Round ${round}: run ${pick.join(' ')}${!last && pick.length < n + 1 ? ` and idle ${n + 1 - pick.length}` : ''}. Time: ${time}.`, A.map('remaining', cnt), A.vars({ time }));\n  }\n  A.step(`Total: ${time} intervals.`, A.text('Result', time, 'ok'));\n}\nA.scenario('n = 2', 'tasks = AAABBB', () => run('AAABBB', 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Counting formula",
+   "idea": "The most frequent task fixes a frame of (maxCount − 1) blocks of n + 1 slots; the others fill the gaps.",
+   "approach": "**Frame counting.** Let `maxCount` be the highest frequency and `tied` the number of tasks with that frequency. The busiest task needs\n`(maxCount - 1)` full blocks of `n + 1` slots plus a final block of `tied` slots. If there are more tasks than that, no idle time is needed:\nthe answer is `max(tasks.length, (maxCount - 1) * (n + 1) + tied)`.\n\n* Time: **O(N)** — one counting pass.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(tasks, n) {\n  const cnt = {}; [...tasks].forEach(t => (cnt[t] = (cnt[t] || 0) + 1));\n  const maxc = Math.max(...Object.values(cnt)), tied = Object.values(cnt).filter(c => c === maxc).length;\n  A.step(`The most frequent task appears ${maxc} times (${tied} task${tied > 1 ? 's' : ''} tie). It needs ${maxc - 1} gaps of ${n} slots between its runs.`, A.map('counts', cnt));\n  const blocks = [];\n  const top = Object.keys(cnt).filter(t => cnt[t] === maxc), rest = [...tasks].filter(t => !top.includes(t));\n  for (let b = 0; b < maxc; b++) { const row = top.slice(); if (b < maxc - 1) while (row.length < n + 1) row.push(rest.length ? rest.shift() : 'idle'); blocks.push(row); }\n  A.step(`Lay out ${maxc - 1} full blocks of ${n + 1} slots plus a last block with the ${tied} busiest task${tied > 1 ? 's' : ''}. Other tasks fill the gaps; leftover gaps are idle.`, A.grid('schedule', blocks.map(r => r.concat(new Array(n + 1 - r.length).fill('')))));\n  const frame = (maxc - 1) * (n + 1) + tied, ans = Math.max(tasks.length, frame);\n  A.step(`Frame size: (${maxc} − 1) × ${n + 1} + ${tied} = ${frame}. ${tasks.length > frame ? 'There are more tasks than slots, so no idling is needed.' : ''} Answer: ${ans}.`, A.text('Result', ans, 'ok'));\n}\nA.scenario('n = 2', 'tasks = AAABBB', () => run('AAABBB', 2));\nA.scenario('Many kinds', 'tasks = AAABCDEFG, n = 2', () => run('AAABCDEFG', 2));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 165,
+ "slug": "compare-version-numbers",
+ "title": "Compare Version Numbers",
+ "diff": "Medium",
+ "topic": "Two Pointers",
+ "cls": "CompareVersionNumbers",
+ "order": 369,
+ "companies": 10,
+ "spec": "Compare two version strings made of revisions separated by dots. Revisions compare as integers (leading zeros ignored); a missing revision\ncounts as 0. Return `-1`, `0` or `1`.\n\n**Example**\n```\n\"1.2\", \"1.10\" → -1,   \"1.01\", \"1.001\" → 0,   \"1.0\", \"1.0.0.0\" → 0\n```\n\n**Constraints**\n* `1 <= length <= 500`; revisions fit in 32 bits.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Split at the points",
+   "idea": "Convert all parts to numbers and compare them in pairs.",
+   "approach": "**Library split.** Missing parts count as 0. The point has a special meaning in regular expressions and must be escaped.\n\n* Time: **O(m + n)** — splitting and comparing.\n* Space: **O(m + n)** — the parts.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(p, q) {\n  const a = p.split('.'), b = q.split('.'); A.step('Split both versions at the points.', A.text('version1', p), A.text('version2', q)); A.step('Compare the parts as numbers.', A.arr('parts 1', a), A.arr('parts 2', b)); for (let i = 0; i < Math.max(a.length, b.length); i++) { const x = +(a[i] || 0), y = +(b[i] || 0), e = x === y; A.step(`${x} and ${y}${i >= a.length || i >= b.length ? ' (a missing part is 0)' : ''}: ${e ? 'equal' : x < y ? 'the first version is older' : 'the first version is newer'}.`, A.arr('parts 1', a, { hl: { [i]: e ? 'ok' : 'cur' } }), A.arr('parts 2', b, { hl: { [i]: e ? 'ok' : 'cur' } })); if (!e) { A.step(`${x < y ? -1 : 1}.`, A.text('Result', x < y ? -1 : 1, 'ok')); return; } } A.step('All parts are equal.', A.text('Result', 0, 'ok'));\n}\nA.scenario('Numbers, not text', '1.2 and 1.10', () => run('1.2', '1.10'));\nA.scenario('Missing parts', '1.0 and 1.0.0', () => run('1.0', '1.0.0'));"
+  },
+  {
+   "v": "v2",
+   "name": "Revision-wise parsing",
+   "idea": "Compare revision by revision as integers, treating missing revisions as 0.",
+   "approach": "**Two pointers.** Parse the next revision of each string digit by digit (0 if exhausted) and compare; continue while either string has\ncharacters left.\n\n* Time: **O(m + n)** — each character once.\n* Space: **O(1)** — no splitting.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  const x = a.split('.'), y = b.split('.'), n = Math.max(x.length, y.length);\n  for (let k = 0; k < n; k++) {\n    const p = +(x[k] || 0), q = +(y[k] || 0);\n    A.step(`Revision ${k}: ${x[k] ?? '(missing)'} → ${p} vs ${y[k] ?? '(missing)'} → ${q}.`, A.arr('version1', x, { hl: { [k]: p === q ? 'ok' : 'cur' } }), A.arr('version2', y, { hl: { [k]: p === q ? 'ok' : 'cur' } }));\n    if (p !== q) { A.step(`${p} ${p < q ? '<' : '>'} ${q}.`, A.text('Result', p < q ? -1 : 1, 'ok')); return; }\n  }\n  A.step('Every revision is equal.', A.text('Result', 0, 'ok'));\n}\nA.scenario('Numeric, not text', 'version1 = \"1.2\", version2 = \"1.10\"', () => run('1.2', '1.10'));"
+  }
+ ]
+}

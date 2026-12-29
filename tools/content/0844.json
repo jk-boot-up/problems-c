@@ -1,0 +1,31 @@
+{
+ "num": 844,
+ "slug": "backspace-string-compare",
+ "title": "Backspace String Compare",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "BackspaceStringCompare",
+ "order": 333,
+ "companies": 10,
+ "spec": "`#` is a backspace. Return `true` if `s` and `t` are equal after typing both into empty editors.\n\n**Example**\n```\n\"ab#c\", \"ad#c\" → true,   \"ab##\", \"c#d#\" → true,   \"a#c\", \"b\" → false\n```\n\n**Constraints**\n* `1 <= s.length, t.length <= 200`\n\n**Follow-up:** O(n) time and O(1) space.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Build both results",
+   "idea": "Type both texts with a stack and compare what is left.",
+   "approach": "**Simulation.** A letter is appended, and `#` removes the last letter if there is one. The two final texts must be equal.\n\n* Time: **O(m + n)** — each character is handled once.\n* Space: **O(m + n)** — both results.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, t) {\n  const R = []; A.step('Type both texts.', A.chars('s', s), A.chars('t', t)); for (const [n, x] of [['s', s], ['t', t]]) { let o = ''; [...x].forEach((c, i) => { const e = !o; o = c === '#' ? o.slice(0, -1) : o + c; A.step(c !== '#' ? `${n}: type ${c}.` : e ? `${n}: nothing to delete.` : `${n}: delete the last letter.`, A.chars(n, x, { hl: { [i]: c === '#' ? 'bad' : 'cur' } }), A.chars('typed', o || ' ')); }); R.push(o); } const q = R[0] === R[1]; A.step(`\"${R[0]}\" and \"${R[1]}\" are ${q ? 'equal' : 'different'}.`, A.text('Result', q, q ? 'ok' : 'bad'));\n}\nA.scenario('Equal', '\"ab#c\" and \"ad#c\"', () => run('ab#c', 'ad#c'));\nA.scenario('Different', '\"a#c\" and \"b\"', () => run('a#c', 'b'));"
+  },
+  {
+   "v": "v2",
+   "name": "Backward two pointers",
+   "idea": "Walk both strings from the end, skipping characters erased by '#', and compare the survivors one by one.",
+   "approach": "**From the back.** For each string, find the next surviving character from the right by counting pending backspaces. Compare surviving\ncharacters pairwise.\n\n* Time: **O(m + n)** — each character once.\n* Space: **O(1)** — a few indices.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, t) {\n  const type = str => { const st = []; for (const c of str) c === '#' ? st.pop() : st.push(c); return st; };\n  const a = type(s), b = type(t);\n  A.step('Typing each string: a # removes the previous character.', A.chars('s', s), A.chars('t', t));\n  A.step(`s becomes \"${a.join('')}\" and t becomes \"${b.join('')}\". (Walking from the back gives the same survivors without building the strings.)`, A.arr('s typed', a), A.arr('t typed', b));\n  const ok = a.join('') === b.join('');\n  A.step(ok ? 'They match.' : 'They differ.', A.text('Result', String(ok), ok ? 'ok' : 'bad'));\n}\nA.scenario('Equal', 's = \"ab#c\", t = \"ad#c\"', () => run('ab#c', 'ad#c'));"
+  }
+ ]
+}

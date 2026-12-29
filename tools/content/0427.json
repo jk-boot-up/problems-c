@@ -1,0 +1,31 @@
+{
+ "num": 427,
+ "slug": "construct-quad-tree",
+ "title": "Construct Quad-Tree",
+ "diff": "Medium",
+ "topic": "Divide & Conquer",
+ "cls": "ConstructQuadTree",
+ "order": 109,
+ "companies": 7,
+ "spec": "Given an `n × n` grid of `0`s and `1`s (`n` a power of two), build its **quad tree**. Each node has `val`, `isLeaf` and four children\n(`topLeft`, `topRight`, `bottomLeft`, `bottomRight`). A uniform region is a leaf whose `val` is that value; any other region is an\ninternal node (its `val` may be anything) whose four children represent its four equal quadrants.\n\n**Example**\n```\nInput:  grid = [[0,1],[1,0]]\nOutput: an internal node with four leaves 0, 1, 1, 0\n```\n\n**Constraints**\n* `n == 2^x` with `0 <= x <= 6`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test each square first",
+   "idea": "Read the whole square; divide it only if it contains both values.",
+   "approach": "**From large to small.** A square with equal cells becomes a leaf at once. Otherwise, split it into four quarters. The cells of a mixed square are read again on each deeper level.\n\n* Time: **O(n² log n)** — each of the `log n` levels reads up to `n²` cells.\n* Space: **O(log n)** — recursion depth, besides the tree.",
+   "tc": "n2",
+   "sc": "logn",
+   "trace": "function run(G) {\n  const R = { t: null }; let l = 0; A.step('Begin with the whole grid.', A.grid('grid', G)); const D = {}; const f = (r, c, s, w) => { const H = {}; let u = true; for (let i = r; i < r + s; i++) for (let j = c; j < c + s; j++) { H[`${i},${j}`] = 'cur'; if (G[i][j] !== G[r][c]) u = false; } if (u) { l++; Object.keys(H).forEach(k => (D[k] = G[r][c] ? 'ok' : 'alt')); } A.step(`${w}, ${s} × ${s}: ${u ? `only ${G[r][c]}, a leaf` : 'both values, divide it'}.`, A.grid('grid', G, { hl: u ? { ...D } : { ...D, ...H } }), A.vars({ leaves: l })); if (u) return; const h = s / 2; f(r, c, h, 'Top left'); f(r, c + h, h, 'Top right'); f(r + h, c, h, 'Bottom left'); f(r + h, c + h, h, 'Bottom right'); }; f(0, 0, G.length, 'Whole grid'); A.step(`${l} leaves.`, A.grid('Result', G, { hl: D }));\n}\nA.scenario('One mixed quarter', '4 × 4 grid', () => run([[1, 1, 0, 1], [1, 1, 1, 0], [0, 0, 0, 0], [0, 0, 0, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Recursive quadrants",
+   "idea": "If a square is uniform it becomes a leaf; otherwise split it into four quadrants and recurse.",
+   "approach": "**Build bottom-up by recursion.** `build(r, c, size)`: for size 1 return a leaf. Otherwise build the four quadrants; if all four are\nleaves with the same value, merge them into one leaf, else return an internal node with those children.\n\n* Time: **O(n²)** — every cell is visited once, and each internal node does O(1) merging work.\n* Space: **O(log n)** — the recursion depth (plus the tree itself).",
+   "tc": "n2",
+   "sc": "log",
+   "trace": "function run(g) {\n  const n = g.length, leaves = [];\n  const view = (msg, r, c, s, cls) => A.step(msg, A.grid('grid', g, { hl: leaves.flatMap(([lr, lc, ls, v]) => { const o = []; for (let i = lr; i < lr + ls; i++) for (let j = lc; j < lc + ls; j++) o.push([`${i},${j}`, v ? 'ok' : 'sel']); return o; }).concat(cls ? (() => { const o = []; for (let i = r; i < r + s; i++) for (let j = c; j < c + s; j++) o.push([`${i},${j}`, cls]); return o; })() : []) }), A.vars({ leaves: leaves.length }));\n  view('Uniform squares become leaves. Mixed squares split into four quadrants.');\n  (function build(r, c, s) {\n    let uniform = true; for (let i = r; i < r + s; i++) for (let j = c; j < c + s; j++) if (g[i][j] !== g[r][c]) uniform = false;\n    if (uniform) { leaves.push([r, c, s, g[r][c]]); view(`The ${s} × ${s} square at (${r},${c}) is all ${g[r][c]}: one leaf.`, r, c, s); return; }\n    view(`The ${s} × ${s} square at (${r},${c}) is mixed: split it into four ${s / 2} × ${s / 2} quadrants.`, r, c, s, 'cur');\n    const h = s / 2; build(r, c, h); build(r, c + h, h); build(r + h, c, h); build(r + h, c + h, h);\n  })(0, 0, n);\n  A.step(`Done: ${leaves.length} leaves describe the whole grid.`, A.text('Result', `${leaves.length} leaves`, 'ok'));\n}\nA.scenario('4 × 4 grid', 'two uniform halves and a mixed corner', () => run([[1, 1, 0, 1], [1, 1, 1, 0], [0, 0, 0, 0], [0, 0, 0, 0]]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1700,
+ "slug": "number-of-students-unable-to-eat-lunch",
+ "title": "Number of Students Unable to Eat Lunch",
+ "diff": "Easy",
+ "topic": "Queue",
+ "cls": "StudentsUnableToEat",
+ "order": 486,
+ "companies": 5,
+ "spec": "Students in a queue each prefer circular (`0`) or square (`1`) sandwiches; sandwiches are in a stack (`sandwiches[0]` on top). The front\nstudent takes the top sandwich if they like it, otherwise goes to the back of the queue. This stops when nobody in the queue wants the top\nsandwich. Return how many students cannot eat.\n\n**Example**\n```\nstudents = [1,1,0,0],     sandwiches = [0,1,0,1]     → 0\nstudents = [1,1,1,0,0,1], sandwiches = [1,0,0,0,1,1] → 3\n```\n\n**Constraints**\n* `1 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Simulate the queue",
+   "idea": "Let the students go to the end until nobody wants the top sandwich.",
+   "approach": "**Direct translation.** A counter tells how many students in a row have refused. If it reaches the length of the queue, nothing changes any more.\n\n* Time: **O(n²)** — up to a full round per sandwich.\n* Space: **O(n)** — the queue.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(S, W) {\n  const Q = S.slice(); let t = 0, r = 0; A.step('0 and 1 are the two kinds of sandwiches.', A.arr('queue', Q, { noIdx: true }), A.arr('sandwiches', W)); while (r < Q.length) { const s = Q.shift(), o = s === W[t]; const w = W[t]; if (o) { t++; r = 0; } else { Q.push(s); r++; } A.step(o ? `The student wants ${s} and takes it.` : `The student wants ${s}, not ${w}, and goes to the end.`, A.arr('queue', Q, { noIdx: true, hl: o ? {} : { [Q.length - 1]: 'bad' } }), A.arr('sandwiches', W, { hl: { ...Object.fromEntries([...Array(t).keys()].map(i => [i, 'ok'])), ...(o ? {} : { [t]: 'cur' }) } }), A.vars({ refused: r })); } A.step(Q.length ? `All ${Q.length} have refused.` : 'Everybody has eaten.', A.text('Result', Q.length, 'ok'));\n}\nA.scenario('Some stay hungry', '[1,1,0] and [1,0,0]', () => run([1, 1, 0], [1, 0, 0]));\nA.scenario('Everybody eats', '[1,1,0,0] and [0,1,0,1]', () => run([1, 1, 0, 0], [0, 1, 0, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Count preferences",
+   "idea": "Queue order does not matter: the line only stalls when nobody left wants the sandwich on top.",
+   "approach": "**Counts suffice.** Students rotate freely, so the top sandwich is eventually taken if anyone still wants that type. Count students per\npreference. For each sandwich from the top, if its count is zero, everyone left is stuck; otherwise decrement it.\n\n* Time: **O(n)** — one pass to count and one over the sandwiches.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(students, sandwiches) {\n  const want = [0, 0]; students.forEach(s => want[s]++);\n  A.step('The queue keeps rotating, so only the counts of each preference matter.', A.arr('students', students), A.arr('sandwiches (top first)', sandwiches), A.vars({ 'want 0': want[0], 'want 1': want[1] }));\n  for (let i = 0; i < sandwiches.length; i++) {\n    const t = sandwiches[i];\n    if (!want[t]) { A.step(`Nobody left wants sandwich type ${t}. The remaining ${sandwiches.length - i} students cannot eat.`, A.arr('sandwiches (top first)', sandwiches, { hl: { [i]: 'bad' } }), A.text('Result', sandwiches.length - i, 'bad')); return; }\n    want[t]--;\n    A.step(`Someone wants type ${t}: they take it.`, A.arr('sandwiches (top first)', sandwiches, { hl: { ...Object.fromEntries(Array.from({ length: i }, (_, k) => [k, 'dim'])), [i]: 'ok' } }), A.vars({ 'want 0': want[0], 'want 1': want[1] }));\n  }\n  A.step('Everyone ate.', A.text('Result', 0, 'ok'));\n}\nA.scenario('Stuck', '[1,1,1,0,0,1] / [1,0,0,0,1,1]', () => run([1, 1, 1, 0, 0, 1], [1, 0, 0, 0, 1, 1]));"
+  }
+ ]
+}

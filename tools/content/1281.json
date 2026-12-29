@@ -1,0 +1,31 @@
+{
+ "num": 1281,
+ "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
+ "title": "Subtract the Product and Sum of Digits of an Integer",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "ProductMinusSum",
+ "order": 708,
+ "companies": 7,
+ "spec": "Return the product of the digits of `n` minus their sum.\n\n**Example**\n```\n234  → 15   (24 − 9)\n4421 → 21\n```\n\n**Constraints**\n* `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Work on the text",
+   "idea": "Convert the number to a string and read its characters.",
+   "approach": "**Character by character.** Same calculation with `c - '0'` as the digit.\n\n* Time: **O(log n)** — one step per digit.\n* Space: **O(log n)** — the text.",
+   "tc": "logn",
+   "sc": "logn",
+   "trace": "function run(n) {\n  const s = String(n); let p = 1, t = 0; A.step('Write the number as text.', A.chars('text', s)); [...s].forEach((c, i) => { p *= +c; t += +c; A.step(`Character '${c}' is the digit ${c}.`, A.chars('text', s, { hl: { [i]: 'cur' } }), A.vars({ product: p, sum: t })); }); A.step(`${p} − ${t} = ${p - t}.`, A.text('Result', p - t, 'ok'));\n}\nA.scenario('Three digits', 'n = 234', () => run(234));"
+  },
+  {
+   "v": "v2",
+   "name": "Take off digits",
+   "idea": "Read the digits with modulo 10 and update product and sum together.",
+   "approach": "**One loop.** `n % 10` is the last digit and `n / 10` removes it.\n\n* Time: **O(log n)** — one step per digit.\n* Space: **O(1)**",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(n) {\n  const s = String(n); let p = 1, t = 0; A.step('Take the digits from the right.', A.chars('n', s), A.vars({ product: 1, sum: 0 })); for (let i = s.length - 1; i >= 0; i--) { p *= +s[i]; t += +s[i]; A.step(`Digit ${s[i]}: multiply and add.`, A.chars('n', s, { hl: { [i]: 'cur' } }), A.vars({ product: p, sum: t })); } A.step(`${p} − ${t} = ${p - t}.`, A.text('Result', p - t, 'ok'));\n}\nA.scenario('Three digits', 'n = 234', () => run(234));\nA.scenario('With a zero', 'n = 5073', () => run(5073));"
+  }
+ ]
+}

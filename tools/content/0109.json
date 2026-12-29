@@ -1,0 +1,40 @@
+{
+ "num": 109,
+ "slug": "convert-sorted-list-to-binary-search-tree",
+ "title": "Convert Sorted List to Binary Search Tree",
+ "diff": "Medium",
+ "topic": "Divide & Conquer",
+ "cls": "SortedListToBST",
+ "order": 362,
+ "companies": 10,
+ "spec": "Convert a sorted singly linked list into a height-balanced BST.\n\n**Example**\n```\n-10 → -3 → 0 → 5 → 9  →  [0,-3,9,-10,null,5]  (one valid answer)\n```\n\n**Constraints**\n* `0 <= n <= 2 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Find the middle each time",
+   "idea": "Slow and fast pointers find the root of each part.",
+   "approach": "**Direct translation.** The middle node becomes the root. The part before it forms the left subtree, the part behind it the right one. Each part is walked through again to find its middle.\n\n* Time: **O(n log n)** — all parts of one level have `n` nodes together, and there are `log n` levels.\n* Space: **O(log n)** — recursion depth.",
+   "tc": "nlogn",
+   "sc": "logn",
+   "trace": "function run(L) {\n  const N = { r: null }; let w = 0; A.step('The middle of each part becomes a root.', A.list('list', L)); const b = (f, e, set, t) => { if (f === e) return; let s = f, q = f; while (q !== e && q + 1 !== e) { s++; q += 2; w++; } const x = A.node(L[s]); set(x); A.step(`Part ${L.slice(f, e).join(', ')}: ${s - f} step${s - f === 1 ? '' : 's'} to the middle ${L[s]}. It becomes ${t}.`, A.list('list', L, { hl: { ...Object.fromEntries([...Array(e - f).keys()].map(i => [f + i, 'sel'])), [s]: 'cur' } }), A.tree('tree', N.r, { hl: { [x.id]: 'ok' } }), A.vars({ 'steps in total': w })); b(f, s, y => (x.left = y), `the left child of ${L[s]}`); b(s + 1, e, y => (x.right = y), `the right child of ${L[s]}`); }; b(0, L.length, x => (N.r = x), 'the root'); A.step('Done.', A.tree('Result', N.r));\n}\nA.scenario('Five values', '-10 → -3 → 0 → 5 → 9', () => run([-10, -3, 0, 5, 9]));\nA.scenario('Seven values', '1 → 2 → … → 7', () => run([1, 2, 3, 4, 5, 6, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Copy the values first",
+   "idea": "With an array, the middle can be read directly.",
+   "approach": "**Index instead of walking.** Copy the list into an array. Then each root needs only constant time.\n\n* Time: **O(n)** — copying and one step per node.\n* Space: **O(n)** — the array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L) {\n  const N = { r: null }; A.step('Copy the list.', A.list('list', L)); A.step('Now every position can be read directly.', A.arr('values', L)); const b = (f, t, set, w) => { if (f > t) return; const m = (f + t) >> 1, x = A.node(L[m]); set(x); A.step(`${f} to ${t}: the middle ${L[m]} becomes ${w}.`, A.arr('values', L, { range: [f, t], hl: { [m]: 'cur' } }), A.tree('tree', N.r, { hl: { [x.id]: 'ok' } })); b(f, m - 1, y => (x.left = y), `the left child of ${L[m]}`); b(m + 1, t, y => (x.right = y), `the right child of ${L[m]}`); }; b(0, L.length - 1, x => (N.r = x), 'the root'); A.step('Done.', A.tree('Result', N.r));\n}\nA.scenario('Five values', '-10 → -3 → 0 → 5 → 9', () => run([-10, -3, 0, 5, 9]));\nA.scenario('Four values', '1 → 2 → 3 → 4', () => run([1, 2, 3, 4]));"
+  },
+  {
+   "v": "v3",
+   "name": "In-order simulation",
+   "idea": "Build the tree in in-order: recurse on the left half's size, then consume the list node as the root, then the right half.",
+   "approach": "**In-order construction.** Count the nodes. `build(lo, hi)` builds the left subtree from `lo..mid-1` first, which advances a shared list\npointer exactly to the middle value; create the root from it, advance, then build the right subtree. No random access is needed.\n\n* Time: **O(n)** — each list node becomes one tree node.\n* Space: **O(log n)** — the recursion depth of a balanced tree.",
+   "tc": "n",
+   "sc": "log",
+   "trace": "function run(vals) {\n  let ptr = 0, root = null;\n  A.step('Build the tree in in-order: the list is consumed left to right, exactly when each value is needed.', A.list('list', vals, { ptr: [[0, 'cur']] }));\n  (function build(lo, hi, attach) {\n    if (lo > hi) return;\n    const mid = (lo + hi) >> 1, node = A.node(null);\n    if (!root) root = node; attach(node);\n    build(lo, mid - 1, c => (node.left = c));\n    node.val = vals[ptr++];\n    A.step(`The left part ${lo}..${mid - 1} is done, so the list pointer is at ${node.val}: it becomes the root of ${lo}..${hi}.`, A.list('list', vals, { ptr: ptr < vals.length ? [[ptr, 'cur']] : [], hl: Object.fromEntries([...Array(ptr)].map((_, t) => [t, 'ok'])) }), A.tree('tree', root, { hl: { [node.id]: 'cur' } }));\n    build(mid + 1, hi, c => (node.right = c));\n  })(0, vals.length - 1, () => {});\n}\nA.scenario('Five values', '-10 → -3 → 0 → 5 → 9', () => run([-10, -3, 0, 5, 9]));"
+  }
+ ]
+}

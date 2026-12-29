@@ -1,0 +1,31 @@
+{
+ "num": 1331,
+ "slug": "rank-transform-of-an-array",
+ "title": "Rank Transform of an Array",
+ "diff": "Easy",
+ "topic": "Sorting",
+ "cls": "RankTransform",
+ "order": 644,
+ "companies": 7,
+ "spec": "Replace each element by its rank: the smallest value has rank 1, larger values have larger ranks, equal values the same, and ranks are as small as possible.\n\n**Example**\n```\n[40,10,20,30] → [4,1,2,3]\n[100,100,100] → [1,1,1]\n```\n\n**Constraints**\n* `0 <= arr.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count smaller values",
+   "idea": "The rank is one more than the number of different smaller values.",
+   "approach": "**Direct definition.** For every element, collect all smaller values in a set; its size plus 1 is the rank.\n\n* Time: **O(n²)** — a full scan per element.\n* Space: **O(n)** — the set.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const o = []; A.step('For each element, count the different smaller values.', A.arr('arr', a)); a.forEach((x, i) => { const s = new Set(a.filter(y => y < x)); o.push(s.size + 1); A.step(`${s.size} different value${s.size === 1 ? ' is' : 's are'} smaller than ${x}: rank ${s.size + 1}.`, A.arr('arr', a, { hl: { ...Object.fromEntries(a.map((y, k) => [k, y < x ? 'sel' : ''])), [i]: 'cur' } }), A.arr('ranks', o)); }); A.step('Done.', A.arr('Result', o));\n}\nA.scenario('Equal values', '[37,12,28,12]', () => run([37, 12, 28, 12]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort and number the values",
+   "idea": "In a sorted copy, every new value gets the next rank; a map translates the original array.",
+   "approach": "**Map from value to rank.** Go through a sorted copy. A value that is not in the map yet gets the rank `map.size() + 1`. Then look up each element.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the copy and the map.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = a.slice().sort((x, y) => x - y), m = {}; A.step('Sort a copy.', A.arr('arr', a), A.arr('sorted', s)); let n = 0; const M = new Map(); s.forEach((x, i) => { const w = !M.has(x); if (w) M.set(x, ++n); A.step(w ? `${x} is new: rank ${n}.` : `${x} already has rank ${M.get(x)}.`, A.arr('sorted', s, { hl: { [i]: w ? 'ok' : 'alt' } }), A.hashTable('rank', M, { hl: x })); }); A.step('Translate every element.', A.arr('arr', a), A.arr('Result', a.map(x => M.get(x))));\n}\nA.scenario('Different values', '[40,10,20,30]', () => run([40, 10, 20, 30]));\nA.scenario('Equal values', '[37,12,28,12]', () => run([37, 12, 28, 12]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 55,
+ "slug": "jump-game",
+ "title": "Jump Game",
+ "diff": "Medium",
+ "topic": "Array / String",
+ "cls": "JumpGame",
+ "order": 8,
+ "companies": 28,
+ "spec": "You start at index `0` of `nums`. Each `nums[i]` is the **maximum** jump length from position `i`.\nReturn `true` if you can reach the last index, otherwise `false`.\n\n**Example 1**\n```\nInput:  nums = [2,3,1,1,4]\nOutput: true   (0 → 1 → 4)\n```\n\n**Example 2**\n```\nInput:  nums = [3,2,1,0,4]\nOutput: false  (every path gets stuck at index 3)\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^4`\n* `0 <= nums[i] <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Mark all reachable places",
+   "idea": "From each reachable index, mark every index within its jump.",
+   "approach": "**DP forward.** Index 0 is reachable. Go from left to right; each reachable index `i` makes `i + 1 … i + nums[i]` reachable. Many places are marked several times.\n\n* Time: **O(n²)** — up to `n` marks per index.\n* Space: **O(n)** — the marks.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, R = new Array(n).fill(''); R[0] = '✓'; A.step('Only index 0 is reachable.', A.arr('nums', a), A.arr('reachable', R, { hl: { 0: 'ok' } })); for (let i = 0; i < n; i++) { if (!R[i]) { A.step(`Index ${i} is not reachable: skip it.`, A.arr('nums', a, { hl: { [i]: 'bad' } }), A.arr('reachable', R)); continue; } const e = Math.min(n - 1, i + a[i]), h = {}; for (let j = i + 1; j <= e; j++) { R[j] = '✓'; h[j] = 'ok'; } A.step(e > i ? `From index ${i}, mark up to index ${e}.` : i === n - 1 ? 'The last index is reachable.' : `Index ${i} allows no jump.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('reachable', R, { hl: h })); } const o = !!R[n - 1]; A.step(o ? 'The end can be reached.' : 'The end cannot be reached.', A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Reachable', '[2,3,1,1,4]', () => run([2, 3, 1, 1, 4]));\nA.scenario('Stuck at a zero', '[3,2,1,0,4]', () => run([3, 2, 1, 0, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy reach",
+   "idea": "Track the farthest index reachable so far; if you ever stand beyond it, you are stuck.",
+   "approach": "**Greedy reach.** Keep `reach`, the farthest index reachable so far. Walk `i` left to right. If `i > reach` you can't get here,\nso return `false`. Otherwise update `reach = max(reach, i + nums[i])`. Return `true` once `reach` covers the last index.\n\n* Time: **O(n)** — each index is visited at most once.\n* Space: **O(1)** — a single reach variable.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let reach = 0;\n  A.step('Track reach: the farthest index we can get to so far. Cells inside reach are shaded blue.', A.arr('nums', a, { hl: { 0: 'sel' } }), A.vars({ reach }));\n  for (let i = 0; i < a.length; i++) {\n    if (i > reach) { A.step(`Index ${i} is beyond reach ${reach}. We can never stand here, so the answer is false.`, A.arr('nums', a, { ptr: [[i, 'i'], [reach, 'reach']], hl: a.map((_, t) => [t, t <= reach ? 'sel' : t === i ? 'bad' : 'dim']) }), A.text('Result', 'false', 'bad')); return; }\n    reach = Math.max(reach, i + a[i]);\n    const hl = a.map((_, t) => [t, t <= reach ? 'sel' : '']); hl.push([i, 'cur']);\n    A.step(`From index ${i} we can jump up to ${a[i]} steps, so reach becomes ${reach}.`, A.arr('nums', a, { ptr: [[i, 'i'], [Math.min(reach, a.length - 1), 'reach']], hl }), A.vars({ reach }));\n    if (reach >= a.length - 1) { A.step('Reach covers the last index, so the answer is true.', A.arr('nums', a, { hl: a.map((_, t) => [t, 'ok']) }), A.text('Result', 'true', 'ok')); return; }\n  }\n}\nA.scenario('Reachable', 'nums = [2,3,1,1,4]', () => run([2, 3, 1, 1, 4]));\nA.scenario('Stuck at a zero', 'nums = [3,2,1,0,4]', () => run([3, 2, 1, 0, 4]));\nA.scenario('Edge: a zero you can jump over', 'nums = [2,0,0]', () => run([2, 0, 0]));"
+  }
+ ]
+}

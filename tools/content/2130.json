@@ -1,0 +1,31 @@
+{
+ "num": 2130,
+ "slug": "maximum-twin-sum-of-a-linked-list",
+ "title": "Maximum Twin Sum of a Linked List",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "MaximumTwinSum",
+ "order": 274,
+ "companies": 5,
+ "spec": "In a linked list of even length `n`, node `i` and node `n - 1 - i` are twins. Return the maximum twin sum.\n\n**Example**\n```\n5→4→2→1 → 6,   4→2→2→3 → 7,   1→100000 → 100001\n```\n\n**Constraints**\n* `n` is even, `2 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Copy the values",
+   "idea": "An array gives access from both ends.",
+   "approach": "**Two pointers in an array.** The twin of place `i` is at `n - 1 - i`. A list cannot be read backwards, an array can.\n\n* Time: **O(n)** — copy and half a pass.\n* Space: **O(n)** — the values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L) {\n  let b = 0; A.step('The list can be read in one direction only.', A.list('list', L)); A.step('Copy the values into an array.', A.arr('values', L)); for (let i = 0, j = L.length - 1; i < j; i++, j--) { const s = L[i] + L[j], n = s > b; if (n) b = s; A.step(`${L[i]} + ${L[j]} = ${s}${n ? ', a new maximum' : ''}.`, A.arr('values', L, { hl: { [i]: n ? 'ok' : 'cur', [j]: n ? 'ok' : 'cur' } }), A.vars({ best: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Four nodes', '4→2→2→3', () => run([4, 2, 2, 3]));\nA.scenario('Six nodes', '1→8→3→5→2→7', () => run([1, 8, 3, 5, 2, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Reverse second half",
+   "idea": "Reverse the second half, then walk both halves together adding twins.",
+   "approach": "**Half reversal.** Find the middle with slow/fast pointers, reverse the second half, then walk the first half and the reversed second half in\nstep, summing twins.\n\n* Time: **O(n)** — a few passes.\n* Space: **O(1)** — pointers only.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(v) {\n  const half = v.length / 2, first = v.slice(0, half), second = v.slice(half).reverse();\n  A.step('Reverse the second half so twins line up.', A.list('first half', first), A.list('second half reversed', second, { hl: second.map((_, i) => [i, 'alt']) }));\n  let best = 0;\n  first.forEach((x, i) => { const s = x + second[i]; best = Math.max(best, s); A.step(`Twins ${x} + ${second[i]} = ${s}. Best ${best}.`, A.list('first half', first, { hl: { [i]: 'cur' } }), A.list('second half reversed', second, { hl: { [i]: 'cur' } }), A.vars({ best })); });\n  A.step(`Maximum twin sum: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Four nodes', '4→2→2→3', () => run([4, 2, 2, 3]));"
+  }
+ ]
+}

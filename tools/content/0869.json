@@ -1,0 +1,31 @@
+{
+ "num": 869,
+ "slug": "reordered-power-of-2",
+ "title": "Reordered Power of 2",
+ "diff": "Medium",
+ "topic": "Counting",
+ "cls": "ReorderedPowerOfTwo",
+ "order": 1011,
+ "companies": 5,
+ "spec": "Return whether the digits of `n` can be reordered, without a leading zero, to a power of two.\n\n**Example**\n```\nn = 1  → true\nn = 10 → false\n```\n\n**Constraints**\n* `1 <= n <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all orders",
+   "idea": "Build each permutation of the digits and test it.",
+   "approach": "**Backtracking.** Choose an unused digit for each place, but no zero at the beginning. A number is a power of two if only one bit is set.\n\n* Time: **O(d! · d)** — `d` is the number of digits, at most ten.\n* Space: **O(d)** — recursion depth and marks.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(n) {\n  const D = [...String(n)], U = []; A.step(`All orders of the digits of ${n}.`, A.chars('digits', D)); const f = () => { if (U.length === D.length) { const x = +U.map(i => D[i]).join(''), o = !(x & (x - 1)); A.step(`${x} is ${o ? 'a power of two' : 'no power of two'}.`, A.chars('order', String(x), { hl: Object.fromEntries(D.map((_, i) => [i, o ? 'ok' : 'bad'])) }), A.vars({ binary: x.toString(2) })); return o; } for (let i = 0; i < D.length; i++) { if (U.includes(i) || (!U.length && D[i] === '0')) continue; U.push(i); if (f()) return true; U.pop(); } return false; }; const r = f(); A.step(r ? 'Found one.' : 'No order works.', A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('A match', 'n = 218', () => run(218));\nA.scenario('Zero must not lead', 'n = 103', () => run(103));"
+  },
+  {
+   "v": "v2",
+   "name": "Compare digit counts",
+   "idea": "A power of two can be formed exactly if it has the same digits.",
+   "approach": "**Signature.** Reordering does not change how often each digit occurs. Only 30 powers of two are possible. Pack the counts into one number: digit `d` adds `10^d`, so each decimal place holds one count (at most 9, or 10 zeros only for `10^9`, which no power of two can match). A power of two has no leading zero.\n\n* Time: **O(log² n)** — 30 powers with at most ten digits each.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(n) {\n  const S = x => [...String(x)].sort().join(''), C = x => [...Array(10).keys()].map(d => [...String(x)].filter(c => +c === d).length); A.step(`Digit counts of ${n}.`, A.chars('n', String(n)), A.arr('count', C(n))); for (let p = 1; p < 2 ** 31; p *= 2) { const o = S(p) === S(n); if (String(p).length < String(n).length) continue; if (String(p).length > String(n).length) break; A.step(`${p}: ${o ? 'the same digits' : 'other digits'}.`, A.chars('power of two', String(p), { hl: Object.fromEntries([...String(p)].map((_, i) => [i, o ? 'ok' : 'cur'])) }), A.arr('its count', C(p), { hl: Object.fromEntries(C(p).map((c, d) => [d, c === C(n)[d] ? 'ok' : 'bad'])) }), A.arr('count', C(n))); if (o) { A.step(`${n} can be reordered to ${p}.`, A.text('Result', true, 'ok')); return; } } A.step('Powers with another length cannot match.', A.vars({ digits: String(n).length })); A.step('No power of two fits.', A.text('Result', false, 'bad'));\n}\nA.scenario('A match', 'n = 821', () => run(821));\nA.scenario('No match', 'n = 334', () => run(334));"
+  }
+ ]
+}

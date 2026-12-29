@@ -1,0 +1,31 @@
+{
+ "num": 1971,
+ "slug": "find-if-path-exists-in-graph",
+ "title": "Find if Path Exists in Graph",
+ "diff": "Easy",
+ "topic": "Union Find",
+ "cls": "FindIfPathExists",
+ "order": 492,
+ "companies": 5,
+ "spec": "Given an undirected graph with `n` nodes and a list of edges, return whether there is a path from `source` to `destination`.\n\n**Example**\n```\nn = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2 → true\nn = 6, edges = [[0,1],[0,2],[3,5],[5,4],[4,3]], source = 0, destination = 5 → false\n```\n\n**Constraints**\n* `1 <= n <= 2 * 10^5`, up to `2 * 10^5` edges",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Breadth-first search",
+   "idea": "Spread from the source and look whether the destination is reached.",
+   "approach": "**One search.** The neighbour lists contain each edge in both directions. This answers exactly one question; union–find can answer further ones without a new search.\n\n* Time: **O(n + E)** — each node and each edge at most once per direction.\n* Space: **O(n + E)** — neighbour lists, marks and queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(P, E, s, t) {\n  const N = P.map(([x, y], i) => ({ id: i, label: String(i), x, y })), S = { [s]: 'ok' }, Q = [s]; const V = h => [A.graph('graph', N, E, { hl: { [t]: 'alt', ...S, ...h } }), A.arr('queue', Q, { noIdx: true })]; A.step(`From ${s} to ${t}.`, V({})); while (Q.length && !S[t]) { const x = Q.shift(), L = [...new Set(E.flatMap(([a, b]) => (a === x ? [b] : b === x ? [a] : [])))].filter(y => !S[y]); L.forEach(y => { S[y] = 'ok'; Q.push(y); }); A.step(L.length ? `${x} leads to ${L.join(' and ')}.` : `${x} leads to nothing new.`, V({ [x]: 'cur' })); } A.step(S[t] ? `${t} is reached.` : `The queue is empty, ${t} was not reached.`, A.text('Result', !!S[t], S[t] ? 'ok' : 'bad'));\n}\nA.scenario('Two separate parts', '0 to 5', () => run([[60, 100], [140, 40], [140, 160], [220, 100], [300, 40], [300, 160]], [[0, 1], [0, 2], [3, 5], [5, 4], [4, 3]], 0, 5));\nA.scenario('Reachable', '0 to 3', () => run([[60, 100], [140, 40], [140, 160], [220, 100], [300, 100]], [[0, 1], [0, 2], [2, 3], [3, 4]], 0, 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Union–find",
+   "idea": "Union the endpoints of every edge; a path exists iff source and destination end up in the same set.",
+   "approach": "**Disjoint sets.** Start with every node in its own set. For each edge, merge the two endpoints' sets (union by size, with path halving in\n`find`). Afterwards, compare the roots of `source` and `destination`.\n\n* Time: **O((n + E) · α(n))** — practically linear.\n* Space: **O(n)** — one parent per node.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, edges, s, d) {\n  const parent = [...Array(n).keys()], find = x => { while (parent[x] !== x) x = parent[x]; return x; };\n  const nodes = parent.map(i => ({ id: i })), colour = () => { const roots = [...new Set(parent.map((_, i) => find(i)))]; return Object.fromEntries(parent.map((_, i) => [i, ['cur', 'alt', 'ok', 'bad', 'sel'][roots.indexOf(find(i)) % 5]])); };\n  A.step('Every node starts in its own set.', A.graph('graph', nodes, []), A.arr('parent', parent));\n  edges.forEach(([a, b], i) => { const ra = find(a), rb = find(b); if (ra !== rb) parent[rb] = ra; A.step(ra === rb ? `Edge ${a}–${b}: already in the same set.` : `Edge ${a}–${b}: merge their sets.`, A.graph('graph', nodes, edges.slice(0, i + 1), { hl: colour() }), A.arr('parent', parent)); });\n  const ok = find(s) === find(d);\n  A.step(`${s} has root ${find(s)}, ${d} has root ${find(d)}: ${ok ? 'same set, so a path exists' : 'different sets, so no path'}.`, A.graph('graph', nodes, edges, { hl: { [s]: ok ? 'ok' : 'bad', [d]: ok ? 'ok' : 'bad' } }), A.text('Result', String(ok), ok ? 'ok' : 'bad'));\n}\nA.scenario('Two components', '0 → 5', () => run(6, [[0, 1], [0, 2], [3, 5], [5, 4], [4, 3]], 0, 5));\nA.scenario('Triangle', '0 → 2', () => run(3, [[0, 1], [1, 2], [2, 0]], 0, 2));"
+  }
+ ]
+}

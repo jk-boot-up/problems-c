@@ -1,0 +1,31 @@
+{
+ "num": 28,
+ "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+ "title": "Find the Index of the First Occurrence in a String",
+ "diff": "Easy",
+ "topic": "Array / String",
+ "cls": "StrStr",
+ "order": 22,
+ "companies": 16,
+ "spec": "Return the index of the first occurrence of `needle` in `haystack`, or `-1` if `needle` does not occur.\n\n**Example 1**\n```\nInput:  haystack = \"sadbutsad\", needle = \"sad\"\nOutput: 0\n```\n\n**Example 2**\n```\nInput:  haystack = \"leetcode\", needle = \"leeto\"\nOutput: -1\n```\n\n**Constraints**\n* `1 <= haystack.length, needle.length <= 10^4`, lowercase letters only.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Brute force",
+   "idea": "Try every start position and compare the needle character by character.",
+   "approach": "**Check every alignment.** For each start `i` from 0 to `n - m`, compare `needle` with `haystack[i..i+m-1]`.\n\n* Time: **O(n·m)** — each of about n alignments may compare up to m characters.\n* Space: **O(1)** — a couple of indices.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(h, nd) {\n  let comps = 0;\n  for (let i = 0; i + nd.length <= h.length; i++) {\n    let j = 0;\n    while (j < nd.length && h[i + j] === nd[j]) { j++; comps++; }\n    if (j < nd.length) comps++;\n    const hl = []; for (let t = 0; t < j; t++) hl.push([i + t, 'ok']); if (j < nd.length) hl.push([i + j, 'bad']);\n    A.step(j === nd.length ? `Start ${i}: all ${nd.length} characters match.` : `Start ${i}: mismatch after ${j} matching character${j === 1 ? '' : 's'}. Slide the needle by one.`, A.chars('haystack', h, { hl, ptr: [[i, 'start']] }), A.chars('needle', nd), A.vars({ comparisons: comps }));\n    if (j === nd.length) { A.step(`The needle starts at ${i}. That took ${comps} character comparisons; KMP avoids re-checking characters.`, A.text('Result', i, 'ok')); return; }\n  }\n  A.step('No alignment matches.', A.text('Result', -1, 'bad'));\n}\nA.scenario('Repeated letters', 'haystack = \"aaaab\", needle = \"aab\"', () => run('aaaab', 'aab'));"
+  },
+  {
+   "v": "v2",
+   "name": "KMP",
+   "idea": "KMP: precompute how far the needle can fall back on a mismatch, so the haystack pointer never moves backwards.",
+   "approach": "**Knuth–Morris–Pratt.** Build `lps[i]`: the length of the longest proper prefix of `needle[0..i]` that is also its suffix.\nThen scan the haystack with `j` matched characters. On a mismatch, fall back to `j = lps[j-1]` instead of restarting,\nso the haystack index only moves forward.\n\n* Time: **O(n + m)** — building lps is O(m), and the scan is O(n).\n* Space: **O(m)** — the lps table.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(h, nd) {\n  const m = nd.length, lps = new Array(m).fill(0);\n  for (let i = 1, len = 0; i < m;) { if (nd[i] === nd[len]) lps[i++] = ++len; else if (len) len = lps[len - 1]; else lps[i++] = 0; }\n  A.step('First build the fallback table: lps[i] is how many characters still match after a mismatch past position i.', A.chars('needle', nd), A.arr('lps', lps));\n  let i = 0, j = 0;\n  const view = (hh, nh) => [A.chars('haystack', h, { hl: hh, ptr: [[i, 'i']] }), A.chars('needle', nd, { hl: nh, ptr: [[j, 'j']] }), A.vars({ i, j })];\n  while (i < h.length) {\n    const mk = []; for (let t = 0; t < j; t++) mk.push([i - j + t, 'ok']);\n    if (h[i] === nd[j]) {\n      A.step(`'${h[i]}' matches needle[${j}]. Advance both pointers.`, view(mk.concat([[i, 'cur']]), [...Array(j).keys()].map(t => [t, 'ok']).concat([[j, 'cur']])));\n      i++; j++;\n      if (j === m) { A.step(`All ${m} characters matched. The needle starts at index ${i - m}.`, A.chars('haystack', h, { hl: [...Array(m).keys()].map(t => [i - m + t, 'ok']) }), A.text('Result', i - m, 'ok')); return; }\n    } else if (j > 0) {\n      A.step(`'${h[i]}' does not match '${nd[j]}'. Instead of restarting, fall back to j = lps[${j - 1}] = ${lps[j - 1]}. i stays put.`, view(mk.concat([[i, 'bad']]), [[j, 'bad']]));\n      j = lps[j - 1];\n    } else {\n      A.step(`'${h[i]}' does not match the first needle character. Move i forward.`, view([[i, 'bad']], [[0, 'bad']]));\n      i++;\n    }\n  }\n  A.step('The haystack is exhausted without a full match. The answer is -1.', A.chars('haystack', h), A.text('Result', -1, 'bad'));\n}\nA.scenario('Fallback in action', 'haystack = \"aaaab\", needle = \"aab\"', () => run('aaaab', 'aab'));\nA.scenario('Match at the start', 'haystack = \"sadbutsad\", needle = \"sad\"', () => run('sadbutsad', 'sad'));\nA.scenario('Edge: not found', 'haystack = \"leetco\", needle = \"leeto\"', () => run('leetco', 'leeto'));"
+  }
+ ]
+}

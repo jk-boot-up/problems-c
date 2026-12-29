@@ -1,0 +1,31 @@
+{
+ "num": 371,
+ "slug": "sum-of-two-integers",
+ "title": "Sum of Two Integers",
+ "diff": "Medium",
+ "topic": "Bit Manipulation",
+ "cls": "SumOfTwoIntegers",
+ "order": 202,
+ "companies": 7,
+ "spec": "Return `a + b` without using the `+` or `-` operators.\n\n**Example**\n```\n1 + 2 = 3,   2 + 3 = 5,   -1 + 1 = 0\n```\n\n**Constraints**\n* `-1000 <= a, b <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add bit by bit",
+   "idea": "A full adder handles the 32 places from the right.",
+   "approach": "**Like in hardware.** For two bits and the carry, the sum bit is their XOR. The new carry is 1 if at least two of the three are 1. The mask moves to the left by a shift. Negative numbers work by themselves because of the two's complement.\n\n* Time: **O(1)** — always 32 steps.\n* Space: **O(1)**",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(a, b, w) {\n  const B = v => (v >>> 0).toString(2).padStart(32, '0').slice(-w), S = new Array(w).fill(' '); let c = 0; A.step(`The last ${w} places of both numbers.`, A.chars(`a = ${a}`, B(a)), A.chars(`b = ${b}`, B(b))); for (let i = 0; i < w; i++) { const x = (a >> i) & 1, y = (b >> i) & 1, s = x ^ y ^ c, n = (x & y) | (x & c) | (y & c), k = w - 1 - i; S[k] = String(s); A.step(`Place ${i}: ${x}, ${y} and carry ${c} give ${s}, new carry ${n}.`, A.chars(`a = ${a}`, B(a), { hl: { [k]: 'cur' } }), A.chars(`b = ${b}`, B(b), { hl: { [k]: 'cur' } }), A.chars('sum', S, { hl: { [k]: 'ok' } }), A.vars({ carry: n })); c = n; } A.step(`The other places continue in the same way: ${(a + b) | 0}.`, A.text('Result', (a + b) | 0, 'ok'));\n}\nA.scenario('Positive numbers', '7 + 9', () => run(7, 9, 6));\nA.scenario('Negative number', '-3 + 5', () => run(-3, 5, 6));"
+  },
+  {
+   "v": "v2",
+   "name": "XOR and carry",
+   "idea": "XOR adds without carries, AND shifted left gives the carries; repeat until no carry remains.",
+   "approach": "**Binary addition.** `a ^ b` is the sum ignoring carries; `(a & b) << 1` is the carry. Replace `a` with the partial sum and `b` with the\ncarry until the carry is 0. Two's complement makes negative numbers work too (Java ints wrap).\n\n* Time: **O(1)** — at most 32 iterations.\n* Space: **O(1)** — two ints.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  const bits = v => ((v >>> 0) & 0xff).toString(2).padStart(8, '0').split('');\n  A.step(`Add ${a} and ${b} using only bit operations (low 8 bits shown).`, A.arr('a', bits(a), { noIdx: true }), A.arr('b', bits(b), { noIdx: true }));\n  while (b !== 0) {\n    const carry = (a & b) << 1; a ^= b; b = carry;\n    A.step(`XOR gives the sum without carries: ${a}. AND shifted left gives the carries: ${b}.`, A.arr('partial sum', bits(a), { noIdx: true, hl: Object.fromEntries(bits(a).map((c, i) => [i, c === '1' ? 'sel' : ''])) }), A.arr('carry', bits(b), { noIdx: true, hl: Object.fromEntries(bits(b).map((c, i) => [i, c === '1' ? 'alt' : ''])) }));\n  }\n  A.step(`No carries remain. The sum is ${a}.`, A.text('Result', a, 'ok'));\n}\nA.scenario('2 + 3', 'a = 2, b = 3', () => run(2, 3));\nA.scenario('7 + 9', 'a = 7, b = 9', () => run(7, 9));"
+  }
+ ]
+}

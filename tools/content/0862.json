@@ -1,0 +1,31 @@
+{
+ "num": 862,
+ "slug": "shortest-subarray-with-sum-at-least-k",
+ "title": "Shortest Subarray with Sum at Least K",
+ "diff": "Hard",
+ "topic": "Queue",
+ "cls": "ShortestSubarrayAtLeastK",
+ "order": 585,
+ "companies": 9,
+ "spec": "`nums` may contain negative numbers. Return the length of the shortest non-empty contiguous subarray with a sum of at least `k`, or -1.\n\n**Example**\n```\n[1], k = 1      → 1\n[1,2], k = 4    → -1\n[2,-1,2], k = 3 → 3\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`, `1 <= k <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sum from every start",
+   "idea": "Extend each start until the sum is large enough.",
+   "approach": "**Brute force.** With negative numbers a simple sliding window fails, but for a fixed start the first end that reaches `k` is the best one.\n\n* Time: **O(n²)** — every start and end.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let b = Infinity; A.step(`Extend each start until the sum is at least ${k}.`, A.arr('nums', a)); a.forEach((_, i) => { let s = 0, j = i; for (; j < a.length; j++) { s += a[j]; if (s >= k) break; } const ok = j < a.length; if (ok) b = Math.min(b, j - i + 1); A.step(ok ? `From ${i}: sum ${s} after ${j - i + 1} number${j > i ? 's' : ''}.` : `From ${i}: ${k} is never reached.`, A.arr('nums', a, { range: [i, Math.min(j, a.length - 1)], hl: { [i]: ok ? 'ok' : 'bad' } }), A.vars({ best: b === Infinity ? '–' : b })); }); A.step(`Shortest length: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Later start wins', '[4,-3,3,4,1], k = 7', () => run([4, -3, 3, 4, 1], 7));"
+  },
+  {
+   "v": "v2",
+   "name": "Monotonic deque of prefix sums",
+   "idea": "A start is useless once a later start has an equal or smaller prefix sum, and finished once it has matched.",
+   "approach": "**Two reasons to drop a start.** The sum of `i..j-1` is `p[j] - p[i]`. The deque holds possible starts with rising prefix sums. If the front already gives at least `k`, record the length and drop it, since later ends are only longer. At the back, drop starts whose prefix is at least `p[j]`: `j`\nis a later and better start.\n\n* Time: **O(n)** — each index enters and leaves the deque once.\n* Space: **O(n)** — prefix sums and deque.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const p = [0]; a.forEach(x => p.push(p.at(-1) + x)); const q = []; let b = Infinity; A.step('Build prefix sums. A subarray sum is the difference of two of them.', A.arr('nums', a), A.arr('prefix', p));\n  p.forEach((x, j) => { const f = [], w = []; while (q.length && x - p[q[0]] >= k) { const i = q.shift(); f.push(i); b = Math.min(b, j - i); } while (q.length && p[q.at(-1)] >= x) w.push(q.pop()); q.push(j); A.step(`Prefix ${x} at ${j}. ${f.length ? `Start${f.length > 1 ? 's' : ''} ${f.join(', ')} reach${f.length > 1 ? '' : 'es'} ${k}: length ${j - f.at(-1)}. ` : ''}${w.length ? `Drop start${w.length > 1 ? 's' : ''} ${w.join(', ')}: ${j} is later and not larger.` : f.length ? '' : `No start reaches ${k} yet.`}`, A.arr('prefix', p, { hl: { ...Object.fromEntries(q.map(i => [i, 'sel'])), ...Object.fromEntries(w.map(i => [i, 'bad'])), ...Object.fromEntries(f.map(i => [i, 'ok'])), [j]: 'cur' } }), A.arr('deque of starts', q, { noIdx: true }), A.vars({ best: b === Infinity ? '–' : b })); });\n  A.step(b === Infinity ? 'No subarray is large enough.' : `Shortest length: ${b}.`, A.text('Result', b === Infinity ? -1 : b, b === Infinity ? 'bad' : 'ok'));\n}\nA.scenario('A negative number inside', '[2,-1,2], k = 3', () => run([2, -1, 2], 3));\nA.scenario('Later start wins', '[4,-3,3,4,1], k = 7', () => run([4, -3, 3, 4, 1], 7));"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+# 2050. Parallel Courses III — v1: Memoized DFS
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Graph BFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/parallel-courses-iii/)
+
+## Problem
+
+Course `i` takes `time[i - 1]` months. `relations[j] = [a, b]` means `a` must be finished before `b` starts. Any number of courses can run at once. Return the fewest months to finish all.
+
+**Example**
+```
+n = 3, [[1,3],[2,3]], time = [3,2,5]                         → 8
+n = 5, [[1,5],[2,5],[3,5],[3,4],[4,5]], time = [1,2,3,4,5]   → 12
+```
+
+**Constraints**
+* `1 <= n <= 5 * 10^4`, no cycles
+
+## Approach: Memoized DFS
+
+> The finish time of a course is its own time plus the latest finish of its prerequisites.
+
+**Ask backwards.** `finish(c)` recursively asks all prerequisites and stores the result. The answer is the largest value over all courses.
+
+* Time: **O(n + e)** — each course is computed once.
+* Space: **O(n + e)** — lists, memo and recursion.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/parallel_courses_iii.h` | Interface, with who frees what |
+| `src/parallel_courses_iii.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_parallel_courses_iii.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-topological-order-with-finish-times](../v2-topological-order-with-finish-times/README.md): Topological order with finish times (`O(n + e)` time, `O(n + e)` space)

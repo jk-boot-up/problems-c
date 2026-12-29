@@ -1,0 +1,31 @@
+{
+ "num": 2866,
+ "slug": "beautiful-towers-ii",
+ "title": "Beautiful Towers II",
+ "diff": "Medium",
+ "topic": "Monotonic Stack",
+ "cls": "BeautifulTowers",
+ "order": 969,
+ "companies": 4,
+ "spec": "Build `n` towers with heights between 1 and `maxHeights[i]`. They must form a mountain: never falling up to a peak, never rising after it. Return the largest possible sum of heights.\n\n**Example**\n```\n[5,3,4,1,1]   → 13   (5,3,3,1,1)\n[6,5,3,9,2,7] → 22   (3,3,3,9,2,2)\n[3,2,5,5,2,3] → 18   (2,2,5,5,2,2)\n```\n\n**Constraints**\n* up to `10^5` towers, heights up to `10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try every peak",
+   "idea": "Go down from each possible peak to both sides.",
+   "approach": "**Brute force.** For a fixed peak, every tower gets the smallest limit between itself and the peak.\n\n* Time: **O(n²)** — `n` peaks with `n` towers each.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(h) {\n  let b = 0; A.step('Try each tower as the peak.', A.arr('max heights', h)); h.forEach((x, p) => { const H = h.slice(); for (let i = p - 1; i >= 0; i--) H[i] = Math.min(h[i], H[i + 1]); for (let i = p + 1; i < h.length; i++) H[i] = Math.min(h[i], H[i - 1]); const s = H.reduce((a, c) => a + c); b = Math.max(b, s); A.step(`Peak ${p}: sum ${s}.`, A.arr('max heights', h, { hl: { [p]: 'cur' } }), A.arr('towers', H, { hl: { [p]: s === b ? 'ok' : 'cur' } }), A.vars({ best: b })); }); A.step(`Best sum ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('High peak in the middle', '6 towers', () => run([6, 5, 3, 9, 2, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Best slope from both sides",
+   "idea": "Compute the best rising part for every peak from the left and from the right.",
+   "approach": "**Monotonic stack.** With the peak at `i`, all towers to the left up to the last lower one have height `h[i]`; from there on, the best slope of that lower tower is already known. The stack finds the last lower tower. Do the same from the right and add both, minus the peak that is counted twice.\n\n* Time: **O(n)** — every index is pushed and popped once per direction.\n* Space: **O(n)** — stack and sums.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(h) {\n  const n = h.length, L = h.map(() => ''), R = h.map(() => ''); A.step('How much is possible up to each peak, seen from the left?', A.arr('max heights', h)); const f = (S, d) => { const s = []; for (let q = 0; q < n; q++) { const i = d > 0 ? q : n - 1 - q; while (s.length && h[s.at(-1)] >= h[i]) s.pop(); const l = s.length ? s.at(-1) : d > 0 ? -1 : n, w = Math.abs(i - l); S[i] = w * h[i] + (s.length ? S[l] : 0); A.step(`Peak ${i} from the ${d > 0 ? 'left' : 'right'}: ${w} tower${w > 1 ? 's' : ''} of height ${h[i]}${s.length ? ` plus ${S[l]} from index ${l}` : ''} = ${S[i]}.`, A.arr('max heights', h, { hl: { [i]: 'cur', ...(s.length ? { [l]: 'ok' } : {}) } }), A.arr('from the left', L), A.arr('from the right', R)); s.push(i); } }; f(L, 1); f(R, -1); const T = h.map((x, i) => L[i] + R[i] - x), b = Math.max(...T), p = T.indexOf(b), H = h.slice(); for (let i = p - 1; i >= 0; i--) H[i] = Math.min(h[i], H[i + 1]); for (let i = p + 1; i < n; i++) H[i] = Math.min(h[i], H[i - 1]); A.step('Left + right − peak for every index.', A.arr('total', T, { hl: { [p]: 'ok' } })); A.step(`Peak ${p} is best: ${b}.`, A.arr('towers', H, { hl: { [p]: 'ok' } }), A.text('Result', b, 'ok'));\n}\nA.scenario('High peak in the middle', '6 towers', () => run([6, 5, 3, 9, 2, 7]));\nA.scenario('Flat top', '6 towers', () => run([3, 2, 5, 5, 2, 3]));"
+  }
+ ]
+}

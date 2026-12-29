@@ -1,0 +1,31 @@
+{
+ "num": 309,
+ "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+ "title": "Best Time to Buy and Sell Stock with Cooldown",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "StockWithCooldown",
+ "order": 195,
+ "companies": 11,
+ "spec": "You may trade as many times as you like, holding at most one share, but after selling you must wait one day (cooldown) before buying\nagain. Return the maximum profit.\n\n**Example**\n```\n[1,2,3,0,2] → 3   (buy, sell, cooldown, buy, sell)\n[1]         → 0\n```\n\n**Constraints**\n* `1 <= prices.length <= 5000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion over the days",
+   "idea": "On each day, trade or wait, and skip one day after a sale.",
+   "approach": "**Two states.** With a share in hand, sell it and continue the day after tomorrow, or keep it. Without one, buy or wait. The same day with the same state is examined many times.\n\n* Time: **O(2ⁿ)** — two choices per day.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(P) {\n  const n = P.length; let c = 0; A.step('Decide day by day.', A.arr('prices', P)); const f = (d, s) => { c++; if (d >= n) return [0, []]; const [w, W] = f(d + 1, s), [y, Y] = s ? f(d + 2, false) : f(d + 1, true), t = (s ? P[d] : -P[d]) + y, o = t > w, r = o ? [t, [[d, s ? 'sell' : 'buy'], ...Y]] : [w, W]; if (d >= n - 3 || d === 0) A.step(`Day ${d} ${s ? 'with' : 'without'} a share: waiting brings ${w}, ${s ? 'selling' : 'buying'} brings ${t}. Best ${r[0]}.`, A.arr('prices', P, { range: [d, n - 1], hl: { [d]: 'cur', ...Object.fromEntries(r[1].map(([k, a]) => [k, a === 'buy' ? 'sel' : 'ok'])) } }), A.vars({ calls: c })); return r; }; const [v, L] = f(0, false); A.step(L.length ? `Best plan: ${L.map(([d, a]) => `${a} on day ${d}`).join(', ')}.` : 'It is best not to trade.', A.arr('prices', P, { hl: Object.fromEntries(L.map(([d, a]) => [d, a === 'buy' ? 'sel' : 'ok'])) })); A.step(`Largest profit ${v}.`, A.text('Result', v, 'ok'));\n}\nA.scenario('Two trades with a pause', '[1,2,3,0,2]', () => run([1, 2, 3, 0, 2]));\nA.scenario('One trade', '[2,1,4]', () => run([2, 1, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Three-state machine",
+   "idea": "Three states per day: holding a share, just sold (cooling down), or resting free to buy.",
+   "approach": "**State machine.** `hold = max(hold, rest - p)` (buy only from rest), `sold = hold + p` (sell today), `rest = max(rest, prevSold)`\n(yesterday's sale finishes its cooldown). Use the previous day's values for all three.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — three numbers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(p) {\n  let hold = -Infinity, sold = 0, rest = 0;\n  const f = v => (v === -Infinity ? '−∞' : v);\n  A.step('Three running balances: holding a share, just sold (cooling down), or resting and free to buy.', A.arr('prices', p), A.vars({ hold: '−∞', sold, rest }));\n  p.forEach((x, i) => {\n    const ps = sold; sold = hold + x; hold = Math.max(hold, rest - x); rest = Math.max(rest, ps);\n    A.step(`Day ${i} (${x}): sell from hold → ${f(sold)}; buy from rest → hold ${f(hold)}; yesterday's sale finishes cooling → rest ${rest}.`, A.arr('prices', p, { hl: { [i]: 'cur' } }), A.vars({ hold: f(hold), sold: f(sold), rest }));\n  });\n  A.step(`Best profit: ${Math.max(sold, rest)}.`, A.text('Result', Math.max(sold, rest), 'ok'));\n}\nA.scenario('Classic', 'prices = [1,2,3,0,2]', () => run([1, 2, 3, 0, 2]));"
+  }
+ ]
+}

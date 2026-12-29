@@ -1,0 +1,31 @@
+{
+ "num": 696,
+ "slug": "count-binary-substrings",
+ "title": "Count Binary Substrings",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "CountBinarySubstrings",
+ "order": 524,
+ "companies": 14,
+ "spec": "Count the substrings of a binary string `s` that have equally many 0s and 1s with all 0s together and all 1s together. Repeated substrings count each time.\n\n**Example**\n```\n\"00110011\" → 6   (0011, 01, 1100, 10, 0011, 01)\n\"10101\"    → 4\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Expand around every border",
+   "idea": "At each place where the digit changes, expand outwards while both sides stay uniform.",
+   "approach": "**Expand.** Every valid substring is centred on a border. From each border step left and right as long as the characters match the two sides.\n\n* Time: **O(n)** — in total the expansions cannot exceed the run lengths; each is at most O(n).\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s) {\n  let t = 0; A.step('Look for places where the digit changes.', A.chars('s', s));\n  for (let i = 1; i < s.length; i++) { if (s[i] === s[i - 1]) continue; for (let a = i - 1, b = i; a >= 0 && b < s.length && s[a] === s[i - 1] && s[b] === s[i]; a--, b++) { t++; A.step(`\"${s.slice(a, b + 1)}\" is balanced.`, A.chars('s', s, { range: [a, b], hl: { [a]: 'ok', [b]: 'ok' } }), A.vars({ total: t })); } }\n  A.step(`Total: ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Pairs of digits', '\"00110011\"', () => run('00110011'));"
+  },
+  {
+   "v": "v2",
+   "name": "Compare neighbouring runs",
+   "idea": "Two neighbouring runs of lengths a and b contain exactly min(a, b) valid substrings.",
+   "approach": "**Runs.** A valid substring sits across one border between runs, taking the same number of characters from each side, from 1 up to the shorter run. So add\n`min(previous run, current run)` at every border. Only the last two run lengths are needed.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const R = s.match(/0+|1+/g); let at = 0, t = 0; A.step(`Split into runs: ${R.join(' | ')}.`, A.chars('s', s), A.arr('run lengths', R.map(r => r.length)));\n  R.forEach((r, i) => { if (i) { const p = R[i - 1].length, m = Math.min(p, r.length); t += m; A.step(`Border between \"${R[i - 1]}\" and \"${r}\": ${m} substring${m === 1 ? '' : 's'}.`, A.chars('s', s, { range: [at - m, at + m - 1], hl: { [at - 1]: 'cur', [at]: 'cur' } }), A.arr('run lengths', R.map(x => x.length), { hl: { [i - 1]: 'sel', [i]: 'sel' } }), A.vars({ total: t })); } at += r.length; });\n  A.step(`Total: ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Pairs of digits', '\"00110011\"', () => run('00110011'));\nA.scenario('Uneven runs', '\"0001111100\"', () => run('0001111100'));"
+  }
+ ]
+}

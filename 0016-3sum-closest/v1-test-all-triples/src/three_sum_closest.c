@@ -1,0 +1,16 @@
+#include "three_sum_closest.h"
+
+#include <stdlib.h>
+
+int three_sum_closest(const int *nums, int n, int target) {
+    int best = nums[0] + nums[1] + nums[2];
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            for (int k = j + 1; k < n; k++) {
+                int sum = nums[i] + nums[j] + nums[k];
+                if (abs(sum - target) < abs(best - target)) best = sum;
+            }
+        }
+    }
+    return best;
+}

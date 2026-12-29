@@ -1,0 +1,31 @@
+{
+ "num": 1249,
+ "slug": "minimum-remove-to-make-valid-parentheses",
+ "title": "Minimum Remove to Make Valid Parentheses",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "MinRemoveToMakeValid",
+ "order": 499,
+ "companies": 8,
+ "spec": "Remove the minimum number of parentheses from `s` (letters stay) so that the result is valid. Return any valid result.\n\n**Example**\n```\n\"lee(t(c)o)de)\" → \"lee(t(c)o)de\"\n\"a)b(c)d\"       → \"ab(c)d\"\n\"))((\"          → \"\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Stack of open indices",
+   "idea": "Unmatched ')' are found left to right; '(' still open at the end are unmatched too; delete exactly those.",
+   "approach": "**Mark the unmatched.** Scan left to right with a stack of indices of `'('`. A `')'` with an empty stack has no partner: mark it. Otherwise\npop its partner. Any `'('` left on the stack never closes: mark those. Each marked character must go and removing them suffices, so it is\nminimal.\n\n* Time: **O(n)** — one pass and one for the deletion.\n* Space: **O(n)** — the stack and the marked positions.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const open = [], rm = {};\n  A.step(\"Scan left to right. Remember each '(' until a ')' closes it.\", A.chars('s', s), A.stack('open (index)', open));\n  [...s].forEach((c, i) => {\n    if (c === '(') { open.push(i); A.step(`'(' at ${i}: wait for its partner.`, A.chars('s', s, { hl: { ...rm, [i]: 'cur' } }), A.stack('open (index)', open)); }\n    else if (c === ')') { if (!open.length) { rm[i] = 'bad'; A.step(`')' at ${i} has nothing to close: remove it.`, A.chars('s', s, { hl: rm }), A.stack('open (index)', open)); } else { const j = open.pop(); A.step(`')' at ${i} closes '(' at ${j}.`, A.chars('s', s, { hl: { ...rm, [i]: 'ok', [j]: 'ok' } }), A.stack('open (index)', open)); } }\n  });\n  open.forEach(i => (rm[i] = 'bad'));\n  if (open.length) A.step(`'(' at ${open.join(', ')} never closed: remove ${open.length === 1 ? 'it' : 'them'}.`, A.chars('s', s, { hl: rm }));\n  const out = [...s].filter((_, i) => !rm[i]).join('');\n  A.step(`Result: \"${out}\".`, A.text('Result', `\"${out}\"`, 'ok'));\n}\nA.scenario('Extra close', '\"lee(t(c)o)de)\"', () => run('lee(t(c)o)de)'));\nA.scenario('Extra open', '\"(a(b(c)d)\"', () => run('(a(b(c)d)'));"
+  },
+  {
+   "v": "v2",
+   "name": "Two passes with counters",
+   "idea": "Drop unpaired closing brackets from the left, and unpaired opening ones from the right.",
+   "approach": "**The same pass twice.** Going to the right, a closing bracket without an earlier partner is dropped. Going back to the left, the roles are swapped: an opening bracket without a later partner is dropped. The first pass builds the text in reverse order, the second one turns it around again, so one method is enough.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the text.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  let t = [...s]; A.step('First from left to right.', A.chars('s', t)); for (const [p, b, w] of [['(', ')', 'opening'], [')', '(', 'closing']]) { let o = 0; const D = {}, I = t.map((_, i) => i); if (p === ')') { I.reverse(); A.step('Now from right to left.', A.chars('text', t)); } for (const i of I) { const c = t[i]; if (c !== p && c !== b) continue; const d = c === b && !o; if (d) D[i] = 'bad'; else o += c === p ? 1 : -1; A.step(d ? `The ${c} at ${i} has no partner: drop it.` : `${c} at ${i}: ${o} ${w} bracket${o === 1 ? '' : 's'} waiting.`, A.chars('text', t, { hl: { ...D, [i]: d ? 'bad' : 'cur' } }), A.vars({ waiting: o })); } t = t.filter((_, i) => !D[i]); } A.step(`\"${t.join('')}\".`, A.text('Result', `\"${t.join('')}\"`, 'ok'));\n}\nA.scenario('Closing bracket too many', '\"lee(t(c)o)de)\"', () => run('lee(t(c)o)de)'));\nA.scenario('Opening bracket too many', '\"(a(b(c)d)\"', () => run('(a(b(c)d)'));"
+  }
+ ]
+}

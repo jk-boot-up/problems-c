@@ -1,0 +1,61 @@
+# 1400. Construct K Palindrome Strings — v2: Count odd letters
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Counting &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/construct-k-palindrome-strings/)
+
+## Problem
+
+Return whether all characters of `s` can be used to build exactly `k` non-empty palindromes.
+
+**Example**
+```
+"annabelle", k = 2 → true    ("anna", "elble")
+"leetcode", k = 3  → false
+"true", k = 4      → true
+```
+
+**Constraints**
+* `1 <= s.length, k <= 10^5`
+
+## Approach: Count odd letters
+
+> Every palindrome can hold at most one letter with an odd count.
+
+**Lower and upper limit.** Each letter with an odd count needs its own palindrome with this letter in the middle, so at least `odd` palindromes are necessary. At most `n` are possible, one per letter. Every number between works: single letters can be split off, and pairs can be added anywhere. A bitmask holds the parity of all letters.
+
+* Time: **O(n)** — one pass.
+* Space: **O(1)** — one integer.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/k_palindrome_strings.h` | Interface, with who frees what |
+| `src/k_palindrome_strings.c` | Solution |
+| `tests/test_k_palindrome_strings.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-sort-the-letters](../v1-sort-the-letters/README.md): Sort the letters (`O(n log n)` time, `O(n)` space)

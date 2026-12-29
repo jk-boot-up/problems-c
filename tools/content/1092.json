@@ -1,0 +1,31 @@
+{
+ "num": 1092,
+ "slug": "shortest-common-supersequence",
+ "title": "Shortest Common Supersequence",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "ShortestSupersequence",
+ "order": 970,
+ "companies": 5,
+ "spec": "Return a shortest string that has both `str1` and `str2` as subsequences. Any one is accepted.\n\n**Example**\n```\n\"abac\", \"cab\"          → \"cabac\"\n\"aaaaaaaa\", \"aaaaaaaa\" → \"aaaaaaaa\"\n```\n\n**Constraints**\n* up to `1000` letters each",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Store the strings themselves",
+   "idea": "Keep the shortest supersequence of every pair of prefixes.",
+   "approach": "**DP on strings.** For equal last letters, append it to the result of both shorter prefixes. Otherwise, append one of the two last letters to the shorter candidate. No way back is needed, but every step copies a string.\n\n* Time: **O(n · m · (n + m))** — copying strings.\n* Space: **O(m · (n + m))** — two rows of strings.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(p, q) {\n  const n = p.length, m = q.length, D = [...Array(n + 1)].map((_, i) => [...Array(m + 1)].map((_, j) => (i ? (j ? '' : p.slice(0, i)) : q.slice(0, j)))); A.step('If one prefix is empty, the other one is the result.', A.chars('str1', p), A.chars('str2', q), A.grid('supersequences', D)); for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) { const a = p[i - 1], b = q[j - 1]; let f, t; if (a === b) { f = [i - 1, j - 1]; t = `Equal letter ${a}`; D[i][j] = D[i - 1][j - 1] + a; } else if (D[i - 1][j].length <= D[i][j - 1].length) { f = [i - 1, j]; t = `Append ${a}`; D[i][j] = D[i - 1][j] + a; } else { f = [i, j - 1]; t = `Append ${b}`; D[i][j] = D[i][j - 1] + b; } A.step(`${t}: ${D[i][j]}.`, A.grid('supersequences', D, { hl: { [f.join()]: 'ok', [`${i},${j}`]: 'cur' } })); } A.step(`${D[n][m].length} letters.`, A.text('Result', D[n][m], 'ok'));\n}\nA.scenario('Two common letters', '\"abac\" and \"cab\"', () => run('abac', 'cab'));"
+  },
+  {
+   "v": "v2",
+   "name": "Common letters once",
+   "idea": "Fill the table of longest common subsequences and walk back through it.",
+   "approach": "**LCS and reconstruction.** Letters of a longest common subsequence are written once, all others separately. Walk back from the lower right corner: on equal letters, write one and go diagonally; otherwise, go to the larger neighbour and write the letter that is left behind. At a border, the rest of the other string follows.\n\n* Time: **O(n · m)** — the table; the way back takes `n + m` steps.\n* Space: **O(n · m)** — the table.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(p, q) {\n  const n = p.length, m = q.length, L = [...Array(n + 1)].map(() => new Array(m + 1).fill(0)); A.step('Rows: prefixes of the first string, columns: prefixes of the second.', A.chars('str1', p), A.chars('str2', q)); for (let a = 1; a <= n; a++) { for (let b = 1; b <= m; b++) L[a][b] = p[a - 1] === q[b - 1] ? L[a - 1][b - 1] + 1 : Math.max(L[a - 1][b], L[a][b - 1]); A.step(`Longest common subsequences up to the ${p[a - 1]} at index ${a - 1}.`, A.grid('lcs', L, { hl: Object.fromEntries(L[a].map((_, b) => [`${a},${b}`, 'cur'])) })); } let i = n, j = m, o = ''; const T = {}; while (i && j) { const k = `${i},${j}`; T[k] = 'sel'; let t; if (p[i - 1] === q[j - 1]) { o = p[i - 1] + o; T[k] = 'ok'; t = `Both have ${p[i - 1]}: write it once.`; i--; j--; } else if (L[i - 1][j] >= L[i][j - 1]) { o = p[--i] + o; t = `Write ${p[i]} of the first string and go up.`; } else { o = q[--j] + o; t = `Write ${q[j]} of the second string and go left.`; } A.step(t, A.grid('lcs', L, { hl: { ...T, [k]: T[k] === 'ok' ? 'ok' : 'cur' } }), A.chars('result so far', o, { hl: { 0: 'cur' } })); } const r = p.slice(0, i) + q.slice(0, j); o = r + o; A.step(r ? `The rest \"${r}\" stands in front.` : 'Both strings are used up.', A.chars('result so far', o)); A.step(`${o.length} letters.`, A.text('Result', o, 'ok'));\n}\nA.scenario('Two common letters', '\"abac\" and \"cab\"', () => run('abac', 'cab'));\nA.scenario('Similar words', '\"banana\" and \"ananas\"', () => run('banana', 'ananas'));"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+#include "mirror_numbers.h"
+
+#include <stdbool.h>
+
+static bool is_mirror(long long number, int base) {
+    long long reversed = 0;
+    for (long long rest = number; rest > 0; rest /= base) reversed = base * reversed + rest % base;
+    return reversed == number;
+}
+
+long long k_mirror(int k, int n) {
+    long long sum = 0;
+    for (long long from = 1;; from *= 10) {
+        for (int odd = 1; odd >= 0; odd--) { /* first the odd length, then the even one */
+            for (long long half = from; half < 10 * from; half++) {
+                long long number = half;
+                for (long long rest = odd ? half / 10 : half; rest > 0; rest /= 10) number = 10 * number + rest % 10;
+                if (!is_mirror(number, k)) continue;
+                sum += number;
+                if (--n == 0) return sum;
+            }
+        }
+    }
+}

@@ -1,0 +1,31 @@
+{
+ "num": 630,
+ "slug": "course-schedule-iii",
+ "title": "Course Schedule III",
+ "diff": "Hard",
+ "topic": "Heap",
+ "cls": "CourseSchedule",
+ "order": 911,
+ "companies": 5,
+ "spec": "`courses[i] = [duration, lastDay]`: a course takes `duration` days without interruption and must be finished by `lastDay`. Only one at a time is possible, starting on day 1. Return the largest number of courses.\n\n**Example**\n```\n[[100,200],[200,1300],[1000,1250],[2000,3200]] → 3\n[[3,2],[4,3]]                                  → 0\n```\n\n**Constraints**\n* `1 <= courses.length <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Shortest time per number of courses",
+   "idea": "Store how early `k` courses can be finished.",
+   "approach": "**Knapsack by count.** Go through the courses by deadline. `finish[k]` is the shortest total time for `k` of them. A course can extend `k` courses if it still ends by its deadline.\n\n* Time: **O(n²)** — all counts for every course.\n* Space: **O(n)** — one time per count.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(C) {\n  C = C.slice().sort((a, b) => a[1] - b[1]); const L = C.map(c => `${c[0]} by ${c[1]}`), F = [0]; A.step('Shortest time for each number of courses.', A.arr('courses (days by deadline)', L, { noIdx: true }), A.arr('finish by count', F)); C.forEach(([d, e], i) => { const h = {}; for (let k = F.length - 1; k >= 0; k--) { const x = F[k] + d; if (x <= e && (F[k + 1] === undefined || x < F[k + 1])) { F[k + 1] = x; h[k + 1] = 'ok'; } } A.step(`Course of ${d} days by day ${e}: ${Object.keys(h).length ? `better times for ${Object.keys(h).join(', ')}` : 'no improvement'}.`, A.arr('courses (days by deadline)', L, { noIdx: true, hl: { [i]: 'cur' } }), A.arr('finish by count', F, { hl: h })); }); A.step(`${F.length - 1} courses.`, A.text('Result', F.length - 1, 'ok'));\n}\nA.scenario('Longer course is replaced', '5 courses', () => run([[5, 5], [4, 6], [2, 6], [1, 8], [3, 10]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Replace the longest course",
+   "idea": "Take courses by deadline; if the time does not suffice, drop the longest one taken.",
+   "approach": "**Earliest deadline first.** Any set of courses that can be taken can also be taken in the order of the deadlines. Take each course; if the total time then exceeds its deadline, remove the longest one so far. The number stays the same, and the time gets as short as possible for the future.\n\n* Time: **O(n log n)** — sorting and heap operations.\n* Space: **O(n)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(C) {\n  C = C.slice().sort((a, b) => a[1] - b[1]); const L = C.map(c => `${c[0]} by ${c[1]}`), K = []; let t = 0; A.step('Sort by deadline.', A.arr('courses (days by deadline)', L, { noIdx: true })); C.forEach(([d, e], i) => { K.push(d); K.sort((a, b) => b - a); t += d; const o = t <= e; A.step(`Take the course of ${d} days: finished on day ${t}${o ? '' : `, too late for ${e}`}.`, A.arr('courses (days by deadline)', L, { noIdx: true, hl: { [i]: o ? 'ok' : 'bad' } }), A.arr('taken (longest first)', K, { noIdx: true }), A.vars({ time: t })); if (!o) { const x = K.shift(); t -= x; A.step(`Drop the longest one, ${x} days.`, A.arr('taken (longest first)', K, { noIdx: true }), A.vars({ time: t })); } }); A.step(`${K.length} course${K.length === 1 ? '' : 's'}.`, A.text('Result', K.length, K.length ? 'ok' : 'bad'));\n}\nA.scenario('Longer course is replaced', '5 courses', () => run([[5, 5], [4, 6], [2, 6], [1, 8], [3, 10]]));\nA.scenario('One does not fit', '4 courses', () => run([[100, 200], [200, 1300], [1000, 1250], [2000, 3200]]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 409,
+ "slug": "longest-palindrome",
+ "title": "Longest Palindrome",
+ "diff": "Easy",
+ "topic": "Hash Map",
+ "cls": "LongestPalindrome",
+ "order": 417,
+ "companies": 6,
+ "spec": "Given a string of upper- and lower-case letters, return the length of the longest palindrome that can be **built** from those letters.\nLetters are case-sensitive (`\"Aa\"` is not a palindrome).\n\n**Example**\n```\n\"abccccdd\" → 7   (\"dccaccd\")\n\"a\"        → 1\n```\n\n**Constraints**\n* `1 <= s.length <= 2000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count letters",
+   "idea": "Use every pair of equal letters, plus one odd letter in the middle if there is any.",
+   "approach": "**Pairs plus a centre.** Count each letter. A palindrome can use `count / 2 * 2` copies of every letter (mirrored pairs), and one more\nletter in the middle if any count is odd.\n\n* Time: **O(n)** — one pass over the letters; the counters have a fixed size.\n* Space: **O(1)** — 128 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const cnt = {}; [...s].forEach(c => (cnt[c] = (cnt[c] || 0) + 1));\n  A.step('Count every letter.', A.chars('s', s), A.map('counts', cnt));\n  let len = 0, odd = false;\n  Object.entries(cnt).forEach(([c, n]) => { len += Math.floor(n / 2) * 2; if (n % 2) odd = true; A.step(`'${c}' × ${n}: use ${Math.floor(n / 2) * 2} as mirrored pairs${n % 2 ? '; one is left over' : ''}.`, A.map('counts', cnt), A.vars({ length: len, oddLeft: odd })); });\n  A.step(odd ? `A leftover letter can sit in the middle: ${len} + 1 = ${len + 1}.` : `No leftover letter: ${len}.`, A.text('Result', len + (odd ? 1 : 0), 'ok'));\n}\nA.scenario('Classic', '\"abccccdd\"', () => run('abccccdd'));"
+  },
+  {
+   "v": "v2",
+   "name": "Set of open letters",
+   "idea": "Every second occurrence completes a pair.",
+   "approach": "**Pairs directly.** A letter waits in the set until the same letter comes again; then both are used, one on each side. One letter that is still waiting can stand in the middle.\n\n* Time: **O(n)** — one set access per letter.\n* Space: **O(1)** — at most 52 different letters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const S = new Set(); let l = 0; A.step('Search pairs of equal letters.', A.chars('s', s)); [...s].forEach((c, i) => { const h = S.has(c); if (h) { S.delete(c); l += 2; } else S.add(c); A.step(h ? `${c} completes a pair.` : `${c} waits for a partner.`, A.chars('s', s, { hl: { [i]: h ? 'ok' : 'cur' } }), A.hashTable('open', S, h ? {} : { hl: c }), A.vars({ length: l })); }); if (S.size) { l++; A.step(`One waiting letter goes to the middle: ${l}.`, A.hashTable('open', S), A.vars({ length: l })); } else A.step('No letter is left for the middle.', A.vars({ length: l })); A.step(`${l}.`, A.text('Result', l, 'ok'));\n}\nA.scenario('Letter in the middle', '\"abccccdd\"', () => run('abccccdd'));\nA.scenario('Only pairs', '\"abab\"', () => run('abab'));"
+  }
+ ]
+}

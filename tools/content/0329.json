@@ -1,0 +1,31 @@
+{
+ "num": 329,
+ "slug": "longest-increasing-path-in-a-matrix",
+ "title": "Longest Increasing Path in a Matrix",
+ "diff": "Hard",
+ "topic": "Graph General",
+ "cls": "LongestIncreasingPath",
+ "order": 198,
+ "companies": 18,
+ "spec": "Return the length of the longest strictly increasing path in an integer matrix, moving up, down, left or right.\n\n**Example**\n```\n[[9,9,4],[6,6,8],[2,1,1]] → 4   (1 → 2 → 6 → 9)\n```\n\n**Constraints**\n* `1 <= m, n <= 200`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search without memory",
+   "idea": "Follow all increasing paths from every cell.",
+   "approach": "**Plain depth-first search.** The path length from a cell is 1 plus the best of its larger neighbours. No visited marks are needed because values must rise. The length of a cell is computed again for each path that leads to it.\n\n* Time: **O(m · n · 2^(m+n))** — the number of rising paths can grow exponentially.\n* Space: **O(m · n)** — longest path as recursion depth.",
+   "tc": "exp",
+   "sc": "n2",
+   "trace": "function run(M) {\n  let b = 0, w = 0; A.step('Try every cell as the start.', A.grid('matrix', M)); const f = (r, c) => { w++; let B = []; for (const [a, d] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) if (M[a]?.[d] > M[r][c]) { const p = f(a, d); if (p.length > B.length) B = p; } return [[r, c], ...B]; }; M.forEach((q, r) => q.forEach((x, c) => { const p = f(r, c), n = p.length > b; b = Math.max(b, p.length); A.step(`From ${x} at (${r}, ${c}): ${p.map(([i, j]) => M[i][j]).join(' → ')}, length ${p.length}${n ? ', a new maximum' : ''}.`, A.grid('matrix', M, { hl: { ...Object.fromEntries(p.map(k => [k.join(','), n ? 'ok' : 'sel'])), [`${r},${c}`]: 'cur' } }), A.vars({ best: b, 'cells visited': w })); })); A.step(`Longest path: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Path around the corner', '[[9,9,4],[6,6,8],[2,1,1]]', () => run([[9, 9, 4], [6, 6, 8], [2, 1, 1]]));\nA.scenario('Diagonal is not allowed', '[[3,4,5],[3,2,6],[2,2,1]]', () => run([[3, 4, 5], [3, 2, 6], [2, 2, 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Memoized DFS",
+   "idea": "DFS from each cell with memoization: the longest path from a cell is 1 + the best path from a larger neighbour.",
+   "approach": "**Memo DFS.** `len(r, c) = 1 + max(len(neighbour))` over neighbours with a larger value. Strictly increasing paths cannot cycle, so the\nmemo is safe; each cell is computed once.\n\n* Time: **O(m·n)** — each cell computed once, four neighbours each.\n* Space: **O(m·n)** — the memo and the recursion depth.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(g) {\n  const m = g.length, n = g[0].length, memo = g.map(r => r.map(() => ''));\n  const dfs = (r, c) => {\n    if (memo[r][c] !== '') return memo[r][c];\n    let best = 1;\n    for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = r + dr, b = c + dc; if (a >= 0 && a < m && b >= 0 && b < n && g[a][b] > g[r][c]) best = Math.max(best, 1 + dfs(a, b)); }\n    memo[r][c] = best;\n    A.step(`From (${r},${c}) = ${g[r][c]}, the longest increasing path has ${best} cell${best > 1 ? 's' : ''}. Remember it.`, A.grid('matrix', g, { hl: { [`${r},${c}`]: 'cur' } }), A.grid('memo (longest path from here)', memo, { hl: { [`${r},${c}`]: 'ok' } }));\n    return best;\n  };\n  let best = 0; for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) best = Math.max(best, dfs(r, c));\n  A.step(`The longest increasing path has ${best} cells. Each cell was computed only once.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', '[[9,9,4],[6,6,8],[2,1,1]]', () => run([[9, 9, 4], [6, 6, 8], [2, 1, 1]]));"
+  }
+ ]
+}

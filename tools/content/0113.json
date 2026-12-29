@@ -1,0 +1,31 @@
+{
+ "num": 113,
+ "slug": "path-sum-ii",
+ "title": "Path Sum II",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "PathSumII",
+ "order": 181,
+ "companies": 9,
+ "spec": "Return every **root-to-leaf** path whose node values add up to `targetSum`, each as a list of values.\n\n**Example**\n```\nroot = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22\n→ [[5,4,11,2],[5,8,4,5]]\n```\n\n**Constraints**\n* `0 <= n <= 5000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Queue with whole paths",
+   "idea": "Go level by level and keep the path of each node.",
+   "approach": "**Breadth-first search.** Each queue entry holds a node, its remaining sum and the path so far. Nothing has to be taken back, but every entry needs its own copy of the path. Children are added from left to right, so paths of equal length keep their order.\n\n* Time: **O(n · h)** — one copy of a path per node; `h` is the height.\n* Space: **O(n · h)** — the paths in the queue.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(V, t) {\n  const R = A.mkTree(V), Q = [[R, t - R.val, [R]]], O = []; A.step(`Search paths from the root to a leaf with the sum ${t}.`, A.tree('tree', R)); while (Q.length) { const [x, l, P] = Q.shift(), leaf = !x.left && !x.right, o = leaf && !l; for (const c of [x.left, x.right]) if (c) Q.push([c, l - c.val, [...P, c]]); if (o) O.push(P.map(n => n.val).join('→')); A.step(leaf ? `Leaf ${x.val}: ${o ? 'nothing is left, a hit' : `${l} is left, no hit`}.` : `Node ${x.val}: ${l} is left.`, A.tree('tree', R, { hl: { ...Object.fromEntries(P.map(n => [n.id, o ? 'ok' : 'sel'])), [x.id]: o ? 'ok' : leaf ? 'bad' : 'cur' } }), A.arr('paths in the queue', Q.map(q => q[2].map(n => n.val).join('→')), { noIdx: true }), A.arr('found', O, { noIdx: true })); } A.step(`${O.length} path${O.length === 1 ? '' : 's'}.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two paths', 'sum 22', () => run([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1], 22));"
+  },
+  {
+   "v": "v2",
+   "name": "DFS with backtracking",
+   "idea": "DFS with a running path; at each leaf whose remaining sum is zero, copy the path into the answer.",
+   "approach": "**Backtracking.** Push the node onto the path and subtract its value. At a leaf with remaining 0, record a copy. Recurse into children,\nthen pop the node.\n\n* Time: **O(n · h)** — each node is visited once; copying a path costs O(h).\n* Space: **O(h)** — the path and the recursion stack.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(arr, target) {\n  const root = A.mkTree(arr), path = [], out = [];\n  (function dfs(n, rem) {\n    if (!n) return;\n    path.push(n); rem -= n.val;\n    const leaf = !n.left && !n.right, hit = leaf && rem === 0;\n    if (hit) out.push('[' + path.map(x => x.val) + ']');\n    if (leaf) A.step(`Leaf ${n.val}: ${rem} remains. ${hit ? 'A match: record the path.' : 'Not a match.'}`, A.tree('tree', root, { hl: Object.fromEntries(path.map(x => [x.id, hit ? 'ok' : 'sel']).concat(hit ? [] : [[n.id, 'bad']])) }), A.arr('paths', out));\n    dfs(n.left, rem); dfs(n.right, rem); path.pop();\n  })(root, target);\n  A.step(`${out.length} path${out.length === 1 ? '' : 's'} found.`, A.arr('paths', out, { hl: out.map((_, i) => [i, 'ok']) }));\n}\nA.scenario('Two paths', 'targetSum = 22', () => run([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1], 22));"
+  }
+ ]
+}

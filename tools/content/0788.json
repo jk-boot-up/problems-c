@@ -1,0 +1,31 @@
+{
+ "num": 788,
+ "slug": "rotated-digits",
+ "title": "Rotated Digits",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "RotatedDigits",
+ "order": 723,
+ "companies": 7,
+ "spec": "Rotating by 180° keeps 0, 1, 8, swaps 2 with 5 and 6 with 9, and makes 3, 4, 7 invalid. A number is good if all its digits stay valid and the number changes. Return how many numbers from 1 to `n` are good.\n\n**Example**\n```\n10 → 4   (2, 5, 6, 9)\n1  → 0\n2  → 1\n```\n\n**Constraints**\n* `1 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Check every number",
+   "idea": "Look at all digits of each number.",
+   "approach": "**Brute force.** Reject a number with 3, 4 or 7; accept it if it has at least one of 2, 5, 6, 9.\n\n* Time: **O(n log n)** — up to five digits per number.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  let g = 0; A.step(`Check the digits of each number from ${a} to ${b}.`, A.arr('invalid digits', [3, 4, 7], { noIdx: true }), A.arr('changing digits', [2, 5, 6, 9], { noIdx: true })); for (let i = a; i <= b; i++) { const s = String(i), v = !/[347]/.test(s), c = /[2569]/.test(s); if (v && c) g++; A.step(`${i}: ${v ? (c ? 'good' : 'unchanged') : 'invalid'}.`, A.chars('digits', s, { hl: Object.fromEntries([...s].map((d, k) => [k, /[347]/.test(d) ? 'bad' : /[2569]/.test(d) ? 'ok' : ''])) }), A.vars({ good: g })); } A.step(`${g} good numbers in this range.`, A.text('Result', g, 'ok'));\n}\nA.scenario('Two-digit numbers', '80 to 90', () => run(80, 90));"
+  },
+  {
+   "v": "v2",
+   "name": "Reuse the result without the last digit",
+   "idea": "A number is good if its front part or its last digit changes and neither is invalid.",
+   "approach": "**Three states.** 0 = unchanged, 1 = changed, 2 = invalid. The state of `i` is the larger of the state of `i / 10` and the state of the digit `i % 10`: invalid beats changed, and changed beats unchanged. Count the numbers with state 1.\n\n* Time: **O(n)** — constant work per number.\n* Space: **O(n)** — the states.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n) {\n  const D = [0, 0, 1, 2, 2, 1, 1, 2, 0, 1], N = ['unchanged', 'changed', 'invalid'], s = [0]; let g = 0; A.step('Every digit has a state: 0 unchanged, 1 changed, 2 invalid.', A.arr('digit state', D)); for (let i = 1; i <= n; i++) { s[i] = Math.max(s[Math.floor(i / 10)], D[i % 10]); if (s[i] === 1) g++; A.step(i < 10 ? `${i} is ${N[s[i]]}.` : `${i}: front ${Math.floor(i / 10)} is ${N[s[Math.floor(i / 10)]]}, last digit ${i % 10} is ${N[D[i % 10]]}, so ${N[s[i]]}.`, A.arr('state', s, { hl: { [i]: s[i] === 1 ? 'ok' : s[i] ? 'bad' : 'cur', ...(i > 9 ? { [Math.floor(i / 10)]: 'alt' } : {}) } }), A.vars({ good: g })); } A.step(`${g} good numbers.`, A.text('Result', g, 'ok'));\n}\nA.scenario('Up to ten', 'n = 10', () => run(10));\nA.scenario('Two digits', 'n = 25', () => run(25));"
+  }
+ ]
+}

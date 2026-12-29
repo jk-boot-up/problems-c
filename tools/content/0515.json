@@ -1,0 +1,31 @@
+{
+ "num": 515,
+ "slug": "find-largest-value-in-each-tree-row",
+ "title": "Find Largest Value in Each Tree Row",
+ "diff": "Medium",
+ "topic": "Binary Tree BFS",
+ "cls": "LargestValuePerRow",
+ "order": 431,
+ "companies": 7,
+ "spec": "Return the largest value in each row of a binary tree, from top to bottom.\n\n**Example**\n```\n[1,3,2,5,3,null,9] → [1,3,9]\n[1,2,3]            → [1,3]\n```\n\n**Constraints**\n* `0 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "BFS with a level maximum",
+   "idea": "Level-order traversal, keeping the maximum of each level.",
+   "approach": "**Level by level.** Process the queue one level at a time (its size at the start of the level) and track the maximum.\n\n* Time: **O(n)** — every node enters the queue once.\n* Space: **O(w)** — the widest level.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), out = []; let q = [root];\n  A.step('Walk the tree one row at a time.', A.tree('tree', root));\n  while (q.length) {\n    const best = Math.max(...q.map(n => n.val)), hl = {};\n    q.forEach(n => (hl[n.id] = n.val === best ? 'ok' : 'cur')); out.push(best);\n    A.step(`Row [${q.map(n => n.val)}]: the largest is ${best}.`, A.tree('tree', root, { hl }), A.arr('row maxima', out, { hl: { [out.length - 1]: 'ok' } }));\n    q = q.flatMap(n => [n.left, n.right].filter(Boolean));\n  }\n  A.step(`Row maxima: [${out}].`, A.arr('row maxima', out));\n}\nA.scenario('Example', '[1,3,2,5,3,null,9]', () => run([1, 3, 2, 5, 3, null, 9]));"
+  },
+  {
+   "v": "v2",
+   "name": "Depth-first search",
+   "idea": "Visit the tree in depth and update the maximum of the current row.",
+   "approach": "**Depth as index.** The first node of a row adds an entry, every further node can only increase it. The order of the visits does not matter for a maximum.\n\n* Time: **O(n)** — one visit per node.\n* Space: **O(h)** — recursion depth, up to `n`, besides the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), L = []; A.step('One maximum per row.', A.tree('tree', R)); const f = (x, d) => { if (!x) return; const w = L[d], n = d === L.length || x.val > w; L[d] = n ? x.val : w; A.step(w === undefined ? `${x.val} is the first value in row ${d}.` : n ? `${x.val} is larger than ${w} in row ${d}.` : `${x.val} is not larger than ${w} in row ${d}.`, A.tree('tree', R, { hl: { [x.id]: n ? 'ok' : 'cur' } }), A.arr('largest', L, { hl: { [d]: n ? 'ok' : 'sel' } })); f(x.left, d + 1); f(x.right, d + 1); }; f(R, 0); A.step('Done.', A.arr('Result', L));\n}\nA.scenario('Three rows', '[1,3,2,5,3,null,9]', () => run([1, 3, 2, 5, 3, null, 9]));\nA.scenario('Maximum on the left', '[4,8,6,1,2]', () => run([4, 8, 6, 1, 2]));"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "num": 645,
+ "slug": "set-mismatch",
+ "title": "Set Mismatch",
+ "diff": "Easy",
+ "topic": "Arrays & Hashing",
+ "cls": "SetMismatch",
+ "order": 313,
+ "companies": 7,
+ "spec": "A set held `1..n`, but one number was duplicated, replacing another. Given the resulting array `nums`, return `[duplicate, missing]`.\n\n**Example**\n```\n[1,2,2,4] → [2,3],   [1,1] → [1,2]\n```\n\n**Constraints**\n* `2 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count each number by a search",
+   "idea": "Go through the array for every number from 1 to n.",
+   "approach": "**Brute force.** The number that occurs twice is the wrong one, the number that does not occur is missing.\n\n* Time: **O(n²)** — one pass per number.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  const R = ['?', '?']; A.step(`Count each number from 1 to ${a.length}.`, A.arr('nums', a)); for (let x = 1; x <= a.length; x++) { const I = a.map((_, i) => i).filter(i => a[i] === x), c = I.length; if (c === 2) R[0] = x; if (!c) R[1] = x; A.step(`${x}: ${c === 2 ? 'twice, the duplicate' : c ? 'once' : 'never, the missing number'}.`, A.arr('nums', a, { hl: Object.fromEntries(I.map(i => [i, c === 2 ? 'bad' : 'ok'])) }), A.arr('duplicate, missing', R, { noIdx: true })); } A.step('Done.', A.arr('Result', R));\n}\nA.scenario('Larger number is missing', '[1,2,2,4]', () => run([1, 2, 2, 4]));\nA.scenario('Smaller number is missing', '[3,2,3]', () => run([3, 2, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Counting array",
+   "idea": "Count occurrences of 1..n: the value seen twice is the duplicate, the value seen zero times is missing.",
+   "approach": "**Counts.** `count[v]` for each value; the one with count 2 is the duplicate, the one with count 0 is missing.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the count array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, cnt = new Array(n + 1).fill(0);\n  a.forEach(x => cnt[x]++);\n  A.step('Count how often each value 1..n appears.', A.arr('nums', a), A.arr('count (index = value)', cnt, { hl: { 0: 'dim' } }));\n  const dup = cnt.indexOf(2), miss = cnt.findIndex((c, v) => v > 0 && c === 0);\n  A.step(`${dup} appears twice; ${miss} never appears.`, A.arr('count (index = value)', cnt, { hl: { 0: 'dim', [dup]: 'bad', [miss]: 'alt' } }), A.text('Result', `[${dup}, ${miss}]`, 'ok'));\n}\nA.scenario('Classic', 'nums = [1,2,2,4]', () => run([1, 2, 2, 4]));"
+  },
+  {
+   "v": "v3",
+   "name": "Sums and squares",
+   "idea": "Two equations lead to the two unknown numbers.",
+   "approach": "**Arithmetic.** With the duplicate `d` and the missing number `m`, the sum differs by `d - m` from the expected one, and the sum of the squares by `d² - m²`. The quotient is `d + m`, so both numbers follow. The squares need `long long`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let d = 0, q = 0; A.step('Compare the numbers with 1, 2, 3, …', A.arr('nums', a), A.arr('expected', a.map((_, i) => i + 1))); a.forEach((x, i) => { d += x - (i + 1); q += x * x - (i + 1) ** 2; A.step(`${x} instead of ${i + 1}: sums differ by ${d}, squares by ${q}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('expected', a.map((_, k) => k + 1), { hl: { [i]: 'cur' } }), A.vars({ 'd - m': d, 'd² - m²': q })); }); const s = q / d; A.step(`d + m = ${q} / ${d} = ${s}.`, A.vars({ 'd - m': d, 'd + m': s })); const u = (s + d) / 2; A.step(`Duplicate ${u}, missing ${s - u}.`, A.arr('Result', [u, s - u]));\n}\nA.scenario('Larger number is missing', '[1,2,2,4]', () => run([1, 2, 2, 4]));\nA.scenario('Smaller number is missing', '[3,2,3]', () => run([3, 2, 3]));"
+  }
+ ]
+}

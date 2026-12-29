@@ -1,0 +1,31 @@
+{
+ "num": 1004,
+ "slug": "max-consecutive-ones-iii",
+ "title": "Max Consecutive Ones III",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "MaxConsecutiveOnesIII",
+ "order": 260,
+ "companies": 21,
+ "spec": "Given a binary array and an integer `k`, return the longest run of `1`s you can get by flipping at most `k` zeros.\n\n**Example**\n```\nnums = [1,1,1,0,0,0,1,1,1,1,0], k = 2 → 6\nnums = [0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k = 3 → 10\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`; `0 <= k <= nums.length`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from each start",
+   "idea": "Go right until more than k zeros have been seen.",
+   "approach": "**Brute force.** Every start counts its zeros again.\n\n* Time: **O(n²)** — up to `n` steps per start.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let b = 0; A.step(`At most ${k} zeros may be flipped.`, A.arr('nums', a)); for (let i = 0; i < a.length; i++) { let z = 0, e = i; while (e < a.length && z + 1 - a[e] <= k) z += 1 - a[e++]; const n = e - i > b; b = Math.max(b, e - i); A.step(`Start ${i}: length ${e - i}${n ? ', a new maximum' : ''}.`, A.arr('nums', a, { range: [i, Math.max(i, e - 1)], hl: { ...Object.fromEntries(a.flatMap((x, j) => (j >= i && j < e && !x ? [[j, 'alt']] : []))), [e]: 'bad' } }), A.vars({ zeros: z, best: b })); } A.step(`Longest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two flips', 'k = 2', () => run([1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], 2));\nA.scenario('No flips', 'k = 0', () => run([1, 0, 1, 1, 0], 0));"
+  },
+  {
+   "v": "v2",
+   "name": "Sliding window with a zero budget",
+   "idea": "Keep a window with at most k zeros (the zeros you would flip); shrink from the left when it has too many.",
+   "approach": "**Window with ≤ k zeros.** Extend the right edge; count zeros inside. While the count exceeds `k`, move the left edge past a zero. The window\nlength is a candidate answer.\n\n* Time: **O(n)** — each index enters and leaves once.\n* Space: **O(1)** — a counter.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let left = 0, zeros = 0, best = 0;\n  A.step(`The window may hold at most ${k} zeros: those are the ones we would flip.`, A.arr('nums', a), A.vars({ zeros, best }));\n  for (let r = 0; r < a.length; r++) {\n    if (!a[r]) zeros++;\n    let shrank = false;\n    while (zeros > k) { if (!a[left++]) zeros--; shrank = true; }\n    best = Math.max(best, r - left + 1);\n    A.step(`Add ${a[r]}.${shrank ? ` Too many zeros: move the left edge to ${left}.` : ''} Window length ${r - left + 1}, best ${best}.`, A.arr('nums', a, { range: [left, r], hl: Object.fromEntries(a.map((v, i) => [i, i >= left && i <= r && !v ? 'alt' : ''])) }), A.vars({ zeros, best }));\n  }\n  A.step(`Longest run after flipping: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('k = 2', 'nums = [1,1,1,0,0,0,1,1,1,1,0]', () => run([1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0], 2));"
+  }
+ ]
+}

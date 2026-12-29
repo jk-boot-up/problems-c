@@ -1,0 +1,31 @@
+{
+ "num": 92,
+ "slug": "reverse-linked-list-ii",
+ "title": "Reverse Linked List II",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "ReverseLinkedListII",
+ "order": 60,
+ "companies": 16,
+ "spec": "Given the `head` of a singly linked list and positions `left <= right` (1-based), reverse the nodes from position `left` to\n`right` and return the list.\n\n**Example 1**\n```\nInput:  head = 1 → 2 → 3 → 4 → 5, left = 2, right = 4\nOutput: 1 → 4 → 3 → 2 → 5\n```\n\n**Example 2**\n```\nInput:  head = 5, left = 1, right = 1\nOutput: 5\n```\n\n**Constraints**\n* `1 <= n <= 500`; `1 <= left <= right <= n`\n\n**Follow-up:** one pass.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Swap the values",
+   "idea": "Store the nodes in an array and exchange the values between both positions.",
+   "approach": "**Two pointers on an array.** With all nodes in a list, start at `left` and `right` and swap values towards the middle. The links stay unchanged. This is simple, but it changes the contents of nodes, which is not always allowed.\n\n* Time: **O(n)** — one pass and at most `n / 2` swaps.\n* Space: **O(n)** — the list of nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L, l, r) {\n  const a = L.slice(); A.step('Store all nodes in an array.', A.list('list', a)); A.step(`Reverse the values from position ${l} to ${r}.`, A.arr('nodes', a, { range: [l - 1, r - 1] })); let i = l - 1, j = r - 1; for (; i < j; i++, j--) { A.step(`Swap ${a[i]} and ${a[j]}.`, A.arr('nodes', a, { hl: { [i]: 'cur', [j]: 'cur' } })); [a[i], a[j]] = [a[j], a[i]]; A.step('Both are in place.', A.arr('nodes', a, { hl: { [i]: 'ok', [j]: 'ok' } })); } A.step(i === j ? `The middle ${a[i]} stays.` : 'Both pointers have met.', A.arr('nodes', a, { range: [l - 1, r - 1] })); A.step('Done.', A.list('Result', a));\n}\nA.scenario('Middle section', 'left = 2, right = 4', () => run([1, 2, 3, 4, 5], 2, 4));\nA.scenario('Whole list', 'left = 1, right = 4', () => run([1, 2, 3, 4], 1, 4));"
+  },
+  {
+   "v": "v2",
+   "name": "One pass, head insertion",
+   "idea": "Walk to the node before position left, then repeatedly move the next node to the front of the sub-list.",
+   "approach": "**Head insertion.** Use a dummy node and move `prev` to the node just before `left`. Let `cur = prev.next`; `right - left` times,\ntake the node after `cur` and insert it right after `prev`. Each move pushes one more node to the front of the reversed part.\n\n* Time: **O(n)** — one walk to `left`, then `right - left` constant-time moves.\n* Space: **O(1)** — a few pointers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals, left, right) {\n  const a = vals.slice();\n  const p = left - 2; // index of prev (-1 = dummy)\n  A.step(`Reverse positions ${left} to ${right}. prev stops just before position ${left}; cur is the first node of the section.`, A.list('list', a, { range: [left - 1, right - 1], ptr: [...(p >= 0 ? [[p, 'prev']] : []), [left - 1, 'cur']] }));\n  let curIdx = left - 1;\n  for (let k = 0; k < right - left; k++) {\n    const moveIdx = curIdx + 1, v = a[moveIdx];\n    a.splice(moveIdx, 1); a.splice(left - 1, 0, v); curIdx++;\n    A.step(`Take ${v}, the node after cur, and insert it right after prev. It is now at the front of the section.`, A.list('list', a, { range: [left - 1, right - 1], ptr: [...(p >= 0 ? [[p, 'prev']] : []), [curIdx, 'cur']], hl: { [left - 1]: 'ok', [curIdx]: 'cur' } }));\n  }\n  A.step(`Positions ${left} to ${right} are reversed in one pass.`, A.list('list', a, { hl: a.map((_, i) => [i, i >= left - 1 && i <= right - 1 ? 'ok' : '']) }), A.text('Result', a.join(' → '), 'ok'));\n}\nA.scenario('Middle section', '1→2→3→4→5, left = 2, right = 4', () => run([1, 2, 3, 4, 5], 2, 4));\nA.scenario('Whole list', '1→2→3, left = 1, right = 3', () => run([1, 2, 3], 1, 3));"
+  }
+ ]
+}

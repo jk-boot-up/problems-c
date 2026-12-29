@@ -1,0 +1,31 @@
+{
+ "num": 49,
+ "slug": "group-anagrams",
+ "title": "Group Anagrams",
+ "diff": "Medium",
+ "topic": "Hashmap",
+ "cls": "GroupAnagrams",
+ "order": 42,
+ "companies": 70,
+ "spec": "Group the strings in `strs` so that anagrams are together. Return the groups in any order.\n\n**Example 1**\n```\nInput:  strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]\nOutput: [[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]\n```\n\n**Example 2**\n```\nInput:  strs = [\"\"]\nOutput: [[\"\"]]\n```\n\n**Constraints**\n* `1 <= strs.length <= 10^4`, `0 <= strs[i].length <= 100`; lowercase letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sorted-word key",
+   "idea": "Sorting a word's letters gives the same key for all of its anagrams.",
+   "approach": "**Sort each word.** The key is the word with its letters sorted, e.g. `\"eat\" → \"aet\"`.\n\n* Time: **O(n·k log k)** — sorting each of n words of length k.\n* Space: **O(n·k)** — the map stores every word.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(strs) {\n  const g = new Map();\n  strs.forEach((s, i) => {\n    const key = [...s].sort().join('');\n    if (!g.has(key)) g.set(key, []);\n    g.get(key).push(s);\n    A.step(`Sort \"${s}\" to get the key \"${key}\".`, A.arr('strs', strs, { hl: { [i]: 'cur' } }), A.hashTable('groups', g));\n  });\n  A.step(`${g.size} groups.`, A.arr('result', [...g.values()].map(x => `[${x.join(',')}]`)));\n}\nA.scenario('Classic', 'strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]', () => run(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']));"
+  },
+  {
+   "v": "v2",
+   "name": "Letter-count key",
+   "idea": "Give every word a key that is identical for all its anagrams, and group words by key.",
+   "approach": "**Count signature.** Build a key from the 26 letter counts (e.g. `\"1#0#0#...#1\"`). Anagrams share the same counts, so they share a key.\nCollect words in a `Map<String, List<String>>`.\n\n* Time: **O(n·k)** — n words of length up to k; each key takes O(k + 26).\n* Space: **O(n·k)** — the map stores every word.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(strs) {\n  const g = new Map();\n  A.step('Give every word a key made from its letter counts. Anagrams share the same key.', A.arr('strs', strs), A.hashTable('groups', g));\n  strs.forEach((s, i) => {\n    const cnt = {}; for (const c of s) cnt[c] = (cnt[c] || 0) + 1;\n    const key = Object.keys(cnt).sort().map(c => c + cnt[c]).join('') || '∅';\n    const isNew = !g.has(key);\n    if (isNew) g.set(key, []);\n    g.get(key).push(s);\n    A.step(`\"${s}\" has counts ${key}. ${isNew ? 'That is a new group.' : `It joins [${g.get(key).slice(0, -1).join(', ')}].`}`, A.arr('strs', strs, { hl: { [i]: 'cur' } }), A.hashTable('groups', g));\n  });\n  A.step(`${g.size} groups.`, A.arr('result', [...g.values()].map(x => `[${x.join(',')}]`), { hl: [...g.keys()].map((_, i) => [i, 'ok']) }));\n}\nA.scenario('Classic', 'strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]', () => run(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']));"
+  }
+ ]
+}

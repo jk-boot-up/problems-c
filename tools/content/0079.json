@@ -1,0 +1,31 @@
+{
+ "num": 79,
+ "slug": "word-search",
+ "title": "Word Search",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "WordSearch",
+ "order": 106,
+ "companies": 30,
+ "spec": "Given an `m × n` grid of letters and a `word`, return `true` if the word can be traced through **adjacent** cells (horizontally or\nvertically), using each cell at most once.\n\n**Example**\n```\nInput:  board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]]\n        word = \"ABCCED\" → true,  \"SEE\" → true,  \"ABCB\" → false\n```\n\n**Constraints**\n* `1 <= m, n <= 6`; `1 <= word.length <= 15`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend all paths at the same time",
+   "idea": "Keep every path that spells the first letters, and lengthen all of them by one letter.",
+   "approach": "**Level by level.** The board has at most 36 cells, so the visited cells of a path fit into the bits of a `long long`. Begin with one path for each cell that holds the first letter. For every further letter, continue each path to all fitting unvisited neighbours. If paths are left at the end, the word exists. In contrast to backtracking, all partial paths are stored.\n\n* Time: **O(m · n · 3^L)** — `L` is the length of the word.\n* Space: **O(m · n · 3^L)** — all paths of one length.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(B, w) {\n  B = B.map(r => [...r]); let P = []; B.forEach((r, i) => r.forEach((c, j) => { if (c === w[0]) P.push([`${i},${j}`]); })); const V = () => { const h = {}; P.forEach(p => { p.forEach(k => (h[k] = 'sel')); }); P.forEach(p => (h[p.at(-1)] = 'cur')); return A.grid('board', B, { hl: h }); }; A.step(`Search ${w}.`, A.grid('board', B)); A.step(`${P.length} path${P.length === 1 ? '' : 's'} for ${w[0]}.`, V(), A.vars({ paths: P.length })); for (let k = 1; k < w.length; k++) { const N = []; for (const p of P) { const [r, c] = p.at(-1).split(',').map(Number); for (const [a, b] of [[r - 1, c], [r, c - 1], [r + 1, c], [r, c + 1]]) if (B[a]?.[b] === w[k] && !p.includes(`${a},${b}`)) N.push([...p, `${a},${b}`]); } P = N; A.step(`Letter ${w[k]}: ${P.length} path${P.length === 1 ? '' : 's'} for ${w.slice(0, k + 1)}.`, V(), A.vars({ paths: P.length })); if (!P.length) break; } A.step(P.length ? 'A path spells the whole word.' : 'No path is left.', A.text('Result', !!P.length, P.length ? 'ok' : 'bad'));\n}\nA.scenario('Found', 'ABCCED', () => run(['ABCE', 'SFCS', 'ADEE'], 'ABCCED'));\nA.scenario('Cell needed twice', 'ABCB', () => run(['ABCE', 'SFCS', 'ADEE'], 'ABCB'));"
+  },
+  {
+   "v": "v2",
+   "name": "DFS backtracking",
+   "idea": "DFS from every cell, matching one letter per step and marking cells as used along the current path.",
+   "approach": "**Backtracking.** Try each cell as the start. `dfs(r, c, i)` fails if out of bounds or the letter differs from `word[i]`; otherwise\nmark the cell (`'#'`), try the four neighbours for `i + 1`, then restore the letter.\n\n* Time: **O(m·n·3^L)** — each start explores up to 3 new directions per letter (the cell it came from is used).\n* Space: **O(L)** — the recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(rows, word) {\n  const b = rows.map(r => [...r]), m = b.length, n = b[0].length, path = [];\n  let found = false;\n  const view = (msg, extra = []) => A.step(msg, A.grid('board', rows.map(r => [...r]), { hl: path.map(([x, y], k) => [`${x},${y}`, k === path.length - 1 ? 'cur' : 'ok']).concat(extra) }), A.chars('word', word, { hl: [...word].map((_, k) => [k, k < path.length ? 'ok' : '']) }));\n  const dfs = (x, y, i) => {\n    if (i === word.length) return true;\n    if (x < 0 || y < 0 || x >= m || y >= n || b[x][y] !== word[i]) return false;\n    const ch = b[x][y]; b[x][y] = '#'; path.push([x, y]);\n    view(`'${ch}' at (${x},${y}) matches letter ${i + 1}. Look at its neighbours for '${word[i + 1] || ''}'.`);\n    const ok = dfs(x + 1, y, i + 1) || dfs(x - 1, y, i + 1) || dfs(x, y + 1, i + 1) || dfs(x, y - 1, i + 1);\n    if (!ok) { path.pop(); view(`No neighbour continues the word. Backtrack from (${x},${y}) and unmark it.`, [[`${x},${y}`, 'bad']]); }\n    b[x][y] = ch; return ok;\n  };\n  for (let r = 0; r < m && !found; r++) for (let c = 0; c < n && !found; c++) if (b[r][c] === word[0]) found = dfs(r, c, 0);\n  view(found ? `\"${word}\" was traced through adjacent cells.` : `\"${word}\" cannot be traced.`);\n  A.step(found ? 'Found.' : 'Not found.', A.text('Result', String(found), found ? 'ok' : 'bad'));\n}\nA.scenario('Found', 'word = \"ABCCED\"', () => run(['ABCE', 'SFCS', 'ADEE'], 'ABCCED'));\nA.scenario('Cell reuse needed', 'word = \"ABCB\"', () => run(['ABCE', 'SFCS', 'ADEE'], 'ABCB'));"
+  }
+ ]
+}

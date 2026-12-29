@@ -1,0 +1,63 @@
+# 1249. Minimum Remove to Make Valid Parentheses — v1: Stack of open indices
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Stack &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/)
+
+## Problem
+
+Remove the minimum number of parentheses from `s` (letters stay) so that the result is valid. Return any valid result.
+
+**Example**
+```
+"lee(t(c)o)de)" → "lee(t(c)o)de"
+"a)b(c)d"       → "ab(c)d"
+"))(("          → ""
+```
+
+**Constraints**
+* `1 <= s.length <= 10^5`
+
+## Approach: Stack of open indices
+
+> Unmatched ')' are found left to right; '(' still open at the end are unmatched too; delete exactly those.
+
+**Mark the unmatched.** Scan left to right with a stack of indices of `'('`. A `')'` with an empty stack has no partner: mark it. Otherwise
+pop its partner. Any `'('` left on the stack never closes: mark those. Each marked character must go and removing them suffices, so it is
+minimal.
+
+* Time: **O(n)** — one pass and one for the deletion.
+* Space: **O(n)** — the stack and the marked positions.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/min_remove_to_make_valid.h` | Interface, with who frees what |
+| `src/min_remove_to_make_valid.c` | Solution |
+| `tests/test_min_remove_to_make_valid.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-two-passes-with-counters](../v2-two-passes-with-counters/README.md): Two passes with counters (`O(n)` time, `O(n)` space)

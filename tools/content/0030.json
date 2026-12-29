@@ -1,0 +1,31 @@
+{
+ "num": 30,
+ "slug": "substring-with-concatenation-of-all-words",
+ "title": "Substring with Concatenation of All Words",
+ "diff": "Hard",
+ "topic": "Sliding Window",
+ "cls": "SubstringConcatenation",
+ "order": 31,
+ "companies": 9,
+ "spec": "You are given a string `s` and an array `words` of strings that all have the **same length**. A *concatenated substring* is a\nsubstring of `s` made of every word in `words` exactly once, in any order. Return the starting indices of all concatenated\nsubstrings in `s`, in any order.\n\n**Example 1**\n```\nInput:  s = \"barfoothefoobarman\", words = [\"foo\",\"bar\"]\nOutput: [0,9]\n```\n\n**Example 2**\n```\nInput:  s = \"wordgoodgoodgoodbestword\", words = [\"word\",\"good\",\"best\",\"word\"]\nOutput: []\n```\n\n**Example 3**\n```\nInput:  s = \"barfoofoobarthefoobarman\", words = [\"bar\",\"foo\",\"the\"]\nOutput: [6,9,12]\n```\n\n**Constraints**\n* `1 <= s.length <= 10^4`, `1 <= words.length <= 5000`, `1 <= words[i].length <= 30`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Check every start",
+   "idea": "For each start index, cut k words and compare their counts with the required counts.",
+   "approach": "**Brute force.** For each start `i` with room for `k` words, read the `k` consecutive chunks of length `L` and count them;\nstop early when a chunk is not needed or is seen too often.\n\n* Time: **O(n·k·L)** — n starts × k words × L characters to cut each word.\n* Space: **O(k)** — the per-start count map.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(s, words) {\n  const L = words[0].length, k = words.length, need = new Map(), out = [];\n  words.forEach(w => need.set(w, (need.get(w) || 0) + 1));\n  for (let i = 0; i + k * L <= s.length; i++) {\n    const seen = new Map(); let j = 0;\n    for (; j < k; j++) { const w = s.slice(i + j * L, i + (j + 1) * L); seen.set(w, (seen.get(w) || 0) + 1); if (seen.get(w) > (need.get(w) || 0)) break; }\n    const ok = j === k; if (ok) out.push(i);\n    A.step(ok ? `Start ${i}: all ${k} words match.` : `Start ${i}: fails at word ${j + 1}.`, A.chars('s', s, { range: [i, i + k * L - 1], hl: ok ? [...Array(k * L).keys()].map(t => [i + t, 'ok']) : [[i + j * L, 'bad']] }), A.arr('found', out));\n  }\n  A.step(`Every start was checked from scratch. Starting indices: [${out}].`, A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Two words', 's = \"barfoothefoobarman\", words = [\"foo\",\"bar\"]', () => run('barfoothefoobarman', ['foo', 'bar']));"
+  },
+  {
+   "v": "v2",
+   "name": "Word-step sliding window",
+   "idea": "All words share one length L, so slide a word-sized window for each of the L starting offsets, counting words in the window.",
+   "approach": "**Sliding window in word-sized steps.** Let `L` be the word length and `k` the number of words. For each offset `0..L-1`, slide\na window over `s` one word at a time, keeping a count of the words inside. If a word is not in `words`, reset the window. If a word\nappears too often, drop words from the left until it doesn't. When the window holds `k` words, record its start.\n\n* Time: **O(n·L)** — L offsets, each scanning about n / L words, and each word costs O(L) to cut out and hash.\n* Space: **O(k)** — the two word-count maps.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, words) {\n  const L = words[0].length, k = words.length, need = new Map(), out = [];\n  words.forEach(w => need.set(w, (need.get(w) || 0) + 1));\n  A.step(`Every word has length ${L}, so we scan s in chunks of ${L}, once for each of the ${L} possible offsets.`, A.chars('s', s), A.hashTable('need', need));\n  for (let off = 0; off < L; off++) {\n    const have = new Map(); let left = off, count = 0;\n    for (let r = off; r + L <= s.length; r += L) {\n      const w = s.slice(r, r + L);\n      const chunk = []; for (let t = r; t < r + L; t++) chunk.push([t, 'cur']);\n      if (!need.has(w)) { A.step(`Offset ${off}: \"${w}\" is not a word, so reset the window past it.`, A.chars('s', s, { hl: chunk.map(([t]) => [t, 'bad']) }), A.hashTable('have', have)); have.clear(); count = 0; left = r + L; continue; }\n      have.set(w, (have.get(w) || 0) + 1); count++;\n      while (have.get(w) > need.get(w)) { const d = s.slice(left, left + L); have.set(d, have.get(d) - 1); left += L; count--; }\n      A.step(`Offset ${off}: add \"${w}\". The window holds ${count} of ${k} words.`, A.chars('s', s, { range: [left, r + L - 1], hl: chunk }), A.hashTable('have', have), A.arr('found', out));\n      if (count === k) {\n        out.push(left);\n        A.step(`All ${k} words are present, so record start ${left}. Then slide past the first word.`, A.chars('s', s, { range: [left, r + L - 1], hl: [...Array(k * L).keys()].map(t => [left + t, 'ok']) }), A.arr('found', out, { hl: { [out.length - 1]: 'ok' } }));\n        const d = s.slice(left, left + L); have.set(d, have.get(d) - 1); left += L; count--;\n      }\n    }\n  }\n  out.sort((a, b) => a - b);\n  A.step(`Starting indices: [${out}].`, A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Two words', 's = \"barfoothefoobarman\", words = [\"foo\",\"bar\"]', () => run('barfoothefoobarman', ['foo', 'bar']));\nA.scenario('Overlapping matches', 's = \"barfoofoobarthe\", words = [\"bar\",\"foo\",\"the\"]', () => run('barfoofoobarthe', ['bar', 'foo', 'the']));"
+  }
+ ]
+}

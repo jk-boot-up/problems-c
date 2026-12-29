@@ -1,0 +1,31 @@
+{
+ "num": 901,
+ "slug": "online-stock-span",
+ "title": "Online Stock Span",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "StockSpanner",
+ "order": 294,
+ "companies": 6,
+ "spec": "Implement `StockSpanner.next(price)`: return today's **span**, the number of consecutive days (ending today, going backward) with a price\nat most today's price.\n\n**Example**\n```\nnext(100)=1, next(80)=1, next(60)=1, next(70)=2, next(60)=1, next(75)=4, next(85)=6\n```\n\n**Constraints**\n* At most `10^4` calls.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Look back day by day",
+   "idea": "Store all prices and count backwards for each new one.",
+   "approach": "**Direct translation.** Go back as long as the prices are not higher. Rising prices make every call walk through all days.\n\n* Time: **O(n)** — for one call of `next` after `n` days, O(n²) for all.\n* Space: **O(n)** — all prices.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(P) {\n  const L = [], O = []; A.step('No price is known yet.', A.arr('prices', L)); for (const p of P) { L.push(p); let i = L.length - 1; while (i >= 0 && L[i] <= p) i--; const s = L.length - 1 - i; O.push(s); A.step(`next(${p}): ${i >= 0 ? `the price ${L[i]} stops the search` : 'all days fit'}, span ${s}.`, A.arr('prices', L, { range: [i + 1, L.length - 1], hl: { ...(i >= 0 ? { [i]: 'bad' } : {}), [L.length - 1]: 'cur' } }), A.arr('spans', O)); } A.step('Done.', A.arr('Result', O));\n}\nA.scenario('Seven days', '100, 80, 60, 70, 60, 75, 85', () => run([100, 80, 60, 70, 60, 75, 85]));"
+  },
+  {
+   "v": "v2",
+   "name": "Monotonic stack with spans",
+   "idea": "A stack of (price, span) pairs; a new price absorbs every smaller-or-equal price on top, adding their spans.",
+   "approach": "**Collapse smaller days.** Keep a decreasing stack of `(price, span)`. For a new price, pop every entry with price `<=` it and add its span to\ntoday's span; push the result.\n\n* Time: **O(1)** — amortized per call (each day is pushed and popped once).\n* Space: **O(n)** — the stack.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "A.scenario('Seven days', 'prices 100, 80, 60, 70, 60, 75, 85', () => {\n  const st = [];\n  for (const p of [100, 80, 60, 70, 60, 75, 85]) {\n    let span = 1; const eaten = [];\n    while (st.length && st[st.length - 1][0] <= p) { const [q, s] = st.pop(); span += s; eaten.push(`${q}(${s})`); }\n    st.push([p, span]);\n    A.step(`next(${p}): ${eaten.length ? `absorb ${eaten.join(', ')} from the stack, ` : ''}span = ${span}.`, A.stack('stack (price, span)', st.map(([q, s]) => `${q} | ${s}`)), A.text('span', span, 'ok'));\n  }\n});"
+  }
+ ]
+}

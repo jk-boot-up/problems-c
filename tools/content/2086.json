@@ -1,0 +1,31 @@
+{
+ "num": 2086,
+ "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+ "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "HamsterFoodBuckets",
+ "order": 643,
+ "companies": 7,
+ "spec": "In a row, `H` is a hamster and `.` an empty place where a food bucket may stand. A hamster is fed if a bucket stands directly next to it. Return the fewest buckets that feed all, or -1.\n\n**Example**\n```\n\"H..H\"  → 2\n\".H.H.\" → 1\n\".HHH.\" → -1\n```\n\n**Constraints**\n* `1 <= hamsters.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count patterns",
+   "idea": "Two hamsters around one gap share a bucket; every other hamster needs its own.",
+   "approach": "**String replacement.** Every bucket feeds one hamster or, in the pattern `H.H`, two. Replacing `H.H` from left to right finds the most disjoint pairs. The impossible cases are `HHH`, `HH` at a border, and a lone `H`.\n\n* Time: **O(n)** — a few passes.\n* Space: **O(n)** — the changed string.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const e = 'H' + s + 'H'; A.step('Treat both borders like hamsters.', A.chars('with borders', e)); const k = e.indexOf('HHH'); A.step(k >= 0 ? 'HHH: the middle one has no free place.' : 'There is no HHH, so every hamster has a free place.', A.chars('with borders', e, { hl: k >= 0 ? { [k]: 'bad', [k + 1]: 'bad', [k + 2]: 'bad' } : {} })); if (k >= 0) { A.step('Impossible.', A.text('Result', -1, 'bad')); return; } const t = s.replaceAll('H.H', 'B'); const hl = {}; for (let i = 0; i < s.length; i++) if (s.startsWith('H.H', i)) { hl[i] = hl[i + 1] = hl[i + 2] = 'ok'; i += 2; } A.step('Every H.H needs only one bucket.', A.chars('row', s, { hl })); const n = [...t].filter(c => c !== '.').length; A.step('Replace these patterns by B. Each B and each H left costs one bucket.', A.chars('replaced', t, { hl: Object.fromEntries([...t].map((c, i) => [i, c === 'B' ? 'ok' : c === 'H' ? 'cur' : ''])) })); A.step(`${n} buckets.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Sharing buckets', '\".H.H..HH.\"', () => run('.H.H..HH.'));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefer the bucket on the right",
+   "idea": "From left to right, a hungry hamster gets its bucket on the right, where the next one can share it.",
+   "approach": "**Share with the next hamster.** A bucket to the right of a hamster at `i` also feeds a hamster at `i + 2`, so after placing it, those three places are done. If the right side is not empty, the left side must be used; if that is not empty either, it is impossible.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const r = [...s]; let n = 0; A.step('Go from left to right. B marks a bucket.', A.chars('row', r)); for (let i = 0; i < s.length; i++) { if (s[i] === '.') continue; if (r[i - 1] === 'B') { A.step(`The hamster at ${i} shares the bucket at ${i - 1}.`, A.chars('row', r, { hl: { [i]: 'ok', [i - 1]: 'ok' } }), A.vars({ buckets: n })); continue; } if (s[i + 1] === '.') { r[i + 1] = 'B'; n++; A.step(`Hamster at ${i}: put a bucket on its right.`, A.chars('row', r, { hl: { [i]: 'ok', [i + 1]: 'cur' } }), A.vars({ buckets: n })); } else if (s[i - 1] === '.') { r[i - 1] = 'B'; n++; A.step(`Hamster at ${i}: the right side is not free, use the left.`, A.chars('row', r, { hl: { [i]: 'ok', [i - 1]: 'cur' } }), A.vars({ buckets: n })); } else { A.step(`The hamster at ${i} has no free place beside it.`, A.chars('row', r, { hl: { [i]: 'bad' } })); A.step('Impossible.', A.text('Result', -1, 'bad')); return; } } A.step(`${n} buckets.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Sharing buckets', '\".H.H..HH.\"', () => run('.H.H..HH.'));\nA.scenario('Hamster without a free place', '\".H.HHH.\"', () => run('.H.HHH.'));"
+  }
+ ]
+}

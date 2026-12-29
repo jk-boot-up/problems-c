@@ -1,0 +1,62 @@
+# 1751. Maximum Number of Events That Can Be Attended II — v1: Take or skip without memory
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii/)
+
+## Problem
+
+`events[i] = [start, end, value]`, with both days included. Attend at most `k` events, completely and without overlap (not even on a single day). Return the largest total value.
+
+**Example**
+```
+[[1,2,4],[3,4,3],[2,3,1]], k = 2        → 7
+[[1,2,4],[3,4,3],[2,3,10]], k = 2       → 10
+[[1,1,1],[2,2,2],[3,3,3],[4,4,4]], k = 3 → 9
+```
+
+**Constraints**
+* `k * events.length <= 10^6`
+
+## Approach: Take or skip without memory
+
+> Decide for each event in order of its start.
+
+**Recursion.** Either skip the event, or take it if it starts after the last attended one ended and there are events left to choose.
+
+* Time: **O(2^n)** — two choices per event.
+* Space: **O(n)** — recursion depth.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/events_by_value.h` | Interface, with who frees what |
+| `src/events_by_value.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_events_by_value.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sort-by-end-day-binary-search](../v2-sort-by-end-day-binary-search/README.md): Sort by end day, binary search (`O(n log n + n · k)` time, `O(n)` space)

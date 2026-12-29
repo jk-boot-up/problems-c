@@ -1,0 +1,31 @@
+{
+ "num": 143,
+ "slug": "reorder-list",
+ "title": "Reorder List",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "ReorderList",
+ "order": 185,
+ "companies": 13,
+ "spec": "Reorder `L0 → L1 → … → Ln` into `L0 → Ln → L1 → Ln-1 → L2 → …` in place (re-link nodes, do not change values).\n\n**Example**\n```\n1 → 2 → 3 → 4       becomes 1 → 4 → 2 → 3\n1 → 2 → 3 → 4 → 5   becomes 1 → 5 → 2 → 4 → 3\n```\n\n**Constraints**\n* `1 <= n <= 5 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Nodes in an array",
+   "idea": "Store all nodes and link them alternately from both ends.",
+   "approach": "**Two pointers on an array.** With direct access to each node, take one from the front and one from the back in turn. The last node must point to nothing, or a circle arises.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the list of nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L) {\n  let i = 0, j = L.length - 1; const O = [L[0]]; A.step('Store all nodes.', A.list('list', L)); const V = h => [A.arr('nodes', L, { hl: h }), A.list('linked so far', O)]; A.step(`Begin with ${L[0]}.`, V({ 0: 'ok' })); while (i < j) { O.push(L[j]); A.step(`${L[i]} points to ${L[j]} from the back.`, V({ [i]: 'cur', [j]: 'ok' })); i++; if (i < j) { O.push(L[i]); A.step(`${L[j]} points to ${L[i]} from the front.`, V({ [j]: 'cur', [i]: 'ok' })); j--; } } A.step(`${L[i]} is the end and points to nothing.`, V({ [i]: 'alt' })); A.step('Done.', A.list('Result', O));\n}\nA.scenario('Five nodes', '1→2→3→4→5', () => run([1, 2, 3, 4, 5]));\nA.scenario('Four nodes', '1→2→3→4', () => run([1, 2, 3, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Split, reverse, merge",
+   "idea": "Split at the middle, reverse the second half, then weave the two halves together.",
+   "approach": "**Three linear steps.** Find the middle with slow/fast pointers and cut the list there; reverse the second half; then alternately take one\nnode from each half.\n\n* Time: **O(n)** — three passes.\n* Space: **O(1)** — pointers only.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals) {\n  const mid = Math.ceil(vals.length / 2), first = vals.slice(0, mid), second = vals.slice(mid);\n  A.step(`Find the middle with slow and fast pointers and cut the list into two halves.`, A.list('first half', first, { hl: first.map((_, i) => [i, 'sel']) }), A.list('second half', second, { hl: second.map((_, i) => [i, 'alt']) }));\n  second.reverse();\n  A.step('Reverse the second half.', A.list('first half', first), A.list('second half (reversed)', second, { hl: second.map((_, i) => [i, 'alt']) }));\n  const out = [];\n  for (let i = 0; i < first.length; i++) { out.push(first[i]); if (i < second.length) out.push(second[i]); A.step(`Take ${first[i]} from the first half${i < second.length ? `, then ${second[i]} from the second` : ''}.`, A.list('result', out, { hl: { [out.length - 1]: 'ok' } })); }\n}\nA.scenario('Five nodes', '1→2→3→4→5', () => run([1, 2, 3, 4, 5]));"
+  }
+ ]
+}

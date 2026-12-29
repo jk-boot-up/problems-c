@@ -1,0 +1,31 @@
+{
+ "num": 1415,
+ "slug": "the-k-th-lexicographical-string-of-all-happy-strings-of-length-n",
+ "title": "The k-th Lexicographical String of All Happy Strings of Length n",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "HappyString",
+ "order": 1003,
+ "companies": 5,
+ "spec": "A happy string consists only of `a`, `b`, `c` and never has two equal neighbours. Return the `k`-th one of length `n` in lexicographic order, or `\"\"` if there are fewer.\n\n**Example**\n```\nn = 1, k = 3 → \"c\"\nn = 1, k = 4 → \"\"\nn = 3, k = 9 → \"cab\"\n```\n\n**Constraints**\n* `1 <= n <= 10`, `1 <= k <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Build them in order",
+   "idea": "Create the strings in lexicographic order and count down.",
+   "approach": "**Backtracking.** Trying `a`, `b`, `c` in this order produces the strings sorted. Stop at the `k`-th complete one.\n\n* Time: **O(n · 2^n)** — at most all happy strings.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(n, k) {\n  let l = k, r = ''; const D = []; A.step(`Count ${k} strings.`, A.vars({ left: l })); const f = s => { if (s.length === n) { l--; D.push(s); A.step(`${s}${l ? `, ${l} to go` : ' is the one'}.`, A.arr('strings', D, { hl: { [D.length - 1]: l ? 'cur' : 'ok' } }), A.vars({ left: l })); if (!l) { r = s; return true; } return false; } for (const c of 'abc') if (c !== s.at(-1) && f(s + c)) return true; return false; }; f(''); A.step(r ? `${r}.` : 'There are too few strings.', A.text('Result', r || '\"\"', r ? 'ok' : 'bad'));\n}\nA.scenario('Three letters', 'n = 3, k = 9', () => run(3, 9));\nA.scenario('Too few strings', 'n = 2, k = 7', () => run(2, 7));"
+  },
+  {
+   "v": "v2",
+   "name": "Compute each letter",
+   "idea": "Below every first letter there are equally many strings, so division finds each letter directly.",
+   "approach": "**Blocks of equal size.** The first letter has three choices, all others two. So there are `3 · 2^(n-1)` strings, and each first letter begins a block of `2^(n-1)`. Inside a block, the binary digits of the rest of `k` say at each place whether to take the smaller or the larger allowed letter.\n\n* Time: **O(n)** — one step per letter.\n* Space: **O(1)** — besides the result.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n, k) {\n  let b = 1 << (n - 1), q = k - 1; const T = 3 * b; A.step(`${3} · ${b} = ${T} strings of length ${n} exist. Counting from 0, look for number ${q}.`, A.vars({ strings: T, index: q })); if (q >= T) { A.step(`${q} is too large: the last one has number ${T - 1}.`, A.vars({ strings: T, index: q })); A.step('Every first letter has its block.', A.arr('block sizes', [b, b, b])); A.step(`After three blocks, ${T} strings are used up.`, A.vars({ missing: k - T })); A.step('No such string.', A.text('Result', '\"\"', 'bad')); return; } let o = 'abc'[Math.floor(q / b)]; A.step(`Each first letter begins ${b} string${b > 1 ? 's' : ''}: ${q} / ${b} gives ${o}.`, A.arr('blocks', ['a', 'b', 'c'], { hl: { [Math.floor(q / b)]: 'ok' } }), A.chars('string', o)); while (o.length < n) { q %= b; b /= 2; const C = [...'abc'].filter(c => c !== o.at(-1)), i = q < b ? 0 : 1; const p = o.at(-1); o += C[i]; A.step(`After ${p}: ${C[0]} for the first ${b}, ${C[1]} for the next ${b}. Number ${q} gives ${C[i]}.`, A.arr('allowed', C, { hl: { [i]: 'ok' } }), A.chars('string', o, { hl: { [o.length - 1]: 'cur' } }), A.vars({ index: q, 'block size': b })); } A.step(`${o}.`, A.text('Result', o, 'ok'));\n}\nA.scenario('Four letters', 'n = 4, k = 17', () => run(4, 17));\nA.scenario('Too few strings', 'n = 2, k = 7', () => run(2, 7));"
+  }
+ ]
+}

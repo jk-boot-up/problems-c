@@ -1,0 +1,60 @@
+# 1534. Count Good Triplets — v1: Three loops
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Enumeration &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-good-triplets/)
+
+## Problem
+
+Count the triples `i < j < k` with `|arr[i] - arr[j]| <= a`, `|arr[j] - arr[k]| <= b` and `|arr[i] - arr[k]| <= c`.
+
+**Example**
+```
+[3,0,1,1,9,7], a = 7, b = 2, c = 3 → 4
+[1,1,2,2,3], a = 0, b = 0, c = 1   → 0
+```
+
+**Constraints**
+* `3 <= arr.length <= 100`, values and limits up to `1000`
+
+## Approach: Three loops
+
+> Test all triples and leave early when the first two do not fit.
+
+**Brute force.** With 100 elements there are about 160 000 triples.
+
+* Time: **O(n³)** — all triples.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/good_triplets.h` | Interface, with who frees what |
+| `src/good_triplets.c` | Solution |
+| `tests/test_good_triplets.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-prefix-counts-for-the-first-element](../v2-prefix-counts-for-the-first-element/README.md): Prefix counts for the first element (`O(n² + n · V)` time, `O(V)` space)

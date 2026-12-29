@@ -1,0 +1,63 @@
+# 946. Validate Stack Sequences — v1: Simulate with a stack
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Stack &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/validate-stack-sequences/)
+
+## Problem
+
+Given two arrays `pushed` and `popped` with distinct values, return `true` if they could be the result of a sequence of push and pop
+operations on an initially empty stack.
+
+**Example**
+```
+pushed = [1,2,3,4,5], popped = [4,5,3,2,1] → true
+pushed = [1,2,3,4,5], popped = [4,3,5,1,2] → false
+```
+
+**Constraints**
+* `1 <= n <= 1000`; `popped` is a permutation of `pushed`
+
+## Approach: Simulate with a stack
+
+> Replay the pushes on a real stack and pop greedily whenever the top is the next value to pop.
+
+**Greedy replay.** Push values in order. After each push, pop while the top equals the next expected popped value. Popping as early as
+possible never hurts, because a value on top can only leave by being popped now or later, and later only buries it. The sequence is valid
+iff the stack ends empty.
+
+* Time: **O(n)** — each value is pushed and popped once.
+* Space: **O(n)** — the stack.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/validate_stack_sequences.h` | Interface, with who frees what |
+| `src/validate_stack_sequences.c` | Solution |
+| `tests/test_validate_stack_sequences.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-use-the-input-as-the-stack](../v2-use-the-input-as-the-stack/README.md): Use the input as the stack (`O(n)` time, `O(1)` space)

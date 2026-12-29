@@ -1,0 +1,31 @@
+{
+ "num": 1446,
+ "slug": "consecutive-characters",
+ "title": "Consecutive Characters",
+ "diff": "Easy",
+ "topic": "String",
+ "cls": "PowerOfString",
+ "order": 1046,
+ "companies": 5,
+ "spec": "Return the length of the longest substring that consists of only one letter.\n\n**Example**\n```\n\"leetcode\"           → 2\n\"abbcccddddeeeeedcba\" → 5\n```\n\n**Constraints**\n* `1 <= s.length <= 500`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from each index",
+   "idea": "Go to the right from every start as long as the letters are equal.",
+   "approach": "**Brute force.** Every index is the start of a run once.\n\n* Time: **O(n²)** — if all letters are equal.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s) {\n  let b = 0, w = 0; A.step('Extend from every start.', A.chars('s', s)); for (let i = 0; i < s.length; i++) { let j = i; while (s[j] === s[i]) { j++; w++; } b = Math.max(b, j - i); A.step(`Start ${i}: ${j - i} equal letter${j - i > 1 ? 's' : ''}.`, A.chars('s', s, { range: [i, j - 1], hl: { [i]: 'cur' } }), A.vars({ best: b, comparisons: w })); } A.step(`Longest run: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Runs of different length', '\"abbcccdd\"', () => run('abbcccdd'));"
+  },
+  {
+   "v": "v2",
+   "name": "Length of the current run",
+   "idea": "Count equal neighbours and start again at each change.",
+   "approach": "**One counter.** If the letter equals the one before, the run grows by one; otherwise, a new run of length 1 begins. Keep the maximum.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let b = 1, r = 1; A.step('The first letter is a run of length 1.', A.chars('s', s, { hl: { 0: 'cur' } }), A.vars({ run: r, best: b })); for (let i = 1; i < s.length; i++) { const e = s[i] === s[i - 1]; r = e ? r + 1 : 1; b = Math.max(b, r); A.step(e ? `${s[i]} again: length ${r}.` : `${s[i]} begins a new run.`, A.chars('s', s, { range: [i - r + 1, i], hl: { [i]: r === b && e ? 'ok' : 'cur' } }), A.vars({ run: r, best: b })); } A.step(`Longest run: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Runs of different length', '\"abbcccdd\"', () => run('abbcccdd'));\nA.scenario('Short runs', '\"leetcode\"', () => run('leetcode'));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 48,
+ "slug": "rotate-image",
+ "title": "Rotate Image",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "RotateImage",
+ "order": 35,
+ "companies": 32,
+ "spec": "Rotate an `n × n` matrix by 90 degrees **clockwise**, **in place** (do not allocate another matrix).\n\n**Example 1**\n```\nInput:  [[1,2,3],[4,5,6],[7,8,9]]\nOutput: [[7,4,1],[8,5,2],[9,6,3]]\n```\n\n**Example 2**\n```\nInput:  [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]\nOutput: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]\n```\n\n**Constraints**\n* `1 <= n <= 20`, `-1000 <= matrix[i][j] <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Copy into a new matrix",
+   "idea": "Cell (i, j) moves to (j, n−1−i); fill a copy, then copy it back.",
+   "approach": "**Extra matrix.** Write `rotated[j][n-1-i] = matrix[i][j]` for every cell, then copy `rotated` back row by row.\nEasy to reason about, but it breaks the in-place requirement.\n\n* Time: **O(n²)** — each cell is copied twice.\n* Space: **O(n²)** — the second matrix.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(m) {\n  const n = m.length, out = Array.from({ length: n }, () => new Array(n).fill(''));\n  A.step('Cell (i, j) moves to (j, n − 1 − i). Fill a new matrix.', A.grid('matrix', m), A.grid('rotated', out));\n  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { out[j][n - 1 - i] = m[i][j]; A.step(`(${i},${j}) = ${m[i][j]} goes to (${j},${n - 1 - i}).`, A.grid('matrix', m, { hl: { [`${i},${j}`]: 'cur' } }), A.grid('rotated', out, { hl: { [`${j},${n - 1 - i}`]: 'ok' } })); }\n  A.step('Copy it back. This needs a second n × n matrix.', A.grid('matrix', out, { hl: out.flatMap((r, i) => r.map((_, j) => [`${i},${j}`, 'ok'])) }));\n}\nA.scenario('3 × 3', 'matrix = [[1,2,3],[4,5,6],[7,8,9]]', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Transpose + reverse rows",
+   "idea": "A clockwise rotation equals a transpose followed by reversing every row.",
+   "approach": "**Transpose, then mirror.** Swap `a[i][j]` with `a[j][i]` for `j > i` (transpose), then reverse each row.\nElement `(i, j)` ends at `(j, n-1-i)`, which is exactly the clockwise rotation.\n\n* Time: **O(n²)** — every cell is swapped a constant number of times.\n* Space: **O(1)** — swaps in place.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(m) {\n  const n = m.length;\n  A.step('Step 1: transpose. Swap each cell above the diagonal with its mirror below it.', A.grid('matrix', m, { hl: m.flatMap((r, i) => r.map((_, j) => [`${i},${j}`, i === j ? 'alt' : ''])) }));\n  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {\n    [m[i][j], m[j][i]] = [m[j][i], m[i][j]];\n    A.step(`Swap (${i},${j}) with (${j},${i}).`, A.grid('matrix', m, { hl: { [`${i},${j}`]: 'cur', [`${j},${i}`]: 'cur' } }));\n  }\n  A.step('The matrix is transposed: rows have become columns. Step 2: reverse every row.', A.grid('matrix', m));\n  m.forEach((row, i) => { row.reverse(); A.step(`Reverse row ${i}.`, A.grid('matrix', m, { hl: row.map((_, j) => [`${i},${j}`, 'ok']) })); });\n  A.step('The matrix is rotated 90° clockwise, using no extra matrix.', A.grid('matrix', m, { hl: m.flatMap((r, i) => r.map((_, j) => [`${i},${j}`, 'ok'])) }));\n}\nA.scenario('3 × 3', 'matrix = [[1,2,3],[4,5,6],[7,8,9]]', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));\nA.scenario('4 × 4', 'the second example', () => run([[5, 1, 9, 11], [2, 4, 8, 10], [13, 3, 6, 7], [15, 14, 12, 16]]));"
+  }
+ ]
+}

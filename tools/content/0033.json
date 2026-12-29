@@ -1,0 +1,31 @@
+{
+ "num": 33,
+ "slug": "search-in-rotated-sorted-array",
+ "title": "Search in Rotated Sorted Array",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "SearchRotatedArray",
+ "order": 116,
+ "companies": 40,
+ "spec": "A sorted array of **distinct** integers was rotated at an unknown pivot (e.g. `[0,1,2,4,5,6,7]` → `[4,5,6,7,0,1,2]`). Return the index\nof `target`, or `-1`, in O(log n).\n\n**Example**\n```\nnums = [4,5,6,7,0,1,2]:  target 0 → 4,  target 3 → -1\n```\n\n**Constraints**\n* `1 <= nums.length <= 5000`; values are distinct.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Find the rotation first",
+   "idea": "One binary search finds the smallest number, a second one searches the target.",
+   "approach": "**Two simple searches.** If the middle is larger than the last number, the smallest one lies to the right, otherwise at the middle or to the left. With this start index, the array can be read as if it were sorted: position `i` means index `(start + i) % n`. Then an ordinary binary search is enough.\n\n* Time: **O(log n)** — two binary searches.\n* Space: **O(1)**",
+   "tc": "logn",
+   "sc": "1",
+   "trace": "function run(a, t) {\n  const n = a.length; let l = 0, h = n - 1; A.step('First search the smallest number.', A.arr('nums', a)); while (l < h) { const m = (l + h) >> 1, r = a[m] > a[h]; A.step(`${a[m]} is ${r ? 'larger' : 'smaller'} than ${a[h]}: go ${r ? 'right' : 'left'}.`, A.arr('nums', a, { range: [l, h], hl: { [m]: 'cur' } })); if (r) l = m + 1; else h = m; } const s = l, S = a.map((_, i) => a[(s + i) % n]); A.step(`The sorted order begins at index ${s}.`, A.arr('nums', a, { hl: { [s]: 'ok' } }), A.arr('read from there', S)); l = 0; h = n - 1; while (l <= h) { const m = (l + h) >> 1, i = (s + m) % n, o = a[i] === t; A.step(`Position ${m} is index ${i}: ${a[i]}${o ? ', found' : a[i] < t ? ' is too small' : ' is too large'}.`, A.arr('read from there', S, { range: [l, h], hl: { [m]: o ? 'ok' : 'cur' } })); if (o) { A.step(`Index ${i}.`, A.text('Result', i, 'ok')); return; } if (a[i] < t) l = m + 1; else h = m - 1; } A.step(`${t} is not there.`, A.text('Result', -1, 'bad'));\n}\nA.scenario('Found after the rotation', 'target = 0', () => run([4, 5, 6, 7, 0, 1, 2], 0));\nA.scenario('Absent', 'target = 3', () => run([4, 5, 6, 7, 0, 1, 2], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search on the sorted half",
+   "idea": "One half around mid is always sorted; check whether the target lies inside that sorted half.",
+   "approach": "**Pick the sorted half.** If `nums[lo] <= nums[mid]`, the left half `lo..mid` is sorted: go left if the target lies in\n`[nums[lo], nums[mid])`, otherwise go right. Otherwise the right half `mid..hi` is sorted: go right if the target lies in\n`(nums[mid], nums[hi]]`, otherwise go left.\n\n* Time: **O(log n)** — the range halves each step.\n* Space: **O(1)** — a few indices.",
+   "tc": "log",
+   "sc": "1",
+   "trace": "const bsView = (label, a, lo, hi, mid, extra = {}) => A.arr(label, a, { range: [lo, hi], ptr: [[lo, 'lo'], [hi, 'hi'], ...(mid >= 0 ? [[mid, 'mid']] : [])], hl: { ...(mid >= 0 ? { [mid]: 'cur' } : {}), ...extra } });\n\nfunction run(a, t) {\n  let lo = 0, hi = a.length - 1;\n  A.step(`The array was sorted and then rotated. Look for ${t}.`, A.arr('nums', a), A.vars({ target: t }));\n  while (lo <= hi) {\n    const mid = (lo + hi) >> 1;\n    if (a[mid] === t) { A.step(`nums[${mid}] = ${t}. Found it.`, A.arr('nums', a, { hl: { [mid]: 'ok' } }), A.text('Result', mid, 'ok')); return; }\n    const leftSorted = a[lo] <= a[mid];\n    const sorted = leftSorted ? [lo, mid] : [mid, hi];\n    const inside = leftSorted ? a[lo] <= t && t < a[mid] : a[mid] < t && t <= a[hi];\n    const sh = {}; for (let i = sorted[0]; i <= sorted[1]; i++) sh[i] = 'sel'; sh[mid] = 'cur';\n    A.step(`mid = ${mid} (${a[mid]}). The ${leftSorted ? 'left' : 'right'} half ${a[sorted[0]]}..${a[sorted[1]]} is sorted (blue). ${t} is ${inside ? '' : 'not '}inside it, so go ${inside === leftSorted ? 'left' : 'right'}.`, bsView('nums', a, lo, hi, mid, sh), A.vars({ target: t, lo, hi }));\n    if (inside === leftSorted) hi = mid - 1; else lo = mid + 1;\n  }\n  A.step(`${t} is not in the array.`, A.text('Result', -1, 'bad'));\n}\nA.scenario('Found after the pivot', 'nums = [4,5,6,7,0,1,2], target = 0', () => run([4, 5, 6, 7, 0, 1, 2], 0));\nA.scenario('Absent', 'nums = [4,5,6,7,0,1,2], target = 3', () => run([4, 5, 6, 7, 0, 1, 2], 3));"
+  }
+ ]
+}

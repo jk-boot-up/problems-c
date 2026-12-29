@@ -1,0 +1,31 @@
+{
+ "num": 664,
+ "slug": "strange-printer",
+ "title": "Strange Printer",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "StrangePrinter",
+ "order": 575,
+ "companies": 9,
+ "spec": "A printer can print a run of one character per turn, anywhere, over what is already there. Return the minimum number of turns to print `s`.\n\n**Example**\n```\n\"aaabbb\" → 2\n\"aba\"    → 2\n```\n\n**Constraints**\n* `1 <= s.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion without a table",
+   "idea": "The same choice, solved again for every interval that comes up.",
+   "approach": "**Plain recursion.** The cost of an interval is the best over printing the first letter alone or sharing with any equal letter. The same intervals are computed many times.\n\n* Time: **O(3^n)** — two smaller intervals for every split point.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s) {\n  let c = 0; A.step('Solve the whole word from its parts.', A.chars('s', s)); const f = t => { c++; if (!t) return 0; let b = 1 + f(t.slice(1)); for (let k = 1; k < t.length; k++) if (t[k] === t[0]) b = Math.min(b, f(t.slice(0, k)) + f(t.slice(k + 1))); A.step(`\"${t}\" takes ${b}.`, A.chars('part', t, { hl: { 0: 'cur' } }), A.vars({ calls: c })); return b; };\n  const r = f(s); A.step(`${r} turns, after ${c} calls. Several parts were solved more than once.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Print over the middle', '\"abab\"', () => run('abab'));"
+  },
+  {
+   "v": "v2",
+   "name": "Interval DP",
+   "idea": "Print the first letter together with a later equal letter, and it costs nothing extra.",
+   "approach": "**Share a turn.** `dp[i][j]` is the fewest turns for `s[i..j]`. Printing `s[i]` on its own costs `1 + dp[i+1][j]`. If `s[k] == s[i]`, the turn that prints `s[k]` can start at `i`, so the cost is `dp[i][k-1] + dp[k+1][j]`: position `k` comes for free with the turn of `i`.\n\n* Time: **O(n³)** — all intervals and split points.\n* Space: **O(n²)** — the table.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(s) {\n  const n = s.length, d = Array.from({ length: n + 1 }, () => new Array(n + 1).fill(0)), V = () => A.grid('turns for i..j', d.slice(0, n).map((r, i) => r.slice(1).map((x, j) => (j >= i ? x || '' : '')))); A.step('Solve short pieces first.', A.chars('s', s), V());\n  for (let i = n - 1; i >= 0; i--) for (let j = i + 1; j <= n; j++) { d[i][j] = 1 + d[i + 1][j]; let w = -1; for (let k = i + 1; k < j; k++) if (s[k] === s[i] && d[i][k] + d[k + 1][j] < d[i][j]) { d[i][j] = d[i][k] + d[k + 1][j]; w = k; } A.step(`\"${s.slice(i, j)}\": ${w >= 0 ? `'${s[i]}' shares its turn with position ${w}: ${d[i][w]} + ${d[w + 1][j]} = ${d[i][j]}` : `print '${s[i]}' on its own: ${d[i][j]}`}.`, A.chars('s', s, { range: [i, j - 1], hl: { [i]: 'cur', ...(w >= 0 ? { [w]: 'ok' } : {}) } }), V()); }\n  A.step(`\"${s}\" takes ${d[0][n]} turns.`, A.text('Result', d[0][n], 'ok'));\n}\nA.scenario('Print over the middle', '\"abcba\"', () => run('abcba'));\nA.scenario('Two blocks', '\"aabb\"', () => run('aabb'));"
+  }
+ ]
+}

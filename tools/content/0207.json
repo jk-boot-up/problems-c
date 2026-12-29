@@ -1,0 +1,31 @@
+{
+ "num": 207,
+ "slug": "course-schedule",
+ "title": "Course Schedule",
+ "diff": "Medium",
+ "topic": "Graph General",
+ "cls": "CourseSchedule",
+ "order": 92,
+ "companies": 40,
+ "spec": "There are `numCourses` courses `0..numCourses-1`. `prerequisites[i] = [a, b]` means you must take `b` before `a`. Return `true` if\nit is possible to finish all courses.\n\n**Example 1**\n```\nInput:  numCourses = 2, prerequisites = [[1,0]]\nOutput: true\n```\n\n**Example 2**\n```\nInput:  numCourses = 2, prerequisites = [[1,0],[0,1]]\nOutput: false   (a cycle)\n```\n\n**Constraints**\n* `1 <= numCourses <= 2000`; `0 <= prerequisites.length <= 5000`; pairs are unique.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DFS cycle detection",
+   "idea": "Colour courses white, grey (on the current DFS path) and black (done); reaching a grey course means a cycle.",
+   "approach": "**Three-colour DFS.** Start a DFS from every unvisited course. Mark it grey on entry and black on exit. An edge into a grey course\ncloses a cycle.\n\n* Time: **O(V + E)** — each course and edge is explored once.\n* Space: **O(V + E)** — the adjacency lists and the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, pre) {\n  const nodes = [...Array(n).keys()].map(i => ({ id: i, label: i })), edges = pre.map(([a, b]) => [b, a]);\n  const next = [...Array(n)].map(() => []); pre.forEach(([a, b]) => next[b].push(a));\n  const st = new Array(n).fill(0), cls = () => Object.fromEntries(st.map((s, i) => [i, s === 1 ? 'cur' : s === 2 ? 'ok' : '']));\n  let cyc = false;\n  const dfs = c => {\n    if (st[c] === 1) { cyc = true; A.step(`Reached ${c}, which is still on the current path (orange). That is a cycle.`, A.graph('courses', nodes, edges, { directed: true, hl: { ...cls(), [c]: 'bad' } })); return true; }\n    if (st[c] === 2) return false;\n    st[c] = 1; A.step(`Enter ${c}: mark it as on the current path.`, A.graph('courses', nodes, edges, { directed: true, hl: cls() }));\n    for (const d of next[c]) if (dfs(d)) return true;\n    st[c] = 2; A.step(`Leave ${c}: everything after it is cycle-free, so mark it done.`, A.graph('courses', nodes, edges, { directed: true, hl: cls() }));\n    return false;\n  };\n  for (let c = 0; c < n && !cyc; c++) dfs(c);\n  A.step(cyc ? 'There is a cycle, so the courses cannot all be finished.' : 'No cycle, so all courses can be finished.', A.text('Result', String(!cyc), cyc ? 'bad' : 'ok'));\n}\nA.scenario('Cycle (impossible)', 'n = 4, [[1,0],[2,1],[3,2],[1,3]]', () => run(4, [[1, 0], [2, 1], [3, 2], [1, 3]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Kahn's topological sort",
+   "idea": "Courses can all be finished exactly when the prerequisite graph has no cycle; peel off courses with no remaining prerequisites.",
+   "approach": "**Kahn's algorithm.** Count each course's unmet prerequisites (in-degree). Queue every course with in-degree 0; when a course is\ntaken, decrement its dependants and queue any that reach 0. All courses are taken iff there is no cycle.\n\n* Time: **O(V + E)** — each course and edge is processed once.\n* Space: **O(V + E)** — the adjacency lists and the queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, pre) {\n  const nodes = [...Array(n).keys()].map(i => ({ id: i, label: i })), edges = pre.map(([a, b]) => [b, a]);\n  const indeg = new Array(n).fill(0), next = [...Array(n)].map(() => []);\n  pre.forEach(([a, b]) => { next[b].push(a); indeg[a]++; });\n  const q = [], done = {}; for (let i = 0; i < n; i++) if (!indeg[i]) q.push(i);\n  A.step('An arrow b → a means b must come before a. In-degree counts each course’s unmet prerequisites.', A.graph('courses', nodes, edges, { directed: true }), A.arr('in-degree', indeg), A.arr('ready queue', q));\n  let taken = 0;\n  while (q.length) {\n    const c = q.shift(); taken++; done[c] = 'ok';\n    const freed = [];\n    next[c].forEach(d => { if (--indeg[d] === 0) { q.push(d); freed.push(d); } });\n    A.step(`Take course ${c}. ${next[c].length ? `Its dependants ${next[c].join(', ')} each lose a prerequisite${freed.length ? `; ${freed.join(', ')} ${freed.length > 1 ? 'are' : 'is'} now ready` : ''}.` : 'Nothing depends on it.'}`, A.graph('courses', nodes, edges.map(e => [...e, '', done[e[0]] ? 'ok' : '']), { directed: true, hl: { ...done, [c]: 'cur' } }), A.arr('in-degree', indeg), A.arr('ready queue', q), A.vars({ taken }));\n  }\n  const ok = taken === n;\n  A.step(ok ? 'Every course was taken, so the schedule works.' : `Only ${taken} of ${n} courses could be taken. The rest are stuck in a cycle.`, A.graph('courses', nodes, edges, { directed: true, hl: Object.fromEntries(nodes.map(x => [x.id, done[x.id] ? 'ok' : 'bad'])) }), A.text('Result', String(ok), ok ? 'ok' : 'bad'));\n}\nA.scenario('Diamond (possible)', 'n = 4, [[1,0],[2,0],[3,1],[3,2]]', () => run(4, [[1, 0], [2, 0], [3, 1], [3, 2]]));\nA.scenario('Cycle (impossible)', 'n = 4, [[1,0],[2,1],[3,2],[1,3]]', () => run(4, [[1, 0], [2, 1], [3, 2], [1, 3]]));"
+  }
+ ]
+}

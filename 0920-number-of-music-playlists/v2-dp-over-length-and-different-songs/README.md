@@ -1,0 +1,62 @@
+# 920. Number of Music Playlists — v2: DP over length and different songs
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/number-of-music-playlists/)
+
+## Problem
+
+Create a playlist of `goal` songs from `n` different ones so that each song is played at least once, and a song is repeated only after at least `k` other songs. Return the number of playlists modulo `10^9 + 7`.
+
+**Example**
+```
+n = 3, goal = 3, k = 1 → 6
+n = 2, goal = 3, k = 0 → 6
+n = 2, goal = 3, k = 1 → 2   ([1,2,1], [2,1,2])
+```
+
+**Constraints**
+* `0 <= k < n <= goal <= 100`
+
+## Approach: DP over length and different songs
+
+> The next song is either new or one that was not among the last k.
+
+**Last song.** `ways[j]` for the current length counts the lists with `j` different songs. Append a new song: `n - (j - 1)` choices from a list with `j - 1`. Or repeat one: the last `k` songs are forbidden and all different, so `j - k` remain.
+
+* Time: **O(goal · n)** — each length and number of songs.
+* Space: **O(n)** — one row.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/music_playlists.h` | Interface, with who frees what |
+| `src/music_playlists.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_music_playlists.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-inclusion-and-exclusion](../v1-inclusion-and-exclusion/README.md): Inclusion and exclusion (`O(n log goal)` time, `O(n)` space)

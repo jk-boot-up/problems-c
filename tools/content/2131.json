@@ -1,0 +1,31 @@
+{
+ "num": 2131,
+ "slug": "longest-palindrome-by-concatenating-two-letter-words",
+ "title": "Longest Palindrome by Concatenating Two Letter Words",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "PalindromeFromWords",
+ "order": 860,
+ "companies": 6,
+ "spec": "All words have two letters. Choose some of them and join them in any order to get the longest possible palindrome; each can be used once. Return its length.\n\n**Example**\n```\n[\"lc\",\"cl\",\"gg\"]                → 6   (\"lcggcl\")\n[\"ab\",\"ty\",\"yt\",\"lc\",\"cl\",\"ab\"] → 8\n[\"cc\",\"ll\",\"xx\"]                → 2\n```\n\n**Constraints**\n* `1 <= words.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search a partner",
+   "idea": "For each unused word, look for its reverse further right.",
+   "approach": "**Marking.** Mark both words as used when a pair is found. Any unused twin word can be the middle.\n\n* Time: **O(n²)** — a search per word.\n* Space: **O(n)** — the marks.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(W) {\n  const U = {}; let s = 0, m = 0; A.step('Look for a partner for each word.', A.arr('words', W)); W.forEach((w, i) => { if (U[i]) return; let k = -1; for (let j = i + 1; j < W.length && k < 0; j++) if (!U[j] && W[j] === w[1] + w[0]) k = j; if (k >= 0) { U[i] = U[k] = 'ok'; s += 4; } else if (w[0] === w[1]) m = 2; A.step(k >= 0 ? `${w} pairs with ${W[k]} at index ${k}.` : `${w} has no partner${w[0] === w[1] ? ', but can stand in the middle' : ''}.`, A.arr('words', W, { hl: { ...U, ...(k < 0 ? { [i]: w[0] === w[1] ? 'alt' : 'bad' } : {}) } }), A.vars({ pairs: s, middle: m })); }); A.step(`Length ${s} + ${m} = ${s + m}.`, A.text('Result', s + m, 'ok'));\n}\nA.scenario('Pairs only', '6 words', () => run(['ab', 'ty', 'yt', 'lc', 'cl', 'ab']));"
+  },
+  {
+   "v": "v2",
+   "name": "Table of waiting words",
+   "idea": "Each word either finds its waiting mirror word or waits itself.",
+   "approach": "**Pairs outside, one twin in the middle.** A word and its reverse go to opposite sides and add 4. This also holds for two equal twins like `gg`. In the end, one unpaired twin word may stand in the middle and adds 2. A 26 × 26 table counts the waiting words.\n\n* Time: **O(n)** — one table access per word.\n* Space: **O(1)** — 676 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(W) {\n  const M = {}, L = [], R = []; let s = 0; const V = h => [A.arr('words', W, { noIdx: true, hl: h }), A.map('waiting', M)]; A.step('Each word looks for its mirror word.', V({})); W.forEach((w, i) => { const r = w[1] + w[0]; if (M[r]) { if (!--M[r]) delete M[r]; s += 4; L.push(r); R.unshift(w); A.step(`${w}: ${r} is waiting, put both on opposite sides.`, V({ [i]: 'ok' }), A.text('palindrome', `${L.join('')} … ${R.join('')}`), A.vars({ length: s })); } else { M[w] = (M[w] || 0) + 1; A.step(`${w}: no ${r} is waiting, so it waits.`, V({ [i]: 'cur' }), A.vars({ length: s })); } }); const t = Object.keys(M).find(w => w[0] === w[1]); if (t) { s += 2; A.step(`${t} can stand in the middle.`, V({}), A.vars({ length: s })); } const p = L.join('') + (t || '') + R.join(''); A.step(`Length ${s}${p ? `: ${p}` : ''}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Twin word in the middle', '[\"lc\",\"cl\",\"gg\"]', () => run(['lc', 'cl', 'gg']));\nA.scenario('Pairs only', '6 words', () => run(['ab', 'ty', 'yt', 'lc', 'cl', 'ab']));"
+  }
+ ]
+}

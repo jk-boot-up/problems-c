@@ -1,0 +1,31 @@
+{
+ "num": 1975,
+ "slug": "maximum-matrix-sum",
+ "title": "Maximum Matrix Sum",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "MaximumMatrixSum",
+ "order": 1069,
+ "companies": 5,
+ "spec": "One operation multiplies two neighbouring numbers of the matrix by `-1`. Return the largest possible sum after any number of operations.\n\n**Example**\n```\n[[1,-1],[-1,1]]              → 4\n[[1,2,3],[-1,-2,-3],[1,2,3]] → 16\n```\n\n**Constraints**\n* `2 <= n <= 250`, values from `-10^5` to `10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Best sums for both parities",
+   "idea": "For each number, choose its sign and keep the best sum with an even and an odd count of changes.",
+   "approach": "**DP with two states.** The operations can change exactly the sets of even size. So go through all numbers, keep or change each sign, and remember the best sum for an even and for an odd number of changes. The even one is the answer.\n\n* Time: **O(n²)** — constant work per number.\n* Space: **O(1)** — two values.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(M) {\n  let e = 0, o = -Infinity; const f = x => (x === -Infinity ? '–' : x); A.step('No number yet: an odd count is impossible.', A.grid('matrix', M), A.vars({ even: 0, odd: '–' })); M.forEach((r, i) => r.forEach((x, j) => { const a = Math.max(e + x, o - x), b = Math.max(o + x, e - x), t = e + x >= o - x; A.step(`${x}: even count ${t ? `keeps it, ${f(e)} + (${x})` : `changes it, ${f(o)} − (${x})`} = ${a}.`, A.grid('matrix', M, { hl: { [`${i},${j}`]: 'cur' } }), A.vars({ even: a, odd: b })); e = a; o = b; })); A.step(`Best sum with an even count: ${e}.`, A.text('Result', e, 'ok'));\n}\nA.scenario('Odd count', '3 × 3', () => run([[1, 2, 3], [-1, -2, -3], [1, 2, 3]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Parity of the negative numbers",
+   "idea": "Minus signs can be moved anywhere and removed in pairs, so at most one remains.",
+   "approach": "**Invariant.** A chain of operations changes the sign of any two numbers. So with an even count of negative numbers, all become positive. With an odd count, one minus sign remains; put it on the number with the smallest absolute value. This costs twice its value. A 0 takes the sign for free, and the formula covers this too.\n\n* Time: **O(n²)** — each number once.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(M) {\n  let s = 0, m = Infinity, c = 0, y; const D = {}; A.step('Add up the absolute values and count the minus signs.', A.grid('matrix', M)); M.forEach((r, i) => r.forEach((x, j) => { const a = Math.abs(x); s += a; if (a < m) { m = a; y = `${i},${j}`; } if (x < 0) { c++; D[`${i},${j}`] = 'bad'; } A.step(`${x}: absolute value ${a}${x < 0 ? ', negative' : ''}.`, A.grid('matrix', M, { hl: { ...D, [`${i},${j}`]: 'cur' } }), A.vars({ sum: s, smallest: m, negative: c })); })); const o = c % 2, r = s - (o ? 2 * m : 0); A.step(o ? `${c} is odd: one minus sign remains, best on ${m}.` : `${c} is even: all signs disappear.`, A.grid('after the operations', M.map((q, i) => q.map((x, j) => (o && `${i},${j}` === y ? -Math.abs(x) + 0 : Math.abs(x)))), { hl: o ? { [y]: 'bad' } : {} })); A.step(o ? `${s} − 2 · ${m} = ${r}.` : `${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Odd count', '3 × 3', () => run([[1, 2, 3], [-1, -2, -3], [1, 2, 3]]));\nA.scenario('Even count', '2 × 2', () => run([[1, -1], [-1, 1]]));"
+  }
+ ]
+}

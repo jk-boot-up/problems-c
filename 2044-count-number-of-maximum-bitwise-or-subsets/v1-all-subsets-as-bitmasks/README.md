@@ -1,0 +1,61 @@
+# 2044. Count Number of Maximum Bitwise-OR Subsets — v1: All subsets as bitmasks
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Backtracking &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/)
+
+## Problem
+
+The largest possible OR of a subset is the OR of all numbers. Return how many non-empty subsets reach it; subsets with different indices are different.
+
+**Example**
+```
+[3,1]     → 2
+[2,2,2]   → 7
+[3,2,1,5] → 6
+```
+
+**Constraints**
+* `1 <= nums.length <= 16`
+
+## Approach: All subsets as bitmasks
+
+> Compute the OR of each subset from a smaller one.
+
+**Table.** Removing the lowest set bit of a mask gives a subset whose OR is already known; combine it with the number of this bit.
+
+* Time: **O(2^n)** — constant work per subset.
+* Space: **O(2^n)** — the table.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/maximum_or_subsets.h` | Interface, with who frees what |
+| `src/maximum_or_subsets.c` | Solution |
+| `tests/test_maximum_or_subsets.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-stop-when-the-maximum-is-reached](../v2-stop-when-the-maximum-is-reached/README.md): Stop when the maximum is reached (`O(2^n)` time, `O(n)` space)

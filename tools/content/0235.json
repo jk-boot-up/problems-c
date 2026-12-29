@@ -1,0 +1,31 @@
+{
+ "num": 235,
+ "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+ "title": "Lowest Common Ancestor of a Binary Search Tree",
+ "diff": "Medium",
+ "topic": "Binary Search Tree",
+ "cls": "LowestCommonAncestorBST",
+ "order": 220,
+ "companies": 10,
+ "spec": "Given a BST and two of its nodes `p` and `q`, return their lowest common ancestor (a node is a descendant of itself).\n\n**Example**\n```\nroot = [6,2,8,0,4,7,9,null,null,3,5]: p = 2, q = 8 → 6;  p = 2, q = 4 → 2\n```\n\n**Constraints**\n* `2 <= n <= 10^5`; values are unique; `p` and `q` exist.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare both paths",
+   "idea": "Collect the way to each node and find the last common entry.",
+   "approach": "**Two lists.** The search path from the root to a node is unique. Both paths begin equally; the last node they share is the lowest common ancestor.\n\n* Time: **O(h)** — two paths; O(n) for a chain.\n* Space: **O(h)** — both paths.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V, p, q) {\n  const R = A.mkTree(V), W = []; A.step('Search both nodes from the root.', A.tree('tree', R)); for (const t of [p, q]) { const P = []; let x = R; for (;;) { P.push(x); A.step(x.val === t ? `${t} found.` : `${t} is ${t < x.val ? 'smaller' : 'larger'} than ${x.val}: go ${t < x.val ? 'left' : 'right'}.`, A.tree('tree', R, { hl: { ...Object.fromEntries(P.map(k => [k.id, 'sel'])), [x.id]: x.val === t ? 'ok' : 'cur' } }), A.arr(`path to ${t}`, P.map(k => k.val), { noIdx: true })); if (x.val === t) break; x = t < x.val ? x.left : x.right; } W.push(P); } let i = 0; while (i + 1 < Math.min(W[0].length, W[1].length) && W[0][i + 1] === W[1][i + 1]) i++; const H = Object.fromEntries([...Array(i + 1).keys()].map(k => [k, 'ok'])); A.step('Compare the paths from the left.', A.arr(`path to ${p}`, W[0].map(k => k.val), { hl: H }), A.arr(`path to ${q}`, W[1].map(k => k.val), { hl: H })); A.step(`The last common node is ${W[0][i].val}.`, A.tree('tree', R, { hl: { [W[0][i].id]: 'ok' } }), A.text('Result', W[0][i].val, 'ok'));\n}\nA.scenario('Deep split', 'p = 3, q = 5', () => run([6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 3, 5));\nA.scenario('One node above the other', 'p = 2, q = 4', () => run([6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 2, 4));"
+  },
+  {
+   "v": "v2",
+   "name": "Walk down by value",
+   "idea": "In a BST, walk down from the root: go left if both values are smaller, right if both are larger; otherwise you are at the split.",
+   "approach": "**Use the ordering.** If both values are below the current node, the LCA is in the left subtree; if both are above, in the right. Otherwise\nthe current node separates them (or equals one of them): it is the LCA.\n\n* Time: **O(h)** — one root-to-node walk.\n* Space: **O(1)** — iterative.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(arr, p, q) {\n  const root = A.mkTree(arr), hl = {}; let n = root;\n  const find = (x, v) => (!x ? null : x.val === v ? x : find(v < x.val ? x.left : x.right, v));\n  hl[find(root, p).id] = hl[find(root, q).id] = 'alt';\n  A.step(`Find the lowest common ancestor of ${p} and ${q} (purple). Start at the root and use the BST order to choose a direction.`, A.tree('BST', root, { hl }));\n  while (true) {\n    if (p < n.val && q < n.val) { A.step(`${p} and ${q} are both smaller than ${n.val}: go left.`, A.tree('BST', root, { hl: { ...hl, [n.id]: 'cur' } })); n = n.left; }\n    else if (p > n.val && q > n.val) { A.step(`${p} and ${q} are both larger than ${n.val}: go right.`, A.tree('BST', root, { hl: { ...hl, [n.id]: 'cur' } })); n = n.right; }\n    else { A.step(`${n.val} separates ${p} and ${q} (or is one of them): it is the LCA.`, A.tree('BST', root, { hl: { ...hl, [n.id]: 'ok' } }), A.text('Result', n.val, 'ok')); return; }\n  }\n}\nA.scenario('Split deep', 'p = 3, q = 5', () => run([6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 3, 5));\nA.scenario('Split at the root', 'p = 2, q = 8', () => run([6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], 2, 8));"
+  }
+ ]
+}

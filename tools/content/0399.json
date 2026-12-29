@@ -1,0 +1,31 @@
+{
+ "num": 399,
+ "slug": "evaluate-division",
+ "title": "Evaluate Division",
+ "diff": "Medium",
+ "topic": "Graph General",
+ "cls": "EvaluateDivision",
+ "order": 91,
+ "companies": 18,
+ "spec": "You are given equations `Ai / Bi = values[i]` between variables (strings). For each query `Cj / Dj`, return its value, or `-1.0` if it\ncannot be determined. Variables that never appear in an equation are unknown (even `x / x` gives `-1.0`). There are no contradictions\nor divisions by zero.\n\n**Example**\n```\nInput:  equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0]\n        queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"e\"],[\"a\",\"a\"],[\"x\",\"x\"]]\nOutput: [6.0, 0.5, -1.0, 1.0, -1.0]\n```\n\n**Constraints**\n* `1 <= equations.length, queries.length <= 20`; `0 < values[i] <= 20`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Weighted union-find",
+   "idea": "Keep each variable's ratio to its group root; two variables in the same group divide via their ratios.",
+   "approach": "**Union-find with weights.** `parent[x]` and `weight[x] = x / parent[x]`. `find` compresses paths and multiplies weights so each\nvariable stores its ratio to the root. For `a / b = k`, join the roots so the ratios stay consistent. A query `c / d` is\n`weight[c] / weight[d]` when both share a root. Both maps are `HashMap`s.\n\n* Time: **O((E + Q)·α(V))** — almost constant per operation thanks to path compression.\n* Space: **O(V)** — the parent and weight maps.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(eqs, vals, queries) {\n  const par = new Map(), w = new Map();\n  const find = x => { const p = par.get(x); if (p !== x) { const r = find(p); w.set(x, w.get(x) * w.get(p)); par.set(x, r); } return par.get(x); };\n  const show = () => A.hashTable('parent (ratio to parent)', new Map([...par].map(([k, v]) => [k, `${v} ×${+w.get(k).toFixed(3)}`])));\n  eqs.forEach(([a, b], i) => {\n    [a, b].forEach(v => { if (!par.has(v)) { par.set(v, v); w.set(v, 1); } });\n    const ra = find(a), rb = find(b);\n    if (ra !== rb) { par.set(ra, rb); w.set(ra, vals[i] * w.get(b) / w.get(a)); }\n    A.step(`${a} / ${b} = ${vals[i]}: join ${ra}'s group under ${rb}, with a ratio that keeps both equations true.`, show());\n  });\n  const out = queries.map(([c, d]) => (!par.has(c) || !par.has(d) || find(c) !== find(d) ? -1 : +(w.get(c) / w.get(d)).toFixed(4)));\n  A.step('Each query divides the two variables’ ratios to their shared root.', show(), A.arr('answers', out));\n}\nA.scenario('Chain a → b → c', 'a/b = 2, b/c = 3', () => run([['a', 'b'], ['b', 'c']], [2, 3], [['a', 'c'], ['b', 'a'], ['a', 'e']]));"
+  },
+  {
+   "v": "v2",
+   "name": "Weighted graph + DFS",
+   "idea": "Each equation a / b = k is an edge a → b with weight k (and b → a with 1/k); a query is a path product.",
+   "approach": "**Graph search.** Build `HashMap` with an edge `a → b` of weight `k` and `b → a` of weight\n`1/k`. For each query, DFS from `C` to `D` multiplying weights along the path, with a `HashMap` of visited variables.\n\n* Time: **O(Q·(V + E))** — one graph search per query.\n* Space: **O(V + E)** — the adjacency maps.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(eqs, vals, queries) {\n  const vars = [...new Set(eqs.flat())], nodes = vars.map(v => ({ id: v, label: v }));\n  const edges = eqs.map(([a, b], i) => [a, b, `×${vals[i]}`]);\n  const g = new Map(); eqs.forEach(([a, b], i) => { (g.get(a) || g.set(a, new Map()).get(a)).set(b, vals[i]); (g.get(b) || g.set(b, new Map()).get(b)).set(a, 1 / vals[i]); });\n  A.step('Each equation a / b = k becomes an edge a → b with weight k, and b → a with weight 1/k.', A.graph('variables', nodes, edges, { directed: true }));\n  const out = [];\n  for (const [c, d] of queries) {\n    if (!g.has(c) || !g.has(d)) { out.push(-1); A.step(`${c} / ${d}: ${!g.has(c) ? c : d} never appears in an equation, so the answer is -1.`, A.graph('variables', nodes, edges, { directed: true }), A.arr('answers', out)); continue; }\n    const seen = new Set(), path = [];\n    const dfs = (cur, prod) => { if (cur === d) return prod; seen.add(cur); for (const [nx, w] of g.get(cur)) if (!seen.has(nx)) { path.push([cur, nx, w]); const r = dfs(nx, prod * w); if (r >= 0) return r; path.pop(); } return -1; };\n    const r = dfs(c, 1); out.push(+r.toFixed(4));\n    const hl = { [c]: 'cur', [d]: 'ok' }; path.forEach(([a, b]) => { hl[a] = hl[a] || 'sel'; hl[b] = hl[b] || 'sel'; });\n    A.step(r < 0 ? `${c} / ${d}: no path connects them, so the answer is -1.` : `${c} / ${d}: follow the path ${[c, ...path.map(p => p[1])].join(' → ')} and multiply the weights: ${path.map(p => +p[2].toFixed(4)).join(' × ') || '1'} = ${+r.toFixed(4)}.`, A.graph('variables', nodes, edges.map(e => { const on = path.some(([a, b]) => (a === e[0] && b === e[1]) || (a === e[1] && b === e[0])); return [...e.slice(0, 3), on ? 'ok' : '']; }), { directed: true, hl }), A.arr('answers', out, { hl: { [out.length - 1]: r < 0 ? 'bad' : 'ok' } }));\n  }\n}\nA.scenario('Chain a → b → c', 'a/b = 2, b/c = 3', () => run([['a', 'b'], ['b', 'c']], [2, 3], [['a', 'c'], ['b', 'a'], ['a', 'e'], ['a', 'a']]));"
+  }
+ ]
+}

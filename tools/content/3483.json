@@ -1,0 +1,31 @@
+{
+ "num": 3483,
+ "slug": "unique-3-digit-even-numbers",
+ "title": "Unique 3-Digit Even Numbers",
+ "diff": "Easy",
+ "topic": "Enumeration",
+ "cls": "ThreeDigitEven",
+ "order": 1025,
+ "companies": 5,
+ "spec": "Return how many different even three-digit numbers can be formed from the given digits. Each digit can be used as often as it occurs; no leading zero.\n\n**Example**\n```\n[1,2,3,4] → 12\n[0,2,2]   → 2   (202, 220)\n[6,6,6]   → 1\n```\n\n**Constraints**\n* `3` to `10` digits",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Choose three places",
+   "idea": "Form all numbers with three nested loops and collect them in a set.",
+   "approach": "**Set against duplicates.** Three different indices give the digits. If a digit occurs twice, the same number is formed several times, so a set is needed.\n\n* Time: **O(n³)** — all ordered triples.\n* Space: **O(1)** — at most 450 numbers in the set.",
+   "tc": "n3",
+   "sc": "1",
+   "trace": "function run(D) {\n  const F = new Set(), n = D.length; A.step('The first digit is not 0, the last one is even.', A.arr('digits', D)); for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) for (let c = 0; c < n; c++) { if (a === b || b === c || a === c || !D[a] || D[c] % 2) continue; const x = 100 * D[a] + 10 * D[b] + D[c], o = !F.has(x); F.add(x); A.step(`${x}${o ? '' : ' is already in the set'}.`, A.arr('digits', D, { hl: { [a]: 'cur', [b]: 'alt', [c]: 'ok' } }), A.arr('found', [...F], { noIdx: true, hl: { [[...F].indexOf(x)]: o ? 'ok' : 'sel' } })); } A.step(`${F.size} number${F.size === 1 ? '' : 's'}.`, A.text('Result', F.size, F.size ? 'ok' : 'bad'));\n}\nA.scenario('Four different digits', '[1,2,3,4]', () => run([1, 2, 3, 4]));\nA.scenario('Equal digits', '[0,2,2]', () => run([0, 2, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Test all even numbers",
+   "idea": "Only 450 numbers are possible; check whether the digits are sufficient for each one.",
+   "approach": "**Turn the question around.** Count the available digits. For each even number from 100 to 998, take its digits from the stock and test that nothing becomes negative. Each number is tested once, so no duplicates are possible.\n\n* Time: **O(1)** — 450 numbers, plus one pass over the digits.\n* Space: **O(1)** — ten counters.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(D) {\n  const S = new Array(10).fill(0); D.forEach(d => S[d]++); const F = []; A.step('Count the digits.', A.arr('digits', D, { noIdx: true }), A.arr('stock', S)); for (let h = 1; h < 10; h++) { const G = []; for (let x = 100 * h; x < 100 * h + 100; x += 2) { const T = S.slice(); [...String(x)].forEach(c => T[c]--); if (T.every(c => c >= 0)) G.push(x); } F.push(...G); if (S[h] || h === 9) A.step(S[h] ? `${100 * h} to ${100 * h + 98}: ${G.length ? G.join(', ') : 'nothing fits'}.` : `${100 * h} to ${100 * h + 98}: there is no ${h}.`, A.arr('stock', S, { hl: { [h]: S[h] ? 'cur' : 'bad' } }), A.arr('found', F, { noIdx: true })); } A.step('All even numbers were tested.', A.arr('found', F, { noIdx: true })); A.step(`${F.length} number${F.length === 1 ? '' : 's'}.`, A.text('Result', F.length, F.length ? 'ok' : 'bad'));\n}\nA.scenario('Four different digits', '[1,2,3,4]', () => run([1, 2, 3, 4]));\nA.scenario('With a zero', '[0,2,2]', () => run([0, 2, 2]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1110,
+ "slug": "delete-nodes-and-return-forest",
+ "title": "Delete Nodes And Return Forest",
+ "diff": "Medium",
+ "topic": "Binary Tree DFS",
+ "cls": "DeleteNodesForest",
+ "order": 496,
+ "companies": 4,
+ "spec": "Delete every node whose value is in `to_delete`. The remaining nodes form a forest; return the roots of its trees, in any order.\n\n**Example**\n```\nroot = [1,2,3,4,5,6,7], to_delete = [3,5] → [[1,2,null,4],[6],[7]]\nroot = [1,2,4,null,3],  to_delete = [3]   → [[1,2,4]]\n```\n\n**Constraints**\n* `1 <= n <= 1000`, distinct values",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Post-order with a delete set",
+   "idea": "Post-order: when a node is deleted, its surviving children become new roots.",
+   "approach": "**Children first.** Put `to_delete` in a `HashMap`. Recurse with a flag saying whether the node's parent was deleted (or it is the root).\nA kept node with that flag set is a new root. Process children before deciding, and return `NULL` for a deleted node so its parent\nunlinks it.\n\n* Time: **O(n + d)** — every node is visited once, plus `d` values for the set.\n* Space: **O(h + d)** — recursion and the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, del) {\n  const root = A.mkTree(arr), D = new Set(del), roots = [], hl = {};\n  A.step(`Delete ${del.join(', ')}. A kept node whose parent is deleted (or the root) starts a new tree.`, A.tree('tree', root));\n  (function mark(n) { if (!n) return; if (D.has(n.val)) hl[n.id] = 'bad'; mark(n.left); mark(n.right); })(root);\n  A.step('Nodes to delete are red.', A.tree('tree', root, { hl }));\n  (function walk(n, parentGone) {\n    if (!n) return null;\n    const gone = D.has(n.val);\n    if (parentGone && !gone) { roots.push(n.val); hl[n.id] = 'ok'; A.step(`${n.val} stays and has no parent left: it is a new root.`, A.tree('tree', root, { hl }), A.arr('roots', roots, { hl: { [roots.length - 1]: 'ok' } })); }\n    n.left = walk(n.left, gone); n.right = walk(n.right, gone);\n    return gone ? null : n;\n  })(root, true);\n  A.step(`The forest has ${roots.length} tree${roots.length === 1 ? '' : 's'}, rooted at ${roots.join(', ')}.`, A.arr('roots', roots));\n}\nA.scenario('Example', '[1,2,3,4,5,6,7], delete 3 and 5', () => run([1, 2, 3, 4, 5, 6, 7], [3, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Level by level",
+   "idea": "Cut the links to deleted children and collect the new roots.",
+   "approach": "**Breadth-first search.** Each node decides about its children. A child to be deleted loses its link. A child that stays becomes a root if its parent is deleted. Every child enters the queue, also a deleted one, because its own children must be checked.\n\n* Time: **O(n + d)** — `n` nodes and `d` values to delete.\n* Space: **O(n + d)** — queue and set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V, D) {\n  const R = A.mkTree(V), F = new Set(D), O = F.has(R.val) ? [] : [R], Q = [R]; const B = {}, P = []; const W = h => [A.tree('tree', R, { hl: { ...B, ...h } }), A.arr('queue', Q.map(x => x.val), { noIdx: true }), A.arr('roots', O.map(x => x.val), { noIdx: true })]; const all = x => { if (!x) return; if (F.has(x.val)) B[x.id] = 'bad'; all(x.left); all(x.right); }; all(R); A.step(`Delete ${D.join(' and ')}.`, W({})); while (Q.length) { const x = Q.shift(), T = []; for (const k of ['left', 'right']) { const c = x[k]; if (!c) continue; Q.push(c); if (F.has(c.val)) { P.push([x, k]); T.push(`cut the link to ${c.val}`); } else if (F.has(x.val)) { O.push(c); T.push(`${c.val} becomes a root`); } } A.step(`${x.val}: ${T.join(', ') || 'nothing to do'}.`, W({ [x.id]: 'cur' })); } P.forEach(([x, k]) => (x[k] = null)); A.step(`${O.length} tree${O.length === 1 ? '' : 's'}.`, O.map(x => A.tree(`root ${x.val}`, x)));\n}\nA.scenario('Delete two nodes', '[1,2,3,4,5,6,7], delete 3 and 5', () => run([1, 2, 3, 4, 5, 6, 7], [3, 5]));\nA.scenario('Delete the root', '[1,2,3], delete 1', () => run([1, 2, 3], [1]));"
+  }
+ ]
+}

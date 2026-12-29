@@ -1,0 +1,31 @@
+{
+ "num": 58,
+ "slug": "length-of-last-word",
+ "title": "Length of Last Word",
+ "diff": "Easy",
+ "topic": "Array / String",
+ "cls": "LengthOfLastWord",
+ "order": 18,
+ "companies": 7,
+ "spec": "Given a string `s` of words and spaces, return the length of the **last** word. A word is a maximal run of non-space characters.\n\n**Example 1**\n```\nInput:  s = \"Hello World\"\nOutput: 5\n```\n\n**Example 2**\n```\nInput:  s = \"   fly me   to   the moon  \"\nOutput: 4\n```\n\n**Constraints**\n* `1 <= s.length <= 10^4`\n* `s` has only English letters and spaces, and at least one word.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Split into words",
+   "idea": "Let the library separate the words and take the last one.",
+   "approach": "**Library functions.** `trim` removes the spaces at both ends. The last word begins behind the last space; without a space, `split` returns the whole text.\n\n* Time: **O(n)** — the whole text is read, although only the end matters.\n* Space: **O(n)** — all words.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const W = s.trim().split(/ +/); A.step('The text may have spaces at the ends.', A.chars('s', s)); A.step('Remove them.', A.chars('trimmed', s.trim())); A.step(`Split into ${W.length} word${W.length > 1 ? 's' : ''}.`, A.arr('words', W)); A.step(`The last word is ${W.at(-1)}.`, A.arr('words', W, { hl: { [W.length - 1]: 'ok' } })); A.step(`Length ${W.at(-1).length}.`, A.text('Result', W.at(-1).length, 'ok'));\n}\nA.scenario('Spaces at the end', '\"fly to the moon  \"', () => run('fly to the moon  '));\nA.scenario('One word', '\"luffy\"', () => run('luffy'));"
+  },
+  {
+   "v": "v2",
+   "name": "Backward scan",
+   "idea": "Scan from the end: skip trailing spaces, then count letters until the next space.",
+   "approach": "**Backward scan.** Start at the end, skip spaces, then count characters until a space or the start of the string.\n\n* Time: **O(n)** — at worst we scan the whole string once.\n* Space: **O(1)** — an index and a counter.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let i = s.length - 1, len = 0;\n  const shown = [...s].map(c => (c === ' ' ? '␣' : c));\n  A.step('Start at the last character and walk backwards.', A.arr('s', shown, { ptr: [[i, 'i']] }), A.vars({ length: len }));\n  while (i >= 0 && s[i] === ' ') { A.step(`Index ${i} is a trailing space, so skip it.`, A.arr('s', shown, { ptr: [[i, 'i']], hl: { [i]: 'dim' } }), A.vars({ length: len })); i--; }\n  const hl = [];\n  while (i >= 0 && s[i] !== ' ') { len++; hl.push([i, 'ok']); A.step(`'${s[i]}' is a letter of the last word. Length is now ${len}.`, A.arr('s', shown, { ptr: [[i, 'i']], hl: hl.slice() }), A.vars({ length: len })); i--; }\n  A.step(i >= 0 ? `Index ${i} is a space, so the last word has ended. Its length is ${len}.` : `We reached the start of the string. The last word has length ${len}.`, A.arr('s', shown, { hl }), A.text('Result', len, 'ok'));\n}\nA.scenario('Trailing spaces', 's = \"fly to the moon  \"', () => run('fly to the moon  '));\nA.scenario('Simple', 's = \"Hello World\"', () => run('Hello World'));"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "num": 930,
+ "slug": "binary-subarrays-with-sum",
+ "title": "Binary Subarrays With Sum",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "BinarySubarraysWithSum",
+ "order": 647,
+ "companies": 7,
+ "spec": "Return how many non-empty subarrays of a binary array have the sum `goal`.\n\n**Example**\n```\n[1,0,1,0,1], goal = 2 → 4\n[0,0,0,0,0], goal = 0 → 15\n```\n\n**Constraints**\n* `1 <= nums.length <= 3 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "All subarrays",
+   "idea": "Extend every start and count the matching sums.",
+   "approach": "**Brute force.** For each start, add elements one by one; stop once the sum is larger than `goal`.\n\n* Time: **O(n²)** — all start and end pairs.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, g) {\n  let c = 0; A.step('Extend every start to the right.', A.arr('nums', a)); for (let i = 0; i < a.length; i++) { let s = 0; for (let j = i; j < a.length && s <= g; j++) { s += a[j]; if (s === g) c++; A.step(`From ${i} to ${j}: sum ${s}${s === g ? ', count it' : ''}.`, A.arr('nums', a, { range: [i, j], hl: { [j]: s === g ? 'ok' : s > g ? 'bad' : 'cur' } }), A.vars({ count: c })); } } A.step(`${c} subarrays.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Ones and zeros', '[1,0,1,0,1], goal = 2', () => run([1, 0, 1, 0, 1], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefix sums",
+   "idea": "Count how often each prefix sum has occurred so far.",
+   "approach": "**Matching prefixes.** A subarray ending here has the sum `goal` if a former prefix sum equals `sum - goal`. Prefix sums are at most `n`, so an array holds the counts.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — counts of prefix sums.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, g) {\n  const s = new Array(a.length + 1).fill(0); s[0] = 1; let t = 0, c = 0; A.step('The empty prefix has the sum 0.', A.arr('nums', a), A.arr('how often each prefix sum occurred', s)); a.forEach((x, i) => { t += x; const n = t >= g ? s[t - g] : 0; c += n; s[t]++; A.step(`Prefix sum ${t}: ${t >= g ? `${n} earlier prefix${n === 1 ? '' : 'es'} with the sum ${t - g}` : 'still below the goal'}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('how often each prefix sum occurred', s, { hl: { ...(t >= g ? { [t - g]: 'ok' } : {}), [t]: 'sel' } }), A.vars({ count: c })); }); A.step(`${c} subarrays.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Ones and zeros', '[1,0,1,0,1], goal = 2', () => run([1, 0, 1, 0, 1], 2));"
+  },
+  {
+   "v": "v3",
+   "name": "At most goal minus at most goal − 1",
+   "idea": "Counting subarrays with a sum of at most k is a plain sliding window; two such counts give the exact number.",
+   "approach": "**Difference of two counts.** With a window whose sum is at most `k`, each right end contributes as many subarrays as the window is long. `atMost(goal) - atMost(goal - 1)` leaves exactly those with sum `goal`.\n\n* Time: **O(n)** — two passes with a window.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, g) {\n  const M = k => { let c = 0, s = 0, f = 0; if (k < 0) { A.step('A sum below 0 is impossible: 0 subarrays.', A.arr('nums', a)); return 0; } a.forEach((x, t) => { s += x; while (s > k) s -= a[f++]; c += t - f + 1; A.step(`At most ${k}, ending at ${t}: ${t - f + 1} subarray${t - f === 0 ? '' : 's'}.`, A.arr('nums', a, { range: [f, t], hl: { [t]: 'cur' } }), A.vars({ sum: s, count: c })); }); return c; }; A.step(`Count sums up to ${g}, then sums up to ${g - 1}.`, A.arr('nums', a)); const p = M(g), q = M(g - 1); A.step(`${p} − ${q} = ${p - q}.`, A.text('Result', p - q, 'ok'));\n}\nA.scenario('Ones and zeros', '[1,0,1,0,1], goal = 2', () => run([1, 0, 1, 0, 1], 2));\nA.scenario('Goal zero', '[0,1,0,0], goal = 0', () => run([0, 1, 0, 0], 0));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1751,
+ "slug": "maximum-number-of-events-that-can-be-attended-ii",
+ "title": "Maximum Number of Events That Can Be Attended II",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "EventsByValue",
+ "order": 704,
+ "companies": 7,
+ "spec": "`events[i] = [start, end, value]`, with both days included. Attend at most `k` events, completely and without overlap (not even on a single day). Return the largest total value.\n\n**Example**\n```\n[[1,2,4],[3,4,3],[2,3,1]], k = 2        → 7\n[[1,2,4],[3,4,3],[2,3,10]], k = 2       → 10\n[[1,1,1],[2,2,2],[3,3,3],[4,4,4]], k = 3 → 9\n```\n\n**Constraints**\n* `k * events.length <= 10^6`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Take or skip without memory",
+   "idea": "Decide for each event in order of its start.",
+   "approach": "**Recursion.** Either skip the event, or take it if it starts after the last attended one ended and there are events left to choose.\n\n* Time: **O(2^n)** — two choices per event.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(E, k) {\n  const e = E.slice().sort((a, b) => a[0] - b[0]), L = e.map(x => `days ${x[0]}–${x[1]}: ${x[2]}`); let b = 0; A.step('Sort by the start day and decide for each event.', A.arr('events', L, { noIdx: true })); (function f(i, u, c) { if (i === e.length || c.length === k) { const t = c.reduce((s, j) => s + e[j][2], 0), w = t > b; b = Math.max(b, t); A.step(`${c.length ? `Attend ${c.map(j => `event ${j}`).join(', ')}` : 'Attend nothing'}: ${t}${w ? ', new best' : ''}.`, A.arr('events', L, { noIdx: true, hl: Object.fromEntries(c.map(j => [j, w ? 'ok' : 'cur'])) }), A.vars({ best: b })); return; } if (e[i][0] > u) f(i + 1, e[i][1], [...c, i]); f(i + 1, u, c); })(0, 0, []); A.step(`Largest value: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('One valuable event', 'k = 2', () => run([[1, 2, 4], [3, 4, 3], [2, 3, 10]], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort by end day, binary search",
+   "idea": "For each event, choose between skipping it and adding it to the best plan that ends before it starts.",
+   "approach": "**Rows by number of events.** Sort by end day. `best[i]` for `j` events over the first `i` events is the maximum of `best[i - 1]` and `value + row(j - 1)[p]`, where `p` is the number of events that end before this one starts. Find each `p` once by binary search.\n\n* Time: **O(n log n + n · k)** — sorting and searching, then the table.\n* Space: **O(n)** — two rows and `p`.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(E, k) {\n  const e = E.slice().sort((a, b) => a[1] - b[1]), n = e.length, L = e.map(x => `days ${x[0]}–${x[1]}: ${x[2]}`), p = e.map(x => e.filter(y => y[1] < x[0]).length); let r = new Array(n + 1).fill(0); A.step('Sort by the end day.', A.arr('events', L, { noIdx: true })); A.step('For each event, count the events that end before it starts.', A.arr('events', L, { noIdx: true }), A.arr('earlier', p)); for (let j = 1; j <= k; j++) { const x = [0]; for (let i = 0; i < n; i++) { const t = e[i][2] + r[p[i]], w = t > x[i]; x.push(Math.max(x[i], t)); A.step(`At most ${j} event${j > 1 ? 's' : ''}, event ${i}: ${e[i][2]} + ${r[p[i]]} = ${t}, ${w ? 'better than' : 'not better than'} ${x[i]}.`, A.arr('events', L, { noIdx: true, hl: { [i]: w ? 'ok' : 'cur' } }), A.arr(`best with ${j - 1}`, r, { hl: { [p[i]]: 'alt' } }), A.arr(`best with ${j}`, x, { hl: { [i + 1]: 'cur' } })); } r = x; } A.step(`Largest value: ${r[n]}.`, A.text('Result', r[n], 'ok'));\n}\nA.scenario('One valuable event', 'k = 2', () => run([[1, 2, 4], [3, 4, 3], [2, 3, 10]], 2));\nA.scenario('Two events together', 'k = 2', () => run([[1, 2, 4], [3, 4, 3], [2, 3, 1]], 2));"
+  }
+ ]
+}

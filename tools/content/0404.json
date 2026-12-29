@@ -1,0 +1,31 @@
+{
+ "num": 404,
+ "slug": "sum-of-left-leaves",
+ "title": "Sum of Left Leaves",
+ "diff": "Easy",
+ "topic": "Binary Tree DFS",
+ "cls": "SumOfLeftLeaves",
+ "order": 415,
+ "companies": 6,
+ "spec": "Return the sum of all **left leaves**: leaves that are the left child of their parent.\n\n**Example**\n```\n[3,9,20,null,null,15,7] → 24   (9 + 15)\n[1]                     → 0\n```\n\n**Constraints**\n* `1 <= n <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DFS with an is-left flag",
+   "idea": "A node is a left leaf when it is a parent's left child and has no children; pass that flag down.",
+   "approach": "**DFS.** Recurse with a flag saying whether the node is a left child. A leaf contributes its value only when the flag is set.\n\n* Time: **O(n)** — every node is visited once.\n* Space: **O(h)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), hl = {}; let sum = 0;\n  A.step('Visit every node, remembering whether it is a left child.', A.tree('tree', root));\n  (function dfs(n, isLeft) {\n    if (!n) return;\n    if (!n.left && !n.right) {\n      if (isLeft) { sum += n.val; hl[n.id] = 'ok'; A.step(`${n.val} is a leaf and a left child: add it. Sum = ${sum}.`, A.tree('tree', root, { hl }), A.vars({ sum })); }\n      else { hl[n.id] = 'dim'; A.step(`${n.val} is a leaf but ${n === root ? 'the root' : 'a right child'}: skip it.`, A.tree('tree', root, { hl }), A.vars({ sum })); }\n      return;\n    }\n    dfs(n.left, true); dfs(n.right, false);\n  })(root, false);\n  A.step(`Sum of left leaves: ${sum}.`, A.text('Result', sum, 'ok'));\n}\nA.scenario('Classic', '[3,9,20,null,null,15,7]', () => run([3, 9, 20, null, null, 15, 7]));\nA.scenario('Deeper', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Stack of nodes",
+   "idea": "Look at the left child of every node.",
+   "approach": "**Iterative.** The parent knows which child is on the left, so no flag is necessary. A left child without children of its own is added.\n\n* Time: **O(n)** — every node once.\n* Space: **O(h)** — the stack holds at most one waiting node per level, up to `n`.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), S = [R], L = {}; let s = 0; const W = h => [A.tree('tree', R, { hl: { ...L, ...h } }), A.stack('waiting', S.map(x => x.val)), A.vars({ sum: s })]; A.step('Begin with the root.', W({})); while (S.length) { const x = S.pop(), l = x.left, o = l && !l.left && !l.right; if (x.right) S.push(x.right); if (l) S.push(l); if (o) { s += l.val; L[l.id] = 'ok'; } A.step(`${x.val}: ${o ? `the left child ${l.val} is a leaf, add it` : l ? 'the left child is no leaf' : 'no left child'}.`, W({ [x.id]: L[x.id] || 'cur' })); } A.step(`${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Two left leaves', '[3,9,20,null,null,15,7]', () => run([3, 9, 20, null, null, 15, 7]));\nA.scenario('One left leaf', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));"
+  }
+ ]
+}

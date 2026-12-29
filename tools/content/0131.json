@@ -1,0 +1,31 @@
+{
+ "num": 131,
+ "slug": "palindrome-partitioning",
+ "title": "Palindrome Partitioning",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "PalindromePartitioning",
+ "order": 166,
+ "companies": 11,
+ "spec": "Partition `s` so that every piece is a palindrome. Return all such partitions.\n\n**Example**\n```\n\"aab\" → [[\"a\",\"a\",\"b\"],[\"aa\",\"b\"]]\n```\n\n**Constraints**\n* `1 <= s.length <= 16`; lowercase letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "All cuts as bits",
+   "idea": "Each gap is cut or not; test the parts of every combination.",
+   "approach": "**Brute force.** `n` letters have `n - 1` gaps, so there are 2ⁿ⁻¹ ways to cut. The highest bit stands for the first gap, and a set bit means no cut, so counting down brings short first parts to the front.\n\n* Time: **O(n · 2ⁿ)** — all ways, each tested in linear time.\n* Space: **O(n)** — the parts of one way, besides the result.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s) {\n  const g = s.length - 1, O = []; A.step(`${g} gaps, so ${2 ** g} ways to cut.`, A.chars('s', s)); for (let c = 2 ** g - 1; c >= 0; c--) { const P = []; let b = 0; for (let i = 0; i <= g; i++) if (i === g || (c >> (g - 1 - i)) & 1) { P.push(s.slice(b, i + 1)); b = i + 1; } const x = P.findIndex(p => p !== [...p].reverse().join('')), o = x < 0; if (o) O.push(P.join(' | ')); A.step(o ? `${P.join(' | ')}: all parts are palindromes.` : `${P.join(' | ')}: ${P[x]} is no palindrome.`, A.arr('parts', P, { hl: o ? Object.fromEntries(P.map((_, i) => [i, 'ok'])) : { [x]: 'bad' } }), A.arr('found', O, { noIdx: true })); } A.step(`${O.length} way${O.length === 1 ? '' : 's'}.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two ways', '\"aab\"', () => run('aab'));\nA.scenario('Four letters', '\"abba\"', () => run('abba'));"
+  },
+  {
+   "v": "v2",
+   "name": "Backtracking over prefixes",
+   "idea": "Cut off a palindromic prefix, then partition the rest the same way.",
+   "approach": "**Backtracking.** From `start`, try every end `e` where `s[start..e]` is a palindrome (two-pointer check), add it to the path and recurse\nfrom `e + 1`. Reaching the end records the path.\n\n* Time: **O(n · 2ⁿ)** — up to 2ⁿ⁻¹ ways to cut, each checked in O(n).\n* Space: **O(n)** — the recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "const pal = s => s === [...s].reverse().join('');\nfunction run(s) {\n  const out = [], path = [];\n  (function bt(start) {\n    if (start === s.length) { out.push('[' + path.join(',') + ']'); A.step(`Reached the end: record ${out[out.length - 1]}.`, A.arr('partitions', out, { hl: { [out.length - 1]: 'ok' } })); return; }\n    for (let e = start; e < s.length; e++) {\n      const piece = s.slice(start, e + 1), ok = pal(piece);\n      A.step(`\"${piece}\" ${ok ? 'is a palindrome: cut it off and continue' : 'is not a palindrome: skip'}.`, A.chars('s', s, { range: [start, e], hl: Object.fromEntries([...piece].map((_, t) => [start + t, ok ? 'ok' : 'bad'])) }), A.stack('pieces', path));\n      if (ok) { path.push(piece); bt(e + 1); path.pop(); }\n    }\n  })(0);\n}\nA.scenario('aab', 's = \"aab\"', () => run('aab'));"
+  }
+ ]
+}

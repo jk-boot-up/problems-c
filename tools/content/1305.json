@@ -1,0 +1,31 @@
+{
+ "num": 1305,
+ "slug": "all-elements-in-two-binary-search-trees",
+ "title": "All Elements in Two Binary Search Trees",
+ "diff": "Medium",
+ "topic": "Binary Search Tree",
+ "cls": "AllElementsTwoBST",
+ "order": 461,
+ "companies": 2,
+ "spec": "Return all values from two BSTs in one ascending list.\n\n**Example**\n```\nroot1 = [2,1,4], root2 = [1,0,3]   → [0,1,1,2,3,4]\nroot1 = [1,null,8], root2 = [8,1]  → [1,1,8,8]\n```\n\n**Constraints**\n* `0 <= nodes per tree <= 5000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Collect and sort",
+   "idea": "Put all values into one list and let the library sort it.",
+   "approach": "**Without the tree order.** The traversal order does not matter, because everything is sorted afterwards. This also works for trees that are no search trees.\n\n* Time: **O(n log n)** — for `n` nodes in both trees together.\n* Space: **O(n)** — the list.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(p, q) {\n  const P = A.mkTree(p), Q = A.mkTree(q), L = []; const V = h => [A.tree('root1', P, { hl: h }), A.tree('root2', Q, { hl: h }), A.arr('all', L, { noIdx: true })]; A.step('Collect the values of both trees.', V({})); const f = x => { if (!x) return; L.push(x.val); A.step(`Add ${x.val}.`, V({ [x.id]: 'cur' })); f(x.left); f(x.right); }; f(P); f(Q); L.sort((a, b) => a - b); A.step('Sort the list.', A.arr('Result', L));\n}\nA.scenario('Three nodes each', '[2,1,4] and [1,0,3]', () => run([2, 1, 4], [1, 0, 3]));\nA.scenario('Two nodes each', '[1,null,8] and [8,1]', () => run([1, null, 8], [8, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "In-order lists, then merge",
+   "idea": "An in-order walk of each tree is sorted; merge the two sorted lists.",
+   "approach": "**Two sorted runs.** An in-order traversal of a BST yields its values in order. Collect both (iteratively, with a stack) and merge them\nlike in merge sort.\n\n* Time: **O(m + n)** — both traversals and the merge handle each node once.\n* Space: **O(m + n)** — the lists.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(x, y) {\n  const r1 = A.mkTree(x), r2 = A.mkTree(y), ino = n => (n ? [...ino(n.left), n.val, ...ino(n.right)] : []);\n  const a = ino(r1), b = ino(r2), out = []; let i = 0, j = 0;\n  A.step('Each BST read in order is already sorted.', A.tree('tree 1', r1), A.tree('tree 2', r2));\n  A.step('In-order lists of both trees.', A.arr('tree 1', a), A.arr('tree 2', b));\n  while (i < a.length || j < b.length) {\n    const fromA = j === b.length || (i < a.length && a[i] <= b[j]); out.push(fromA ? a[i] : b[j]);\n    A.step(`Take ${out[out.length - 1]} from tree ${fromA ? 1 : 2}.`, A.arr('tree 1', a, { hl: fromA ? { [i]: 'ok' } : {}, ptr: i < a.length ? { [i]: 'i' } : {} }), A.arr('tree 2', b, { hl: fromA ? {} : { [j]: 'ok' }, ptr: j < b.length ? { [j]: 'j' } : {} }), A.arr('merged', out));\n    if (fromA) i++; else j++;\n  }\n  A.step(`Merged: [${out}].`, A.arr('merged', out));\n}\nA.scenario('Example', '[2,1,4] and [1,0,3]', () => run([2, 1, 4], [1, 0, 3]));"
+  }
+ ]
+}

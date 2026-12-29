@@ -1,0 +1,63 @@
+# 2958. Length of Longest Subarray With at Most K Frequency — v1: Extend from each start
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sliding Window &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/length-of-longest-subarray-with-at-most-k-frequency/)
+
+## Problem
+
+A subarray is good if no number occurs in it more than `k` times. Return the length of the longest good subarray.
+
+**Example**
+```
+[1,2,3,1,2,3,1,2], k = 2 → 6
+[1,2,1,2,1,2,1,2], k = 1 → 2
+[5,5,5,5,5,5,5], k = 4   → 4
+```
+
+**Constraints**
+* up to `10^5` numbers up to `10^9`
+
+## Approach: Extend from each start
+
+> Go to the right from every start until a number occurs too often.
+
+**Brute force.** Begin with an empty map for each start.
+
+* Time: **O(n²)** — all starts with up to `n` steps.
+* Space: **O(n)** — the map.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/at_most_k_frequency.h` | Interface, with who frees what |
+| `src/at_most_k_frequency.c` | Solution |
+| `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_at_most_k_frequency.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-shrink-until-the-count-fits](../v2-shrink-until-the-count-fits/README.md): Shrink until the count fits (`O(n)` time, `O(n)` space)

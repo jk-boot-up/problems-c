@@ -1,0 +1,31 @@
+{
+ "num": 303,
+ "slug": "range-sum-query-immutable",
+ "title": "Range Sum Query - Immutable",
+ "diff": "Easy",
+ "topic": "Prefix Sum",
+ "cls": "NumArray",
+ "order": 395,
+ "companies": 7,
+ "spec": "Implement `NumArray`:\n\n* `NumArray(int[] nums)`\n* `int sumRange(int left, int right)` — the sum of `nums[left..right]` inclusive.\n\n**Example**\n```\nnums = [-2,0,3,-5,2,-1]\nsumRange(0,2) → 1, sumRange(2,5) → -1, sumRange(0,5) → -3\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^4`, up to `10^4` queries",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add for each question",
+   "idea": "Go through the range each time.",
+   "approach": "**No preparation.** This is good for few questions or if the numbers change often.\n\n* Time: **O(n)** — for `sumRange`; the create function takes O(1).\n* Space: **O(1)** — only a reference to the array.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, Q) {\n  A.step('Keep the numbers as they are.', A.arr('nums', a)); for (const [l, r] of Q) { let s = 0; for (let i = l; i <= r; i++) { s += a[i]; A.step(`sumRange(${l}, ${r}): add ${a[i]}.`, A.arr('nums', a, { range: [l, r], hl: { [i]: 'cur' } }), A.vars({ sum: s })); } A.step(`sumRange(${l}, ${r}) = ${s}.`, A.arr('nums', a, { range: [l, r] }), A.text('Returned', s, 'ok')); }\n}\nA.scenario('Two overlapping questions', 'ranges 0–2 and 2–5', () => run([-2, 0, 3, -5, 2, -1], [[0, 2], [2, 5]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefix sums",
+   "idea": "Precompute prefix sums once; any range sum is the difference of two prefixes.",
+   "approach": "**Prefix sums.** Store `prefix[i] = nums[0] + … + nums[i-1]` with `prefix[0] = 0`. Then\n`sumRange(l, r) = prefix[r + 1] - prefix[l]`.\n\n* Time: **O(1)** — per query, after O(n) setup.\n* Space: **O(n)** — the prefix array.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(nums, qs) {\n  const p = [0]; nums.forEach(v => p.push(p[p.length - 1] + v));\n  A.step('Build prefix sums once: prefix[i] is the sum of the first i numbers.', A.arr('nums', nums), A.arr('prefix', p));\n  qs.forEach(([l, r]) => A.step(`sumRange(${l}, ${r}) = prefix[${r + 1}] − prefix[${l}] = ${p[r + 1]} − ${p[l]} = ${p[r + 1] - p[l]}.`, A.arr('nums', nums, { range: [l, r] }), A.arr('prefix', p, { hl: { [r + 1]: 'ok', [l]: 'bad' } })));\n  A.step('Each query costs two lookups, however long the range.', A.vars({ queries: qs.length }));\n}\nA.scenario('Example', '[-2,0,3,-5,2,-1]', () => run([-2, 0, 3, -5, 2, -1], [[0, 2], [2, 5], [0, 5]]));"
+  }
+ ]
+}

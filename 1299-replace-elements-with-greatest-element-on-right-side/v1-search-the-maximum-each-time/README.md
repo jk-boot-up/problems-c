@@ -1,0 +1,60 @@
+# 1299. Replace Elements with Greatest Element on Right Side — v1: Search the maximum each time
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Arrays & Hashing &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/)
+
+## Problem
+
+Replace every element with the greatest element to its right, and the last element with `-1`.
+
+**Example**
+```
+[17,18,5,4,6,1] → [18,6,6,6,1,-1],   [400] → [-1]
+```
+
+**Constraints**
+* `1 <= arr.length <= 10^4`
+
+## Approach: Search the maximum each time
+
+> Go through all numbers on the right for every place.
+
+**Brute force.** The old value of a place is not needed by the places behind it, so the array can be changed from left to right.
+
+* Time: **O(n²)** — a search for each place.
+* Space: **O(1)** — in place.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/replace_with_greatest_on_right.h` | Interface, with who frees what |
+| `src/replace_with_greatest_on_right.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_replace_with_greatest_on_right.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-right-to-left-running-maximum](../v2-right-to-left-running-maximum/README.md): Right-to-left running maximum (`O(n)` time, `O(1)` space)

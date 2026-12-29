@@ -1,0 +1,31 @@
+{
+ "num": 968,
+ "slug": "binary-tree-cameras",
+ "title": "Binary Tree Cameras",
+ "diff": "Hard",
+ "topic": "Binary Tree DFS",
+ "cls": "BinaryTreeCameras",
+ "order": 512,
+ "companies": 15,
+ "spec": "A camera on a node monitors that node, its parent and its children. Return the minimum number of cameras that monitor the whole tree.\n\n**Example**\n```\n[0,0,null,0,0]                  → 1\n[0,0,null,0,null,0,null,null,0] → 2\n```\n\n**Constraints**\n* `1 <= number of nodes <= 1000`, every value is 0",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Tree DP with three costs",
+   "idea": "For every node compute the cheapest cost with a camera here, covered without one, and left for the parent.",
+   "approach": "**Let the numbers decide.** For each subtree compute `cam` (camera at its root), `cov` (root covered from below) and `open` (everything below covered, root not).\n`cam = 1 + min of all states of both children`; `open = cov(left) + cov(right)`; `cov` needs at least one child with a camera while the other is\nitself covered or a camera. The answer is `min(cam, cov)` at the root.\n\n* Time: **O(n)** — constant work per node.\n* Space: **O(h)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), hl = {}, I = 99, s = x => x >= I ? '∞' : x; (function nm(n, c) { if (!n) return; n.val = c.n++; nm(n.left, c); nm(n.right, c); })(root, { n: 1 });\n  A.step('Each node reports three costs: camera here, covered by a child, or still open.', A.tree('tree (nodes numbered)', root));\n  const R = (function f(n) { if (!n) return [I, 0, 0]; const l = f(n.left), r = f(n.right), ls = Math.min(l[0], l[1]), rs = Math.min(r[0], r[1]), v = [1 + Math.min(ls, l[2]) + Math.min(rs, r[2]), Math.min(l[0] + rs, r[0] + ls), l[1] + r[1]].map(x => Math.min(x, I)); hl[n.id] = 'cur'; A.step(`Node ${n.val}: camera ${s(v[0])}, covered ${s(v[1])}, open ${s(v[2])}.`, A.tree('tree (nodes numbered)', root, { hl }), A.vars({ camera: s(v[0]), covered: s(v[1]), open: s(v[2]) })); hl[n.id] = 'ok'; return v; })(root);\n  A.step(`The root must be safe: min(${s(R[0])}, ${s(R[1])}) = ${Math.min(R[0], R[1])}.`, A.text('Result', Math.min(R[0], R[1]), 'ok'));\n}\nA.scenario('One is enough', '[0,0,null,0,0]', () => run([0, 0, null, 0, 0]));\nA.scenario('Full tree', '7 nodes', () => run([0, 0, 0, 0, 0, 0, 0]));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy from the leaves",
+   "idea": "Never put a camera on a leaf: its parent sees more. Work bottom-up and place a camera only when a child is uncovered.",
+   "approach": "**Three states.** In post-order each node reports: *uncovered*, *has a camera* or *covered*. If a child is uncovered, this node must take a camera. Otherwise, if\na child has a camera, this node is covered. Otherwise it stays uncovered and leaves the job to its parent. An uncovered root needs one more\ncamera. A missing child counts as covered.\n\n* Time: **O(n)** — each node once.\n* Space: **O(h)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), hl = {}; let cams = 0; const V = () => [A.tree('tree (blue = camera, green = covered)', root, { hl }), A.vars({ cameras: cams })];\n  A.step('Work from the leaves up. A leaf waits for its parent to cover it.', V());\n  const st = (function f(n) { if (!n) return 2; const l = f(n.left), r = f(n.right); if (!l || !r) { cams++; n.val = '📷'; hl[n.id] = 'cur'; for (const c of [n.left, n.right]) if (c && hl[c.id] === 'bad') hl[c.id] = 'ok'; A.step('A child is uncovered: put a camera here.', V()); return 1; } if (l === 1 || r === 1) { hl[n.id] = 'ok'; A.step('A child has a camera, so this node is covered.', V()); return 2; } hl[n.id] = 'bad'; A.step('Nothing covers this node yet. Leave it to the parent.', V()); return 0; })(root);\n  if (!st) { cams++; root.val = '📷'; hl[root.id] = 'cur'; A.step('The root has no parent, so it needs its own camera.', V()); }\n  A.step(`${cams} camera${cams === 1 ? '' : 's'} cover the tree.`, A.text('Result', cams, 'ok'));\n}\nA.scenario('One is enough', '[0,0,null,0,0]', () => run([0, 0, null, 0, 0]));\nA.scenario('A long chain', 'two cameras', () => run([0, 0, null, 0, null, 0, null, null, 0]));\nA.scenario('Full tree', '7 nodes', () => run([0, 0, 0, 0, 0, 0, 0]));"
+  }
+ ]
+}

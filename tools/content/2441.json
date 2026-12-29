@@ -1,0 +1,40 @@
+{
+ "num": 2441,
+ "slug": "largest-positive-integer-that-exists-with-its-negative",
+ "title": "Largest Positive Integer That Exists With Its Negative",
+ "diff": "Easy",
+ "topic": "Arrays & Hashing",
+ "cls": "LargestWithNegative",
+ "order": 979,
+ "companies": 5,
+ "spec": "Return the largest positive `k` for which both `k` and `-k` are in `nums`, or `-1`. There is no 0 in the array.\n\n**Example**\n```\n[-1,2,-3,3]      → 3\n[-1,10,6,7,-7,1] → 7\n[-10,8,6,7,-2,-3] → -1\n```\n\n**Constraints**\n* up to `1000` numbers from `-1000` to `1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all pairs",
+   "idea": "Test each pair for a sum of 0.",
+   "approach": "**Brute force.** Two numbers are opposite if their sum is 0; a 0 does not occur.\n\n* Time: **O(n²)** — all pairs.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = -1; A.step('Compare each pair.', A.arr('nums', a)); for (let i = 1; i < a.length; i++) for (let j = 0; j < i; j++) { const o = a[i] + a[j] === 0; if (o) b = Math.max(b, Math.abs(a[i])); A.step(`${a[j]} and ${a[i]}: ${o ? 'opposite' : 'not opposite'}.`, A.arr('nums', a, { hl: { [i]: o ? 'ok' : 'cur', [j]: o ? 'ok' : 'cur' } }), A.vars({ best: b })); } A.step(b < 0 ? 'No such pair.' : `Largest pair: ${b} and −${b}.`, A.text('Result', b, b < 0 ? 'bad' : 'ok'));\n}\nA.scenario('One pair', '4 numbers', () => run([-1, 2, -3, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort and close in",
+   "idea": "Compare the smallest and the largest number and move the one that is too far out.",
+   "approach": "**Two pointers.** If the sum is negative, the left number has no partner; if it is positive, the right one has none. The first hit has the largest absolute value.\n\n* Time: **O(n log n)** — sorting; the pointers take O(n).\n* Space: **O(n)** — the sorted copy.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  A.step('The numbers.', A.arr('nums', a)); const s = a.slice().sort((x, y) => x - y); let l = 0, r = s.length - 1; A.step('Sort them.', A.arr('sorted', s)); while (l < r) { const t = s[l] + s[r]; A.step(`${s[l]} + ${s[r]} = ${t}: ${t ? (t < 0 ? `${s[l]} has no partner` : `${s[r]} has no partner`) : 'found'}.`, A.arr('sorted', s, { range: [l, r], hl: { [l]: t ? (t < 0 ? 'bad' : 'cur') : 'ok', [r]: t ? (t > 0 ? 'bad' : 'cur') : 'ok' } })); if (!t) { A.step(`Largest pair: ${s[r]}.`, A.text('Result', s[r], 'ok')); return; } if (t < 0) l++; else r--; } A.step('No such pair.', A.text('Result', -1, 'bad'));\n}\nA.scenario('Two pairs', '6 numbers', () => run([-1, 10, 6, 7, -7, 1]));\nA.scenario('No pair', '6 numbers', () => run([-10, 8, 6, 7, -2, -3]));"
+  },
+  {
+   "v": "v3",
+   "name": "Set of seen numbers",
+   "idea": "When a number arrives, check whether its opposite was already seen.",
+   "approach": "**One pass.** The later one of the two finds the earlier one in the set. The answer is the largest absolute value among all hits.\n\n* Time: **O(n)** — one lookup per number.\n* Space: **O(n)** — the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const S = new Set(); let b = -1; A.step('Look for the opposite of each number.', A.arr('nums', a)); a.forEach((x, i) => { const o = S.has(-x); if (o) b = Math.max(b, Math.abs(x)); S.add(x); A.step(`${x}: ${-x} ${o ? 'was already seen' : 'was not seen yet'}.`, A.arr('nums', a, { hl: { ...(o ? { [a.indexOf(-x)]: 'ok' } : {}), [i]: o ? 'ok' : 'cur' } }), A.hashTable('seen', S, { hl: o ? -x : x }), A.vars({ best: b })); }); A.step(b < 0 ? 'No such pair.' : `Largest pair: ${b} and −${b}.`, A.text('Result', b, b < 0 ? 'bad' : 'ok'));\n}\nA.scenario('Two pairs', '6 numbers', () => run([-1, 10, 6, 7, -7, 1]));\nA.scenario('No pair', '6 numbers', () => run([-10, 8, 6, 7, -2, -3]));"
+  }
+ ]
+}

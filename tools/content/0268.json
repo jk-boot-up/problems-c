@@ -1,0 +1,31 @@
+{
+ "num": 268,
+ "slug": "missing-number",
+ "title": "Missing Number",
+ "diff": "Easy",
+ "topic": "Bit Manipulation",
+ "cls": "MissingNumber",
+ "order": 156,
+ "companies": 16,
+ "spec": "`nums` contains `n` distinct numbers from the range `[0, n]`. Return the one number in the range that is missing.\n\n**Example**\n```\n[3,0,1] → 2,   [0,1] → 2,   [9,6,4,2,3,5,7,0,1] → 8\n```\n\n**Constraints**\n* `1 <= n <= 10^4`\n\n**Follow-up:** O(1) extra space and O(n) time.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Gauss sum",
+   "idea": "The expected sum 0 + 1 + … + n minus the actual sum is the missing number.",
+   "approach": "**Arithmetic.** `n(n + 1)/2 - sum(nums)`.\n\n* Time: **O(n)** — one pass to sum.\n* Space: **O(1)** — one total.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  const n = a.length, exp = n * (n + 1) / 2, act = a.reduce((s, v) => s + v, 0);\n  A.step(`0 + 1 + … + ${n} = ${exp}.`, A.arr('nums', a), A.vars({ expected: exp }));\n  A.step(`The values add up to ${act}. The difference ${exp} − ${act} = ${exp - act} is missing.`, A.vars({ expected: exp, actual: act }), A.text('Result', exp - act, 'ok'));\n}\nA.scenario('Missing 2', 'nums = [3,0,1]', () => run([3, 0, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "XOR indices and values",
+   "idea": "XOR every index and every value; all present numbers cancel, leaving the missing one.",
+   "approach": "**XOR.** Start with `x = n` and XOR in every index `i` and every value `nums[i]`. Each present number appears twice and cancels;\nthe missing one appears once.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — one accumulator.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let x = a.length;\n  A.step(`XOR together every number 0..${a.length} and every value in the array. Numbers that appear in both cancel out.`, A.arr('nums', a), A.vars({ acc: x }));\n  a.forEach((v, i) => { x ^= i ^ v; A.step(`XOR in index ${i} and value ${v}: acc = ${x}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.vars({ acc: x })); });\n  A.step(`Everything cancelled except ${x}: that number is missing.`, A.text('Result', x, 'ok'));\n}\nA.scenario('Missing 2', 'nums = [3,0,1]', () => run([3, 0, 1]));"
+  }
+ ]
+}

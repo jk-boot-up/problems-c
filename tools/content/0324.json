@@ -1,0 +1,31 @@
+{
+ "num": 324,
+ "slug": "wiggle-sort-ii",
+ "title": "Wiggle Sort II",
+ "diff": "Medium",
+ "topic": "Sorting",
+ "cls": "WiggleSortTwo",
+ "order": 736,
+ "companies": 6,
+ "spec": "Reorder `nums` in place so that `nums[0] < nums[1] > nums[2] < nums[3] …`. A solution always exists.\n\n**Example**\n```\n[1,5,1,1,6,4] → [1,6,1,5,1,4]\n[1,3,2,2,3,1] → [2,3,1,3,1,2]\n```\n\n**Constraints**\n* `1 <= nums.length <= 5 * 10^4`, `0 <= nums[i] <= 5000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort and mix two halves",
+   "idea": "Sort a copy and take from the ends of the lower and the upper half in turn.",
+   "approach": "**Backwards from both halves.** The even places get the lower half, the odd places the upper half, each from its largest value down. Going backwards keeps equal values around the median apart.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the copy.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = a.slice().sort((x, y) => x - y), n = a.length, o = []; let l = (n - 1) >> 1, h = n - 1; const m = l; A.step('Sort a copy and divide it into a lower and an upper half.', A.arr('sorted', s, { hl: Object.fromEntries(s.map((_, i) => [i, i <= m ? 'sel' : 'alt'])) })); for (let i = 0; i < n; i++) { const p = i % 2 ? h-- : l--; o.push(s[p]); A.step(`Place ${i}: take ${s[p]} from the ${i % 2 ? 'upper' : 'lower'} half.`, A.arr('sorted', s, { hl: { ...Object.fromEntries(s.map((_, j) => [j, j <= m ? 'sel' : 'alt'])), [p]: 'cur' } }), A.arr('result', o, { hl: { [i]: 'ok' } })); } A.step('Done.', A.arr('Result', o));\n}\nA.scenario('Three equal values', '[1,5,1,1,6,4]', () => run([1, 5, 1, 1, 6, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Fill from the largest with counters",
+   "idea": "Write the values in falling order to the odd places first, then to the even ones.",
+   "approach": "**Keep equal values apart.** In falling order, the larger half goes to the odd places 1, 3, 5 …, the smaller half to 0, 2, 4 …. Copies of the median end up at the last odd and the first even places, which are never neighbours for a solvable input. Since values are at most 5000, counters give the falling order without sorting.\n\n* Time: **O(n + V)** — `V` is the largest value, 5000.\n* Space: **O(V)** — the counters.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = a.slice().sort((x, y) => y - x), o = a.map(() => ''); let k = 0; A.step('Take the values from the largest to the smallest.', A.arr('nums', a), A.arr('falling order', s)); for (const st of [1, 0]) for (let i = st; i < a.length; i += 2) { o[i] = s[k]; A.step(`${s[k]} goes to ${st ? 'odd' : 'even'} place ${i}.`, A.arr('falling order', s, { hl: { [k]: 'cur' } }), A.arr('result', o, { hl: { [i]: 'ok' } })); k++; } A.step('The values go up and down in turn.', A.arr('Result', o, { hl: Object.fromEntries(o.map((_, i) => [i, i % 2 ? 'ok' : 'sel'])) }));\n}\nA.scenario('Three equal values', '[1,5,1,1,6,4]', () => run([1, 5, 1, 1, 6, 4]));\nA.scenario('Pairs of equal values', '[1,3,2,2,3,1]', () => run([1, 3, 2, 2, 3, 1]));"
+  }
+ ]
+}

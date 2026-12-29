@@ -1,0 +1,40 @@
+{
+ "num": 628,
+ "slug": "maximum-product-of-three-numbers",
+ "title": "Maximum Product of Three Numbers",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "MaximumProductOfThree",
+ "order": 312,
+ "companies": 9,
+ "spec": "Return the maximum product of three numbers in `nums`.\n\n**Example**\n```\n[1,2,3] → 6,   [1,2,3,4] → 24,   [-1,-2,-3] → -6,   [-10,-10,1,3,2] → 300\n```\n\n**Constraints**\n* `3 <= nums.length <= 10^4`; `-1000 <= nums[i] <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test all triples",
+   "idea": "Multiply each group of three numbers.",
+   "approach": "**Brute force.** No special thought about negative numbers is needed.\n\n* Time: **O(n³)** — all groups of three.\n* Space: **O(1)**",
+   "tc": "n3",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = -Infinity; const n = a.length; A.step('Multiply all groups of three.', A.arr('nums', a)); for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) { const p = a[i] * a[j] * a[k], o = p > b; b = Math.max(b, p); const c = o ? 'ok' : 'sel'; A.step(`${a[i]} · ${a[j]} · ${a[k]} = ${p}${o ? ', a new maximum' : ''}.`, A.arr('nums', a, { hl: { [i]: c, [j]: c, [k]: c } }), A.vars({ best: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two negative numbers help', '[-10,-10,1,3,2]', () => run([-10, -10, 1, 3, 2]));\nA.scenario('Four numbers', '[1,2,3,4]', () => run([1, 2, 3, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort and compare two candidates",
+   "idea": "The answer uses the three largest numbers, or the two smallest and the largest.",
+   "approach": "**Ends of the sorted array.** Two negative numbers give a positive product, so the two smallest can be useful together with the largest one. Everything else is worse than one of the two candidates.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(1)** — sorted in place; the sort needs O(log n) of stack.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a) {\n  A.step('Sort the numbers.', A.arr('nums', a)); a = a.slice().sort((x, y) => x - y); const n = a.length; A.step('Only the ends matter.', A.arr('nums', a)); const p = a[n - 1] * a[n - 2] * a[n - 3], q = a[0] * a[1] * a[n - 1]; A.step(`The three largest: ${a[n - 3]} · ${a[n - 2]} · ${a[n - 1]} = ${p}.`, A.arr('nums', a, { hl: { [n - 1]: 'ok', [n - 2]: 'ok', [n - 3]: 'ok' } })); A.step(`The two smallest and the largest: ${a[0]} · ${a[1]} · ${a[n - 1]} = ${q}.`, A.arr('nums', a, { hl: { 0: 'alt', 1: 'alt', [n - 1]: 'ok' } })); A.step(`The larger one is ${Math.max(p, q)}.`, A.text('Result', Math.max(p, q), 'ok'));\n}\nA.scenario('Two negative numbers help', '[-10,-10,1,3,2]', () => run([-10, -10, 1, 3, 2]));\nA.scenario('Only negative numbers', '[-1,-2,-3,-4]', () => run([-1, -2, -3, -4]));"
+  },
+  {
+   "v": "v3",
+   "name": "Track top three and bottom two",
+   "idea": "The best product is either the three largest values or the two smallest (most negative) times the largest.",
+   "approach": "**One pass.** Keep the three largest and two smallest values. Answer `max(max1·max2·max3, min1·min2·max1)`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — five numbers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  const s = a.slice().sort((x, y) => x - y), n = s.length;\n  A.step('Only five values matter: the three largest and the two smallest.', A.arr('sorted', s, { hl: { 0: 'alt', 1: 'alt', [n - 1]: 'sel', [n - 2]: 'sel', [n - 3]: 'sel' } }));\n  const p1 = s[n - 1] * s[n - 2] * s[n - 3], p2 = s[0] * s[1] * s[n - 1];\n  A.step(`Three largest: ${s[n - 3]} × ${s[n - 2]} × ${s[n - 1]} = ${p1}. Two smallest × largest: ${s[0]} × ${s[1]} × ${s[n - 1]} = ${p2}.`, A.vars({ threeLargest: p1, twoSmallestTimesLargest: p2 }));\n  A.step(`Maximum product: ${Math.max(p1, p2)}.`, A.text('Result', Math.max(p1, p2), 'ok'));\n}\nA.scenario('Negatives help', 'nums = [-10,-10,1,3,2]', () => run([-10, -10, 1, 3, 2]));"
+  }
+ ]
+}

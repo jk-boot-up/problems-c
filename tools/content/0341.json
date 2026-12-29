@@ -1,0 +1,31 @@
+{
+ "num": 341,
+ "slug": "flatten-nested-list-iterator",
+ "title": "Flatten Nested List Iterator",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "NestedIterator",
+ "order": 403,
+ "companies": 16,
+ "spec": "A nested list holds integers or other nested lists. Implement an iterator over all of its integers, in order.\n\n* `NestedIterator(List<NestedInteger> nestedList)`\n* `int next()`, `bool hasNext()`\n\n`NestedInteger` (provided in this project) has `isInteger()`, `getInteger()` and `getList()`.\n\n**Example**\n```\n[[1,1],2,[1,1]] → 1,1,2,1,1\n[1,[4,[6]]]     → 1,4,6\n[[],[[]]]       → (nothing)\n```\n\n**Constraints**\n* Up to 500 elements; integers in `[-10^6, 10^6]`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Flatten up front",
+   "idea": "Recursively copy every integer into a plain list in the create function, then iterate over it.",
+   "approach": "**Eager flattening.** A recursive walk appends integers to a list; `next` and `hasNext` are an index into it. Simple, but it does all the\nwork and stores every integer before the first `next`.\n\n* Time: **O(N)** — in the create function, then O(1) per call.\n* Space: **O(N)** — the flattened copy.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(data) {\n  const show = x => (Array.isArray(x) ? `[${x.map(show).join(',')}]` : String(x)), flat = [];\n  A.step(`The create function walks ${show(data)} recursively.`, A.text('Input', show(data)));\n  (function walk(l, depth) { l.forEach(x => { if (Array.isArray(x)) walk(x, depth + 1); else { flat.push(x); A.step(`Found ${x} at depth ${depth}: append it.`, A.arr('flattened', flat, { hl: { [flat.length - 1]: 'ok' } })); } }); })(data, 0);\n  A.step('Iteration is now just an index moving over this list.', A.arr('flattened', flat, { ptr: { 0: 'pos' } }));\n}\nA.scenario('Deep nesting', '[1,[4,[6]]]', () => run([1, [4, [6]]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Lazy stack of iterators",
+   "idea": "Keep a stack of iterators; dive into lists lazily and only stop when an integer is on top.",
+   "approach": "**Stack of iterators.** Push an iterator over the top-level list. `hasNext` does the real work: while no integer is ready, look at the top\niterator. If it is exhausted, pop it; if its next item is a list, push that list's iterator; if it is an integer, keep it ready. Empty\nlists simply get popped. `next` returns the ready integer.\n\n* Time: **O(1)** — amortised: each item and each list is visited once over the whole iteration.\n* Space: **O(d)** — one iterator per nesting level.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(data) {\n  const show = x => (Array.isArray(x) ? `[${x.map(show).join(',')}]` : String(x));\n  const stack = [{ list: data, i: 0 }], out = [];\n  const view = () => A.stack('iterator stack (list · position)', stack.map(f => `${show(f.list)} · ${f.i}`));\n  A.step(`Start with one iterator over ${show(data)}.`, view());\n  while (stack.length) {\n    const top = stack[stack.length - 1];\n    if (top.i >= top.list.length) { stack.pop(); A.step(`${show(top.list)} is used up: pop its iterator.`, view(), A.arr('output', out)); continue; }\n    const item = top.list[top.i++];\n    if (Array.isArray(item)) { stack.push({ list: item, i: 0 }); A.step(`Next item is the list ${show(item)}: push an iterator into it.`, view(), A.arr('output', out)); }\n    else { out.push(item); A.step(`Next item is the integer ${item}: hasNext() is true and next() returns it.`, view(), A.arr('output', out, { hl: { [out.length - 1]: 'ok' } })); }\n  }\n  A.step(`The stack is empty, so hasNext() is false. Output: ${out.join(', ') || 'nothing'}.`, A.arr('output', out));\n}\nA.scenario('Deep nesting', '[1,[4,[6]]]', () => run([1, [4, [6]]]));\nA.scenario('Empty lists', '[[],[[]],3]', () => run([[], [[]], 3]));"
+  }
+ ]
+}

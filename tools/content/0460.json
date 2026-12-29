@@ -1,0 +1,31 @@
+{
+ "num": 460,
+ "slug": "lfu-cache",
+ "title": "LFU Cache",
+ "diff": "Hard",
+ "topic": "Design",
+ "cls": "LFUCache",
+ "order": 500,
+ "companies": 28,
+ "spec": "Design a cache with a fixed `capacity` that evicts the **least frequently used** key when full; ties go to the least recently used key.\n`get` and `put` both count as a use, and each must run in O(1) average time.\n\n**Example**\n```\ncapacity = 2\nput(1,1), put(2,2), get(1) → 1\nput(3,3) evicts 2,  get(2) → -1, get(3) → 3\nput(4,4) evicts 1,  get(1) → -1, get(3) → 3, get(4) → 4\n```\n\n**Constraints**\n* `1 <= capacity <= 10^4`, up to `2 * 10^5` calls",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Scan for the victim",
+   "idea": "Store a count and a timestamp per key; when full, scan every key for the smallest (count, time).",
+   "approach": "**Counters and a clock.** Each key stores its value, its use count and the time of its last use. Both operations are a map lookup, except\nwhen the cache is full: then look at every key and drop the one with the smallest count, breaking ties by the oldest time.\n\n* Time: **O(n)** — an evicting put scans all keys; get is O(1).\n* Space: **O(n)** — one entry per key.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(cap, ops) {\n  const m = new Map(); let t = 0; const rows = () => [['key', 'value', 'count', 'last use'], ...[...m].map(([k, e]) => [k, ...e])];\n  A.step(`Capacity ${cap}. Remember a count and a last-use time for every key.`, A.grid('cache', rows()));\n  for (const [op, k, v] of ops) {\n    if (m.has(k)) { const e = m.get(k); if (op === 'put') e[0] = v; e[1]++; e[2] = ++t; A.step(`${op}(${k}) uses key ${k}: its count is now ${e[1]}.`, A.grid('cache', rows())); }\n    else if (op === 'get') A.step(`get(${k}): missing, return −1.`, A.grid('cache', rows()));\n    else { if (m.size === cap) { const x = [...m].sort((p, q) => p[1][1] - q[1][1] || p[1][2] - q[1][2])[0][0], i = [...m.keys()].indexOf(x) + 1; A.step(`Full. Scan all ${cap} keys: ${x} has the smallest count and oldest use. Evict it.`, A.grid('cache', rows(), { hl: { [`${i},0`]: 'bad', [`${i},2`]: 'bad', [`${i},3`]: 'bad' } })); m.delete(x); } m.set(k, [v, 1, ++t]); A.step(`put(${k}, ${v}).`, A.grid('cache', rows())); }\n  }\n  A.step('It works, but every eviction looks at the whole cache.', A.grid('cache', rows()));\n}\nA.scenario('LeetCode example', 'capacity 2', () => run(2, [['put', 1, 1], ['put', 2, 2], ['get', 1], ['put', 3, 3], ['get', 2], ['get', 3], ['put', 4, 4], ['get', 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Frequency buckets with doubly linked lists",
+   "idea": "Group keys by use count; each count has its own recency list, and minFreq points at the list to evict from.",
+   "approach": "**One recency list per count.** A hash map finds the node of a key. A second map goes from a use count to a doubly linked list of the nodes\nwith that count, newest first. Using a key moves its node from list `f` to list `f + 1`. If list `f` was the minimum and is now empty, the\nminimum becomes `f + 1`. A new key always resets the minimum to 1. Eviction removes the tail of the `minFreq` list.\n\n* Time: **O(1)** — every operation is a few map lookups and pointer changes.\n* Space: **O(capacity)** — one node per key.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(cap, ops) {\n  const val = new Map(), freq = new Map(), b = {}; let min = 0;\n  const view = () => Object.entries(b).filter(([, l]) => l.length).map(([f, l]) => A.list(`used ${f}×${+f === min ? ' (minimum)' : ''}, newest first`, l.map(k => `${k}:${val.get(k)}`)));\n  const touch = k => { const f = freq.get(k); b[f] = b[f].filter(x => x !== k); if (!b[f].length && min === f) min++; freq.set(k, f + 1); (b[f + 1] ||= []).unshift(k); };\n  A.step(`Capacity ${cap}. Keys are grouped by how often they were used.`, A.vars({ capacity: cap }));\n  for (const [op, k, v] of ops) {\n    if (op === 'get') { if (!val.has(k)) A.step(`get(${k}): not in the cache, return −1.`, view(), A.text('Returned', -1, 'bad')); else { touch(k); A.step(`get(${k}) returns ${val.get(k)}. Its count rises to ${freq.get(k)}, so it moves to that list.`, view(), A.text('Returned', val.get(k), 'ok')); } }\n    else if (val.has(k)) { val.set(k, v); touch(k); A.step(`put(${k}, ${v}) updates the value and counts as a use.`, view()); }\n    else { let say = ''; if (val.size === cap) { const x = b[min].pop(); val.delete(x); freq.delete(x); say = `Full: evict ${x}, the oldest key in the minimum list. `; } val.set(k, v); freq.set(k, 1); (b[1] ||= []).unshift(k); min = 1; A.step(`${say}put(${k}, ${v}) starts with count 1.`, view()); }\n  }\n  A.step('Every call only touched a couple of pointers.', view());\n}\nA.scenario('LeetCode example', 'capacity 2', () => run(2, [['put', 1, 1], ['put', 2, 2], ['get', 1], ['put', 3, 3], ['get', 2], ['get', 3], ['put', 4, 4], ['get', 1], ['get', 3], ['get', 4]]));\nA.scenario('Update counts as a use', 'capacity 2', () => run(2, [['put', 1, 1], ['put', 1, 5], ['put', 2, 2], ['put', 3, 3], ['get', 1], ['get', 2]]));"
+  }
+ ]
+}

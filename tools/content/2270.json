@@ -1,0 +1,31 @@
+{
+ "num": 2270,
+ "slug": "number-of-ways-to-split-array",
+ "title": "Number of Ways to Split Array",
+ "diff": "Medium",
+ "topic": "Prefix Sum",
+ "cls": "WaysToSplit",
+ "order": 1001,
+ "companies": 5,
+ "spec": "A split at index `i` (with `0 <= i < n - 1`) is valid if the sum of the first `i + 1` numbers is at least the sum of the remaining ones. Return the number of valid splits.\n\n**Example**\n```\n[10,4,-8,7] → 2\n[2,3,1,0]   → 2\n```\n\n**Constraints**\n* `2 <= n <= 10^5`, numbers from `-10^5` to `10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add up both sides again",
+   "idea": "Compute both sums from the beginning for each split.",
+   "approach": "**Brute force.** Every split goes through the whole array.\n\n* Time: **O(n²)** — `n - 1` splits with `n` additions.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let w = 0; const S = (x, y) => a.slice(x, y).reduce((p, q) => p + q, 0); A.step('Add up both sides for each split.', A.arr('nums', a)); for (let i = 0; i < a.length - 1; i++) { const l = S(0, i + 1), r = S(i + 1), o = l >= r; if (o) w++; A.step(`After index ${i}: ${l} and ${r}, ${o ? 'valid' : 'not valid'}.`, A.arr('nums', a, { hl: Object.fromEntries(a.map((_, j) => [j, j <= i ? 'ok' : 'alt'])) }), A.vars({ left: l, right: r, ways: w })); } A.step(`${w} valid split${w === 1 ? '' : 's'}.`, A.text('Result', w, 'ok'));\n}\nA.scenario('With a negative number', '[10,4,-8,7]', () => run([10, 4, -8, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Running left sum",
+   "idea": "The right sum is the total minus the left sum.",
+   "approach": "**Two sums.** Move one number after the other from the right side to the left and compare. The sums can exceed the range of `int`.\n\n* Time: **O(n)** — two passes.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let l = 0, r = a.reduce((x, y) => x + y), w = 0; A.step(`At first, everything is on the right: ${r}.`, A.arr('nums', a), A.vars({ left: l, right: r })); for (let i = 0; i < a.length - 1; i++) { l += a[i]; r -= a[i]; const o = l >= r; if (o) w++; A.step(`Split after index ${i}: ${l} and ${r}, ${o ? 'valid' : 'not valid'}.`, A.arr('nums', a, { range: [0, i], hl: { [i]: o ? 'ok' : 'bad' } }), A.vars({ left: l, right: r, ways: w })); } A.step(`${w} valid split${w === 1 ? '' : 's'}.`, A.text('Result', w, 'ok'));\n}\nA.scenario('With a negative number', '[10,4,-8,7]', () => run([10, 4, -8, 7]));\nA.scenario('Five numbers', '[2,3,1,0,4]', () => run([2, 3, 1, 0, 4]));"
+  }
+ ]
+}

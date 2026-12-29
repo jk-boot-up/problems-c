@@ -1,0 +1,31 @@
+{
+ "num": 47,
+ "slug": "permutations-ii",
+ "title": "Permutations II",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "PermutationsII",
+ "order": 164,
+ "companies": 8,
+ "spec": "`nums` may contain duplicates. Return all **unique** permutations, in any order.\n\n**Example**\n```\n[1,1,2] → [[1,1,2],[1,2,1],[2,1,1]]\n```\n\n**Constraints**\n* `1 <= nums.length <= 8`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sorted backtracking with used flags",
+   "idea": "Sort, and only use a duplicate value when its earlier twin is already in the path, so equal values keep a fixed order.",
+   "approach": "**Order equal values.** Sort. Skip `nums[i]` if it is used, or if `nums[i] == nums[i-1]` and `nums[i-1]` is **not** used: that forces\nequal values to be placed left to right, so each distinct arrangement appears once.\n\n* Time: **O(n · n!)** — at most n! permutations, each copied in O(n).\n* Space: **O(n)** — flags and recursion.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const a = nums.slice().sort((x, y) => x - y), used = a.map(() => false), path = [], out = [];\n  (function bt() {\n    if (path.length === a.length) { out.push('[' + path + ']'); A.step(`Record [${path}].`, A.arr('permutations', out, { hl: { [out.length - 1]: 'ok' } })); return; }\n    for (let i = 0; i < a.length; i++) {\n      if (used[i]) continue;\n      if (i > 0 && a[i] === a[i - 1] && !used[i - 1]) { A.step(`Skip this ${a[i]}: its earlier twin is unused, so this branch would repeat one we already explored.`, A.arr('sorted', a, { hl: { [i]: 'bad', [i - 1]: 'sel' } }), A.stack('path', path)); continue; }\n      used[i] = true; path.push(a[i]); bt(); path.pop(); used[i] = false;\n    }\n  })();\n}\nA.scenario('With duplicates', 'nums = [1,1,2]', () => run([1, 1, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Next permutation",
+   "idea": "Begin with the sorted order and step to the next larger one.",
+   "approach": "**No recursion, no marks.** The next permutation raises the last possible place as little as possible and reverses the rest. Equal numbers are handled automatically, because only strictly larger orders follow.\n\n* Time: **O(n · r)** — `r` different orders with a copy each; at most O(n · n!).\n* Space: **O(1)** — one array, besides the result.",
+   "tc": "exp",
+   "sc": "1",
+   "trace": "function run(a) {\n  a = a.slice().sort((x, y) => x - y); const O = [[...a]], n = a.length; const F = () => A.arr('found', O.map(o => o.join('')), { noIdx: true }); A.step('Begin with the smallest order.', A.arr('nums', a), F()); for (;;) { let i = n - 2; while (i >= 0 && a[i] >= a[i + 1]) i--; if (i < 0) break; let j = n - 1; while (a[j] <= a[i]) j--; A.step(`${a[i]} at ${i} can be raised: swap it with ${a[j]} and reverse the rest.`, A.arr('nums', a, { hl: { [i]: 'cur', [j]: 'sel' } }), F()); [a[i], a[j]] = [a[j], a[i]]; a = [...a.slice(0, i + 1), ...a.slice(i + 1).reverse()]; O.push([...a]); A.step(`Next order: ${a.join(', ')}.`, A.arr('nums', a, { hl: Object.fromEntries(a.map((_, k) => [k, 'ok'])) }), F()); } A.step('All numbers fall: this was the last order.', A.arr('Result', O.map(o => `[${o}]`), { noIdx: true }));\n}\nA.scenario('One repeated number', '[1,1,2]', () => run([1, 1, 2]));\nA.scenario('Two repeated numbers', '[1,2,2,1]', () => run([1, 2, 2, 1]));"
+  }
+ ]
+}

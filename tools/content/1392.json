@@ -1,0 +1,40 @@
+{
+ "num": 1392,
+ "slug": "longest-happy-prefix",
+ "title": "Longest Happy Prefix",
+ "diff": "Hard",
+ "topic": "String Matching",
+ "cls": "HappyPrefix",
+ "order": 980,
+ "companies": 5,
+ "spec": "A happy prefix is a non-empty prefix of `s` that is also a suffix, but not the whole string. Return the longest one, or `\"\"`.\n\n**Example**\n```\n\"level\"  → \"l\"\n\"ababab\" → \"abab\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare every length",
+   "idea": "Test each length from the longest to the shortest.",
+   "approach": "**Brute force.** `regionMatches` compares both parts without copying them.\n\n* Time: **O(n²)** — up to `n` comparisons of up to `n` letters.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s) {\n  const n = s.length; A.step('Begin with the longest possible length.', A.chars('s', s)); let l = n - 1; for (; l; l--) { const p = s.slice(0, l), q = s.slice(n - l), o = p === q; A.step(`Length ${l}: ${p} and ${q} are ${o ? 'equal' : 'different'}.`, A.chars('prefix', s, { range: [0, l - 1], hl: Object.fromEntries([...Array(l).keys()].map(i => [i, o ? 'ok' : 'cur'])) }), A.chars('suffix', s, { range: [n - l, n - 1], hl: Object.fromEntries([...Array(l).keys()].map(i => [n - l + i, o ? 'ok' : 'cur'])) })); if (o) break; } A.step(l ? `Longest happy prefix: ${s.slice(0, l)}.` : 'There is no happy prefix.', A.text('Result', JSON.stringify(s.slice(0, l)), l ? 'ok' : 'bad'));\n}\nA.scenario('Only one letter', '\"level\"', () => run('level'));\nA.scenario('Nothing fits', '\"abcde\"', () => run('abcde'));"
+  },
+  {
+   "v": "v2",
+   "name": "Rolling hash",
+   "idea": "Grow the hashes of prefix and suffix by one letter at a time.",
+   "approach": "**Two hashes.** The prefix gets its new letter at the end: multiply, then add. The suffix gets it in front: add the letter times a power. Equal hashes mark a candidate; it is confirmed by a real comparison.\n\n* Time: **O(n)** — expected; each step is constant and false candidates are very rare. Strings with many borders need further comparisons.\n* Space: **O(1)** — two hashes and one power.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const n = s.length, M = 10007, B = 31, v = c => c.charCodeAt(0) - 96; let p = 0, q = 0, w = 1, b = 0; A.step('Both hashes start at 0. (Shown with small numbers.)', A.chars('s', s)); for (let l = 1; l < n; l++) { p = (p * B + v(s[l - 1])) % M; q = (q + v(s[n - l]) * w) % M; w = w * B % M; const o = p === q; if (o) b = l; A.step(`Length ${l}: ${p} and ${q}${o ? ', equal' : ''}.`, A.chars('s', s, { hl: { ...Object.fromEntries([...Array(l).keys()].map(i => [n - 1 - i, 'alt'])), [l - 1]: o ? 'ok' : 'cur' } }), A.vars({ prefix: p, suffix: q, best: b })); } A.step(b ? `Longest happy prefix: ${s.slice(0, b)}.` : 'There is no happy prefix.', A.text('Result', JSON.stringify(s.slice(0, b)), b ? 'ok' : 'bad'));\n}\nA.scenario('Two candidates', '\"ababab\"', () => run('ababab'));"
+  },
+  {
+   "v": "v3",
+   "name": "Prefix function",
+   "idea": "The last value of the KMP prefix function is exactly the length that is asked for.",
+   "approach": "**Extend or fall back.** `border[i]` is the length of the longest prefix that also ends at index `i`. If the next letter continues the current border, it grows by one. Otherwise, try the next shorter one, which is the border of the border.\n\n* Time: **O(n)** — every fall back is paid for by an earlier extension.\n* Space: **O(n)** — the border lengths.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const B = [0]; let l = 0; const V = (i, h) => [A.chars('s', s, { hl: h }), A.arr('border', B, { hl: { [i]: 'cur' } })]; A.step('A single letter has no border.', V(0, { 0: 'cur' })); for (let i = 1; i < s.length; i++) { const b = []; while (l && s[i] !== s[l]) { l = B[l - 1]; b.push(l); } const o = s[i] === s[l]; if (o) l++; B[i] = l; A.step(`Index ${i}, ${s[i]}: ${b.length ? `fall back to length ${b.join(', ')}, ` : ''}${o ? `the border grows to ${l}` : 'no border'}.`, V(i, { ...Object.fromEntries([...Array(l).keys()].flatMap(k => [[k, 'ok'], [i - k, 'alt']])), ...(l ? {} : { [i]: 'bad' }) })); } A.step(l ? `The prefix of length ${l} is also the suffix.` : 'There is no happy prefix.', A.text('Result', JSON.stringify(s.slice(0, l)), l ? 'ok' : 'bad'));\n}\nA.scenario('Overlapping prefix and suffix', '\"ababab\"', () => run('ababab'));\nA.scenario('Falling back', '\"aabaaab\"', () => run('aabaaab'));"
+  }
+ ]
+}

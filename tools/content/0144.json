@@ -1,0 +1,40 @@
+{
+ "num": 144,
+ "slug": "binary-tree-preorder-traversal",
+ "title": "Binary Tree Preorder Traversal",
+ "diff": "Easy",
+ "topic": "Binary Tree General",
+ "cls": "PreorderTraversal",
+ "order": 177,
+ "companies": 5,
+ "spec": "Return the **preorder** traversal (node, left, right) of a binary tree's values.\n\n**Example**\n```\n[1,null,2,3] → [1,2,3]\n```\n\n**Constraints**\n* `0 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion",
+   "idea": "Write the node, then the left and the right side.",
+   "approach": "**Direct translation.** The definition of preorder is already the algorithm.\n\n* Time: **O(n)** — one call per node.\n* Space: **O(h)** — recursion depth, up to `n`.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), O = [], S = [], H = {}; A.step('Call for the root.', A.tree('tree', R)); const f = x => { if (!x) return; S.push(x.val); O.push(x.val); A.step(`Write ${x.val}, then visit its children.`, A.tree('tree', R, { hl: { ...H, [x.id]: 'cur' } }), A.stack('open calls', S), A.arr('output', O, { noIdx: true })); H[x.id] = 'ok'; f(x.left); f(x.right); S.pop(); }; f(R); A.step('Done.', A.arr('Result', O));\n}\nA.scenario('Five nodes', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));\nA.scenario('No left side at the root', '[1,null,2,3]', () => run([1, null, 2, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Iterative with a stack",
+   "idea": "Visit a node, then its left subtree, then its right; with a stack, push the right child first so the left pops first.",
+   "approach": "**Stack.** Pop a node, record it, push its right child then its left child.\n\n* Time: **O(n)** — each node once.\n* Space: **O(h)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), st = [root], out = [], done = {};\n  while (st.length) {\n    const n = st.pop(); out.push(n.val); done[n.id] = 'ok';\n    if (n.right) st.push(n.right); if (n.left) st.push(n.left);\n    A.step(`Pop and visit ${n.val}. Push its right child, then its left child, so the left is visited first.`, A.tree('tree', root, { hl: { ...done, [n.id]: 'cur' } }), A.stack('stack', st.map(x => x.val)), A.arr('preorder', out));\n  }\n}\nA.scenario('Five nodes', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));"
+  },
+  {
+   "v": "v3",
+   "name": "Morris traversal",
+   "idea": "Temporary links lead back from the left side to the right one.",
+   "approach": "**Threads.** Before going to the left, the last node of the left side gets a link to the current node. When the link is followed, the left side is finished; it is removed and the way goes on to the right. Each node is written before going to the left.\n\n* Time: **O(n)** — each edge is walked at most a constant number of times.\n* Space: **O(1)** — besides the result; the tree is restored.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), O = [], T = new Map(); let x = R; const W = (h, m) => A.step(m, A.tree('tree', R, { hl: h }), A.arr('output', O, { noIdx: true }), A.arr('links', [...T].map(([a, b]) => `${a.val}→${b.val}`), { noIdx: true })); W({}, 'Begin at the root.'); const N = y => { if (T.has(y)) return T.get(y); return y.right; }; while (x) { if (!x.left) { O.push(x.val); const n = N(x); W({ [x.id]: 'ok' }, `${x.val} has no left child: write it${n ? ` and go to ${n.val}` : ''}.`); x = n; continue; } let l = x.left; while (l.right) l = l.right; if (!T.has(l)) { O.push(x.val); T.set(l, x); W({ [x.id]: 'ok', [l.id]: 'alt' }, `Write ${x.val}, link ${l.val} to it and go to the left.`); x = x.left; } else { T.delete(l); W({ [x.id]: 'cur', [l.id]: 'alt' }, `Back at ${x.val}: remove the link of ${l.val} and go to the right.`); x = N(x); } } A.step('Done.', A.arr('Result', O));\n}\nA.scenario('Five nodes', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));\nA.scenario('No left side at the root', '[1,null,2,3]', () => run([1, null, 2, 3]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 2108,
+ "slug": "find-first-palindromic-string-in-the-array",
+ "title": "Find First Palindromic String in the Array",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "FirstPalindrome",
+ "order": 493,
+ "companies": 0,
+ "spec": "Return the first string in `words` that is a palindrome, or `\"\"` if there is none.\n\n**Example**\n```\n[\"abc\",\"car\",\"ada\",\"racecar\",\"cool\"] → \"ada\"\n[\"notapalindrome\",\"racecar\"]         → \"racecar\"\n[\"def\",\"ghi\"]                        → \"\"\n```\n\n**Constraints**\n* `1 <= words.length <= 100`, `1 <= words[i].length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare with the reversed word",
+   "idea": "Turn each word around and test whether it is the same.",
+   "approach": "**Library functions.** This is short, but always reverses the whole word, even if the first and the last letter are different already.\n\n* Time: **O(L)** — for `L` letters in all words.\n* Space: **O(w)** — a copy of the longest word with `w` letters.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(W) {\n  A.step('Test the words in order.', A.arr('words', W)); for (let i = 0; i < W.length; i++) { const r = [...W[i]].reverse().join(''), o = r === W[i]; A.step(o ? `${W[i]} is the same in reverse.` : `${W[i]} becomes ${r}.`, A.arr('words', W, { hl: { [i]: o ? 'ok' : 'bad' } }), A.chars('word', W[i]), A.chars('reversed', r)); if (o) { A.step(`\"${r}\".`, A.text('Result', `\"${r}\"`, 'ok')); return; } } A.step('No word is a palindrome.', A.text('Result', '\"\"', 'bad'));\n}\nA.scenario('Third word', 'abc, car, ada, racecar, cool', () => run(['abc', 'car', 'ada', 'racecar', 'cool']));\nA.scenario('No palindrome', 'def, ghi', () => run(['def', 'ghi']));"
+  },
+  {
+   "v": "v2",
+   "name": "Two-pointer check per word",
+   "idea": "Check each word with two pointers moving inward; return the first that passes.",
+   "approach": "**Scan.** For each word, compare characters from both ends moving inward; stop at the first mismatch. Return the first word with none.\n\n* Time: **O(total length)** — each letter is compared at most once.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(words) {\n  A.step('Check the words in order.', A.arr('words', words));\n  for (let k = 0; k < words.length; k++) {\n    const w = words[k]; let i = 0, j = w.length - 1;\n    while (i < j && w[i] === w[j]) { i++; j--; }\n    const ok = i >= j;\n    A.step(ok ? `\"${w}\" reads the same both ways.` : `\"${w}\": '${w[i]}' ≠ '${w[j]}'. Not a palindrome.`, A.arr('words', words, { hl: { [k]: ok ? 'ok' : 'bad' } }), A.chars(w, w, { hl: ok ? {} : { [i]: 'bad', [j]: 'bad' } }));\n    if (ok) { A.step(`The first palindrome is \"${w}\".`, A.text('Result', w, 'ok')); return; }\n  }\n  A.step('No palindrome found.', A.text('Result', '\"\"', 'bad'));\n}\nA.scenario('Example', '[\"abc\",\"car\",\"ada\",\"racecar\",\"cool\"]', () => run(['abc', 'car', 'ada', 'racecar', 'cool']));"
+  }
+ ]
+}

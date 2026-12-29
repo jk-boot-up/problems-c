@@ -1,0 +1,31 @@
+{
+ "num": 1876,
+ "slug": "substrings-of-size-three-with-distinct-characters",
+ "title": "Substrings of Size Three with Distinct Characters",
+ "diff": "Easy",
+ "topic": "Sliding Window",
+ "cls": "GoodSubstringsOfThree",
+ "order": 701,
+ "companies": 7,
+ "spec": "Return how many substrings of length three have no repeated letter; equal substrings at different places count separately.\n\n**Example**\n```\n\"xyzzaz\"    → 1\n\"aababcabc\" → 4\n```\n\n**Constraints**\n* `1 <= s.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Window with letter counts",
+   "idea": "Keep the counts of the window and the number of different letters.",
+   "approach": "**General form.** This works for any window length: add the new letter, drop the old one, and compare the number of different letters with the length.\n\n* Time: **O(n)** — each letter enters and leaves once.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const c = {}; let g = 0; A.step('Count the letters inside the window.', A.chars('s', s)); [...s].forEach((x, i) => { c[x] = (c[x] || 0) + 1; if (i >= 3 && !--c[s[i - 3]]) delete c[s[i - 3]]; const d = Object.keys(c).length; if (d === 3) g++; A.step(`Add ${x}${i >= 3 ? `, drop ${s[i - 3]}` : ''}: ${d} different letter${d > 1 ? 's' : ''}.`, A.chars('s', s, { range: [Math.max(0, i - 2), i], hl: { [i]: d === 3 ? 'ok' : 'cur' } }), A.map('count', c), A.vars({ good: g })); }); A.step(`${g} good substrings.`, A.text('Result', g, 'ok'));\n}\nA.scenario('One good group', '\"xyzzaz\"', () => run('xyzzaz'));"
+  },
+  {
+   "v": "v2",
+   "name": "Compare three letters",
+   "idea": "Look at each group of three neighbouring letters and test whether all differ.",
+   "approach": "**Fixed window.** With only three letters, three comparisons are enough.\n\n* Time: **O(n)** — three comparisons per position.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let g = 0; A.step('Slide a window of three letters.', A.chars('s', s)); for (let i = 0; i + 3 <= s.length; i++) { const w = s.slice(i, i + 3), ok = new Set(w).size === 3; if (ok) g++; A.step(`\"${w}\": ${ok ? 'all different' : 'a letter repeats'}.`, A.chars('s', s, { hl: Object.fromEntries([0, 1, 2].map(k => [i + k, ok ? 'ok' : 'bad'])) }), A.vars({ good: g })); } A.step(`${g} good substrings.`, A.text('Result', g, 'ok'));\n}\nA.scenario('One good group', '\"xyzzaz\"', () => run('xyzzaz'));\nA.scenario('Several good groups', '\"aababcabc\"', () => run('aababcabc'));"
+  }
+ ]
+}

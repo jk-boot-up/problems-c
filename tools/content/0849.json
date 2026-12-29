@@ -1,0 +1,31 @@
+{
+ "num": 849,
+ "slug": "maximize-distance-to-closest-person",
+ "title": "Maximize Distance to Closest Person",
+ "diff": "Medium",
+ "topic": "Two Pointers",
+ "cls": "MaximizeDistance",
+ "order": 559,
+ "companies": 10,
+ "spec": "`seats[i]` is 1 if taken, 0 if empty. At least one seat is taken and one is empty. Choose an empty seat with the largest distance to the closest person and return that distance.\n\n**Example**\n```\n[1,0,0,0,1,0,1] → 2\n[1,0,0,0]       → 3\n[0,1]           → 1\n```\n\n**Constraints**\n* `2 <= seats.length <= 2 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Distance from both sides",
+   "idea": "Fill the distance to the nearest person on the left and on the right for every seat.",
+   "approach": "**Two arrays.** One pass from the left and one from the right compute the distance to the nearest person on each side. For an empty seat the smaller one counts; the answer is the largest of these.\n\n* Time: **O(n)** — three passes.\n* Space: **O(n)** — two arrays.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length, L = [], R = new Array(n); A.step('How far is the nearest person on each side?', A.arr('seats', s)); s.forEach((x, i) => (L[i] = x ? 0 : i ? L[i - 1] + 1 : n)); A.step(`From the left. ${n} or more means nobody is on that side.`, A.arr('seats', s), A.arr('left', L)); for (let i = n - 1; i >= 0; i--) R[i] = s[i] ? 0 : i < n - 1 ? R[i + 1] + 1 : n; A.step('From the right.', A.arr('seats', s), A.arr('left', L), A.arr('right', R));\n  const m = L.map((x, i) => Math.min(x, R[i])), b = Math.max(...m); A.step('The closer side counts.', A.arr('left', L), A.arr('right', R), A.arr('closest', m)); A.step(`Best seat: ${m.indexOf(b)} with distance ${b}.`, A.arr('closest', m, { hl: { [m.indexOf(b)]: 'ok' } }), A.text('Result', b, 'ok'));\n}\nA.scenario('Middle of a gap', '[1,0,0,0,1,0,1]', () => run([1, 0, 0, 0, 1, 0, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Measure the gaps",
+   "idea": "Inside a gap sit in the middle; at either end of the row sit at the very edge.",
+   "approach": "**Three kinds of gap.** Between two people at `a` and `b`, the middle seat has distance `(b - a) / 2`. Before the first person the distance is their index, and after the last person it is the number of seats to the end. Take the largest.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let l = -1, b = 0; const P = Object.fromEntries(s.flatMap((x, i) => (x ? [[i, 'sel']] : []))); A.step('Find the taken seats and measure the gaps between them.', A.arr('seats', s, { hl: P }));\n  s.forEach((x, i) => { if (!x) return; const d = l < 0 ? i : (i - l) >> 1; b = Math.max(b, d); A.step(l < 0 ? `First person at ${i}: sitting at the left edge gives distance ${d}.` : `Gap from ${l} to ${i}: the middle has distance ${d}.`, A.arr('seats', s, { range: [Math.max(l, 0), i], hl: { ...P, [l < 0 ? 0 : l + d]: l < 0 && !i ? 'sel' : d ? 'ok' : 'sel' } }), A.vars({ best: b })); l = i; });\n  const d = s.length - 1 - l; b = Math.max(b, d); A.step(`After the last person: distance ${d} at the right edge.`, A.arr('seats', s, { range: [l, s.length - 1], hl: P }), A.vars({ best: b })); A.step(`Best distance: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Middle of a gap', '[1,0,0,0,1,0,1]', () => run([1, 0, 0, 0, 1, 0, 1]));\nA.scenario('Right edge', '[1,0,0,1,0,0,0]', () => run([1, 0, 0, 1, 0, 0, 0]));"
+  }
+ ]
+}

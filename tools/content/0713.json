@@ -1,0 +1,31 @@
+{
+ "num": 713,
+ "slug": "subarray-product-less-than-k",
+ "title": "Subarray Product Less Than K",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "SubarrayProductLessThanK",
+ "order": 325,
+ "companies": 21,
+ "spec": "Given positive integers `nums`, return the number of contiguous subarrays whose product is **strictly less** than `k`.\n\n**Example**\n```\nnums = [10,5,2,6], k = 100 → 8,   nums = [1,2,3], k = 0 → 0\n```\n\n**Constraints**\n* `1 <= nums.length <= 3 * 10^4`; `1 <= nums[i] <= 1000`; `0 <= k <= 10^6`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from each start",
+   "idea": "Multiply from every start as long as the product is small enough.",
+   "approach": "**Brute force.** All numbers are at least 1, so the product never gets smaller; stop at the first product that is too large.\n\n* Time: **O(n²)** — up to `n` steps per start.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let c = 0; A.step(`Products below ${k}.`, A.arr('nums', a)); for (let i = 0; i < a.length; i++) { let p = 1; for (let j = i; j < a.length; j++) { p *= a[j]; const o = p < k; if (o) c++; A.step(`${a.slice(i, j + 1).join(' · ')} = ${p}${o ? '' : ': too large, stop'}.`, A.arr('nums', a, { range: [i, j], hl: { [j]: o ? 'ok' : 'bad' } }), A.vars({ count: c })); if (!o) break; } } A.step(`${c} subarrays.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Limit 100', '[10,5,2,6]', () => run([10, 5, 2, 6], 100));\nA.scenario('Many ones', '[1,1,3,1], k = 3', () => run([1, 1, 3, 1], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Sliding window on the product",
+   "idea": "Grow the window right, shrink left while the product is too big; every window ending at right contributes its length.",
+   "approach": "**Window.** Multiply in `nums[right]`; while the product is `>= k`, divide out `nums[left]` and advance. All subarrays ending at `right` and\nstarting in `[left, right]` are valid: add `right - left + 1`. If `k <= 1`, nothing qualifies.\n\n* Time: **O(n)** — each index enters and leaves once.\n* Space: **O(1)** — a product and two indices.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let prod = 1, left = 0, count = 0;\n  for (let r = 0; r < a.length; r++) {\n    prod *= a[r]; let shrunk = 0;\n    while (prod >= k) { prod /= a[left++]; shrunk++; }\n    count += r - left + 1;\n    A.step(`Multiply in ${a[r]}.${shrunk ? ` The product reached ${k}, so drop ${shrunk} from the left.` : ''} Product ${prod}. ${r - left + 1} subarray${r - left ? 's' : ''} end here. Total ${count}.`, A.arr('nums', a, { range: [left, r], hl: { [r]: 'cur' } }), A.vars({ product: prod, count }));\n  }\n  A.step(`${count} subarrays have a product below ${k}.`, A.text('Result', count, 'ok'));\n}\nA.scenario('k = 100', 'nums = [10,5,2,6]', () => run([10, 5, 2, 6], 100));"
+  }
+ ]
+}

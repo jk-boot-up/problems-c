@@ -1,0 +1,31 @@
+{
+ "num": 343,
+ "slug": "integer-break",
+ "title": "Integer Break",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "IntegerBreak",
+ "order": 405,
+ "companies": 7,
+ "spec": "Break a positive integer `n` into the sum of **at least two** positive integers and maximise their product. Return that product.\n\n**Example**\n```\nn = 2  → 1   (1 + 1)\nn = 10 → 36  (3 + 3 + 4)\n```\n\n**Constraints**\n* `2 <= n <= 58`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Dynamic programming",
+   "idea": "best[i] is the largest product for i; the first part j combines with either i − j itself or its best split.",
+   "approach": "**DP.** `best[i] = max over j in 1..i-1 of j * max(i - j, best[i - j])`: after taking a first part `j`, either keep the rest whole or\nbreak it further.\n\n* Time: **O(n²)** — `n` values, each trying `n` first parts.\n* Space: **O(n)** — the table.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(n) {\n  const best = new Array(n + 1).fill(0); best[1] = 1;\n  A.step('best[i] = the biggest product for i, using at least two parts.', A.arr('best', best));\n  for (let i = 2; i <= n; i++) {\n    let arg = 1;\n    for (let j = 1; j < i; j++) { const v = j * Math.max(i - j, best[i - j]); if (v > best[i]) { best[i] = v; arg = j; } }\n    A.step(`best[${i}] = ${best[i]}: first part ${arg}, then ${i - arg >= best[i - arg] ? `${i - arg} whole` : `the best split of ${i - arg}`}.`, A.arr('best', best, { hl: { [i]: 'ok', [i - arg]: 'cur' } }));\n  }\n  A.step(`Answer: best[${n}] = ${best[n]}.`, A.text('Result', best[n], 'ok'));\n}\nA.scenario('Ten', 'n = 10', () => run(10));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy threes",
+   "idea": "Break into as many 3s as possible, using a 4 (= 2 + 2) instead of 3 + 1 at the end.",
+   "approach": "**Threes.** Any part `p >= 5` is better split (`2(p - 2) > p`), and `4 = 2 + 2` gives the same product, so parts are 2s and 3s. Three 2s\n(product 8) lose to two 3s (product 9), so use as many 3s as possible, finishing with 2, 4 or nothing. `n = 2` and `n = 3` must still\nsplit, giving `n - 1`.\n\n* Time: **O(n)** — at most `n / 3` multiplications.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  A.step(`Split ${n} into parts with the largest product. Parts of 5 or more are worth splitting, and 3s beat 2s.`, A.vars({ n }));\n  if (n <= 3) { A.step(`${n} must still be split into at least two parts: ${n - 1}.`, A.text('Result', n - 1, 'ok')); return; }\n  const parts = []; let m = n, p = 1;\n  while (m > 4) { parts.push(3); p *= 3; m -= 3; A.step(`Take a 3. ${m} left; product so far ${p}.`, A.arr('parts', parts, { hl: { [parts.length - 1]: 'cur' } }), A.vars({ left: m, product: p })); }\n  parts.push(m); p *= m;\n  A.step(`${m} is left. ${m === 4 ? 'Keep it as 4 (2 + 2 gives 4 too, better than 3 + 1).' : `Use it as a final ${m}.`}`, A.arr('parts', parts, { hl: { [parts.length - 1]: 'ok' } }));\n  A.step(`${parts.join(' × ')} = ${p}.`, A.text('Result', p, 'ok'));\n}\nA.scenario('Ten', 'n = 10', () => run(10));\nA.scenario('Eleven', 'n = 11', () => run(11));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 983,
+ "slug": "minimum-cost-for-tickets",
+ "title": "Minimum Cost For Tickets",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "MinCostForTickets",
+ "order": 530,
+ "companies": 13,
+ "spec": "You travel on the given `days` of a year (1 to 365, increasing). A 1-day, 7-day and 30-day pass cost `costs[0]`, `costs[1]` and `costs[2]`. Return the minimum cost to cover all days.\n\n**Example**\n```\ndays = [1,4,6,7,8,20], costs = [2,7,15]                  → 11\ndays = [1,2,3,4,5,6,7,8,9,10,30,31], costs = [2,7,15]    → 17\n```\n\n**Constraints**\n* `1 <= days.length <= 365`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion over the next pass",
+   "idea": "At the first uncovered day, try all three passes and recurse.",
+   "approach": "**Try every pass.** From travel day `i`, buy each pass, skip the days it covers and solve the rest. Without a cache the same suffix is solved again and again.\n\n* Time: **O(3^n)** — three choices per travel day.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(days, costs) {\n  const L = [1, 7, 30]; let calls = 0; A.step('From the first uncovered day, try each pass.', A.arr('travel days', days));\n  const f = i => { calls++; if (i === days.length) return 0; const o = L.map((l, k) => { let j = i; while (j < days.length && days[j] < days[i] + l) j++; return costs[k] + f(j); }), r = Math.min(...o); A.step(`From day ${days[i]}: ${o.map((c, k) => `${L[k]}-day ${c}`).join(', ')}. Minimum ${r}.`, A.arr('travel days', days, { range: [i, days.length - 1], hl: { [i]: 'cur' } }), A.vars({ 'calls so far': calls })); return r; };\n  const r = f(0); A.step(`Minimum cost ${r}, after ${calls} calls.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Four trips', '[1,4,6,20]', () => run([1, 4, 6, 20], [2, 7, 15]));"
+  },
+  {
+   "v": "v2",
+   "name": "DP over travel days",
+   "idea": "The last pass covers a stretch of days; for each pass length, add its price to the best cost before that stretch.",
+   "approach": "**Which pass covers the last day?** Let `dp[i]` be the cost of the first `i` travel days. If a pass of `d` days ends at day `days[i-1]`, everything after `days[i-1] - d` is covered. Three pointers,\none per pass, track the first covered day; they only move forward.\n\n* Time: **O(n)** — each pointer passes the days once.\n* Space: **O(n)** — the table.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(days, costs) {\n  const L = [1, 7, 30], dp = [0]; A.step(`Passes: 1 day $${costs[0]}, 7 days $${costs[1]}, 30 days $${costs[2]}.`, A.arr('travel days', days), A.arr('dp', dp));\n  days.forEach((d, i) => { const o = L.map((l, k) => { let j = 0; while (days[j] <= d - l) j++; return { j, c: dp[j] + costs[k] }; }), b = o.reduce((x, y, k) => y.c < o[x].c ? k : x, 0); dp.push(o[b].c); A.step(`Day ${d}: ${o.map((x, k) => `${L[k]}-day ${dp[x.j]} + ${costs[k]} = ${x.c}`).join('; ')}. The ${L[b]}-day pass is best.`, A.arr('travel days', days, { range: [o[b].j, i], hl: { [i]: 'cur' } }), A.arr('dp', dp, { hl: { [o[b].j]: 'sel', [i + 1]: 'ok' } })); });\n  A.step(`Minimum cost: ${dp.at(-1)}.`, A.text('Result', dp.at(-1), 'ok'));\n}\nA.scenario('Six trips', '[1,4,6,7,8,20]', () => run([1, 4, 6, 7, 8, 20], [2, 7, 15]));\nA.scenario('A busy month', '12 trips', () => run([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 30, 31], [2, 7, 15]));"
+  }
+ ]
+}

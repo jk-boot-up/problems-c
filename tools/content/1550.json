@@ -1,0 +1,31 @@
+{
+ "num": 1550,
+ "slug": "three-consecutive-odds",
+ "title": "Three Consecutive Odds",
+ "diff": "Easy",
+ "topic": "Array",
+ "cls": "ThreeOdds",
+ "order": 1072,
+ "companies": 5,
+ "spec": "Return whether the array contains three consecutive odd numbers.\n\n**Example**\n```\n[2,6,4,1]                → false\n[1,2,34,3,4,5,7,23,12]   → true   (5, 7, 23)\n```\n\n**Constraints**\n* up to `1000` numbers",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test each group of three",
+   "idea": "Look at the last bit of three neighbours at once.",
+   "approach": "**Bitwise AND.** The product of three numbers is odd only if all are odd; the AND of their last bits says the same without large numbers.\n\n* Time: **O(n)** — one test per start.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  A.step('Test all groups of three neighbours.', A.arr('arr', a)); for (let i = 2; i < a.length; i++) { const b = [i - 2, i - 1, i].map(j => a[j] & 1), o = b[0] & b[1] & b[2]; A.step(`Last bits ${b.join(', ')}: ${o ? 'all odd' : 'not all odd'}.`, A.arr('arr', a, { range: [i - 2, i], hl: Object.fromEntries(b.map((x, k) => [i - 2 + k, x ? 'ok' : 'bad'])) }), A.vars({ and: o })); if (o) { A.step('Found.', A.text('Result', true, 'ok')); return; } } A.step('No group fits.', A.vars({ groups: Math.max(0, a.length - 2) })); A.step('Not found.', A.text('Result', false, 'bad'));\n}\nA.scenario('Found late', '9 numbers', () => run([1, 2, 34, 3, 4, 5, 7, 23, 12]));\nA.scenario('Not found', '4 numbers', () => run([2, 6, 4, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Count the current run",
+   "idea": "An odd number extends the run, an even one ends it.",
+   "approach": "**One counter.** Stop as soon as the run has length 3.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let r = 0; A.step('Count odd numbers in a row.', A.arr('arr', a), A.vars({ run: 0 })); for (let i = 0; i < a.length; i++) { const o = a[i] % 2; r = o ? r + 1 : 0; A.step(`${a[i]} is ${o ? `odd: run ${r}` : 'even: start again'}.`, A.arr('arr', a, { hl: { ...Object.fromEntries([...Array(r).keys()].map(k => [i - k, 'ok'])), ...(o ? {} : { [i]: 'bad' }) } }), A.vars({ run: r })); if (r === 3) { A.step('Three in a row.', A.text('Result', true, 'ok')); return; } } A.step('There are no three in a row.', A.text('Result', false, 'bad'));\n}\nA.scenario('Found late', '9 numbers', () => run([1, 2, 34, 3, 4, 5, 7, 23, 12]));\nA.scenario('Not found', '4 numbers', () => run([2, 6, 4, 1]));"
+  }
+ ]
+}

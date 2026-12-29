@@ -1,0 +1,31 @@
+{
+ "num": 2544,
+ "slug": "alternating-digit-sum",
+ "title": "Alternating Digit Sum",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "AlternatingDigits",
+ "order": 1088,
+ "companies": 4,
+ "spec": "The first (most significant) digit of `n` is positive, and the signs of the following digits alternate. Return the sum of all digits with their signs.\n\n**Example**\n```\n521    → 4   (5 − 2 + 1)\n111    → 1\n886996 → 0\n```\n\n**Constraints**\n* `1 <= n <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Read the text from the left",
+   "idea": "Convert to text and alternate the sign.",
+   "approach": "**Direct translation.** The sign begins with `+1` and changes after each digit.\n\n* Time: **O(log n)** — one step per digit.\n* Space: **O(log n)** — the text.",
+   "tc": "logn",
+   "sc": "logn",
+   "trace": "function run(n) {\n  const s = String(n); let t = 0; A.step('Begin at the first digit with a plus.', A.chars('n', s), A.vars({ sum: 0 })); [...s].forEach((c, i) => { t += i % 2 ? -c : +c; A.step(`${i % 2 ? 'Subtract' : 'Add'} ${c}: ${t}.`, A.chars('n', s, { hl: { [i]: i % 2 ? 'bad' : 'ok' } }), A.vars({ sum: t })); }); A.step(`${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Three digits', '521', () => run(521));\nA.scenario('Six digits', '886996', () => run(886996));"
+  },
+  {
+   "v": "v2",
+   "name": "From the right, without knowing the length",
+   "idea": "Subtracting the old sum from each new digit makes the signs fit automatically.",
+   "approach": "**Turn around each time.** Read the digits from right to left and set `sum = digit - sum`. This changes the sign of all digits read so far. The digit read last, the first one of the number, is positive, as required.\n\n* Time: **O(log n)** — one step per digit.\n* Space: **O(1)**",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(n) {\n  const s = String(n); let t = 0; A.step('Begin at the last digit.', A.chars('n', s), A.vars({ sum: 0 })); for (let i = s.length - 1; i >= 0; i--) { const o = t; t = +s[i] - t; A.step(`${s[i]} − ${o < 0 ? `(${o})` : o} = ${t}.`, A.chars('n', s, { hl: { [i]: 'cur' } }), A.arr('signs so far', [...s].map((_, j) => (j < i ? '' : (j - i) % 2 ? '−' : '+')), { noIdx: true }), A.vars({ sum: t })); } A.step(`${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Three digits', '521', () => run(521));\nA.scenario('Six digits', '886996', () => run(886996));"
+  }
+ ]
+}

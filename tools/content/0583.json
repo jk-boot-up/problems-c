@@ -1,0 +1,31 @@
+{
+ "num": 583,
+ "slug": "delete-operation-for-two-strings",
+ "title": "Delete Operation for Two Strings",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "DeleteOperationTwoStrings",
+ "order": 437,
+ "companies": 6,
+ "spec": "Return the minimum number of single-character deletions (from either string) needed to make `word1` and `word2` equal.\n\n**Example**\n```\n\"sea\", \"eat\"       → 2   (delete 's' and 't')\n\"leetcode\", \"etco\" → 4\n```\n\n**Constraints**\n* `1 <= length <= 500`, lower-case letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Table of deletions",
+   "idea": "Store the number of deletions for each pair of beginnings.",
+   "approach": "**Like the edit distance.** Equal last letters cost nothing. Otherwise, delete the last letter of one of the words, whichever is better. A beginning compared with the empty word loses all of its letters.\n\n* Time: **O(m · n)** — one step per pair.\n* Space: **O(m · n)** — the table.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(a, b) {\n  const D = [...Array(a.length + 1).keys()].map(i => [...Array(b.length + 1).keys()].map(j => (i && j ? '' : i + j))); A.step('Compared with the empty word, all letters are deleted.', A.chars('word1', a), A.chars('word2', b), A.grid('deletions', D)); for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { const e = a[i - 1] === b[j - 1]; D[i][j] = e ? D[i - 1][j - 1] : 1 + Math.min(D[i - 1][j], D[i][j - 1]); A.step(e ? `${a[i - 1]} = ${b[j - 1]}: take ${D[i][j]} from the diagonal.` : `${a[i - 1]} and ${b[j - 1]}: delete one of them, ${D[i][j]}.`, A.chars('word1', a, { hl: { [i - 1]: 'cur' } }), A.chars('word2', b, { hl: { [j - 1]: 'cur' } }), A.grid('deletions', D, { hl: { ...(e ? { [`${i - 1},${j - 1}`]: 'sel' } : { [`${i - 1},${j}`]: 'sel', [`${i},${j - 1}`]: 'sel' }), [`${i},${j}`]: 'ok' } })); } const r = D[a.length][b.length]; A.step(`${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Common part \"ea\"', '\"sea\" and \"eat\"', () => run('sea', 'eat'));\nA.scenario('Letters inside', '\"abcde\" and \"ace\"', () => run('abcde', 'ace'));"
+  },
+  {
+   "v": "v2",
+   "name": "Longest common subsequence",
+   "idea": "Keep the longest common subsequence and delete everything else.",
+   "approach": "**LCS.** What survives in both strings is a common subsequence; to delete as little as possible, keep the longest one. Compute the LCS\nlength with the standard table (`dp[i][j] = dp[i-1][j-1] + 1` on a match, else the max of the two neighbours) using one row. Answer:\n`m + n - 2 · LCS`.\n\n* Time: **O(mn)** — one step for each pair of letters.\n* Space: **O(n)** — one row.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const m = a.length, n = b.length, dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));\n  A.step('dp[i][j] = length of the longest common subsequence of the first i letters of word1 and the first j of word2.', A.chars('word1', a), A.chars('word2', b), A.grid('dp', dp));\n  for (let i = 1; i <= m; i++) {\n    const hl = {};\n    for (let j = 1; j <= n; j++) { const match = a[i - 1] === b[j - 1]; dp[i][j] = match ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]); hl[`${i},${j}`] = match ? 'ok' : 'cur'; }\n    A.step(`Row ${i} ('${a[i - 1]}'): green cells are matches, which extend the diagonal by one.`, A.grid('dp', dp, { hl }));\n  }\n  const l = dp[m][n];\n  A.step(`The LCS has length ${l}. Delete everything else: ${m} + ${n} − 2 × ${l} = ${m + n - 2 * l}.`, A.grid('dp', dp, { hl: { [`${m},${n}`]: 'ok' } }), A.text('Result', m + n - 2 * l, 'ok'));\n}\nA.scenario('Example', '\"sea\" and \"eat\"', () => run('sea', 'eat'));"
+  }
+ ]
+}

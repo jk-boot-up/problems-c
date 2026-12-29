@@ -1,0 +1,31 @@
+{
+ "num": 300,
+ "slug": "longest-increasing-subsequence",
+ "title": "Longest Increasing Subsequence",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "LongestIncreasingSubsequence",
+ "order": 140,
+ "companies": 23,
+ "spec": "Return the length of the longest **strictly increasing subsequence** of `nums` (elements in order, not necessarily contiguous).\n\n**Example**\n```\n[10,9,2,5,3,7,101,18] → 4   ([2,3,7,101])\n[0,1,0,3,2,3]         → 4\n[7,7,7,7]             → 1\n```\n\n**Constraints**\n* `1 <= nums.length <= 2500`\n\n**Follow-up:** O(n log n).",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Quadratic DP",
+   "idea": "len[i] = 1 + the longest len[j] over earlier j with nums[j] < nums[i].",
+   "approach": "**O(n²) DP.** `len[i]` is the LIS ending at `i`: `1 + max(len[j])` for `j < i` with `nums[j] < nums[i]`.\n\n* Time: **O(n²)** — every pair (j, i) is compared.\n* Space: **O(n)** — the len array.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const len = [];\n  a.forEach((x, i) => {\n    let b = 1, from = -1; for (let j = 0; j < i; j++) if (a[j] < x && len[j] + 1 > b) { b = len[j] + 1; from = j; }\n    len.push(b);\n    A.step(from >= 0 ? `len[${i}]: the best earlier smaller value is ${a[from]} (len ${len[from]}), so ${b}.` : `len[${i}]: no earlier value is smaller, so 1.`, A.arr('nums', a, { hl: { [i]: 'cur', ...(from >= 0 ? { [from]: 'sel' } : {}) } }), A.arr('len', len, { hl: { [i]: 'ok' } }));\n  });\n  A.step(`The answer is ${Math.max(...len)}.`, A.text('Result', Math.max(...len), 'ok'));\n}\nA.scenario('Classic', 'nums = [10,9,2,5,3,7,101,18]', () => run([10, 9, 2, 5, 3, 7, 101, 18]));"
+  },
+  {
+   "v": "v2",
+   "name": "Tails array + binary search",
+   "idea": "Patience sorting: tails[k] is the smallest possible tail of an increasing subsequence of length k + 1.",
+   "approach": "**Smallest tails.** Keep `tails` sorted: `tails[k]` is the smallest tail value of any increasing subsequence of length `k + 1`. For each\n`x`, binary-search the first tail `>= x` and replace it with `x` (or append `x` if all tails are smaller). The length of `tails` is the\nanswer (its contents are not necessarily a real subsequence).\n\n* Time: **O(n log n)** — one binary search per element.\n* Space: **O(n)** — the tails array.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  const tails = [];\n  A.step('tails[k] is the smallest value that can end an increasing subsequence of length k + 1. Smaller tails leave more room to grow.', A.arr('nums', a), A.arr('tails', tails));\n  a.forEach((x, i) => {\n    let lo = 0, hi = tails.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (tails[mid] < x) lo = mid + 1; else hi = mid; }\n    const append = lo === tails.length, old = tails[lo]; tails[lo] = x;\n    A.step(append ? `${x} is larger than every tail, so it extends the longest subsequence to length ${tails.length}.` : `${x} replaces ${old} as the smallest tail for length ${lo + 1}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('tails', tails, { hl: { [lo]: append ? 'ok' : 'alt' } }));\n  });\n  A.step(`The tails array has length ${tails.length}, so the LIS has length ${tails.length}.`, A.text('Result', tails.length, 'ok'));\n}\nA.scenario('Classic', 'nums = [10,9,2,5,3,7,101,18]', () => run([10, 9, 2, 5, 3, 7, 101, 18]));\nA.scenario('Replacements matter', 'nums = [0,8,4,12,2,10,6,14]', () => run([0, 8, 4, 12, 2, 10, 6, 14]));"
+  }
+ ]
+}

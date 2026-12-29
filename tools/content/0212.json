@@ -1,0 +1,31 @@
+{
+ "num": 212,
+ "slug": "word-search-ii",
+ "title": "Word Search II",
+ "diff": "Hard",
+ "topic": "Trie",
+ "cls": "WordSearchII",
+ "order": 99,
+ "companies": 18,
+ "spec": "Given an `m × n` board of letters and a list of `words`, return all words that can be formed by a path of **adjacent** cells\n(horizontally or vertically). A cell may be used at most once per word. Return the words in any order.\n\n**Example**\n```\nInput:  board = [[\"o\",\"a\",\"a\",\"n\"],[\"e\",\"t\",\"a\",\"e\"],[\"i\",\"h\",\"k\",\"r\"],[\"i\",\"f\",\"l\",\"v\"]]\n        words = [\"oath\",\"pea\",\"eat\",\"rain\"]\nOutput: [\"eat\",\"oath\"]\n```\n\n**Constraints**\n* `1 <= m, n <= 12`; `1 <= words.length <= 3 * 10^4`; `1 <= words[i].length <= 10`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Separate DFS for every word",
+   "idea": "Run the single-word search (Word Search I) for each word independently.",
+   "approach": "**One search per word.** For each word, try every cell as a start and backtrack along matching letters.\n\n* Time: **O(W·m·n·3^L)** — the board is searched again for every one of the W words.\n* Space: **O(L)** — the recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(rows, words) {\n  const b = rows.map(r => [...r]), m = b.length, n = b[0].length, found = [];\n  for (const w of words) {\n    let path = null;\n    const dfs = (x, y, i, p) => { if (i === w.length) { path = p.slice(); return true; } if (x < 0 || y < 0 || x >= m || y >= n || b[x][y] !== w[i]) return false; const ch = b[x][y]; b[x][y] = '#'; p.push([x, y]); const ok = dfs(x + 1, y, i + 1, p) || dfs(x - 1, y, i + 1, p) || dfs(x, y + 1, i + 1, p) || dfs(x, y - 1, i + 1, p); p.pop(); b[x][y] = ch; return ok; };\n    for (let r = 0; r < m && !path; r++) for (let c = 0; c < n && !path; c++) dfs(r, c, 0, []);\n    if (path) found.push(w);\n    A.step(path ? `Search the whole board for \"${w}\": found.` : `Search the whole board for \"${w}\": not found.`, A.grid('board', b, { hl: (path || []).map(([i, j]) => [`${i},${j}`, 'ok']) }), A.arr('found', found));\n  }\n  A.step('Each word needed its own full board search.', A.text('Result', JSON.stringify(found), 'ok'));\n}\nA.scenario('Classic', 'words = [oath, pea, eat, rain]', () => run(['oaan', 'etae', 'ihkr', 'iflv'], ['oath', 'pea', 'eat', 'rain']));"
+  },
+  {
+   "v": "v2",
+   "name": "Trie + backtracking",
+   "idea": "Put all words in a trie and DFS the board once; the trie prunes any path that is not a prefix of some word.",
+   "approach": "**Shared trie.** Build a trie of all words, storing the full word at its end node. DFS from every cell, following the trie child for\nthe cell's letter; mark cells as used (`'#'`) during the path. When a node holds a word, record it and clear it (no duplicates).\nPrune leaf nodes once they are exhausted.\n\n* Time: **O(m·n·3^L)** — from each cell, a path of length up to L branches into at most 3 new directions per step.\n* Space: **O(total letters)** — the trie (plus O(L) recursion).",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(rows, words) {\n  const b = rows.map(r => [...r]), m = b.length, n = b[0].length, found = [];\n  const root = {}; words.forEach(w => { let t = root; for (const c of w) t = t[c] = t[c] || {}; t.$ = w; });\n  A.step(`Put all the words (${words.join(', ')}) in one trie, then DFS the board, following only trie paths.`, A.grid('board', b), A.arr('words', words));\n  for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) {\n    if (!root[b[r][c]]) continue;\n    const path = [];\n    const dfs = (x, y, node) => {\n      if (x < 0 || y < 0 || x >= m || y >= n || b[x][y] === '#' || !node[b[x][y]]) return;\n      const ch = b[x][y], nx = node[ch]; path.push([x, y]);\n      if (nx.$) { found.push(nx.$); A.step(`Path ${path.map(([i, j]) => rows[i][j]).join('')} spells \"${nx.$}\". Record it.`, A.grid('board', rows.map(rw => [...rw]), { hl: path.map(([i, j]) => [`${i},${j}`, 'ok']) }), A.arr('found', found, { hl: { [found.length - 1]: 'ok' } })); delete nx.$; }\n      b[x][y] = '#';\n      dfs(x + 1, y, nx); dfs(x - 1, y, nx); dfs(x, y + 1, nx); dfs(x, y - 1, nx);\n      b[x][y] = ch; path.pop();\n    };\n    A.step(`Start at (${r},${c}) = '${b[r][c]}', which begins a trie path.`, A.grid('board', b, { hl: { [`${r},${c}`]: 'cur' } }), A.arr('found', found));\n    dfs(r, c, root);\n  }\n  A.step(`Found: ${found.join(', ') || 'none'}. Paths that are not a prefix of any word were cut off immediately.`, A.text('Result', JSON.stringify(found), 'ok'));\n}\nA.scenario('Classic', 'words = [oath, pea, eat, rain]', () => run(['oaan', 'etae', 'ihkr', 'iflv'], ['oath', 'pea', 'eat', 'rain']));"
+  }
+ ]
+}

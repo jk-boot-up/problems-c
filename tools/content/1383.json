@@ -1,0 +1,31 @@
+{
+ "num": 1383,
+ "slug": "maximum-performance-of-a-team",
+ "title": "Maximum Performance of a Team",
+ "diff": "Hard",
+ "topic": "Heap",
+ "cls": "MaxTeamPerformance",
+ "order": 752,
+ "companies": 6,
+ "spec": "Choose at most `k` of `n` engineers. The performance is the sum of their speeds times the lowest efficiency among them. Return the largest performance modulo `10^9 + 7`.\n\n**Example**\n```\nspeed = [2,10,3,1,5,8], efficiency = [5,4,3,9,7,2]\nk = 2 → 60   (speeds 10 and 5, efficiency 4)\nk = 3 → 68\n```\n\n**Constraints**\n* `1 <= k <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Collect candidates per minimum",
+   "idea": "For each engineer as the minimum, sort the speeds of all who are at least as efficient.",
+   "approach": "**Direct solution.** For the efficiency of engineer `i`, everybody with at least this value is allowed. Take the `k` highest speeds among them.\n\n* Time: **O(n² log n)** — a sort per engineer.\n* Space: **O(n)** — the candidates.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, e, k) {\n  let b = 0; A.step('Let each engineer have the lowest efficiency.', A.arr('speed', s), A.arr('efficiency', e)); e.forEach((x, i) => { const c = s.map((_, j) => j).filter(j => e[j] >= x).sort((p, q) => s[q] - s[p]).slice(0, k), t = c.reduce((p, j) => p + s[j], 0); b = Math.max(b, t * x); A.step(`Efficiency ${x} or more: best speeds ${c.map(j => s[j]).join(', ')}, ${t} × ${x} = ${t * x}.`, A.arr('speed', s, { hl: Object.fromEntries(c.map(j => [j, 'ok'])) }), A.arr('efficiency', e, { hl: { ...Object.fromEntries(e.map((y, j) => [j, y >= x ? 'sel' : ''])), [i]: 'cur' } }), A.vars({ best: b })); }); A.step(`Best performance: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Teams of two', 'k = 2', () => run([2, 10, 3, 1, 5, 8], [5, 4, 3, 9, 7, 2], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Fix the lowest efficiency",
+   "idea": "Take the engineers by falling efficiency and keep the k fastest so far.",
+   "approach": "**Sort by efficiency.** Going down, the current engineer has the lowest efficiency of all seen so far. The best team with this minimum has the `k` largest speeds among them, kept in a min-heap whose smallest speed is dropped when it gets too large. Compare with full `long long` values and reduce only at the end.\n\n* Time: **O(n log n)** — sorting and heap operations.\n* Space: **O(n)** — order and heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s, e, k) {\n  const o = s.map((_, i) => i).sort((a, b) => e[b] - e[a]), L = o.map(i => `speed ${s[i]}, eff. ${e[i]}`), h = []; let b = 0; A.step('Sort by falling efficiency.', A.arr('engineers', L, { noIdx: true })); o.forEach((i, p) => { h.push(s[i]); h.sort((x, y) => x - y); const d = h.length > k ? h.shift() : null, t = h.reduce((x, y) => x + y, 0), v = t * e[i], w = v > b; b = Math.max(b, v); A.step(`Lowest efficiency ${e[i]}: ${d !== null ? `drop speed ${d}. ` : ''}${t} × ${e[i]} = ${v}${w ? ', new best' : ''}.`, A.arr('engineers', L, { noIdx: true, hl: { [p]: 'cur' } }), A.arr('fastest speeds', h, { noIdx: true }), A.vars({ best: b })); }); A.step(`Best performance: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Teams of two', 'k = 2', () => run([2, 10, 3, 1, 5, 8], [5, 4, 3, 9, 7, 2], 2));\nA.scenario('Teams of three', 'k = 3', () => run([2, 10, 3, 1, 5, 8], [5, 4, 3, 9, 7, 2], 3));"
+  }
+ ]
+}

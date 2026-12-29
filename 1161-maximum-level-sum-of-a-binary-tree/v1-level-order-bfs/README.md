@@ -1,0 +1,60 @@
+# 1161. Maximum Level Sum of a Binary Tree — v1: Level-order BFS
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Tree BFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/)
+
+## Problem
+
+The root is level 1, its children level 2, and so on. Return the smallest level whose node values have the maximal sum.
+
+**Example**
+```
+[1,7,0,7,-8,null,null] → 2,   [989,null,10250,98693,-89388,null,null,null,-32127] → 2
+```
+
+**Constraints**
+* `1 <= n <= 10^4`
+
+## Approach: Level-order BFS
+
+> Sum each level with BFS and keep the smallest level number with the largest sum.
+
+**BFS by levels.** Sum each level; update the answer only on a strictly larger sum, so ties keep the smaller level.
+
+* Time: **O(n)** — each node once.
+* Space: **O(n)** — the queue array has room for all nodes; only the widest level waits at the same time.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/maximum_level_sum.h` | Interface, with who frees what |
+| `src/maximum_level_sum.c` | Solution |
+| `src/tree_node.h` | Binary tree node and helpers |
+| `tests/test_maximum_level_sum.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-depth-first-search](../v2-depth-first-search/README.md): Depth-first search (`O(n)` time, `O(h)` space)

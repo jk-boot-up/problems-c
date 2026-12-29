@@ -1,0 +1,31 @@
+{
+ "num": 390,
+ "slug": "elimination-game",
+ "title": "Elimination Game",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "EliminationGame",
+ "order": 1009,
+ "companies": 5,
+ "spec": "From the list `1 … n`, remove the first number and every second one after it, from left to right. Then do the same from right to left, and so on, until one number is left. Return it.\n\n**Example**\n```\nn = 9 → 6\nn = 1 → 1\n```\n\n**Constraints**\n* `1 <= n <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Remove them really",
+   "idea": "Keep the list and build the next one in each round.",
+   "approach": "**Simulation.** A round from the right is a round on the reversed list. The lists get shorter by half, so the total work is `n + n/2 + n/4 + …`.\n\n* Time: **O(n)** — less than `2n` steps together.\n* Space: **O(n)** — the list.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n) {\n  let L = [...Array(n).keys()].map(i => i + 1); A.step(`Numbers 1 to ${n}.`, A.arr('list', L, { noIdx: true })); while (L.length > 1) { A.step('Remove the first number and every second one after it.', A.arr('list', L, { noIdx: true, hl: Object.fromEntries(L.map((_, i) => [i, i % 2 ? 'ok' : 'bad'])) })); L = L.filter((_, i) => i % 2).reverse(); if (L.length > 1) A.step('Reverse the rest for the next round.', A.arr('list', L, { noIdx: true })); } A.step(`${L[0]} is left.`, A.text('Result', L[0], 'ok'));\n}\nA.scenario('Odd count', 'n = 9', () => run(9));"
+  },
+  {
+   "v": "v2",
+   "name": "Track only the first number",
+   "idea": "After each round, the rest is described by its first number, the step and the count.",
+   "approach": "**Arithmetic sequence.** The remaining numbers always have equal distances. The first number changes if the round starts on the left, or if it starts on the right and the count is odd (then the first one is hit too). In these cases, it moves by one step. After each round, the step doubles and the count is halved.\n\n* Time: **O(log n)** — half of the numbers disappear in each round.\n* Space: **O(1)**",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(n) {\n  let f = 1, s = 1, c = n, l = true, L = [...Array(n).keys()].map(i => i + 1); const V = () => A.vars({ first: f, step: s, count: c }); A.step(`Numbers 1 to ${n}.`, A.arr('list', L, { noIdx: true }), V()); while (c > 1) { const h = {}; L.forEach((_, i) => { if ((l ? i : c - 1 - i) % 2 === 0) h[i] = 'bad'; }); A.step(`Remove from the ${l ? 'left' : 'right'}.`, A.arr('list', L, { noIdx: true, hl: h }), V()); const m = l || c % 2 === 1; if (m) f += s; L = L.filter((_, i) => !(i in h)); s *= 2; c = Math.floor(c / 2); A.step(`The first number ${m ? 'moved' : 'did not change, because the count was even'}. The step doubles.`, A.arr('list', L, { noIdx: true, hl: { 0: 'ok' } }), V()); l = !l; } A.step(`${f} is left.`, A.text('Result', f, 'ok'));\n}\nA.scenario('Odd count', 'n = 9', () => run(9));\nA.scenario('Even count', 'n = 14', () => run(14));"
+  }
+ ]
+}

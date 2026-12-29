@@ -1,0 +1,31 @@
+{
+ "num": 395,
+ "slug": "longest-substring-with-at-least-k-repeating-characters",
+ "title": "Longest Substring with At Least K Repeating Characters",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "LongestSubstringKRepeating",
+ "order": 413,
+ "companies": 7,
+ "spec": "Return the length of the longest substring of `s` in which **every** character appears at least `k` times.\n\n**Example**\n```\ns = \"aaabb\",  k = 3 → 3   (\"aaa\")\ns = \"ababbc\", k = 2 → 5   (\"ababb\")\n```\n\n**Constraints**\n* `1 <= s.length <= 10^4`, lower-case letters, `1 <= k <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Divide and conquer on rare letters",
+   "idea": "A letter that appears fewer than k times can never be inside the answer, so split around it.",
+   "approach": "**Split.** Count the letters of the current range. If every letter appears at least `k` times, the whole range is valid. Otherwise any\nletter with a count below `k` is a wall: solve each piece between walls recursively and keep the best.\n\n* Time: **O(26 · n)** — each level of recursion removes at least one distinct letter, so there are at most 26 levels of linear work.\n* Space: **O(26)** — the recursion depth (plus a counter array per level).",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, k) {\n  A.step(`Letters that appear fewer than ${k} times in a range can never be part of the answer. Split around them.`, A.chars('s', s));\n  let best = 0;\n  (function solve(lo, hi) {\n    if (hi - lo < k) return;\n    const cnt = {}; for (let i = lo; i < hi; i++) cnt[s[i]] = (cnt[s[i]] || 0) + 1;\n    const walls = []; for (let i = lo; i < hi; i++) if (cnt[s[i]] < k) walls.push(i);\n    if (!walls.length) { best = Math.max(best, hi - lo); A.step(`\"${s.slice(lo, hi)}\": every letter appears at least ${k} times. Valid, length ${hi - lo}.`, A.chars('s', s, { range: [lo, hi - 1] }), A.vars({ best })); return; }\n    A.step(`\"${s.slice(lo, hi)}\": ${[...new Set(walls.map(i => s[i]))].join(', ')} appear${walls.length === 1 ? 's' : ''} too rarely. Split there.`, A.chars('s', s, { range: [lo, hi - 1], hl: Object.fromEntries(walls.map(i => [i, 'bad'])) }));\n    let start = lo; walls.forEach(w => { solve(start, w); start = w + 1; }); solve(start, hi);\n  })(0, s.length);\n  A.step(`Longest valid piece: ${best}.`, A.text('Result', best, best ? 'ok' : 'bad'));\n}\nA.scenario('Two letters', '\"ababbc\", k = 2', () => run('ababbc', 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Sliding window per distinct count",
+   "idea": "Fix how many distinct letters the window may hold (1..26); for each, a plain sliding window works.",
+   "approach": "**Add a constraint.** A plain window fails because adding a letter can make things worse or better. Fixing `target` = the number of\ndistinct letters allowed makes it monotone: grow the right end; shrink from the left while more than `target` distinct letters are in\nthe window. When the window has exactly `target` distinct letters and all of them reach `k`, it is a candidate. Try `target = 1..26`.\n\n* Time: **O(26 · n)** — 26 linear sweeps.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, k) {\n  let best = 0, bestRange = null;\n  const distinctTotal = new Set(s).size;\n  A.step(`For each target number of distinct letters (1..${distinctTotal} here), slide a window holding at most that many.`, A.chars('s', s), A.vars({ k }));\n  for (let target = 1; target <= distinctTotal; target++) {\n    const cnt = {}; let lo = 0, distinct = 0, atK = 0, found = null;\n    for (let hi = 0; hi < s.length; hi++) {\n      const c = s[hi]; if (!cnt[c]) distinct++; cnt[c] = (cnt[c] || 0) + 1; if (cnt[c] === k) atK++;\n      while (distinct > target) { const d = s[lo++]; if (cnt[d] === k) atK--; cnt[d]--; if (!cnt[d]) distinct--; }\n      if (distinct === target && atK === target && hi - lo + 1 > (found ? found[1] - found[0] + 1 : 0)) found = [lo, hi];\n    }\n    if (found && found[1] - found[0] + 1 > best) { best = found[1] - found[0] + 1; bestRange = found; }\n    A.step(found ? `target = ${target}: the longest valid window is \"${s.slice(found[0], found[1] + 1)}\" (length ${found[1] - found[0] + 1}).` : `target = ${target}: no window has ${target} letters that all reach ${k}.`, A.chars('s', s, found ? { range: found } : {}), A.vars({ target, best }));\n  }\n  A.step(best ? `Longest: \"${s.slice(bestRange[0], bestRange[1] + 1)}\", length ${best}.` : 'No substring qualifies.', A.text('Result', best, best ? 'ok' : 'bad'));\n}\nA.scenario('Two letters', '\"ababbc\", k = 2', () => run('ababbc', 2));\nA.scenario('One letter', '\"aaabb\", k = 3', () => run('aaabb', 3));"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+# 2193. Minimum Number of Moves to Make Palindrome — v2: Target positions and inversions
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Fenwick Tree &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/)
+
+## Problem
+
+In one move, two neighbouring characters are swapped. Return the fewest moves that turn `s` into a palindrome (always possible).
+
+**Example**
+```
+"aabb"   → 2
+"letelt" → 2
+```
+
+**Constraints**
+* `1 <= s.length <= 2000`, lowercase letters
+
+## Approach: Target positions and inversions
+
+> Decide where each character has to go; the number of swaps is the number of inversions.
+
+**Pairs from outside to inside.** The first character without a partner is matched with its last remaining copy; they get the next outer places on both sides. A character without a partner goes to the middle. This yields a target for each position. Sorting by neighbouring swaps takes as many swaps as there are pairs in the wrong order; a Fenwick tree counts them.
+
+* Time: **O(n log n)** — one update and one query per character.
+* Space: **O(n)** — targets, position lists and tree.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/palindrome_moves.h` | Interface, with who frees what |
+| `src/palindrome_moves.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_palindrome_moves.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-really-swap](../v1-really-swap/README.md): Really swap (`O(n²)` time, `O(n)` space)

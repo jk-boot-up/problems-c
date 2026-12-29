@@ -1,0 +1,31 @@
+{
+ "num": 80,
+ "slug": "remove-duplicates-from-sorted-array-ii",
+ "title": "Remove Duplicates from Sorted Array II",
+ "diff": "Medium",
+ "topic": "Array / String",
+ "cls": "RemoveDuplicatesII",
+ "order": 3,
+ "companies": 8,
+ "spec": "`nums` is sorted in non-decreasing order. Remove extra duplicates **in place** so that every distinct value appears **at most twice**,\nkeeping the relative order. Return `k`, the length of the result; the first `k` slots of `nums` must hold it. Use O(1) extra memory.\n\n**Example 1**\n```\nInput:  nums = [1,1,1,2,2,3]\nOutput: 5, nums = [1,1,2,2,3,_]\n```\n\n**Example 2**\n```\nInput:  nums = [0,0,1,1,1,1,2,3,3]\nOutput: 7, nums = [0,0,1,1,2,3,3,_,_]\n```\n\n**Constraints**\n* `1 <= nums.length <= 3 * 10^4`\n* `-10^4 <= nums[i] <= 10^4`, sorted non-decreasing",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count the values",
+   "idea": "Count how often each number was already kept in a map.",
+   "approach": "**Counter per value.** Keep a number only if it was kept fewer than two times. This also works for unsorted arrays, but it needs extra memory that the sorted order makes unnecessary.\n\n* Time: **O(n)** — one map access per number.\n* Space: **O(n)** — the counters.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  a = a.slice(); const C = new Map(); let k = 0; A.step('Keep each value at most twice.', A.arr('nums', a)); for (let i = 0; i < a.length; i++) { const x = a[i], c = C.get(x) || 0, o = c < 2; if (o) { C.set(x, c + 1); a[k++] = x; } A.step(o ? `${x} at ${i}: copy ${c + 1}, write it to ${k - 1}.` : `${x} at ${i}: already kept twice, skip it.`, A.arr('nums', a, { hl: { [i]: o ? 'cur' : 'bad', ...(o ? { [k - 1]: 'ok' } : {}) } }), A.hashTable('kept', C, { hl: x }), A.vars({ size: k })); } A.step(`${k} numbers stay.`, A.arr('nums', a, { range: [0, k - 1] }), A.text('Result', k, 'ok'));\n}\nA.scenario('Triples', '[1,1,1,2,2,2,3]', () => run([1, 1, 1, 2, 2, 2, 3]));\nA.scenario('Nothing to remove', '[1,1,2]', () => run([1, 1, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Compare two back",
+   "idea": "Keep a value only if it differs from the value two slots back in the kept prefix.",
+   "approach": "**Compare with two back.** Keep a write index `k`. A value `x` may be written if `k < 2` or `x != nums[k - 2]`. If it equals\n`nums[k-2]`, then because the array is sorted, `nums[k-2]` and `nums[k-1]` are both `x` already, so writing it would make a third copy.\n\n* Time: **O(n)** — a single pass.\n* Space: **O(1)** — in-place overwrite with one write index.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let k = 0;\n  A.step('Each value may appear at most twice. Write a value only if it differs from the value two slots behind the write index k.', A.arr('nums', a, { ptr: [[0, 'i'], [0, 'k']] }), A.vars({ k }));\n  for (let i = 0; i < a.length; i++) {\n    const x = a[i], keep = [...Array(k).keys()].map(t => [t, 'ok']);\n    if (k < 2 || x !== a[k - 2]) {\n      a[k] = x;\n      A.step(k < 2 ? `The first two values are always kept. Write ${x} at index ${k}.` : `${x} differs from nums[${k - 2}] = ${a[k - 2]}, so it is at most the second copy. Keep it at index ${k}.`, A.arr('nums', a, { ptr: [[i, 'i'], [k, 'k']], hl: keep.concat([[k, 'ok']], k >= 2 ? [[k - 2, 'sel']] : []) }), A.vars({ k: k + 1 }));\n      k++;\n    } else {\n      A.step(`${x} equals nums[${k - 2}], so two copies are already kept. Skip this third copy.`, A.arr('nums', a, { ptr: [[i, 'i'], [k, 'k']], hl: keep.concat([[k - 2, 'sel'], [i, 'bad']]) }), A.vars({ k }));\n    }\n  }\n  A.step(`Done. k = ${k}.`, A.arr('nums', a, { hl: a.map((_, t) => [t, t < k ? 'ok' : 'dim']) }), A.text('Result', `k = ${k}`, 'ok'));\n}\nA.scenario('Triples to trim', 'nums = [1,1,1,2,2,2,3]', () => run([1, 1, 1, 2, 2, 2, 3]));\nA.scenario('Long run', 'nums = [0,0,1,1,1,1,2]', () => run([0, 0, 1, 1, 1, 1, 2]));\nA.scenario('Edge: nothing to trim', 'nums = [1,1,2]', () => run([1, 1, 2]));"
+  }
+ ]
+}

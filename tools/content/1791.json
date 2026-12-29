@@ -1,0 +1,31 @@
+{
+ "num": 1791,
+ "slug": "find-center-of-star-graph",
+ "title": "Find Center of Star Graph",
+ "diff": "Easy",
+ "topic": "Graph",
+ "cls": "FindCenterOfStar",
+ "order": 489,
+ "companies": 5,
+ "spec": "An undirected **star** graph has one centre connected to every other node, and no other edges. Given its edges, return the centre.\n\n**Example**\n```\n[[1,2],[2,3],[4,2]]       → 2\n[[1,2],[5,1],[1,3],[1,4]] → 1\n```\n\n**Constraints**\n* `3 <= n <= 10^5`; the input is a valid star",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count the edges of each node",
+   "idea": "Only the center belongs to all edges.",
+   "approach": "**Degrees.** The graph has `n - 1` edges, and the center is part of each. All other nodes have one edge.\n\n* Time: **O(n)** — one pass over the edges.\n* Space: **O(n)** — the counters.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(E, P) {\n  const N = P.map(([x, y], i) => ({ id: i + 1, label: String(i + 1), x, y })), D = Array(E.length + 2).fill(0); D[0] = '–'; A.step('Count the edges of each node.', A.graph('graph', N, E), A.arr('degree', D)); E.forEach(([a, b], i) => { D[a]++; D[b]++; A.step(`Edge ${a}–${b}.`, A.graph('graph', N, E.map((e, j) => [...e, '', j === i ? 'cur' : ''])), A.arr('degree', D, { hl: { [a]: 'cur', [b]: 'cur' } })); }); const c = D.indexOf(E.length); A.step(`Node ${c} has all ${E.length} edges.`, A.graph('graph', N, E, { hl: { [c]: 'ok' } }), A.arr('degree', D, { hl: { [c]: 'ok' } }), A.text('Result', c, 'ok'));\n}\nA.scenario('Five nodes', '[[1,2],[5,1],[1,3],[1,4]]', () => run([[1, 2], [5, 1], [1, 3], [1, 4]], [[150, 100], [60, 40], [240, 40], [240, 160], [60, 160]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Compare two edges",
+   "idea": "The centre is in every edge, so it is the endpoint the first two edges share.",
+   "approach": "**Shared endpoint.** Every edge touches the centre and no other node appears twice, so the node common to `edges[0]` and `edges[1]` is the\ncentre.\n\n* Time: **O(1)** — only two edges are read.\n* Space: **O(1)**.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(edges) {\n  const ids = [...new Set(edges.flat())], nodes = ids.map(id => ({ id }));\n  A.step('In a star, the centre is an endpoint of every edge.', A.graph('graph', nodes, edges));\n  const [a, b] = edges[0];\n  A.step(`The first edge is ${a}–${b}: the centre is ${a} or ${b}.`, A.graph('graph', nodes, edges, { hl: { [a]: 'cur', [b]: 'cur' } }));\n  const c = edges[1].includes(a) ? a : b;\n  A.step(`The second edge is ${edges[1][0]}–${edges[1][1]}; it shares ${c}.`, A.graph('graph', nodes, edges, { hl: { [c]: 'ok' } }));\n  A.step(`The centre is ${c}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Example', '[[1,2],[5,1],[1,3],[1,4]]', () => run([[1, 2], [5, 1], [1, 3], [1, 4]]));"
+  }
+ ]
+}

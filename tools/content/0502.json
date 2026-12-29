@@ -1,0 +1,31 @@
+{
+ "num": 502,
+ "slug": "ipo",
+ "title": "IPO",
+ "diff": "Hard",
+ "topic": "Heap",
+ "cls": "IPO",
+ "order": 121,
+ "companies": 8,
+ "spec": "You have initial capital `w` and may finish at most `k` distinct projects. Project `i` needs at least `capital[i]` to start and adds\n`profits[i]` to your capital when finished. Return the maximum capital after at most `k` projects.\n\n**Example**\n```\nInput:  k = 2, w = 0, profits = [1,2,3], capital = [0,1,1]\nOutput: 4   (do project 0 → w = 1, then project 2 → w = 4)\n```\n\n**Constraints**\n* `1 <= k <= 10^5`; `0 <= w <= 10^9`; `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search the best project each time",
+   "idea": "Go through all projects for every round and take the best affordable one.",
+   "approach": "**Direct greedy search.** The capital only grows, so taking the largest profit now is never wrong. Each round scans all projects again.\n\n* Time: **O(n · k)** — one pass per round.\n* Space: **O(n)** — marks for finished projects.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(k, w, P, C) {\n  const D = {}; const V = h => [A.arr('capital needed', C, { hl: { ...D, ...h } }), A.arr('profits', P, { hl: { ...D, ...h } }), A.vars({ capital: w })]; A.step(`At most ${k} projects.`, V({})); for (let r = 1; r <= k; r++) { const F = P.map((_, i) => i).filter(i => !D[i] && C[i] <= w); if (!F.length) { A.step(`Round ${r}: nothing is affordable.`, V({})); break; } const b = F.reduce((x, y) => (P[y] > P[x] ? y : x)); A.step(`Round ${r}: ${F.length} project${F.length > 1 ? 's are' : ' is'} affordable, the best profit is ${P[b]}.`, V({ ...Object.fromEntries(F.map(i => [i, 'sel'])), [b]: 'ok' })); w += P[b]; D[b] = 'bad'; A.step(`The capital grows to ${w}.`, V({})); } A.step(`${w}.`, A.text('Result', w, 'ok'));\n}\nA.scenario('Two projects', 'capital 0', () => run(2, 0, [1, 2, 3], [0, 1, 1]));\nA.scenario('Larger projects open later', 'capital 1', () => run(3, 1, [2, 5, 3, 10], [0, 3, 1, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort by capital + max-heap of profits",
+   "idea": "Unlock every project you can afford, then always take the most profitable unlocked one.",
+   "approach": "**Greedy with two structures.** Sort projects by required capital. Repeat `k` times: push the profits of every project whose capital\nrequirement is now within `w` into a max-heap; if the heap is empty, stop; otherwise add the largest profit to `w`.\n\n* Time: **O(n log n)** — sorting plus heap operations (k ≤ n relevant pops).\n* Space: **O(n)** — the sorted index and the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(k, w, profits, capital) {\n  const order = profits.map((_, i) => i).sort((a, b) => capital[a] - capital[b]), heap = []; let next = 0;\n  const lab = order.map(i => `need ${capital[i]} → +${profits[i]}`);\n  A.step(`Sort the projects by the capital they need. We start with ${w}.`, A.arr('projects by capital', lab), A.vars({ capital: w, roundsLeft: k }));\n  for (let r = 0; r < k; r++) {\n    while (next < order.length && capital[order[next]] <= w) heap.push(profits[order[next++]]);\n    heap.sort((a, b) => b - a);\n    if (!heap.length) { A.step(`No affordable project remains with capital ${w}. Stop.`, A.arr('projects by capital', lab, { hl: Object.fromEntries(order.map((_, t) => [t, t < next ? 'dim' : 'bad'])) }), A.vars({ capital: w })); break; }\n    const p = heap.shift(); w += p;\n    A.step(`Round ${r + 1}: every project needing at most ${w - p} is unlocked. The best unlocked profit is ${p}; take it. Capital is now ${w}.`, A.arr('projects by capital', lab, { hl: Object.fromEntries(order.map((_, t) => [t, t < next ? 'sel' : ''])) }), A.arr('max-heap of profits', heap), A.vars({ capital: w }));\n  }\n  A.step(`Final capital: ${w}.`, A.text('Result', w, 'ok'));\n}\nA.scenario('Classic', 'k = 2, w = 0, profits = [1,2,3], capital = [0,1,1]', () => run(2, 0, [1, 2, 3], [0, 1, 1]));\nA.scenario('Unlock as you grow', 'k = 3, w = 1, profits = [2,5,3,10], capital = [0,3,1,6]', () => run(3, 1, [2, 5, 3, 10], [0, 3, 1, 6]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 2680,
+ "slug": "maximum-or",
+ "title": "Maximum OR",
+ "diff": "Medium",
+ "topic": "Bit Manipulation",
+ "cls": "MaximumOr",
+ "order": 1033,
+ "companies": 4,
+ "spec": "In one operation, multiply a number by 2. Return the largest possible OR of all numbers after at most `k` operations.\n\n**Example**\n```\n[12,9], k = 1  → 30\n[8,1,2], k = 2 → 35\n```\n\n**Constraints**\n* `1 <= n <= 10^5`, `1 <= nums[i] <= 10^9`, `1 <= k <= 15`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Prefix and suffix OR",
+   "idea": "Combine everything before and everything behind each number.",
+   "approach": "**Two directions.** OR has no inverse operation, so the OR of all others is composed of a prefix and a suffix.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the suffix values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const n = a.length, S = new Array(n + 1).fill(0); let p = 0, b = 0; A.step('First the OR from each index to the end.', A.arr('nums', a)); for (let i = n - 1; i >= 0; i--) { S[i] = S[i + 1] | a[i]; A.step(`From index ${i}: ${S[i]}.`, A.arr('nums', a, { range: [i, n - 1] }), A.arr('suffix', S, { hl: { [i]: 'cur' } })); } a.forEach((x, i) => { const v = p | (x << k) | S[i + 1]; b = Math.max(b, v); A.step(`${p} | ${x << k} | ${S[i + 1]} = ${v}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('suffix', S, { hl: { [i + 1]: 'ok' } }), A.vars({ prefix: p, best: b })); p |= x; }); A.step(`Largest OR ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Three numbers', 'k = 2', () => run([8, 1, 2], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Bits that occur more than once",
+   "idea": "Two masks are enough to know the OR of all other numbers.",
+   "approach": "**All operations on one number.** The highest bit of the result decides, and it gets highest if one number takes all shifts. Try each number. The OR of the others consists of the bits that occur at least twice (`twice`) and the bits of the total OR that are not in this number.\n\n* Time: **O(n)** — two passes.\n* Space: **O(1)** — two masks.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  const W = (Math.max(...a) << k).toString(2).length, B = x => [...x.toString(2).padStart(W, '0')]; let o = 0, t = 0, b = 0; A.step(`${k} shift${k > 1 ? 's' : ''} to the left, all for one number.`, A.arr('nums', a), A.grid('in binary', a.map(B))); for (const x of a) { t |= o & x; o |= x; } A.step('Which bits occur, and which at least twice?', A.grid('in binary', a.map(B)), A.chars('all', B(o)), A.chars('twice', B(t))); a.forEach((x, i) => { const r = t | (o ^ x), v = r | (x << k); const n = v > b; b = Math.max(b, v); A.step(`Shift ${x} to ${x << k}. The others give ${r}, together ${v}${n ? ', the best so far' : ''}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.grid('shifted, others, OR', [B(x << k), B(r), B(v)], { hl: Object.fromEntries(B(v).flatMap((c, j) => (c === '1' ? [[`2,${j}`, n ? 'ok' : 'sel']] : []))) }), A.vars({ best: b })); }); A.step(`Largest OR ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Smaller number is better', 'k = 1', () => run([12, 9], 1));\nA.scenario('Three numbers', 'k = 2', () => run([8, 1, 2], 2));"
+  }
+ ]
+}

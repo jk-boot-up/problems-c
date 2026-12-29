@@ -1,0 +1,31 @@
+{
+ "num": 1000,
+ "slug": "minimum-cost-to-merge-stones",
+ "title": "Minimum Cost to Merge Stones",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "MergeStones",
+ "order": 968,
+ "companies": 5,
+ "spec": "One move merges exactly `k` neighbouring piles into one and costs the number of stones in them. Return the lowest total cost to get a single pile, or `-1`.\n\n**Example**\n```\n[3,2,4,1], k = 2   → 20\n[3,2,4,1], k = 3   → -1\n[3,5,1,2,6], k = 3 → 25\n```\n\n**Constraints**\n* up to `30` piles, `2 <= k <= 30`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Number of piles as a state",
+   "idea": "Ask for the cost to turn an interval into exactly m piles.",
+   "approach": "**Recursion with memory.** One pile: first make `k` piles, then merge them. Several piles: the left part becomes one pile, the rest `m - 1` piles. This follows the rules directly, with one dimension more.\n\n* Time: **O(n³)** — `n² · k` states with `n / k` split positions.\n* Space: **O(n² · k)** — the memory.",
+   "tc": "n3",
+   "sc": "n3",
+   "trace": "function run(a, k) {\n  const n = a.length, M = {}, N = 1e6, P = [0]; a.forEach(x => P.push(P.at(-1) + x)); A.step(`Cost to turn piles 0 to ${n - 1} into one pile?`, A.arr('stones', a)); const f = (i, j, m) => { if (i === j) return m === 1 ? 0 : N; if (m > j - i + 1) return N; const q = `${i}–${j} into ${m}`; if (q in M) return M[q]; let b = N; if (m === 1) b = Math.min(N, f(i, j, k) + P[j + 1] - P[i]); else for (let c = i; c < j; c += k - 1) b = Math.min(b, f(i, c, 1) + f(c + 1, j, m - 1)); M[q] = b; if (b < N) A.step(m === 1 ? `Piles ${i} to ${j}: ${k} piles cost ${b - P[j + 1] + P[i]}, the merge ${P[j + 1] - P[i]}, together ${b}.` : `Piles ${i} to ${j} into ${m} piles: ${b}.`, A.arr('stones', a, { range: [i, j] }), A.map('memory', Object.fromEntries(Object.entries(M).filter(e => e[1] < N)), { hl: q })); return b; }; const r = f(0, n - 1, 1); A.step(r < N ? `Lowest cost ${r}.` : 'Impossible.', A.text('Result', r < N ? r : -1, r < N ? 'ok' : 'bad'));\n}\nA.scenario('Groups of three', 'k = 3', () => run([3, 5, 1, 2, 6], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Merge as far as possible",
+   "idea": "For each interval, the number of piles that remain is fixed; only the cost must be minimized.",
+   "approach": "**Interval DP.** Each move removes `k - 1` piles, so one pile is possible only if `(n - 1) % (k - 1) == 0`. `cost[i][j]` is the lowest cost to reduce the interval as far as possible. Split it so that the left part becomes exactly one pile: its length is 1, k, 2k-1, …. If the whole interval can become one pile, add one last merge with the sum of all its stones.\n\n* Time: **O(n³ / k)** — intervals times split positions.\n* Space: **O(n²)** — the table.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(a, k) {\n  const n = a.length; A.step(`Merge ${k} neighbouring piles per move.`, A.arr('stones', a)); if ((n - 1) % (k - 1)) { A.step(`Each move removes ${k - 1} piles, but ${n - 1} must disappear.`, A.arr('stones', a)); for (let m = n; m >= 1; m -= k - 1) A.step(`${m} piles${m < k ? ': no further move is possible' : ''}.`, A.vars({ piles: m, k })); A.step('One pile is impossible.', A.text('Result', -1, 'bad')); return; } const C = a.map(() => a.map(() => 0)), S = () => C.map((r, i) => r.map((x, j) => (j < i ? '' : x))); for (let w = k - 1; w < n; w++) for (let i = 0; i + w < n; i++) { const j = i + w; let b = Infinity, y = i; for (let m = i; m < j; m += k - 1) if (C[i][m] + C[m + 1][j] < b) { b = C[i][m] + C[m + 1][j]; y = m; } const s = w % (k - 1) ? 0 : a.slice(i, j + 1).reduce((x, z) => x + z); C[i][j] = b + s; A.step(`Piles ${i} to ${j}: split after ${y}, ${C[i][y]} + ${C[y + 1][j]}${s ? `, plus the last merge ${s}` : ', no complete merge'} = ${C[i][j]}.`, A.arr('stones', a, { range: [i, j] }), A.grid('cost', S(), { hl: { [`${i},${j}`]: 'cur', [`${i},${y}`]: 'ok', [`${y + 1},${j}`]: 'ok' } })); } A.step(`Lowest cost ${C[0][n - 1]}.`, A.text('Result', C[0][n - 1], 'ok'));\n}\nA.scenario('Pairs', 'k = 2', () => run([3, 2, 4, 1], 2));\nA.scenario('Groups of three', 'k = 3', () => run([3, 5, 1, 2, 6], 3));\nA.scenario('Number of piles does not fit', 'k = 3', () => run([3, 2, 4, 1], 3));"
+  }
+ ]
+}

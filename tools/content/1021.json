@@ -1,0 +1,31 @@
+{
+ "num": 1021,
+ "slug": "remove-outermost-parentheses",
+ "title": "Remove Outermost Parentheses",
+ "diff": "Easy",
+ "topic": "Stack",
+ "cls": "RemoveOuterParentheses",
+ "order": 685,
+ "companies": 7,
+ "spec": "A valid parentheses string is a chain of primitive parts, which cannot be split any further. Remove the outer pair of each primitive part.\n\n**Example**\n```\n\"(()())(())\" → \"()()()\"\n\"()()\"       → \"\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`, `s` is valid",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Cut out primitive parts",
+   "idea": "Find the end of each part and copy everything between its first and last bracket.",
+   "approach": "**Balance zero.** A primitive part ends where the balance returns to 0. Take the substring without its first and last character and continue behind it.\n\n* Time: **O(n)** — finding and copying each part.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  let b = 0, f = 0, o = ''; const B = []; let x = 0; for (const c of s) B.push(x += c === '(' ? 1 : -1); A.step('Compute the balance. Each 0 ends a part.', A.chars('s', s), A.arr('balance', B, { hl: Object.fromEntries(B.map((v, i) => [i, v ? '' : 'ok'])) })); B.forEach((v, i) => { if (v) return; A.step(`Positions ${f} to ${i} form a part.`, A.chars('s', s, { range: [f, i], hl: { [f]: 'bad', [i]: 'bad' } })); o += s.slice(f + 1, i); A.step(`Copy \"${s.slice(f + 1, i)}\".`, A.chars('s', s, { range: [f, i] }), A.vars({ result: o || '–' })); f = i + 1; }); A.step(`Result: \"${o}\".`, A.text('Result', o || '\"\"', 'ok'));\n}\nA.scenario('Two parts', '\"(()())(())\"', () => run('(()())(())'));"
+  },
+  {
+   "v": "v2",
+   "name": "Depth counter",
+   "idea": "A bracket is an outer one if it opens at depth 0 or closes back to depth 0.",
+   "approach": "**Track the depth.** For `(`, copy it only if the depth before it is above 0. For `)`, lower the depth first and copy it only if the depth is still above 0.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  let d = 0, o = ''; const k = {}; A.step('Copy only what lies inside another pair.', A.chars('s', s)); [...s].forEach((c, i) => { if (c === ')') d--; const u = d > 0; if (u) o += c; k[i] = u ? 'ok' : 'bad'; A.step(u ? `${c} at depth ${d}: copy it.` : `${c} is an outer bracket: skip it.`, A.chars('s', s, { hl: k }), A.vars({ result: o || '–' })); if (c === '(') d++; }); A.step(`Result: \"${o}\".`, A.text('Result', o || '\"\"', 'ok'));\n}\nA.scenario('Two parts', '\"(()())(())\"', () => run('(()())(())'));\nA.scenario('Nothing remains', '\"()()\"', () => run('()()'));"
+  }
+ ]
+}

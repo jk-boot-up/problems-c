@@ -1,0 +1,13 @@
+#include "kth_factor.h"
+
+int kth_factor(int n, int k) {
+    int d = 1;
+    for (; d * d < n; d++) {
+        if (n % d == 0 && --k == 0) return d;
+    }
+    if (d * d > n) d--; /* only an exact root is its own partner */
+    for (; d > 0; d--) {
+        if (n % d == 0 && --k == 0) return n / d;
+    }
+    return -1;
+}

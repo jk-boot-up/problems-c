@@ -1,0 +1,31 @@
+{
+ "num": 318,
+ "slug": "maximum-product-of-word-lengths",
+ "title": "Maximum Product of Word Lengths",
+ "diff": "Medium",
+ "topic": "Bit Manipulation",
+ "cls": "MaxProductWordLengths",
+ "order": 400,
+ "companies": 2,
+ "spec": "Return the maximum value of `length(a) * length(b)` over two words of `words` that share **no** letters. Return 0 if no such pair exists.\n\n**Example**\n```\n[\"abcw\",\"baz\",\"foo\",\"bar\",\"xtfn\",\"abcdef\"] → 16   (\"abcw\", \"xtfn\")\n[\"a\",\"ab\",\"abc\",\"d\",\"cd\",\"bcd\",\"abcd\"]     → 4    (\"ab\", \"cd\")\n[\"a\",\"aa\",\"aaa\",\"aaaa\"]                    → 0\n```\n\n**Constraints**\n* `2 <= words.length <= 1000`, lower-case words of length at most 1000",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare the letters directly",
+   "idea": "Search for a common letter in every pair of words.",
+   "approach": "**Brute force.** Pairs whose product cannot beat the best one are skipped. For the others, each letter of one word is searched in the other one.\n\n* Time: **O(L²)** — for words with `L` letters in total.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(W) {\n  let b = 0; A.step('Test all pairs of words.', A.arr('words', W)); for (let i = 0; i < W.length; i++) for (let j = i + 1; j < W.length; j++) { const p = W[i].length * W[j].length, c = [...W[i]].find(x => W[j].includes(x)), s = p <= b, o = !s && !c; if (o) b = p; A.step(`${W[i]} and ${W[j]}: ${s ? `the product ${p} is not larger than ${b}, skip` : c ? `both contain ${c}` : `no common letter, ${p} is the new maximum`}.`, A.arr('words', W, { hl: { [i]: o ? 'ok' : s ? 'sel' : 'bad', [j]: o ? 'ok' : s ? 'sel' : 'bad' } }), A.vars({ best: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Six words', 'abcw, baz, foo, bar, xtfn, abcdef', () => run(['abcw', 'baz', 'foo', 'bar', 'xtfn', 'abcdef']));\nA.scenario('Always a common letter', 'a, aa, aaa', () => run(['a', 'aa', 'aaa']));"
+  },
+  {
+   "v": "v2",
+   "name": "Letter bitmasks",
+   "idea": "A 26-bit mask per word turns 'no common letters' into a single AND.",
+   "approach": "**Masks.** Bit `c` of `mask[i]` is set when word `i` contains letter `c`. Two words share no letter exactly when `mask[i] & mask[j] == 0`.\nCompare every pair in O(1).\n\n* Time: **O(L + n²)** — `L` letters to build the masks, then all pairs.\n* Space: **O(n)** — one mask per word.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(words) {\n  const mask = words.map(w => [...w].reduce((m, c) => m | (1 << (c.charCodeAt(0) - 97)), 0));\n  const bits = m => [...'abcdefghijklmnopqrstuvwxyz'].filter((_, i) => m & (1 << i)).join('');\n  A.step('Turn each word into a set of letters stored as bits.', A.arr('words', words), A.arr('letters in mask', mask.map(bits)));\n  let best = 0, pair = null;\n  for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) {\n    if (mask[i] & mask[j]) continue;\n    const p = words[i].length * words[j].length, better = p > best;\n    if (better) { best = p; pair = [i, j]; }\n    A.step(`\"${words[i]}\" & \"${words[j]}\" = 0: no shared letter. Product ${words[i].length} × ${words[j].length} = ${p}${better ? ', the best so far' : ''}.`, A.arr('words', words, { hl: { [i]: better ? 'ok' : 'cur', [j]: better ? 'ok' : 'cur' } }), A.vars({ best }));\n  }\n  A.step(pair ? `Best pair: \"${words[pair[0]]}\" and \"${words[pair[1]]}\", product ${best}.` : 'Every pair shares a letter.', A.text('Result', best, best ? 'ok' : 'bad'));\n}\nA.scenario('Classic', '[\"abcw\",\"baz\",\"foo\",\"bar\",\"xtfn\",\"abcdef\"]', () => run(['abcw', 'baz', 'foo', 'bar', 'xtfn', 'abcdef']));\nA.scenario('Small words', '[\"a\",\"ab\",\"abc\",\"d\",\"cd\",\"bcd\"]', () => run(['a', 'ab', 'abc', 'd', 'cd', 'bcd']));"
+  }
+ ]
+}

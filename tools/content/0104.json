@@ -1,0 +1,31 @@
+{
+ "num": 104,
+ "slug": "maximum-depth-of-binary-tree",
+ "title": "Maximum Depth of Binary Tree",
+ "diff": "Easy",
+ "topic": "Binary Tree General",
+ "cls": "MaximumDepth",
+ "order": 67,
+ "companies": 17,
+ "spec": "Return the **maximum depth** of a binary tree: the number of nodes on the longest path from the root down to a leaf.\n\n**Example 1**\n```\nInput:  root = [3,9,20,null,null,15,7]\nOutput: 3\n```\n\n**Example 2**\n```\nInput:  root = [1,null,2]\nOutput: 2\n```\n\n**Constraints**\n* `0 <= n <= 10^4`; `-100 <= Node.val <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Level-order BFS",
+   "idea": "Count how many levels a breadth-first traversal visits.",
+   "approach": "**Queue by levels.** Push the root; for each level, pop exactly the nodes currently in the queue and push their children. Count the levels.\n\n* Time: **O(n)** — each node is enqueued once.\n* Space: **O(w)** — w is the widest level (up to about n/2).",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr); let q = [root], depth = 0; const done = {};\n  while (q.length) {\n    depth++;\n    q.forEach(n => (done[n.id] = 'cur'));\n    A.step(`Level ${depth}: ${q.map(n => n.val).join(', ')}.`, A.tree('tree', root, { hl: done }), A.arr('queue', q.map(n => n.val)), A.vars({ depth }));\n    q.forEach(n => (done[n.id] = 'ok'));\n    q = q.flatMap(n => [n.left, n.right].filter(Boolean));\n  }\n  A.step(`${depth} levels, so the depth is ${depth}.`, A.tree('tree', root, { hl: done }), A.text('Result', depth, 'ok'));\n}\nA.scenario('Balanced', 'root = [3,9,20,null,null,15,7]', () => run([3, 9, 20, null, null, 15, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Recursive DFS",
+   "idea": "The depth of a tree is one more than the deeper of its two subtrees.",
+   "approach": "**Recursion.** `depth(NULL) = 0`; otherwise `1 + max(depth(left), depth(right))`.\n\n* Time: **O(n)** — each node is visited once.\n* Space: **O(h)** — the recursion stack, where h is the tree height (O(n) when skewed).",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), done = {};\n  A.step('The depth of a tree is 1 plus the deeper of its two subtrees. An empty tree has depth 0.', A.tree('tree', root));\n  function depth(n) {\n    if (!n) return 0;\n    A.step(`Visit ${n.val}: first find the depths of its subtrees.`, A.tree('tree', root, { hl: { ...done, [n.id]: 'cur' } }));\n    const l = depth(n.left), r = depth(n.right), d = 1 + Math.max(l, r);\n    done[n.id] = 'ok';\n    A.step(`${n.val}: left depth ${l}, right depth ${r}, so its depth is 1 + ${Math.max(l, r)} = ${d}.`, A.tree('tree', root, { hl: { ...done, [n.id]: 'sel' } }), A.vars({ node: n.val, depth: d }));\n    return d;\n  }\n  const d = depth(root);\n  A.step(`The maximum depth is ${d}.`, A.tree('tree', root, { hl: done }), A.text('Result', d, 'ok'));\n}\nA.scenario('Balanced', 'root = [3,9,20,null,null,15,7]', () => run([3, 9, 20, null, null, 15, 7]));\nA.scenario('Skewed', 'root = [1,null,2,null,3]', () => run([1, null, 2, null, 3]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1046,
+ "slug": "last-stone-weight",
+ "title": "Last Stone Weight",
+ "diff": "Easy",
+ "topic": "Heap",
+ "cls": "LastStoneWeight",
+ "order": 234,
+ "companies": 12,
+ "spec": "Repeatedly smash the two heaviest stones `x <= y`: if equal, both vanish; otherwise a stone of weight `y - x` remains. Return the weight of\nthe last stone, or 0 if none remain.\n\n**Example**\n```\n[2,7,4,1,8,1] → 1\n```\n\n**Constraints**\n* `1 <= stones.length <= 30`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort again each time",
+   "idea": "Sort the stones, smash the two last ones, and repeat.",
+   "approach": "**Simulation.** After sorting, the two heaviest stones are at the end. Only one new stone comes in per round, but the list is sorted again.\n\n* Time: **O(n² log n)** — up to `n` rounds with sorting; nearly sorted lists are faster in practice.\n* Space: **O(n)** — the list.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  a = a.slice(); A.step('Take the two heaviest stones each time.', A.arr('stones', a)); while (a.length > 1) { a.sort((x, y) => x - y); const n = a.length, r = a[n - 1] - a[n - 2]; A.step(`Sorted. ${a[n - 1]} meets ${a[n - 2]}: ${r ? `${r} is left` : 'both disappear'}.`, A.arr('stones', a, { hl: { [n - 1]: 'cur', [n - 2]: 'cur' } })); a.splice(n - 2, 2); if (r) a.push(r); A.step(r ? `Append ${r}.` : 'Nothing is appended.', A.arr('stones', a, { hl: r ? { [a.length - 1]: 'ok' } : {} })); } A.step(a.length ? `The last stone weighs ${a[0]}.` : 'No stone is left.', A.text('Result', a[0] || 0, 'ok'));\n}\nA.scenario('Six stones', '[2,7,4,1,8,1]', () => run([2, 7, 4, 1, 8, 1]));\nA.scenario('Two equal stones', '[3,3]', () => run([3, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Max-heap simulation",
+   "idea": "A max-heap always hands you the two heaviest stones to smash.",
+   "approach": "**Max-heap.** Pop the two largest; push their difference if non-zero. Stop when at most one stone is left.\n\n* Time: **O(n log n)** — about n rounds of heap operations.\n* Space: **O(n)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(stones) {\n  const h = stones.slice().sort((a, b) => b - a);\n  A.step('Keep the stones in a max-heap.', A.arr('heap (largest first)', h));\n  while (h.length > 1) { const y = h.shift(), x = h.shift(); if (y > x) h.push(y - x); h.sort((a, b) => b - a); A.step(`Smash ${y} and ${x}: ${y > x ? `a stone of ${y - x} remains` : 'both vanish'}.`, A.arr('heap (largest first)', h, { hl: y > x ? { [h.indexOf(y - x)]: 'ok' } : {} })); }\n  A.step(`Last stone: ${h[0] || 0}.`, A.text('Result', h[0] || 0, 'ok'));\n}\nA.scenario('Six stones', 'stones = [2,7,4,1,8,1]', () => run([2, 7, 4, 1, 8, 1]));"
+  }
+ ]
+}

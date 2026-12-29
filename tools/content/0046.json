@@ -1,0 +1,31 @@
+{
+ "num": 46,
+ "slug": "permutations",
+ "title": "Permutations",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "Permutations",
+ "order": 102,
+ "companies": 20,
+ "spec": "Given an array `nums` of **distinct** integers, return all possible permutations, in any order.\n\n**Example**\n```\nInput:  nums = [1,2,3]\nOutput: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,2,1],[3,1,2]]\n```\n\n**Constraints**\n* `1 <= nums.length <= 6`; values are distinct.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Path with used flags",
+   "idea": "Build each permutation in a path, marking which values are already used.",
+   "approach": "**Used array.** At each depth try every value whose `used` flag is false; mark it, recurse, unmark.\n\n* Time: **O(n · n!)** — n! leaves, each copied in O(n).\n* Space: **O(n)** — the path, flags and recursion.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const used = nums.map(() => false), path = [], out = [];\n  (function bt() {\n    if (path.length === nums.length) { out.push('[' + path + ']'); A.step(`Record [${path}].`, A.stack('path', path), A.arr('permutations', out, { hl: { [out.length - 1]: 'ok' } })); return; }\n    nums.forEach((v, i) => { if (used[i]) return; used[i] = true; path.push(v); A.step(`Use ${v}.`, A.arr('nums', nums, { hl: Object.fromEntries(used.map((u, t) => [t, u ? 'sel' : ''])) }), A.stack('path', path)); bt(); path.pop(); used[i] = false; });\n  })();\n}\nA.scenario('Three numbers', 'nums = [1,2,3]', () => run([1, 2, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "In-place swapping",
+   "idea": "Fix positions left to right by swapping each remaining value into the current position.",
+   "approach": "**Swap into place.** `permute(i)`: positions `0..i-1` are fixed. For each `j >= i`, swap `nums[i]` and `nums[j]`, recurse with `i + 1`,\nthen swap back. At `i == n`, record the array.\n\n* Time: **O(n · n!)** — n! permutations, each copied in O(n).\n* Space: **O(n)** — the recursion depth (no \"used\" array needed).",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const a = nums.slice(), out = [];\n  A.step('Fix positions left to right. For each position, swap every remaining value into it, recurse, then swap back.', A.arr('nums', a), A.arr('permutations', out));\n  (function perm(i) {\n    if (i === a.length) { out.push('[' + a + ']'); A.step(`Every position is fixed: record [${a}].`, A.arr('nums', a, { hl: a.map((_, t) => [t, 'ok']) }), A.arr('permutations', out, { hl: { [out.length - 1]: 'ok' } })); return; }\n    for (let j = i; j < a.length; j++) {\n      [a[i], a[j]] = [a[j], a[i]];\n      A.step(`Position ${i}: swap in ${a[i]}${i !== j ? ` (from index ${j})` : ''}.`, A.arr('nums', a, { hl: a.map((_, t) => [t, t < i ? 'sel' : t === i ? 'cur' : '']) }), A.arr('permutations', out));\n      perm(i + 1);\n      [a[i], a[j]] = [a[j], a[i]];\n    }\n  })(0);\n  A.step(`${out.length} permutations (${a.length}!).`, A.arr('permutations', out));\n}\nA.scenario('Three numbers', 'nums = [1,2,3]', () => run([1, 2, 3]));"
+  }
+ ]
+}

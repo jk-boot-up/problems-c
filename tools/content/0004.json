@@ -1,0 +1,31 @@
+{
+ "num": 4,
+ "slug": "median-of-two-sorted-arrays",
+ "title": "Median of Two Sorted Arrays",
+ "diff": "Hard",
+ "topic": "Binary Search",
+ "cls": "MedianOfTwoSortedArrays",
+ "order": 119,
+ "companies": 38,
+ "spec": "Given two sorted arrays `nums1` (size `m`) and `nums2` (size `n`), return the **median** of all `m + n` values, in O(log(m + n)).\n\n**Example 1**\n```\nInput:  nums1 = [1,3], nums2 = [2]\nOutput: 2.0\n```\n\n**Example 2**\n```\nInput:  nums1 = [1,2], nums2 = [3,4]\nOutput: 2.5\n```\n\n**Constraints**\n* `0 <= m, n <= 1000`; `1 <= m + n <= 2000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Merge until the middle",
+   "idea": "Walk both arrays like a merge, stopping once the middle position is reached.",
+   "approach": "**Partial merge.** Advance two pointers, always taking the smaller head, until `(m + n) / 2 + 1` values have been taken; keep the last\ntwo taken values to compute the median.\n\n* Time: **O(m + n)** — about half of all values are visited.\n* Space: **O(1)** — two pointers and two remembered values.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  const total = a.length + b.length; let i = 0, j = 0, prev = 0, cur = 0;\n  for (let k = 0; k <= total >> 1; k++) {\n    prev = cur;\n    const fromA = j >= b.length || (i < a.length && a[i] <= b[j]);\n    cur = fromA ? a[i++] : b[j++];\n    A.step(`Merged position ${k}: take ${cur} from ${fromA ? 'nums1' : 'nums2'}.`, A.arr('nums1', a, { hl: Object.fromEntries([...Array(i).keys()].map(t => [t, 'ok'])) }), A.arr('nums2', b, { hl: Object.fromEntries([...Array(j).keys()].map(t => [t, 'ok'])) }), A.vars({ prev, cur }));\n  }\n  const med = total % 2 ? cur : (prev + cur) / 2;\n  A.step(`The middle is reached. Median = ${med}.`, A.text('Result', med, 'ok'));\n}\nA.scenario('Even total', 'nums1 = [1,2], nums2 = [3,4]', () => run([1, 2], [3, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search on the partition",
+   "idea": "Binary-search a cut in the shorter array so that the left halves of both arrays hold exactly the smaller half of all values.",
+   "approach": "**Partition search.** Make `A` the shorter array. Choose `i` elements from `A` and `j = (m + n + 1) / 2 - i` from `B` for the left half.\nThe cut is right when `A[i-1] <= B[j]` and `B[j-1] <= A[i]` (missing neighbours count as ±∞). If `A[i-1]` is too big, move `i` left;\notherwise move it right. The median comes from the largest value on the left and the smallest on the right.\n\n* Time: **O(log min(m, n))** — binary search over the shorter array.\n* Space: **O(1)** — a few indices.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(x, y) {\n  const [a, b] = x.length <= y.length ? [x, y] : [y, x];\n  const m = a.length, n = b.length, half = (m + n + 1) >> 1; let lo = 0, hi = m;\n  A.step(`Search for a cut in the shorter array A. The left side must hold ${half} of the ${m + n} values.`, A.arr('A (shorter)', a), A.arr('B', b));\n  while (true) {\n    const i = (lo + hi) >> 1, j = half - i;\n    const al = i ? a[i - 1] : -Infinity, ar = i < m ? a[i] : Infinity, bl = j ? b[j - 1] : -Infinity, br = j < n ? b[j] : Infinity;\n    const f = v => (v === Infinity ? '+∞' : v === -Infinity ? '−∞' : v);\n    const ok = al <= br && bl <= ar;\n    const ha = Object.fromEntries(a.map((_, k) => [k, k < i ? 'sel' : 'alt'])), hb = Object.fromEntries(b.map((_, k) => [k, k < j ? 'sel' : 'alt']));\n    A.step(`Take ${i} from A and ${j} from B for the left side (blue). Check: ${f(al)} ≤ ${f(br)} and ${f(bl)} ≤ ${f(ar)}? ${ok ? 'Yes, the cut is correct.' : al > br ? `No: ${f(al)} is too big, so take fewer from A.` : `No: ${f(bl)} is too big, so take more from A.`}`, A.arr('A (shorter)', a, { hl: ha, ptr: [[Math.min(i, m - 1), i < m ? 'cut' : 'cut→']] }), A.arr('B', b, { hl: hb, ptr: [[Math.min(j, n - 1), j < n ? 'cut' : 'cut→']] }));\n    if (ok) {\n      const lm = Math.max(al, bl), med = (m + n) % 2 ? lm : (lm + Math.min(ar, br)) / 2;\n      A.step((m + n) % 2 ? `The total count is odd, so the median is the largest value on the left: ${lm}.` : `The total count is even, so the median is (${lm} + ${Math.min(ar, br)}) / 2 = ${med}.`, A.text('Result', med, 'ok'));\n      return;\n    }\n    if (al > br) hi = i - 1; else lo = i + 1;\n  }\n}\nA.scenario('Even total', 'nums1 = [1,3,5,7], nums2 = [2,4,6,8,9,10]', () => run([1, 3, 5, 7], [2, 4, 6, 8, 9, 10]));\nA.scenario('Odd total', 'nums1 = [1,3], nums2 = [2]', () => run([1, 3], [2]));"
+  }
+ ]
+}

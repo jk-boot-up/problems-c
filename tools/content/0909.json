@@ -1,0 +1,31 @@
+{
+ "num": 909,
+ "slug": "snakes-and-ladders",
+ "title": "Snakes and Ladders",
+ "diff": "Medium",
+ "topic": "Graph BFS",
+ "cls": "SnakesAndLadders",
+ "order": 94,
+ "companies": 9,
+ "spec": "An `n × n` board is numbered `1..n²` in a **boustrophedon** pattern starting at the bottom-left (row direction alternates). From\nsquare `cur`, a die roll moves you to any of `cur+1 .. min(cur+6, n²)`. If that square has `board[r][c] != -1`, you must take the\nsnake or ladder to that square (only one per move). Return the fewest rolls to reach `n²`, or `-1`.\n\n**Example**\n```\nInput:  board = [[-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1],\n                 [-1,35,-1,-1,13,-1],[-1,-1,-1,-1,-1,-1],[-1,15,-1,-1,-1,-1]]\nOutput: 4\n```\n\n**Constraints**\n* `2 <= n <= 20`; squares 1 and n² have no snake or ladder.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Update until nothing changes",
+   "idea": "Improve the number of throws for every square in repeated rounds.",
+   "approach": "**Relaxation (Bellman–Ford).** All squares begin with an unknown distance, only square 1 with 0. In each round, every known square improves the six targets behind it. When a round changes nothing, all distances are final. A breadth-first search needs to look at each square only once.\n\n* Time: **O(n² · r)** — `r` rounds over all squares; `r` is at most the largest number of throws plus one.\n* Space: **O(n²)** — one distance per square.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(B) {\n  const n = B.length, g = n * n, D = new Array(g + 1).fill(Infinity); D[1] = 0; const P = q => { const r = Math.floor((q - 1) / n), c = (q - 1) % n; return [n - 1 - r, r % 2 ? n - 1 - c : c]; }, J = q => { const [a, b] = P(q); return B[a][b] > 0 ? B[a][b] : q; }; const V = h => { const G = B.map(r => r.map(() => '')), H = {}; for (let q = 1; q <= g; q++) { const [a, b] = P(q); G[a][b] = `${q}${J(q) !== q ? `→${J(q)}` : ''}: ${D[q] === Infinity ? '?' : D[q]}`; if (h[q]) H[`${a},${b}`] = h[q]; } return A.grid('square: throws', G, { hl: H }); }; A.step('Only square 1 is known.', V({ 1: 'ok' })); for (let r = 1; ; r++) { let ch = false; for (let q = 1; q < g; q++) { if (D[q] === Infinity) continue; const I = {}; for (let x = q + 1; x <= Math.min(q + 6, g); x++) { const e = J(x); if (D[q] + 1 < D[e]) { D[e] = D[q] + 1; I[e] = 'ok'; ch = true; } } if (Object.keys(I).length) A.step(`Round ${r}, square ${q}: improve ${Object.keys(I).join(', ')} to ${D[q] + 1}.`, V({ ...I, [q]: 'cur' })); } if (!ch) { A.step(`Round ${r} changes nothing.`, V({})); break; } } const z = D[g] === Infinity ? -1 : D[g]; A.step(`${z} throws.`, A.text('Result', z, 'ok'));\n}\nA.scenario('Ladder and snake', '2 → 15 and 14 → 3', () => run([[-1, -1, -1, -1], [-1, 3, -1, -1], [-1, -1, -1, -1], [-1, 15, -1, -1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "BFS over squares",
+   "idea": "Each square is a node with edges to the next six squares (after following a snake or ladder); BFS finds the fewest rolls.",
+   "approach": "**BFS.** Convert a square number to `(row, col)`: `row = n - 1 - (s - 1) / n`, `col = (s - 1) % n`, mirrored on every other row.\nBFS from square 1; neighbours are the next six squares after following any snake or ladder. The first time `n²` is dequeued gives the\nminimum number of rolls.\n\n* Time: **O(n²)** — each square is visited once with six edges.\n* Space: **O(n²)** — the distance array.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(board) {\n  const n = board.length, T = n * n, pos = s => { const r = n - 1 - Math.floor((s - 1) / n); let c = (s - 1) % n; if ((n - 1 - r) % 2) c = n - 1 - c; return [r, c]; };\n  const label = board.map(r => r.slice());\n  for (let s = 1; s <= T; s++) { const [r, c] = pos(s); label[r][c] = board[r][c] === -1 ? s : `${s}→${board[r][c]}`; }\n  const dist = new Array(T + 1).fill(-1); dist[1] = 0; let q = [1];\n  const hl = () => { const o = []; for (let s = 1; s <= T; s++) if (dist[s] >= 0) { const [r, c] = pos(s); o.push([`${r},${c}`, dist[s] === 0 ? 'cur' : 'ok']); } return o; };\n  A.step('Squares are numbered from the bottom-left, snaking back and forth. \"a→b\" marks a snake or ladder. Breadth-first search from square 1.', A.grid('board', label, { hl: hl() }));\n  while (q.length) {\n    const nq = [];\n    for (const s of q) for (let nx = s + 1; nx <= Math.min(s + 6, T); nx++) { const [r, c] = pos(nx); const d = board[r][c] === -1 ? nx : board[r][c]; if (dist[d] === -1) { dist[d] = dist[s] + 1; nq.push(d); } }\n    if (!nq.length) break;\n    const rolls = dist[nq[0]];\n    A.step(`After ${rolls} roll${rolls > 1 ? 's' : ''} we can stand on squares ${nq.sort((a, b) => a - b).join(', ')}.${dist[T] >= 0 ? ` That includes square ${T}.` : ''}`, A.grid('board', label, { hl: hl() }), A.vars({ rolls }));\n    if (dist[T] >= 0) break;\n    q = nq;\n  }\n  A.step(dist[T] >= 0 ? `The minimum number of rolls is ${dist[T]}.` : 'The last square is unreachable.', A.text('Result', dist[T], dist[T] >= 0 ? 'ok' : 'bad'));\n}\nA.scenario('4 × 4 board', 'a ladder 2 → 15 and a snake 14 → 3', () => run([[-1, -1, -1, -1], [-1, 3, -1, -1], [-1, -1, -1, -1], [-1, 15, -1, -1]]));"
+  }
+ ]
+}

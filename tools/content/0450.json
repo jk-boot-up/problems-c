@@ -1,0 +1,31 @@
+{
+ "num": 450,
+ "slug": "delete-node-in-a-bst",
+ "title": "Delete Node in a BST",
+ "diff": "Medium",
+ "topic": "Binary Search Tree",
+ "cls": "DeleteNodeInBST",
+ "order": 221,
+ "companies": 10,
+ "spec": "Delete the node with value `key` from a BST (if present) and return the root of the still-valid BST.\n\n**Example**\n```\nroot = [5,3,6,2,4,null,7], key = 3 → [5,4,6,2,null,null,7]  (or [5,2,6,null,4,null,7])\n```\n\n**Constraints**\n* `0 <= n <= 10^4`; values are unique.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Rebuild from the values",
+   "idea": "Read all values in order, leave out the key, and build a balanced tree.",
+   "approach": "**New tree.** An in-order walk returns the values sorted. The middle value of the rest becomes the root, and both halves become its subtrees. This is correct, but touches every node, although only one should disappear.\n\n* Time: **O(n)** — read and build all nodes.\n* Space: **O(n)** — the values and the new tree.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(T, k) {\n  const R = A.mkTree(T), V = [], D = {}; A.step(`Read the values in order without ${k}.`, A.tree('tree', R)); const c = x => { if (!x) return; c(x.left); const o = x.val === k; if (!o) V.push(x.val); D[x.id] = o ? 'bad' : 'ok'; A.step(o ? `Leave out ${k}.` : `Collect ${x.val}.`, A.tree('tree', R, { hl: { ...D, [x.id]: o ? 'bad' : 'cur' } }), A.arr('values', V)); c(x.right); }; c(R); const N = { r: null }; const b = (f, e, set) => { if (f === e) return; const m = (f + e) >> 1, x = A.node(V[m]); set(x); A.step(`The middle ${V[m]} becomes a root.`, A.arr('values', V, { range: [f, e - 1], hl: { [m]: 'cur' } }), A.tree('new tree', N.r, { hl: { [x.id]: 'ok' } })); b(f, m, y => (x.left = y)); b(m + 1, e, y => (x.right = y)); }; b(0, V.length, x => (N.r = x)); A.step('Done.', A.tree('Result', N.r));\n}\nA.scenario('Two children', 'delete 3', () => run([5, 3, 6, 2, 4, null, 7], 3));\nA.scenario('Delete the root', 'delete 5', () => run([5, 3, 6], 5));"
+  },
+  {
+   "v": "v2",
+   "name": "Recursive delete with successor",
+   "idea": "Find the node; if it has two children, replace its value with its in-order successor and delete that successor instead.",
+   "approach": "**Three cases.** Recurse toward `key`. A node with no left child is replaced by its right child (and vice versa). A node with two children\ncopies the smallest value of its right subtree (the in-order successor) and deletes that value from the right subtree.\n\n* Time: **O(h)** — one walk down, plus one walk to the successor.\n* Space: **O(h)** — the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, key) {\n  let root = A.mkTree(arr);\n  const del = (n, k) => {\n    if (!n) return null;\n    if (k < n.val) { A.step(`${k} < ${n.val}: go left.`, A.tree('BST', root, { hl: { [n.id]: 'cur' } })); n.left = del(n.left, k); return n; }\n    if (k > n.val) { A.step(`${k} > ${n.val}: go right.`, A.tree('BST', root, { hl: { [n.id]: 'cur' } })); n.right = del(n.right, k); return n; }\n    if (!n.left || !n.right) { A.step(`Found ${k}. It has ${!n.left && !n.right ? 'no children: just remove it' : 'one child: that child takes its place'}.`, A.tree('BST', root, { hl: { [n.id]: 'bad' } })); return n.left || n.right; }\n    let s = n.right; while (s.left) s = s.left;\n    A.step(`Found ${k} with two children. Its in-order successor is ${s.val}, the smallest value on its right. Copy ${s.val} here, then delete it from the right subtree.`, A.tree('BST', root, { hl: { [n.id]: 'bad', [s.id]: 'alt' } }));\n    n.val = s.val; n.right = del(n.right, s.val); return n;\n  };\n  root = del(root, key);\n  A.step('The tree is still a valid BST.', A.tree('BST', root));\n}\nA.scenario('Two children', 'delete 3 from [5,3,6,2,4,null,7]', () => run([5, 3, 6, 2, 4, null, 7], 3));\nA.scenario('Leaf', 'delete 7', () => run([5, 3, 6, 2, 4, null, 7], 7));"
+  }
+ ]
+}

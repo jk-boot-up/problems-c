@@ -1,0 +1,221 @@
+[
+ [
+  "Arrays and strings",
+  "Loops, indexing and in-place edits: the base for everything else.",
+  [
+   "Array",
+   "Array / String",
+   "String",
+   "Strings",
+   "Simulation"
+  ]
+ ],
+ [
+  "Hashing",
+  "Trade memory for speed: look things up instead of searching.",
+  [
+   "Arrays & Hashing",
+   "Hashmap",
+   "Hash Map",
+   "Counting"
+  ]
+ ],
+ [
+  "Sorting",
+  "Put data in order first and many problems become a single pass.",
+  [
+   "Sorting"
+  ]
+ ],
+ [
+  "Two pointers",
+  "Walk an ordered array from two places at once.",
+  [
+   "Two Pointers"
+  ]
+ ],
+ [
+  "Sliding window",
+  "Two pointers that keep a running summary of what lies between them.",
+  [
+   "Sliding Window"
+  ]
+ ],
+ [
+  "Prefix sums",
+  "Answer range questions by subtracting two running totals.",
+  [
+   "Prefix Sum",
+   "Kadane's Algorithm"
+  ]
+ ],
+ [
+  "Binary search",
+  "Halve the search space, including searching directly for the answer.",
+  [
+   "Binary Search"
+  ]
+ ],
+ [
+  "Stacks and queues",
+  "Remember unfinished work; monotonic stacks find the next greater element.",
+  [
+   "Stack",
+   "Monotonic Stack",
+   "Queue"
+  ]
+ ],
+ [
+  "Linked lists",
+  "Careful pointer changes, slow and fast pointers.",
+  [
+   "Linked List"
+  ]
+ ],
+ [
+  "Matrices",
+  "Two-dimensional indexing and traversal patterns.",
+  [
+   "Matrix"
+  ]
+ ],
+ [
+  "Math",
+  "Digits, divisors and number patterns.",
+  [
+   "Math",
+   "Number Theory"
+  ]
+ ],
+ [
+  "Bit manipulation",
+  "Work on the binary form of numbers.",
+  [
+   "Bit Manipulation"
+  ]
+ ],
+ [
+  "Recursion and divide and conquer",
+  "Solve a problem with smaller copies of itself; needed for trees.",
+  [
+   "Recursion",
+   "Divide & Conquer",
+   "Divide and Conquer"
+  ]
+ ],
+ [
+  "Binary trees",
+  "Recursion on a structure: depth-first and breadth-first.",
+  [
+   "Binary Tree General",
+   "Binary Tree DFS",
+   "Binary Tree BFS",
+   "Tree"
+  ]
+ ],
+ [
+  "Binary search trees",
+  "Trees that keep their values in order.",
+  [
+   "Binary Search Tree"
+  ]
+ ],
+ [
+  "Heaps",
+  "Always have the smallest or largest item at hand.",
+  [
+   "Heap"
+  ]
+ ],
+ [
+  "Tries",
+  "Trees of characters for prefix lookups.",
+  [
+   "Trie"
+  ]
+ ],
+ [
+  "Intervals",
+  "Sort by an end point, then sweep.",
+  [
+   "Intervals"
+  ]
+ ],
+ [
+  "Greedy",
+  "Make the locally best choice, and know why it is safe.",
+  [
+   "Greedy"
+  ]
+ ],
+ [
+  "Backtracking",
+  "Explore every choice and undo it.",
+  [
+   "Backtracking",
+   "Enumeration"
+  ]
+ ],
+ [
+  "Graphs",
+  "Trees with cycles: traversal, components, topological order.",
+  [
+   "Graph General",
+   "Graph",
+   "Graph DFS",
+   "Graph BFS",
+   "Union Find"
+  ]
+ ],
+ [
+  "Shortest paths",
+  "Weighted graphs: Dijkstra, Bellman-Ford, Floyd-Warshall, spanning trees.",
+  [
+   "Shortest Path"
+  ]
+ ],
+ [
+  "Dynamic programming in one dimension",
+  "Backtracking with memory: store answers to subproblems.",
+  [
+   "1D DP",
+   "Dynamic Programming"
+  ]
+ ],
+ [
+  "Dynamic programming in several dimensions",
+  "Grids, pairs of strings, intervals, subsets and trees as states.",
+  [
+   "Multidimensional DP"
+  ]
+ ],
+ [
+  "String algorithms",
+  "Matching with KMP, Z and rolling hashes.",
+  [
+   "String Matching"
+  ]
+ ],
+ [
+  "Randomized algorithms",
+  "Use chance on purpose: sampling and shuffling.",
+  [
+   "Randomized"
+  ]
+ ],
+ [
+  "Design",
+  "Combine the structures above into one class.",
+  [
+   "Design"
+  ]
+ ],
+ [
+  "Advanced range structures",
+  "Fenwick and segment trees, sweeps over ordered sets.",
+  [
+   "Fenwick Tree",
+   "Segment Tree"
+  ]
+ ]
+]

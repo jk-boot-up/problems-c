@@ -1,0 +1,31 @@
+{
+ "num": 1304,
+ "slug": "find-n-unique-integers-sum-up-to-zero",
+ "title": "Find N Unique Integers Sum up to Zero",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "SumZero",
+ "order": 460,
+ "companies": 6,
+ "spec": "Return any array of `n` **distinct** integers that add up to 0.\n\n**Example**\n```\nn = 5 → [-2,-1,0,1,2]   (any valid answer is accepted)\nn = 1 → [0]\n```\n\n**Constraints**\n* `1 <= n <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Symmetric pairs",
+   "idea": "Pair each k with −k; add a 0 when n is odd.",
+   "approach": "**Mirror pairs.** Put `k` and `-k` for `k = 1..n/2`; each pair cancels. If `n` is odd, the remaining slot holds `0`.\n\n* Time: **O(n)** — one step per pair.\n* Space: **O(1)** — besides the output.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  const out = new Array(n).fill('·');\n  A.step(`Build ${n} distinct numbers that cancel out.`, A.arr('result', out));\n  let i = 0;\n  for (let k = 1; k <= Math.floor(n / 2); k++) { out[i++] = k; out[i++] = -k; A.step(`Add the pair ${k} and −${k}: they sum to 0.`, A.arr('result', out, { hl: { [i - 2]: 'ok', [i - 1]: 'ok' } }), A.vars({ sum: 0 })); }\n  if (n % 2) { out[i] = 0; A.step('n is odd: the last slot is 0.', A.arr('result', out, { hl: { [i]: 'cur' } })); }\n  A.step(`[${out}] sums to 0.`, A.text('Result', `[${out}]`, 'ok'));\n}\nA.scenario('Odd n', 'n = 5', () => run(5));\nA.scenario('Even n', 'n = 4', () => run(4));"
+  },
+  {
+   "v": "v2",
+   "name": "Balance with the last number",
+   "idea": "Take 1 to n - 1 and the negative of their sum.",
+   "approach": "**One number repairs everything.** The first numbers are different and positive. Their negative sum is negative, or 0 for `n = 1`, so it is different from all others.\n\n* Time: **O(n)** — one step per number.\n* Space: **O(1)** — besides the result.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  const O = Array(n).fill(''); let s = 0; O[n - 1] = 0; A.step('The last place collects the negative sum.', A.arr('out', O)); for (let i = 1; i < n; i++) { O[i - 1] = i; s += i; O[n - 1] = -s; A.step(`Add ${i}: the last number becomes ${-s}.`, A.arr('out', O, { hl: { [i - 1]: 'ok', [n - 1]: 'cur' } })); } A.step(`${n} different number${n > 1 ? 's' : ''} with the sum 0.`, A.arr('Result', O));\n}\nA.scenario('Five numbers', 'n = 5', () => run(5));\nA.scenario('Two numbers', 'n = 2', () => run(2));"
+  }
+ ]
+}

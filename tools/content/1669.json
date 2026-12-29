@@ -1,0 +1,31 @@
+{
+ "num": 1669,
+ "slug": "merge-in-between-linked-lists",
+ "title": "Merge In Between Linked Lists",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "MergeInBetween",
+ "order": 621,
+ "companies": 8,
+ "spec": "Remove the nodes from position `a` to `b` (0-based) of `list1` and put `list2` in their place.\n\n**Example**\n```\n[10,1,13,6,9,5], a = 3, b = 4, [1000000,1000001,1000002] → [10,1,13,1000000,1000001,1000002,5]\n```\n\n**Constraints**\n* `1 <= a <= b < list1.length - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Rebuild from arrays",
+   "idea": "Copy both lists into one array and build a new list.",
+   "approach": "**Collect the values.** Take the first `a` values of `list1`, all of `list2`, then the rest of `list1`. This needs extra memory and creates new nodes.\n\n* Time: **O(n + m)** — every value once.\n* Space: **O(n + m)** — the collected values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(l, a, b, m) {\n  const v = []; A.step('Collect the values in their new order.', A.list('list1', l), A.list('list2', m)); l.forEach((x, i) => { let s; if (i === a) { v.push(...m); s = `Position ${i}: first insert all of list2, then skip ${x}.`; } else if (i > a && i <= b) s = `Position ${i} is removed.`; else { v.push(x); s = `Keep ${x}.`; } A.step(s, A.list('list1', l, { hl: { [i]: i >= a && i <= b ? 'bad' : 'ok' } }), A.arr('values', v)); }); A.step('Build a new list from the values.', A.list('Result', v));\n}\nA.scenario('Replace two nodes', 'a = 3, b = 4', () => run([10, 1, 13, 6, 9, 5], 3, 4, [70, 71, 72]));"
+  },
+  {
+   "v": "v2",
+   "name": "Relink two borders",
+   "idea": "Find the node before position a and the node after position b, and hang the second list between them.",
+   "approach": "**Two links change.** Walk to node `a - 1`, then on to node `b + 1`. Link the first to the head of `list2` and the tail of `list2` to the second.\n\n* Time: **O(n + m)** — walking to `b` and to the end of `list2`.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(l, a, b, m) {\n  A.step(`Replace positions ${a} to ${b}.`, A.list('list1', l), A.list('list2', m)); A.step(`The last node to keep is at ${a - 1}: ${l[a - 1]}.`, A.list('list1', l, { hl: { [a - 1]: 'ok' } })); A.step(`Walk on to position ${b + 1}: ${l[b + 1]}.`, A.list('list1', l, { hl: { [a - 1]: 'ok', ...Object.fromEntries(l.map((_, i) => [i, i]).filter(([i]) => i >= a && i <= b).map(([i]) => [i, 'bad'])), [b + 1]: 'ok' } })); A.step(`Link ${l[a - 1]} to ${m[0]}, the head of list2.`, A.list('new list', [...l.slice(0, a), ...m], { hl: { [a - 1]: 'ok', [a]: 'ok' } })); const r = [...l.slice(0, a), ...m, ...l.slice(b + 1)]; A.step(`Link ${m.at(-1)}, its tail, to ${l[b + 1]}.`, A.list('new list', r, { hl: { [a + m.length - 1]: 'ok', [a + m.length]: 'ok' } })); A.step('Done.', A.list('Result', r));\n}\nA.scenario('Replace two nodes', 'a = 3, b = 4', () => run([10, 1, 13, 6, 9, 5], 3, 4, [70, 71, 72]));\nA.scenario('Replace four nodes', 'a = 1, b = 4', () => run([0, 1, 2, 3, 4, 5], 1, 4, [8, 9]));"
+  }
+ ]
+}

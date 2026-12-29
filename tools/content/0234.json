@@ -1,0 +1,31 @@
+{
+ "num": 234,
+ "slug": "palindrome-linked-list",
+ "title": "Palindrome Linked List",
+ "diff": "Easy",
+ "topic": "Linked List",
+ "cls": "PalindromeLinkedList",
+ "order": 188,
+ "companies": 14,
+ "spec": "Return `true` if a singly linked list reads the same forward and backward.\n\n**Example**\n```\n1 → 2 → 2 → 1 → true,   1 → 2 → false\n```\n\n**Constraints**\n* `1 <= n <= 10^5`\n\n**Follow-up:** O(n) time and O(1) space.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Copy the values",
+   "idea": "Put the values into an array and compare from both ends.",
+   "approach": "**Two pointers.** A singly linked list cannot be read backwards, but an array can. The list stays unchanged.\n\n* Time: **O(n)** — one copy and half a comparison.\n* Space: **O(n)** — the array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L) {\n  const V = []; A.step('Copy the values into an array.', A.list('list', L)); L.forEach((x, i) => { V.push(x); A.step(`Copy ${x}.`, A.list('list', L, { hl: { [i]: 'cur' } }), A.arr('values', V)); }); for (let i = 0, j = L.length - 1; i < j; i++, j--) { const o = L[i] === L[j]; A.step(`${L[i]} and ${L[j]} are ${o ? 'equal' : 'different'}.`, A.arr('values', V, { hl: { [i]: o ? 'ok' : 'bad', [j]: o ? 'ok' : 'bad' } })); if (!o) { A.step('No palindrome.', A.text('Result', false, 'bad')); return; } } A.step('All pairs are equal.', A.text('Result', true, 'ok'));\n}\nA.scenario('Odd length', '1→2→3→2→1', () => run([1, 2, 3, 2, 1]));\nA.scenario('No palindrome', '1→2→3→1', () => run([1, 2, 3, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Reverse second half",
+   "idea": "Reverse the second half in place and compare it with the first half.",
+   "approach": "**Half reversal.** Find the middle with slow/fast pointers, reverse the second half, then walk both halves comparing values.\n\n* Time: **O(n)** — a few linear passes.\n* Space: **O(1)** — pointers only.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals) {\n  const half2 = vals.slice(Math.ceil(vals.length / 2)).reverse();\n  A.step('Find the middle and reverse the second half.', A.list('first half', vals.slice(0, vals.length - half2.length)), A.list('second half reversed', half2, { hl: half2.map((_, i) => [i, 'alt']) }));\n  for (let i = 0; i < half2.length; i++) {\n    const ok = vals[i] === half2[i];\n    A.step(`${vals[i]} vs ${half2[i]}: ${ok ? 'equal' : 'different'}.`, A.list('first half', vals.slice(0, vals.length - half2.length), { hl: { [i]: ok ? 'ok' : 'bad' } }), A.list('second half reversed', half2, { hl: { [i]: ok ? 'ok' : 'bad' } }));\n    if (!ok) { A.step('Not a palindrome.', A.text('Result', 'false', 'bad')); return; }\n  }\n  A.step('All pairs matched: a palindrome.', A.text('Result', 'true', 'ok'));\n}\nA.scenario('Odd length', '1→2→3→2→1', () => run([1, 2, 3, 2, 1]));\nA.scenario('Not a palindrome', '1→2→3→1', () => run([1, 2, 3, 1]));"
+  }
+ ]
+}

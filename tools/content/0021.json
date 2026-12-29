@@ -1,0 +1,31 @@
+{
+ "num": 21,
+ "slug": "merge-two-sorted-lists",
+ "title": "Merge Two Sorted Lists",
+ "diff": "Easy",
+ "topic": "Linked List",
+ "cls": "MergeTwoSortedLists",
+ "order": 58,
+ "companies": 31,
+ "spec": "Merge two sorted linked lists `list1` and `list2` into one sorted list by splicing their nodes together. Return its head.\n\n**Example 1**\n```\nInput:  list1 = 1 → 2 → 4, list2 = 1 → 3 → 4\nOutput: 1 → 1 → 2 → 3 → 4 → 4\n```\n\n**Example 2**\n```\nInput:  list1 = null, list2 = 0\nOutput: 0\n```\n\n**Constraints**\n* `0..50` nodes per list; `-100 <= Node.val <= 100`; both sorted non-decreasing.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursive",
+   "idea": "The smaller head comes first; its next is the merge of everything that remains.",
+   "approach": "**Recursion.** If either list is empty, return the other. Otherwise the smaller head wins and its `next` becomes\n`mergeTwoLists(winner.next, other)`.\n\n* Time: **O(m + n)** — one call per node.\n* Space: **O(m + n)** — the recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const calls = [];\n  function rec(i, j) {\n    calls.push(`merge(${a.slice(i).join('→') || '∅'}, ${b.slice(j).join('→') || '∅'})`);\n    A.step(`Call ${calls[calls.length - 1]}.`, A.stack('call stack', calls));\n    if (i >= a.length || j >= b.length) { const r = i >= a.length ? b.slice(j) : a.slice(i); calls.pop(); A.step(`One list is empty, so return the other: ${r.join('→') || '∅'}.`, A.stack('call stack', calls)); return r; }\n    const fromA = a[i] <= b[j], rest = fromA ? rec(i + 1, j) : rec(i, j + 1), r = [fromA ? a[i] : b[j], ...rest];\n    calls.pop();\n    A.step(`${fromA ? a[i] : b[j]} is the smaller head; put it in front of the merged rest: ${r.join('→')}.`, A.stack('call stack', calls), A.list('result so far', r, { hl: { 0: 'ok' } }));\n    return r;\n  }\n  rec(0, 0);\n}\nA.scenario('Interleaved', 'list1 = 1→2→4, list2 = 1→3→4', () => run([1, 2, 4], [1, 3, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Iterative with dummy head",
+   "idea": "Repeatedly take the smaller head and attach it to the tail of the merged list.",
+   "approach": "**Dummy head + tail pointer.** While both lists have nodes, attach the smaller head to `tail` and advance it. Attach whatever remains.\n\n* Time: **O(m + n)** — each node is attached once.\n* Space: **O(1)** — nodes are re-linked, not copied.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  let i = 0, j = 0; const out = [];\n  A.step('Compare the two heads and attach the smaller one to the merged list.', A.list('list1', a, { ptr: [[0, 'p1']] }), A.list('list2', b, { ptr: [[0, 'p2']] }), A.list('merged', out));\n  while (i < a.length && j < b.length) {\n    const fromA = a[i] <= b[j];\n    out.push(fromA ? a[i] : b[j]);\n    A.step(`${a[i]} vs ${b[j]}: attach ${fromA ? a[i] + ' from list1' : b[j] + ' from list2'}.`, A.list('list1', a, { ptr: [[i, 'p1']], hl: a.map((_, k) => [k, k < i ? 'dim' : k === i && fromA ? 'ok' : '']) }), A.list('list2', b, { ptr: [[j, 'p2']], hl: b.map((_, k) => [k, k < j ? 'dim' : k === j && !fromA ? 'ok' : '']) }), A.list('merged', out, { hl: { [out.length - 1]: 'ok' } }));\n    if (fromA) i++; else j++;\n  }\n  const rest = i < a.length ? a.slice(i) : b.slice(j);\n  out.push(...rest);\n  A.step(rest.length ? `One list is empty. Attach the rest of the other (${rest.join(', ')}) in one step.` : 'Both lists are used up.', A.list('merged', out, { hl: out.map((_, k) => [k, k >= out.length - rest.length ? 'sel' : 'ok']) }));\n}\nA.scenario('Interleaved', 'list1 = 1→2→4, list2 = 1→3→4', () => run([1, 2, 4], [1, 3, 4]));\nA.scenario('Long tail', 'list1 = 5, list2 = 1→2→3→6', () => run([5], [1, 2, 3, 6]));"
+  }
+ ]
+}

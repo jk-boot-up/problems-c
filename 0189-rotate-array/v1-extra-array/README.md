@@ -1,0 +1,70 @@
+# 189. Rotate Array — v1: Extra array
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Array / String &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/rotate-array/)
+
+## Problem
+
+Rotate the integer array `nums` to the right by `k` steps, in place. `k` is non-negative and may be larger than the array length.
+
+**Example 1**
+```
+Input:  nums = [1,2,3,4,5,6,7], k = 3
+Output: [5,6,7,1,2,3,4]
+```
+
+**Example 2**
+```
+Input:  nums = [-1,-100,3,99], k = 2
+Output: [3,99,-1,-100]
+```
+
+**Constraints**
+* `1 <= nums.length <= 10^5`
+* `-2^31 <= nums[i] <= 2^31 - 1`
+* `0 <= k <= 10^5`
+
+**Follow-up:** can you do it in place with O(1) extra space?
+
+## Approach: Extra array
+
+> Write each value straight to its final index (i + k) % n in a copy, then copy back.
+
+**Copy to the target positions.** Value at `i` belongs at `(i + k) % n`. Fill a new array, then copy it back into `nums`.
+
+* Time: **O(n)** — two linear passes.
+* Space: **O(n)** — the temporary array.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/rotate_array.h` | Interface, with who frees what |
+| `src/rotate_array.c` | Solution |
+| `tests/test_rotate_array.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-triple-reversal](../v2-triple-reversal/README.md): Triple reversal (`O(n)` time, `O(1)` space)

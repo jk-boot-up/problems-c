@@ -1,0 +1,31 @@
+{
+ "num": 1979,
+ "slug": "find-greatest-common-divisor-of-array",
+ "title": "Find Greatest Common Divisor of Array",
+ "diff": "Easy",
+ "topic": "Number Theory",
+ "cls": "GcdOfArray",
+ "order": 1062,
+ "companies": 5,
+ "spec": "Return the greatest common divisor of the smallest and the largest number of the array.\n\n**Example**\n```\n[2,5,6,9,10] → 2\n[7,5,6,8,3]  → 1\n[3,3]        → 3\n```\n\n**Constraints**\n* up to `1000` numbers up to `1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count down",
+   "idea": "Test all possible divisors from the smallest number down.",
+   "approach": "**Brute force.** A common divisor cannot be larger than the smaller number. 1 always fits.\n\n* Time: **O(n + V)** — up to `V` divisors, the smallest number.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  const m = Math.min(...a), M = Math.max(...a); A.step(`Smallest ${m}, largest ${M}.`, A.arr('nums', a, { hl: { [a.indexOf(m)]: 'ok', [a.indexOf(M)]: 'alt' } })); for (let d = m; d; d--) { const o = m % d === 0 && M % d === 0; A.step(`${d}: ${m} mod ${d} = ${m % d}, ${M} mod ${d} = ${M % d}.`, A.vars({ divisor: d, 'divides both': o })); if (o) { A.step('This is the largest common divisor.', A.vars({ gcd: d })); A.step(`${d}.`, A.text('Result', d, 'ok')); return; } } }\nA.scenario('Common divisor', '[9,12,15]', () => run([9, 12, 15]));\nA.scenario('No common divisor', '[7,5,6,8,3]', () => run([7, 5, 6, 8, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Euclid with minimum and maximum",
+   "idea": "Find the smallest and the largest number, then compute their greatest common divisor.",
+   "approach": "**Euclid's algorithm.** `gcd(a, b) = gcd(b, a mod b)`, until the second number is 0. All other numbers of the array do not matter.\n\n* Time: **O(n + log V)** — one pass, then a few divisions.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a) {\n  let m = Math.min(...a), M = Math.max(...a); A.step('Only the smallest and the largest number matter.', A.arr('nums', a)); A.step(`Smallest ${m}, largest ${M}.`, A.arr('nums', a, { hl: { [a.indexOf(m)]: 'ok', [a.indexOf(M)]: 'alt' } })); while (m) { const r = M % m; A.step(`${M} mod ${m} = ${r}.`, A.vars({ a: M, b: m, remainder: r })); M = m; m = r; } A.step(`The remainder is 0, so ${M} divides both.`, A.vars({ gcd: M })); A.step(`${M}.`, A.text('Result', M, 'ok'));\n}\nA.scenario('Common divisor', '[18,24,30,42]', () => run([18, 24, 30, 42]));\nA.scenario('No common divisor', '[7,5,6,8,3]', () => run([7, 5, 6, 8, 3]));"
+  }
+ ]
+}

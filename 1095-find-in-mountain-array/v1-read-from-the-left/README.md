@@ -1,0 +1,60 @@
+# 1095. Find in Mountain Array — v1: Read from the left
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-in-mountain-array/)
+
+## Problem
+
+A mountain array rises strictly to a peak and then falls strictly. It can only be read by `get(index)` and `length()`, with at most 100 calls of `get`. Return the smallest index with the value `target`, or -1.
+
+**Example**
+```
+[1,2,3,4,5,3,1], target = 3 → 2
+[0,1,2,4,2,1], target = 3   → -1
+```
+
+**Constraints**
+* `3 <= length <= 10^4`
+
+## Approach: Read from the left
+
+> Go through the array until the target appears.
+
+**Linear search.** Correct, but with up to 10 000 calls of `get` it breaks the limit of 100.
+
+* Time: **O(n)** — up to `n` calls.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/find_in_mountain_array.h` | Interface, with who frees what |
+| `src/find_in_mountain_array.c` | Solution |
+| `tests/test_find_in_mountain_array.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-three-binary-searches](../v2-three-binary-searches/README.md): Three binary searches (`O(log n)` time, `O(1)` space)

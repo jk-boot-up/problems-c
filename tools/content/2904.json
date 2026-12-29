@@ -1,0 +1,31 @@
+{
+ "num": 2904,
+ "slug": "shortest-and-lexicographically-smallest-beautiful-string",
+ "title": "Shortest and Lexicographically Smallest Beautiful String",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "ShortestBeautifulSubstring",
+ "order": 837,
+ "companies": 5,
+ "spec": "A substring of the binary string `s` is beautiful if it contains exactly `k` ones. Return the shortest beautiful substring; among several, the lexicographically smallest one; `\"\"` if there is none.\n\n**Example**\n```\n\"100011001\", k = 3 → \"11001\"\n\"1011\", k = 2      → \"11\"\n\"000\", k = 1       → \"\"\n```\n\n**Constraints**\n* `1 <= s.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "All substrings by length",
+   "idea": "Test the lengths in rising order and stop at the first with a hit.",
+   "approach": "**Brute force.** For each length from `k` on, check all substrings, count their ones and keep the smallest one.\n\n* Time: **O(n³)** — all substrings with a count each.\n* Space: **O(n)** — the best substring.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  A.step(`Test all substrings, starting with length ${k}.`, A.chars('s', s)); for (let n = k; n <= s.length; n++) { const T = [...Array(s.length - n + 1).keys()].map(i => s.slice(i, i + n)), g = T.filter(t => [...t].filter(c => c === '1').length === k), b = g.sort()[0]; A.step(`Length ${n}: ${b ? `${g.length} substring${g.length > 1 ? 's' : ''} with ${k} ones` : 'no hit'}.`, A.arr('substrings', T, { noIdx: true, hl: Object.fromEntries(T.map((t, i) => [i, t === b ? 'ok' : ''])) })); if (b) { A.step(`Shortest: \"${b}\".`, A.text('Result', b, 'ok')); return; } } A.step('There is none.', A.text('Result', '\"\"', 'bad'));\n}\nA.scenario('Alphabetical order decides', '\"100011001\", k = 3', () => run('100011001', 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Window from one to one",
+   "idea": "A shortest substring begins and ends with a 1, so for each end there is only one candidate.",
+   "approach": "**Shrink as far as possible.** Add a character on the right. While there are more than `k` ones or the window begins with 0, remove on the left. If it has exactly `k` ones, compare it with the best: first by length, then alphabetically.\n\n* Time: **O(n²)** — `n` windows, each compared or copied in O(n).\n* Space: **O(n)** — the best substring.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  let b = '', l = 0, o = 0; A.step(`Look for the shortest window with ${k} one${k > 1 ? 's' : ''}.`, A.chars('s', s)); for (let r = 0; r < s.length; r++) { o += +s[r]; while (o > k || (l < r && s[l] === '0')) o -= +s[l++]; const t = s.slice(l, r + 1); let m = `${o} one${o === 1 ? '' : 's'}`; if (o === k) { const w = !b || t.length < b.length || (t.length === b.length && t < b); m = `\"${t}\" ${w ? 'is the new best' : 'is not better'}`; if (w) b = t; } A.step(`Add ${s[r]}: ${m}.`, A.chars('s', s, { range: [l, r], hl: { [r]: o === k ? 'ok' : 'cur' } }), A.vars({ ones: o, best: b || '–' })); } A.step(b ? `Shortest: \"${b}\".` : 'There is none.', A.text('Result', b || '\"\"', b ? 'ok' : 'bad'));\n}\nA.scenario('Alphabetical order decides', '\"100011001\", k = 3', () => run('100011001', 3));\nA.scenario('Too few ones', '\"0100\", k = 2', () => run('0100', 2));"
+  }
+ ]
+}

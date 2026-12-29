@@ -1,0 +1,61 @@
+# 749. Contain Virus — v1: Regions as sets of a union-find
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Matrix &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/contain-virus/)
+
+## Problem
+
+Infected cells (1) spread every night to all neighbouring healthy cells (0) unless a wall is in between. Each day, one region can be surrounded completely with walls: the one that would infect the most healthy cells next. Return the number of walls used until the virus is contained or everything is infected.
+
+**Example**
+```
+[[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0]] → 10
+[[1,1,1],[1,0,1],[1,1,1]]                                                 → 4
+```
+
+**Constraints**
+* up to `50 × 50` cells; the region to choose is always unique
+
+## Approach: Regions as sets of a union-find
+
+> Join infected neighbours, then let every healthy cell look at the regions around it.
+
+**Look from the healthy side.** Each day, a union-find joins neighbouring infected cells. Every healthy cell then looks at its four neighbours: each infected one needs a wall, and each different region counts the cell as threatened once. After choosing the worst region, a healthy cell becomes infected if any other region touches it. No lists of cells and no recursion over the grid are needed.
+
+* Time: **O(d · m · n)** — `d` days, at most about `m + n`; the union-find steps are practically constant.
+* Space: **O(m · n)** — parents, counters and the next state.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/contain_virus.h` | Interface, with who frees what |
+| `src/contain_virus.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_contain_virus.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-simulate-day-by-day](../v2-simulate-day-by-day/README.md): Simulate day by day (`O(d · m · n)` time, `O(m · n)` space)

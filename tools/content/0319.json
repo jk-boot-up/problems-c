@@ -1,0 +1,31 @@
+{
+ "num": 319,
+ "slug": "bulb-switcher",
+ "title": "Bulb Switcher",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "BulbSwitcher",
+ "order": 401,
+ "companies": 9,
+ "spec": "There are `n` bulbs, all off. In round `i` (for `i = 1..n`) you toggle every `i`-th bulb. Return how many bulbs are on after `n` rounds.\n\n**Example**\n```\nn = 3 → 1\nn = 0 → 0\nn = 1 → 1\n```\n\n**Constraints**\n* `0 <= n <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count the squares one by one",
+   "idea": "A bulb stays on only if its number is a square, so go from square to square.",
+   "approach": "**Why squares?** Bulb `b` is toggled once for each divisor of `b`. Divisors come in pairs such as 2 · 6 = 12, so their number is even, except for squares, where one divisor is paired with itself. Simulating all rounds would take O(n log n) steps, which is too slow for `n` up to 10⁹. The next square after `r²` is `2r + 1` further.\n\n* Time: **O(√n)** — one step per square; the chart shows the next larger class.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  const D = b => [...Array(b).keys()].map(i => i + 1).filter(d => b % d === 0), L = [...Array(n + 1).keys()]; A.step('A bulb is toggled once per divisor.', A.arr('bulbs', L)); for (const b of [n % 2 ? n - 1 : n, 4]) A.step(`Bulb ${b}: divisors ${D(b).join(', ')}, so ${D(b).length} toggles. It ends ${D(b).length % 2 ? 'on' : 'off'}.`, A.arr('bulbs', L, { hl: { [b]: D(b).length % 2 ? 'ok' : 'bad' } })); let c = 0; const H = {}; for (let s = 1; s <= n; s += 2 * c + 1) { c++; H[s] = 'ok'; A.step(`${c} · ${c} = ${s}: this bulb stays on. The next square is ${2 * c + 1} further.`, A.arr('bulbs', L, { hl: { ...H } }), A.vars({ count: c })); } A.step(`${c} bulbs are on.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Ten bulbs', 'n = 10', () => run(10));\nA.scenario('Twenty bulbs', 'n = 20', () => run(20));"
+  },
+  {
+   "v": "v2",
+   "name": "Count perfect squares",
+   "idea": "Bulb i is toggled once per divisor; only perfect squares have an odd number of divisors.",
+   "approach": "**Divisors pair up.** Bulb `k` is toggled in every round `d` that divides `k`. Divisors come in pairs `d` and `k / d`, except when\n`d = √k`. So bulb `k` ends on exactly when `k` is a perfect square, and there are `⌊√n⌋` of those up to `n`.\n\n* Time: **O(1)** — one square root.\n* Space: **O(1)**.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(n) {\n  const on = new Array(n).fill(false), view = () => A.arr('bulbs 1..n', on.map(b => (b ? 'on' : 'off')), { noIdx: true, hl: Object.fromEntries(on.map((b, i) => [i, b ? 'ok' : 'dim'])) });\n  A.step(`${n} bulbs start off.`, view());\n  for (let r = 1; r <= n; r++) {\n    for (let k = r; k <= n; k += r) on[k - 1] = !on[k - 1];\n    if (r <= 4 || r === n) A.step(`Round ${r}: toggle every ${r === 1 ? '' : r + '-th '}bulb${r === 1 ? '' : ''}.`, view(), A.vars({ round: r, on: on.filter(Boolean).length }));\n  }\n  const sq = on.map((b, i) => (b ? i + 1 : 0)).filter(Boolean);\n  A.step(`The bulbs left on are ${sq.join(', ')}: the perfect squares, whose divisors cannot all pair up.`, view());\n  A.step(`⌊√${n}⌋ = ${Math.floor(Math.sqrt(n))}.`, A.text('Result', Math.floor(Math.sqrt(n)), 'ok'));\n}\nA.scenario('Ten bulbs', 'n = 10', () => run(10));"
+  }
+ ]
+}

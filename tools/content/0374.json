@@ -1,0 +1,31 @@
+{
+ "num": 374,
+ "slug": "guess-number-higher-or-lower",
+ "title": "Guess Number Higher or Lower",
+ "diff": "Easy",
+ "topic": "Binary Search",
+ "cls": "GuessNumber",
+ "order": 287,
+ "companies": 7,
+ "spec": "A number `pick` is chosen from `1..n`. The API `guess(num)` returns `-1` if `num > pick`, `1` if `num < pick`, `0` if correct. Return `pick`.\n(Here the API is a method of the same class, initialised with the hidden pick.)\n\n**Example**\n```\nn = 10, pick = 6 → 6,   n = 1, pick = 1 → 1\n```\n\n**Constraints**\n* `1 <= pick <= n <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Two guesses per round",
+   "idea": "Divide the range into three parts and ask at both borders.",
+   "approach": "**Ternary search.** Two guesses tell in which third the number is. A round keeps one third, but needs two questions, so it is slightly slower than halving: 2 · log₃ n is more than log₂ n.\n\n* Time: **O(log n)** — up to 2 · log₃ n guesses.\n* Space: **O(1)**",
+   "tc": "logn",
+   "sc": "1",
+   "trace": "function run(n, p) {\n  const V = [...Array(n).keys()].map(i => i + 1); let l = 1, h = n, g = 0; A.step(`The number is between 1 and ${n}.`, A.arr('numbers', V, { noIdx: true })); for (;;) { const t = Math.floor((h - l) / 3), a = l + t, b = h - t; g += 2; const W = x => (p === x ? 'correct' : p < x ? 'too high' : 'too low'); A.step(`Guess ${a}: ${W(a)}. Guess ${b}: ${W(b)}.`, A.arr('numbers', V, { noIdx: true, range: [l - 1, h - 1], hl: { [a - 1]: p === a ? 'ok' : 'cur', [b - 1]: p === b ? 'ok' : 'cur' } }), A.vars({ guesses: g })); if (p === a || p === b) { A.step(`It is ${p}.`, A.text('Result', p, 'ok')); return; } if (p < a) h = a - 1; else if (p > b) l = b + 1; else { l = a + 1; h = b - 1; } A.step(`Continue between ${l} and ${h}.`, A.arr('numbers', V, { noIdx: true, range: [l - 1, h - 1] }), A.vars({ guesses: g })); }\n}\nA.scenario('Twenty numbers', 'the number is 13', () => run(20, 13));\nA.scenario('Number at the end', '15 numbers, it is 14', () => run(15, 14));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search on the hint",
+   "idea": "Binary search guided by the hint: too high, too low, or correct.",
+   "approach": "**Binary search.** Halve `[lo, hi]` according to `guess(mid)`, using `>>>` so `lo + hi` never overflows.\n\n* Time: **O(log n)** — about 31 guesses at most.\n* Space: **O(1)** — two bounds.",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(n, pick) {\n  let lo = 1, hi = n, tries = 0;\n  const nums = [...Array(n)].map((_, i) => i + 1);\n  while (true) {\n    const mid = (lo + hi) >> 1; tries++;\n    const r = Math.sign(pick - mid);\n    A.step(`Guess ${mid}: ${r === 0 ? 'correct' : r < 0 ? 'too high, so search below' : 'too low, so search above'}.`, A.arr('1..n', nums, { range: [lo - 1, hi - 1], hl: { [mid - 1]: r === 0 ? 'ok' : 'cur' }, noIdx: true }), A.vars({ guesses: tries }));\n    if (r === 0) { A.step(`Found ${mid} in ${tries} guesses.`, A.text('Result', mid, 'ok')); return; }\n    if (r < 0) hi = mid - 1; else lo = mid + 1;\n  }\n}\nA.scenario('n = 20', 'pick = 13', () => run(20, 13));"
+  }
+ ]
+}

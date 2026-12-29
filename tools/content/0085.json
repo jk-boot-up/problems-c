@@ -1,0 +1,31 @@
+{
+ "num": 85,
+ "slug": "maximal-rectangle",
+ "title": "Maximal Rectangle",
+ "diff": "Hard",
+ "topic": "Stack",
+ "cls": "MaximalRectangle",
+ "order": 172,
+ "companies": 13,
+ "spec": "Given a binary matrix of `'0'` and `'1'`, return the area of the largest rectangle containing only `'1'`s.\n\n**Example**\n```\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0   → 6\n```\n\n**Constraints**\n* `1 <= rows, cols <= 200`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Widths from the right",
+   "idea": "For each lower right corner, go up and keep the smallest width.",
+   "approach": "**Direct search.** `width[r][c]` counts the ones to the left, including the cell. With the lower right corner at `(r, c)`, go up row by row; the narrowest row limits the rectangle.\n\n* Time: **O(m² · n)** — up to `m` steps upwards per cell.\n* Space: **O(m · n)** — the widths.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(M) {\n  M = M.map(r => [...r].map(Number)); const W = M.map(r => r.map(() => 0)), n = M[0].length; let b = 0; A.step('Count the ones to the left for each cell.', A.grid('matrix', M)); M.forEach((q, r) => q.forEach((x, c) => { if (!x) return; W[r][c] = c ? W[r][c - 1] + 1 : 1; let k = n, B = [0, 0, 0]; for (let t = r; t >= 0 && W[t][c]; t--) { k = Math.min(k, W[t][c]); const a = k * (r - t + 1); if (a > B[0]) B = [a, k, r - t + 1]; } const o = B[0] > b; b = Math.max(b, B[0]); const H = {}; for (let i = 0; i < B[2]; i++) for (let j = 0; j < B[1]; j++) H[`${r - i},${c - j}`] = o ? 'ok' : 'cur'; A.step(`Corner (${r}, ${c}): largest is ${B[2]} high and ${B[1]} wide, area ${B[0]}.`, A.grid('matrix', M, { hl: H }), A.grid('width', W, { hl: { [`${r},${c}`]: 'cur' } }), A.vars({ best: b })); })); A.step(`Largest area ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two rows, three columns', '4 × 5', () => run(['10100', '10111', '11111', '10010']));\nA.scenario('One long row', '2 × 4', () => run(['0100', '1111']));"
+  },
+  {
+   "v": "v2",
+   "name": "Row histograms + monotonic stack",
+   "idea": "Each row turns the matrix above it into a histogram; reuse the largest-rectangle-in-histogram stack per row.",
+   "approach": "**Histogram per row.** `heights[c]` counts consecutive `'1'`s ending at the current row in column `c` (reset to 0 on `'0'`). After each\nrow, the largest rectangle in that histogram is the best rectangle whose bottom edge is this row.\n\n* Time: **O(m·n)** — each row costs O(n) for the stack.\n* Space: **O(n)** — the heights and the stack.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(rows) {\n  const n = rows[0].length, h = new Array(n).fill(0); let best = 0;\n  const largest = a => { let b = 0, span = null; for (let l = 0; l < a.length; l++) { let mn = Infinity; for (let r = l; r < a.length; r++) { mn = Math.min(mn, a[r]); if (mn * (r - l + 1) > b) { b = mn * (r - l + 1); span = [l, r, mn]; } } } return [b, span]; };\n  rows.forEach((row, i) => {\n    for (let c = 0; c < n; c++) h[c] = row[c] === '1' ? h[c] + 1 : 0;\n    const [area, span] = largest(h); best = Math.max(best, area);\n    const hl = {}; if (span) for (let x = i - span[2] + 1; x <= i; x++) for (let y = span[0]; y <= span[1]; y++) hl[`${x},${y}`] = 'ok';\n    A.step(`Row ${i}: column heights of 1s ending here are [${h}]. The largest rectangle in this histogram has area ${area}. Best: ${best}.`, A.grid('matrix', rows.map(r => [...r]), { hl: { ...Object.fromEntries(rows.flatMap((r, x) => [...r].map((ch, y) => [`${x},${y}`, x > i ? 'dim' : ch === '1' ? 'sel' : '']))), ...hl } }), A.arr('heights', h));\n  });\n  A.step(`The largest all-ones rectangle has area ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', '4 × 5 matrix', () => run(['10100', '10111', '11111', '10010']));"
+  }
+ ]
+}

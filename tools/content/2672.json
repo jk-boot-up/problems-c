@@ -1,0 +1,31 @@
+{
+ "num": 2672,
+ "slug": "number-of-adjacent-elements-with-the-same-color",
+ "title": "Number of Adjacent Elements With the Same Color",
+ "diff": "Medium",
+ "topic": "Array",
+ "cls": "AdjacentSameColor",
+ "order": 654,
+ "companies": 7,
+ "spec": "`n` elements start uncoloured (0). Each query `[index, color]` colours one element. Return after each query how many neighbouring pairs have the same colour, not counting uncoloured elements.\n\n**Example**\n```\nn = 4, queries = [[0,2],[1,2],[3,1],[1,1],[2,1]] → [0,1,1,0,2]\nn = 1, queries = [[0,100000]]                    → [0]\n```\n\n**Constraints**\n* up to `10^5` elements and queries",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count again after each query",
+   "idea": "Scan the whole array for equal neighbours each time.",
+   "approach": "**Brute force.** Colour the element and compare all neighbouring pairs.\n\n* Time: **O(n · q)** — a scan per query.\n* Space: **O(n)** — the colours.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(n, Q) {\n  const c = new Array(n).fill(0), o = []; A.step('All elements are uncoloured (0).', A.arr('colours', c)); Q.forEach(([i, x]) => { c[i] = x; const hl = {}; let s = 0; for (let k = 1; k < n; k++) if (c[k] && c[k] === c[k - 1]) { s++; hl[k] = hl[k - 1] = 'ok'; } o.push(s); A.step(`Colour ${i} with ${x} and compare all neighbours: ${s} equal pair${s === 1 ? '' : 's'}.`, A.arr('colours', c, { hl }), A.arr('answers', o)); }); A.step('All queries are done.', A.arr('Result', o));\n}\nA.scenario('Four elements', '5 queries', () => run(4, [[0, 2], [1, 2], [3, 1], [1, 1], [2, 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Update only the two neighbours",
+   "idea": "A query changes at most two pairs: subtract the old matches and add the new ones.",
+   "approach": "**Keep a running count.** Only the pairs with the left and the right neighbour can change. If the element had a colour, subtract the pairs that matched it; then set the new colour and add the pairs that match now.\n\n* Time: **O(n + q)** — constant work for each of `q` queries.\n* Space: **O(n)** — the colours.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, Q) {\n  const c = new Array(n).fill(0), o = []; let s = 0; const m = i => (c[i] ? (c[i - 1] === c[i]) + (c[i + 1] === c[i]) : 0); A.step('All elements are uncoloured (0).', A.arr('colours', c)); Q.forEach(([i, x]) => { const a = m(i); c[i] = x; const b = m(i); s += b - a; o.push(s); A.step(`Colour ${i} with ${x}: ${a} old pair${a === 1 ? '' : 's'} lost, ${b} new. Now ${s}.`, A.arr('colours', c, { hl: { [i]: 'cur', ...(b && c[i - 1] === x ? { [i - 1]: 'ok' } : {}), ...(b && c[i + 1] === x ? { [i + 1]: 'ok' } : {}) } }), A.arr('answers', o)); }); A.step('All queries are done.', A.arr('Result', o));\n}\nA.scenario('Four elements', '5 queries', () => run(4, [[0, 2], [1, 2], [3, 1], [1, 1], [2, 1]]));\nA.scenario('Same colour again', '4 queries', () => run(3, [[0, 3], [2, 3], [1, 3], [1, 3]]));"
+  }
+ ]
+}

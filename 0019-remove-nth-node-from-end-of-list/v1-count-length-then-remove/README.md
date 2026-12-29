@@ -1,0 +1,69 @@
+# 19. Remove Nth Node From End of List — v1: Count length, then remove
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Linked List &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
+
+## Problem
+
+Remove the `n`-th node from the **end** of the list and return its head.
+
+**Example 1**
+```
+Input:  head = 1 → 2 → 3 → 4 → 5, n = 2
+Output: 1 → 2 → 3 → 5
+```
+
+**Example 2**
+```
+Input:  head = 1, n = 1
+Output: (empty)
+```
+
+**Constraints**
+* `1 <= sz <= 30`; `1 <= n <= sz`
+
+**Follow-up:** one pass.
+
+## Approach: Count length, then remove
+
+> First count the nodes, then walk to position length − n.
+
+**Two passes.** Count the length `L`. The node to remove is at index `L - n`; walk `L - n` steps from a dummy and unlink the next node.
+
+* Time: **O(L)** — two passes.
+* Space: **O(1)** — a counter and a pointer.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/remove_nth_from_end.h` | Interface, with who frees what |
+| `src/remove_nth_from_end.c` | Solution |
+| `src/list_node.h` | Linked list node and helpers |
+| `tests/test_remove_nth_from_end.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-one-pass-gap-of-n](../v2-one-pass-gap-of-n/README.md): One pass, gap of n (`O(L)` time, `O(1)` space)

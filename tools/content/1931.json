@@ -1,0 +1,31 @@
+{
+ "num": 1931,
+ "slug": "painting-a-grid-with-three-different-colors",
+ "title": "Painting a Grid With Three Different Colors",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "PaintGridThreeColors",
+ "order": 742,
+ "companies": 7,
+ "spec": "Colour every cell of an `m × n` grid red, green or blue so that neighbouring cells differ. Return the number of ways modulo `10^9 + 7`.\n\n**Example**\n```\nm = 1, n = 1 → 3\nm = 1, n = 2 → 6\nm = 5, n = 5 → 580986\n```\n\n**Constraints**\n* `1 <= m <= 5`, `1 <= n <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Cell by cell with a profile",
+   "idea": "Fill the grid in reading order and remember only the last m colours.",
+   "approach": "**Broken profile.** Going down each column, a new cell must differ from the cell above (the last colour) and from the one to its left (the colour `m` cells ago). A map from the last `m` colours to the number of ways is enough.\n\n* Time: **O(m · n · 3^m)** — up to three extensions for each profile and cell.\n* Space: **O(3^m)** — the profiles.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(m, n) {\n  let W = { '': 1 }; A.step('Fill the cells column by column. Remember the last colours only.', A.vars({ cells: m * n })); for (let c = 0; c < m * n; c++) { const N = {}; for (const [p, w] of Object.entries(W)) for (const x of 'RGB') { if (c % m && p.at(-1) === x) continue; if (c >= m && p[0] === x) continue; const q = (p + x).slice(-m); N[q] = (N[q] || 0) + w; } W = N; const g = [...Array(m)].map((_, r) => [...Array(n)].map((_, k) => (k * m + r < c ? '✓' : k * m + r === c ? '?' : ''))); A.step(`Cell (${c % m}, ${Math.floor(c / m)}): it must differ from ${[c % m ? 'the one above' : '', c >= m ? 'the one on the left' : ''].filter(Boolean).join(' and ') || 'nothing yet'}.`, A.grid('grid', g, { hl: { [`${c % m},${Math.floor(c / m)}`]: 'cur' } }), A.map('ways by last colours', W)); } const t = Object.values(W).reduce((a, b) => a + b); A.step(`${t} ways.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Two rows', '2 × 3', () => run(2, 3));"
+  },
+  {
+   "v": "v2",
+   "name": "One column at a time",
+   "idea": "Only the colours of the previous column matter; there are at most 48 valid columns.",
+   "approach": "**Column states.** Write a column as a number with `m` digits in base 3 and keep those without equal neighbours: `3 · 2^(m-1)`. Find once which pairs of columns differ in every row. `ways[s]` counts the grids that end with column `s`; the next column adds up all compatible states.\n\n* Time: **O(n · C²)** — `C` is the number of valid columns, at most 48.\n* Space: **O(C²)** — the compatible pairs.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(m, n) {\n  const S = []; (function f(c) { if (c.length === m) { S.push(c.join('')); return; } for (const x of 'RGB') if (c.at(-1) !== x) f([...c, x]); })([]); const ok = (a, b) => [...a].every((x, i) => x !== b[i]); A.step(`${S.length} columns of height ${m} have no equal neighbours (read from top to bottom).`, A.arr('columns', S, { noIdx: true })); const x = S.map((_, i) => i).filter(i => ok(S[0], S[i])); A.step(`Next to ${S[0]}, only ${x.map(i => S[i]).join(', ')} can stand.`, A.arr('columns', S, { noIdx: true, hl: { 0: 'cur', ...Object.fromEntries(x.map(i => [i, 'ok'])) } })); let w = S.map(() => 1); A.step('One column: each state has one way.', A.arr('columns', S, { noIdx: true }), A.arr('ways', w, { noIdx: true })); for (let k = 2; k <= n; k++) { w = S.map(a => S.reduce((t, b, j) => t + (ok(a, b) ? w[j] : 0), 0)); A.step(`${k} columns: add up the ways of all fitting columns.`, A.arr('columns', S, { noIdx: true }), A.arr('ways', w, { noIdx: true }), A.vars({ total: w.reduce((a, b) => a + b) })); } const t = w.reduce((a, b) => a + b); A.step(`${t} ways.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Two rows', '2 × 4', () => run(2, 4));\nA.scenario('Three rows', '3 × 3', () => run(3, 3));"
+  }
+ ]
+}

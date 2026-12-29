@@ -1,0 +1,31 @@
+{
+ "num": 2418,
+ "slug": "sort-the-people",
+ "title": "Sort the People",
+ "diff": "Easy",
+ "topic": "Sorting",
+ "cls": "SortPeople",
+ "order": 949,
+ "companies": 5,
+ "spec": "`names[i]` has the height `heights[i]`; all heights differ. Return the names from tallest to shortest.\n\n**Example**\n```\n[\"Mary\",\"John\",\"Emma\"], [180,165,170] → [\"Mary\",\"Emma\",\"John\"]\n[\"Alice\",\"Bob\",\"Bob\"], [155,185,150]  → [\"Bob\",\"Alice\",\"Bob\"]\n```\n\n**Constraints**\n* up to `1000` people",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count the taller people",
+   "idea": "The place of each person is the number of taller people.",
+   "approach": "**Rank by counting.** All heights differ, so every person gets a different place. No sorting is needed.\n\n* Time: **O(n²)** — compare everybody with everybody.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(N, H) {\n  const R = N.map(() => ''); A.step('Count the taller ones for each person.', A.arr('names', N), A.arr('heights', H)); N.forEach((n, i) => { const T = H.flatMap((h, j) => (h > H[i] ? [j] : [])); R[T.length] = n; A.step(`${n}: ${T.length} taller, so place ${T.length}.`, A.arr('heights', H, { hl: { [i]: 'cur', ...Object.fromEntries(T.map(j => [j, 'alt'])) } }), A.arr('out', R, { hl: { [T.length]: 'ok' } })); }); A.step('Sorted.', A.arr('Result', R));\n}\nA.scenario('Four people', 'different names', () => run(['Mary', 'John', 'Emma', 'Liam'], [180, 165, 170, 177]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort the indices",
+   "idea": "Sort indices by height, then read the names in this order.",
+   "approach": "**Keep both arrays together.** Sorting indices avoids pairs and leaves the input unchanged. A map from name to height would fail, since names can repeat.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the indices.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(N, H) {\n  const O = N.map((_, i) => i), R = N.map(() => ''); A.step('Names and heights belong together by index.', A.arr('names', N), A.arr('heights', H)); O.sort((a, b) => H[b] - H[a]); A.step('Sort the indices by falling height.', A.arr('heights', H), A.arr('order', O)); O.forEach((i, k) => { R[k] = N[i]; A.step(`Place ${k}: index ${i}, ${N[i]} with ${H[i]}.`, A.arr('names', N, { hl: { [i]: 'cur' } }), A.arr('order', O, { hl: { [k]: 'cur' } }), A.arr('out', R, { hl: { [k]: 'ok' } })); }); A.step('Sorted.', A.arr('Result', R));\n}\nA.scenario('Four people', 'different names', () => run(['Mary', 'John', 'Emma', 'Liam'], [180, 165, 170, 177]));\nA.scenario('Equal names', 'Bob twice', () => run(['Alice', 'Bob', 'Bob'], [155, 185, 150]));"
+  }
+ ]
+}

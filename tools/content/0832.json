@@ -1,0 +1,31 @@
+{
+ "num": 832,
+ "slug": "flipping-an-image",
+ "title": "Flipping an Image",
+ "diff": "Easy",
+ "topic": "Matrix",
+ "cls": "FlipImage",
+ "order": 1048,
+ "companies": 5,
+ "spec": "Reverse each row of the binary matrix, then replace every 0 by 1 and every 1 by 0. Return the result.\n\n**Example**\n```\n[[1,1,0],[1,0,1],[0,0,0]] → [[1,0,0],[0,1,0],[1,1,1]]\n```\n\n**Constraints**\n* `1 <= n <= 20`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "New matrix",
+   "idea": "Compute each cell of the result from the mirrored cell.",
+   "approach": "**Formula.** `out[r][c] = 1 - image[r][n - 1 - c]`. The input stays unchanged.\n\n* Time: **O(n²)** — each cell once.\n* Space: **O(n²)** — the new matrix.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(M) {\n  const n = M.length, O = M.map(r => r.map(() => '')); A.step('Read the mirrored cell and invert it.', A.grid('image', M)); for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { O[r][c] = 1 - M[r][n - 1 - c]; A.step(`Row ${r}, column ${c}: 1 − ${M[r][n - 1 - c]} = ${O[r][c]}.`, A.grid('image', M, { hl: { [`${r},${n - 1 - c}`]: 'cur' } }), A.grid('out', O, { hl: { [`${r},${c}`]: 'ok' } })); } A.step('Done.', A.grid('Result', O));\n}\nA.scenario('Odd size', '3 × 3', () => run([[1, 1, 0], [1, 0, 1], [0, 0, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Swap and invert together",
+   "idea": "Reversing a row and inverting it can be done in one step with two pointers.",
+   "approach": "**Two pointers per row.** Take the values at both ends, write each one inverted to the other side and move inwards. `x ^ 1` inverts a bit. In the middle of an odd row, both pointers meet, and the value is simply inverted.\n\n* Time: **O(n²)** — each cell once.\n* Space: **O(1)** — in place.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(M) {\n  M = M.map(r => r.slice()); const D = {}; A.step('Two pointers per row.', A.grid('image', M)); M.forEach((R, i) => { for (let l = 0, r = R.length - 1; l <= r; l++, r--) { const a = R[l], b = R[r]; R[l] = b ^ 1; R[r] = a ^ 1; A.step(l === r ? `The middle ${a} becomes ${a ^ 1}.` : `${a} and ${b}: swap and invert to ${b ^ 1} and ${a ^ 1}.`, A.grid('image', M, { hl: { ...D, [`${i},${l}`]: 'cur', [`${i},${r}`]: 'cur' } })); D[`${i},${l}`] = D[`${i},${r}`] = 'ok'; } }); A.step('Done.', A.grid('Result', M));\n}\nA.scenario('Odd size', '3 × 3', () => run([[1, 1, 0], [1, 0, 1], [0, 0, 0]]));\nA.scenario('Even size', '4 × 4', () => run([[1, 1, 0, 0], [1, 0, 0, 1], [0, 1, 1, 1], [1, 0, 1, 0]]));"
+  }
+ ]
+}

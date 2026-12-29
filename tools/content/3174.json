@@ -1,0 +1,31 @@
+{
+ "num": 3174,
+ "slug": "clear-digits",
+ "title": "Clear Digits",
+ "diff": "Easy",
+ "topic": "Stack",
+ "cls": "ClearDigits",
+ "order": 933,
+ "companies": 5,
+ "spec": "Repeatedly delete the first digit together with the closest non-digit on its left, until no digit is left. Return the result.\n\n**Example**\n```\n\"abc\"  → \"abc\"\n\"cb34\" → \"\"\n```\n\n**Constraints**\n* `1 <= s.length <= 100`; every digit has a partner",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Delete step by step",
+   "idea": "Search the first digit again and again and delete it with the character before it.",
+   "approach": "**Literal simulation.** Before the first digit there are only letters, so its partner is directly on its left. Each deletion shifts the rest.\n\n* Time: **O(n²)** — a search and a shift per digit.\n* Space: **O(n)** — the changing text.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  A.step('Search the first digit.', A.chars('text', s)); for (;;) { const i = [...s].findIndex(c => c >= '0' && c <= '9'); if (i < 0) break; A.step(`First digit ${s[i]} at ${i}, partner ${s[i - 1]}.`, A.chars('text', s, { hl: { [i]: 'bad', [i - 1]: 'bad' } })); s = s.slice(0, i - 1) + s.slice(i + 1); A.step('Delete both.', A.chars('text', s)); } A.step(`No digit left: \"${s}\".`, A.text('Result', s || '\"\"', 'ok'));\n}\nA.scenario('Some letters remain', '\"ab1cd23e\"', () => run('ab1cd23e'));\nA.scenario('Nothing remains', '\"cb34\"', () => run('cb34'));"
+  },
+  {
+   "v": "v2",
+   "name": "Digits pop letters",
+   "idea": "The closest letter on the left is the last one that is still there.",
+   "approach": "**Stack of letters.** Push letters; a digit removes the top. A string buffer is the stack and the result at the same time.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — the letters.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const S = []; A.step('Letters go onto the stack.', A.chars('s', s), A.stack('letters', S)); [...s].forEach((c, i) => { const d = c >= '0' && c <= '9'; let t = `Push ${c}.`; if (d) t = `Digit ${c} removes ${S.pop()}.`; else S.push(c); A.step(t, A.chars('s', s, { hl: { [i]: d ? 'bad' : 'ok' } }), A.stack('letters', S)); }); A.step(`Result: \"${S.join('')}\".`, A.text('Result', S.join('') || '\"\"', 'ok'));\n}\nA.scenario('Some letters remain', '\"ab1cd23e\"', () => run('ab1cd23e'));\nA.scenario('Nothing remains', '\"cb34\"', () => run('cb34'));"
+  }
+ ]
+}

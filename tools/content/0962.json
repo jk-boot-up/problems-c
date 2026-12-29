@@ -1,0 +1,40 @@
+{
+ "num": 962,
+ "slug": "maximum-width-ramp",
+ "title": "Maximum Width Ramp",
+ "diff": "Medium",
+ "topic": "Monotonic Stack",
+ "cls": "MaximumWidthRamp",
+ "order": 767,
+ "companies": 6,
+ "spec": "A ramp is a pair `i < j` with `nums[i] <= nums[j]`; its width is `j - i`. Return the largest width, or 0.\n\n**Example**\n```\n[6,0,8,2,1,5]         → 4   (0 at 1, 5 at 5)\n[9,8,1,0,1,9,4,0,4,1] → 7\n```\n\n**Constraints**\n* `2 <= nums.length <= 5 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Check all pairs",
+   "idea": "For every start, look for the last end that fits.",
+   "approach": "**Brute force.** Search from the right for each start and stop at the first fitting value, or as soon as the width cannot beat the best.\n\n* Time: **O(n²)** — all pairs in the worst case.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = 0; A.step('Search the widest partner for every start.', A.arr('nums', a)); a.forEach((x, i) => { let j = a.length - 1; while (j - i > b && a[j] < x) j--; const f = j - i > b; if (f) b = j - i; A.step(f ? `From ${x} at ${i}: ${a[j]} at ${j}, width ${b}.` : `From ${x} at ${i}: nothing wider than ${b}.`, A.arr('nums', a, { hl: { [i]: 'cur', ...(f ? { [j]: 'ok' } : {}) } }), A.vars({ best: b })); }); A.step(`Widest ramp: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Wide ramp', '[6,0,8,2,1,5]', () => run([6, 0, 8, 2, 1, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort the indices by value",
+   "idea": "In order of value, each index pairs with the smallest index seen before.",
+   "approach": "**Order by value.** After a stable sort by value, every earlier index has a value that is not larger. The best partner for `j` is the smallest index so far.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the indices.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  const o = a.map((_, i) => i).sort((x, y) => a[x] - a[y]); let b = 0, f = Infinity; A.step('Sort the indices by their values.', A.arr('nums', a), A.arr('indices', o, { noIdx: true })); o.forEach((j, k) => { const t = f === Infinity ? 'the first index' : j > f ? `width ${j} − ${f} = ${j - f}` : `smaller than ${f}: the new smallest index`; b = Math.max(b, f === Infinity ? 0 : j - f); f = Math.min(f, j); A.step(`Index ${j} with value ${a[j]}: ${t}.`, A.arr('nums', a, { hl: { [f]: 'sel', [j]: 'cur' } }), A.arr('indices', o, { noIdx: true, hl: { [k]: 'cur' } }), A.vars({ 'smallest index': f, best: b })); }); A.step(`Widest ramp: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Wide ramp', '[6,0,8,2,1,5]', () => run([6, 0, 8, 2, 1, 5]));"
+  },
+  {
+   "v": "v3",
+   "name": "Stack of possible starts",
+   "idea": "Only elements smaller than everything before them can start a widest ramp.",
+   "approach": "**Falling stack, then from the right.** Push an index only if its value is smaller than the top; other starts are beaten by an earlier, smaller one. Go through `j` from the right: while the top fits, record the width and pop it. A popped start can never get wider, since later `j` are further left.\n\n* Time: **O(n)** — each index is pushed and popped once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = []; a.forEach((x, i) => { if (!s.length || x < a[s.at(-1)]) s.push(i); }); let b = 0; const V = h => [A.arr('nums', a, { hl: { ...Object.fromEntries(s.map(i => [i, 'sel'])), ...h } }), A.stack('possible starts', s.map(i => `${a[i]} at ${i}`))]; A.step('Starts: each is smaller than all numbers before it.', V({})); for (let j = a.length - 1; j > b; j--) { const p = []; while (s.length && a[s.at(-1)] <= a[j]) { const i = s.pop(); b = Math.max(b, j - i); p.push(`${j} − ${i} = ${j - i}`); } A.step(p.length ? `${a[j]} fits: ${p.join(', ')}.` : `${a[j]} is smaller than every start left.`, V({ [j]: p.length ? 'ok' : 'bad' }), A.vars({ best: b })); } A.step(b ? `No further end can be wider than ${b}.` : 'There is no ramp.', A.text('Result', b, 'ok'));\n}\nA.scenario('Wide ramp', '[6,0,8,2,1,5]', () => run([6, 0, 8, 2, 1, 5]));\nA.scenario('Two pops at the end', '10 numbers', () => run([9, 8, 1, 0, 1, 9, 4, 0, 4, 1]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 218,
+ "slug": "the-skyline-problem",
+ "title": "The Skyline Problem",
+ "diff": "Hard",
+ "topic": "Heap",
+ "cls": "Skyline",
+ "order": 377,
+ "companies": 12,
+ "spec": "Each building is `[left, right, height]`, sorted by `left`. Return the **skyline**: the key points `[x, height]` where the outline's height\nchanges, sorted by `x`. The last point always has height 0. No two consecutive points may have the same height.\n\n**Example**\n```\n[[2,9,10],[3,7,15],[5,12,12],[15,20,10],[19,24,8]]\n  → [[2,10],[3,15],[7,12],[12,0],[15,10],[20,8],[24,0]]\n[[0,2,3],[2,5,3]] → [[0,3],[5,0]]\n```\n\n**Constraints**\n* `1 <= buildings.length <= 10^4`, `0 <= left < right <= 2^31 - 1`, `1 <= height <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Height at every edge",
+   "idea": "For each edge x, scan all buildings to find the tallest one covering x.",
+   "approach": "**Brute force.** The height just right of `x` is the tallest building with `left <= x < right`. Compute it for every distinct edge by\nscanning all buildings, and keep the points where it changes.\n\n* Time: **O(n²)** — `2n` edges, each scanning `n` buildings.\n* Space: **O(n)** — the edge list.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(bs) {\n  const xs = [...new Set(bs.flatMap(b => [b[0], b[1]]))].sort((a, b) => a - b), out = [];\n  A.step('Check the height just right of every building edge.', A.grid('buildings [left, right, height]', bs), A.arr('edges', xs));\n  xs.forEach((x, k) => {\n    const cover = bs.filter(b => b[0] <= x && x < b[1]), h = Math.max(0, ...cover.map(b => b[2])), changed = !out.length || out[out.length - 1][1] !== h;\n    if (changed) out.push([x, h]);\n    A.step(`x = ${x}: covered by ${cover.length ? cover.map(b => b[2]).join(', ') : 'nothing'} → height ${h}. ${changed ? 'New key point.' : 'No change.'}`, A.arr('edges', xs, { hl: { [k]: 'cur' } }), A.arr('skyline', out.map(p => `[${p}]`), { hl: changed ? { [out.length - 1]: 'ok' } : {} }));\n  });\n  A.step(`Skyline complete: ${out.length} key points.`, A.arr('skyline', out.map(p => `[${p}]`)));\n}\nA.scenario('Classic city', '5 buildings', () => run([[2, 9, 10], [3, 7, 15], [5, 12, 12], [15, 20, 10], [19, 24, 8]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sweep line with a max-heap",
+   "idea": "Sweep the x-coordinates; a max-heap of active buildings gives the current height, and every change is a key point.",
+   "approach": "**Sweep.** The height can only change at a building edge. Visit the distinct edge x-coordinates in order. Push every building that starts\nat or before `x` into a max-heap keyed by height, then pop buildings from the top whose `right <= x` (lazy removal: buried finished\nbuildings are removed once they reach the top). The heap top is the height just right of `x`; record `[x, h]` if it differs from the\nlast recorded height.\n\n* Time: **O(n log n)** — sorting edges and heap operations.\n* Space: **O(n)** — the heap and edge list.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(bs) {\n  const xs = [...new Set(bs.flatMap(b => [b[0], b[1]]))].sort((a, b) => a - b), out = []; let heap = [], next = 0;\n  A.step('The outline can only change at a building edge. Sweep those x-coordinates from left to right.', A.grid('buildings [left, right, height]', bs), A.arr('edges', xs));\n  xs.forEach((x, k) => {\n    const added = [];\n    while (next < bs.length && bs[next][0] <= x) { heap.push([bs[next][2], bs[next][1]]); added.push(bs[next][2]); next++; }\n    heap.sort((a, b) => b[0] - a[0]);\n    const gone = [];\n    while (heap.length && heap[0][1] <= x) gone.push(heap.shift()[0]);\n    const h = heap.length ? heap[0][0] : 0, changed = !out.length || out[out.length - 1][1] !== h;\n    if (changed) out.push([x, h]);\n    const what = [added.length ? `add height ${added.join(', ')}` : '', gone.length ? `drop finished ${gone.join(', ')}` : ''].filter(Boolean).join('; ');\n    A.step(`x = ${x}: ${what || 'nothing new'}. Tallest active: ${h}. ${changed ? `Height changed → key point [${x}, ${h}].` : 'Same height, no key point.'}`,\n      A.arr('edges', xs, { hl: { [k]: 'cur' } }), A.stack('heap (height, right)', heap.map(e => `${e[0]} (→${e[1]})`)), A.arr('skyline', out.map(p => `[${p}]`), { hl: changed ? { [out.length - 1]: 'ok' } : {} }));\n  });\n  A.step(`Skyline complete: ${out.length} key points.`, A.arr('skyline', out.map(p => `[${p}]`)));\n}\nA.scenario('Classic city', '5 buildings', () => run([[2, 9, 10], [3, 7, 15], [5, 12, 12], [15, 20, 10], [19, 24, 8]]));\nA.scenario('Touching equal heights', '[[0,2,3],[2,5,3]]', () => run([[0, 2, 3], [2, 5, 3]]));"
+  }
+ ]
+}

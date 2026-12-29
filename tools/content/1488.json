@@ -1,0 +1,31 @@
+{
+ "num": 1488,
+ "slug": "avoid-flood-in-the-city",
+ "title": "Avoid Flood in The City",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "AvoidFlood",
+ "order": 777,
+ "companies": 6,
+ "spec": "`rains[i] > 0`: it rains on this lake, which becomes full; a full lake must not get rain again. `rains[i] == 0`: choose one lake to dry. Return an array with -1 for rainy days and the chosen lake for dry days, or an empty array if a flood cannot be avoided. Any valid answer is fine.\n\n**Example**\n```\n[1,2,3,4]     → [-1,-1,-1,-1]\n[1,2,0,0,2,1] → [-1,-1,2,1,-1,-1]\n[1,2,0,1,2]   → []\n```\n\n**Constraints**\n* `1 <= rains.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Scan for a dry day",
+   "idea": "Search forward from the last rain for an unused dry day.",
+   "approach": "**Without a sorted set.** The answer array marks used dry days. For each repeated lake, walk from its last rain to the first free one.\n\n* Time: **O(n²)** — a scan per rainy day.\n* Space: **O(n)** — the full lakes.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(r) {\n  const o = r.map(() => 0), l = {}; A.step('0 in the answer means: not decided yet.', A.arr('rains', r), A.arr('answer', o)); for (let i = 0; i < r.length; i++) { const x = r[i]; if (!x) { A.step(`Day ${i} is dry.`, A.arr('rains', r, { hl: { [i]: 'alt' } }), A.arr('answer', o)); continue; } o[i] = -1; const p = l[x]; l[x] = i; if (p === undefined) { A.step(`Lake ${x} gets full.`, A.arr('rains', r, { hl: { [i]: 'cur' } }), A.arr('answer', o)); continue; } let k = p; while (k < i && o[k] !== 0) k++; if (k === i) { A.step(`Lake ${x}: no free dry day between ${p} and ${i}.`, A.arr('rains', r, { range: [p, i], hl: { [i]: 'bad' } }), A.arr('answer', o)); A.step('A flood cannot be avoided.', A.text('Result', '[]', 'bad')); return; } o[k] = x; A.step(`Lake ${x}: walk from day ${p} to the first free dry day ${k}.`, A.arr('rains', r, { range: [p, k], hl: { [i]: 'cur' } }), A.arr('answer', o, { hl: { [k]: 'ok' } })); } A.step('No flood. Unused dry days get lake 1.', A.arr('Result', o.map(x => x || 1)));\n}\nA.scenario('Order of drying', '[1,2,0,0,2,1]', () => run([1, 2, 0, 0, 2, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sorted set of dry days",
+   "idea": "When it rains on a full lake, use the first dry day after its last rain.",
+   "approach": "**Decide late.** Keep the unused dry days in a sorted set. When a full lake gets rain again, it must have been dried after its last rain: take the earliest such day. Later days stay available, since they can serve more lakes. If there is none, a flood is certain. Unused dry days get any lake, for example 1.\n\n* Time: **O(n log n)** — operations on the sorted set.\n* Space: **O(n)** — full lakes and dry days.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(r) {\n  const o = [], l = {}; let d = []; const V = h => [A.arr('rains', r, { hl: h }), A.arr('answer', o), A.map('last rain (full lakes)', l), A.arr('free dry days', d, { noIdx: true })]; A.step('A 0 is a dry day. Decide later which lake it dries.', V({})); for (let i = 0; i < r.length; i++) { const x = r[i]; if (!x) { d.push(i); o[i] = '?'; A.step(`Day ${i} is dry: keep it for later.`, V({ [i]: 'alt' })); continue; } o[i] = -1; if (l[x] === undefined) { l[x] = i; A.step(`Lake ${x} gets full.`, V({ [i]: 'cur' })); continue; } const k = d.find(y => y > l[x]); if (k === undefined) { A.step(`Lake ${x} is full since day ${l[x]}, and there is no free dry day after it.`, V({ [i]: 'bad', [l[x]]: 'sel' })); A.step('A flood cannot be avoided.', A.text('Result', '[]', 'bad')); return; } o[k] = x; d = d.filter(y => y !== k); const p = l[x]; l[x] = i; A.step(`Lake ${x} is full since day ${p}: dry it on day ${k}.`, V({ [i]: 'cur', [p]: 'sel', [k]: 'ok' })); } A.step('No flood. Unused dry days get lake 1.', A.arr('Result', o.map(x => (x === '?' ? 1 : x))));\n}\nA.scenario('Order of drying', '[1,2,0,0,2,1]', () => run([1, 2, 0, 0, 2, 1]));\nA.scenario('Flood', '[1,2,0,1,2]', () => run([1, 2, 0, 1, 2]));\nA.scenario('Dry day too early', '[0,1,2,0,2,0,1]', () => run([0, 1, 2, 0, 2, 0, 1]));"
+  }
+ ]
+}

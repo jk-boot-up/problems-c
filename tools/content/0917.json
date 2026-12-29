@@ -1,0 +1,31 @@
+{
+ "num": 917,
+ "slug": "reverse-only-letters",
+ "title": "Reverse Only Letters",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "ReverseOnlyLetters",
+ "order": 765,
+ "companies": 6,
+ "spec": "Reverse the letters of `s`; all other characters keep their places.\n\n**Example**\n```\n\"ab-cd\"                → \"dc-ba\"\n\"a-bC-dEf-ghIj\"        → \"j-Ih-gfE-dCba\"\n\"Test1ng-Leet=code-Q!\" → \"Qedo1ct-eeLg=ntse-T!\"\n```\n\n**Constraints**\n* `1 <= s.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Stack of letters",
+   "idea": "Collect the letters and take them back in reverse order.",
+   "approach": "**Two passes.** Push all letters. Then rebuild the string: a symbol is copied, a letter is replaced by the top of the stack.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — stack and result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const L = c => /[a-z]/i.test(c), t = [...s].filter(L); let o = ''; A.step('Push all letters.', A.chars('s', s), A.stack('letters', t)); [...s].forEach((c, i) => { o += L(c) ? t.pop() : c; A.step(L(c) ? `A letter: write ${o.at(-1)} from the stack.` : `Copy ${c}.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.stack('letters', t), A.chars('result', o, { hl: { [i]: 'ok' } })); }); A.step('Done.', A.text('Result', o, 'ok'));\n}\nA.scenario('One hyphen', '\"ab-cd\"', () => run('ab-cd'));"
+  },
+  {
+   "v": "v2",
+   "name": "Swap from both ends",
+   "idea": "Both pointers skip everything that is not a letter.",
+   "approach": "**Two pointers.** If the left character is not a letter, move right; if the right one is not a letter, move left. Otherwise swap both.\n\n* Time: **O(n)** — each position is passed once.\n* Space: **O(n)** — the character array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const a = [...s], L = c => /[a-z]/i.test(c); let l = 0, r = a.length - 1; A.step('One pointer at each end.', A.chars('s', a, { hl: { [l]: 'cur', [r]: 'alt' } })); while (l < r) { if (!L(a[l])) { A.step(`${a[l]} is not a letter: skip it on the left.`, A.chars('s', a, { hl: { [l]: 'bad', [r]: 'alt' } })); l++; } else if (!L(a[r])) { A.step(`${a[r]} is not a letter: skip it on the right.`, A.chars('s', a, { hl: { [l]: 'cur', [r]: 'bad' } })); r--; } else { [a[l], a[r]] = [a[r], a[l]]; A.step(`Swap ${a[r]} and ${a[l]}.`, A.chars('s', a, { hl: { [l]: 'ok', [r]: 'ok' } })); l++; r--; } } A.step('The pointers met.', A.text('Result', a.join(''), 'ok'));\n}\nA.scenario('One hyphen', '\"ab-cd\"', () => run('ab-cd'));\nA.scenario('Several symbols', '\"a-bC-dEf!\"', () => run('a-bC-dEf!'));"
+  }
+ ]
+}

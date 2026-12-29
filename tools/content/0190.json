@@ -1,0 +1,31 @@
+{
+ "num": 190,
+ "slug": "reverse-bits",
+ "title": "Reverse Bits",
+ "diff": "Easy",
+ "topic": "Bit Manipulation",
+ "cls": "ReverseBits",
+ "order": 125,
+ "companies": 10,
+ "spec": "Reverse the bits of a 32-bit **unsigned** integer (in Java it arrives in an `int`, so the top bit may be the sign bit).\n\n**Example**\n```\nInput:  00000010100101000001111010011100   (43261596)\nOutput: 00111001011110000010100101000000   (964176192)\n```\n\n**Constraints**\n* The input is a 32-bit binary value.\n\n**Follow-up:** if called many times, how would you optimize it?",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Swap halves (divide and conquer)",
+   "idea": "Swap the two 16-bit halves, then the bytes in each half, then the nibbles, pairs and single bits.",
+   "approach": "**Masks.** Five mask-and-shift steps swap blocks of 16, 8, 4, 2 and 1 bits. After all five, every bit has moved to its mirror position.\n\n* Time: **O(1)** — five constant steps.\n* Space: **O(1)** — one int.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(n) {\n  let b = n.toString(2).padStart(32, '0').split('');\n  A.step('Swap ever smaller blocks: halves, bytes, nibbles, pairs, then single bits.', A.arr('bits', b, { noIdx: true }));\n  for (const size of [16, 8, 4, 2, 1]) {\n    const nb = []; for (let i = 0; i < 32; i += 2 * size) nb.push(...b.slice(i + size, i + 2 * size), ...b.slice(i, i + size));\n    b = nb;\n    A.step(`Swap neighbouring blocks of ${size} bit${size > 1 ? 's' : ''}.`, A.arr('bits', b, { noIdx: true, hl: Object.fromEntries(b.map((_, i) => [i, Math.floor(i / size) % 2 ? 'alt' : 'sel'])) }));\n  }\n  A.step(`Result: ${parseInt(b.join(''), 2)}.`, A.text('Result', parseInt(b.join(''), 2), 'ok'));\n}\nA.scenario('43261596', 'n = 43261596', () => run(43261596));"
+  },
+  {
+   "v": "v2",
+   "name": "Bit-by-bit shifting",
+   "idea": "Shift bits out of n from the right and into the result from the left, 32 times.",
+   "approach": "**Shift and build.** 32 times: shift `result` left, add `n & 1`, then shift `n` right with `>>>` (unsigned).\n\n* Time: **O(1)** — always 32 iterations.\n* Space: **O(1)** — one int.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(n) {\n  const bits = n.toString(2).padStart(32, '0').split(''), res = new Array(32).fill('');\n  A.step('Take bits off the right end of n and push them onto the right end of the result. After 32 moves, the order is reversed.', A.arr('n', bits, { noIdx: true }), A.arr('result', res, { noIdx: true }));\n  for (let i = 0; i < 32; i++) {\n    res[i] = bits[31 - i];\n    if (i < 6 || i > 28) A.step(`Step ${i + 1}: bit ${i} of n (${bits[31 - i]}) becomes bit ${31 - i} of the result.`, A.arr('n', bits, { noIdx: true, hl: { [31 - i]: 'cur' } }), A.arr('result', res, { noIdx: true, hl: { [i]: 'ok' } }));\n    else if (i === 6) A.step('… the same for the middle bits …', A.arr('result', res, { noIdx: true }));\n  }\n  A.step(`Result: ${parseInt(res.join(''), 2)}.`, A.arr('result', res, { noIdx: true, hl: res.map((_, i) => [i, 'ok']) }), A.text('Result', parseInt(res.join(''), 2), 'ok'));\n}\nA.scenario('43261596', 'n = 43261596', () => run(43261596));"
+  }
+ ]
+}

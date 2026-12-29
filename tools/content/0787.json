@@ -1,0 +1,31 @@
+{
+ "num": 787,
+ "slug": "cheapest-flights-within-k-stops",
+ "title": "Cheapest Flights Within K Stops",
+ "diff": "Medium",
+ "topic": "Graph General",
+ "cls": "CheapestFlights",
+ "order": 229,
+ "companies": 15,
+ "spec": "`flights[i] = [from, to, price]`. Return the cheapest price from `src` to `dst` using at most `k` stops (k + 1 flights), or `-1`.\n\n**Example**\n```\nn = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1 → 700\nn = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 0 → 500\n```\n\n**Constraints**\n* `1 <= n <= 100`; `0 <= k < n`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Follow all routes",
+   "idea": "Continue each flight until the stops are used up.",
+   "approach": "**Depth-first search.** From a city, try every departing flight with one stop less. At most `k + 1` flights are allowed, so circles end by themselves. The same city with the same rest of stops may be visited many times.\n\n* Time: **O(E · d^k)** — `d` is the largest number of flights from one city; each call scans all `E` flights.\n* Space: **O(k)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(n, F, s, d, k, P) {\n  const N = P.map(([x, y], i) => ({ id: i, label: String(i), x, y })); let b = Infinity; const V = (h, c) => [A.graph('flights', N, F.map(([a, t, p], i) => [a, t, String(p), h.includes(i) ? c : '']), { directed: true, hl: { [s]: 'cur', [d]: 'alt' } }), A.vars({ best: b === Infinity ? 'none' : b })]; A.step(`From ${s} to ${d} with at most ${k} stop${k === 1 ? '' : 's'}.`, V([], 'ok')); const f = (c, l, t, W, R) => { if (c === d) { const m = t < b; b = Math.min(b, t); A.step(`Route ${R.join(' → ')}: ${t}${m ? ', the best so far' : ', not better'}.`, V(W, 'ok')); return; } if (!l) { A.step(`Route ${R.join(' → ')}: no more stops allowed.`, V(W, 'bad')); return; } F.forEach(([a, x, p], i) => { if (a !== c) return; A.step(`Fly from ${a} to ${x} for ${p}.`, V([...W, i], 'cur')); f(x, l - 1, t + p, [...W, i], [...R, x]); }); }; f(s, k + 1, 0, [], [s]); const r = b === Infinity ? -1 : b; A.step(`Cheapest price ${r}.`, A.text('Result', r, r < 0 ? 'bad' : 'ok'));\n}\nA.scenario('One stop', 'from 0 to 3', () => run(4, [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], 0, 3, 1, [[60, 40], [220, 40], [140, 150], [320, 150]]));\nA.scenario('No stop', 'from 0 to 2', () => run(3, [[0, 1, 100], [1, 2, 100], [0, 2, 500]], 0, 2, 0, [[60, 100], [180, 30], [300, 100]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Bellman–Ford with k + 1 rounds",
+   "idea": "Bellman–Ford limited to k + 1 rounds: round i finds the cheapest prices using at most i flights.",
+   "approach": "**Bounded relaxation.** Keep `cost[]` (∞ except `src = 0`). Repeat `k + 1` times: copy `cost` to `next`, and for each flight relax\n`next[to] = min(next[to], cost[from] + price)`, reading from the **previous** round so each round adds at most one flight.\n\n* Time: **O(k · E)** — k + 1 rounds over all flights.\n* Space: **O(n)** — two price arrays.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(n, flights, src, dst, k) {\n  const nodes = [...Array(n)].map((_, i) => ({ id: i, label: i })), f = c => (c === Infinity ? '∞' : c);\n  let cost = new Array(n).fill(Infinity); cost[src] = 0;\n  A.step(`Round i finds the cheapest prices using at most i flights. We may take ${k + 1} flight${k ? 's' : ''}.`, A.graph('flights', nodes, flights.map(([a, b, p]) => [a, b, p]), { directed: true, hl: { [src]: 'cur', [dst]: 'alt' } }), A.arr('cost', cost.map(f)));\n  for (let r = 0; r <= k; r++) {\n    const next = cost.slice(), used = [];\n    for (const [a, b, p] of flights) if (cost[a] !== Infinity && cost[a] + p < next[b]) { next[b] = cost[a] + p; used.push([a, b]); }\n    cost = next;\n    A.step(`Round ${r + 1}: each flight extends a route found in the previous round.`, A.graph('flights', nodes, flights.map(([a, b, p]) => [a, b, p, used.some(([x, y]) => x === a && y === b) ? 'ok' : '']), { directed: true, hl: { [src]: 'cur', [dst]: 'alt' } }), A.arr('cost', cost.map(f), { hl: Object.fromEntries(used.map(([, b]) => [b, 'ok'])) }));\n  }\n  A.step(cost[dst] === Infinity ? 'The destination is unreachable within the stop limit.' : `Cheapest price within ${k} stop${k === 1 ? '' : 's'}: ${cost[dst]}.`, A.text('Result', cost[dst] === Infinity ? -1 : cost[dst], 'ok'));\n}\nA.scenario('k = 1', 'n = 4, src = 0, dst = 3', () => run(4, [[0, 1, 100], [1, 2, 100], [2, 0, 100], [1, 3, 600], [2, 3, 200]], 0, 3, 1));\nA.scenario('k = 0', 'n = 3, src = 0, dst = 2', () => run(3, [[0, 1, 100], [1, 2, 100], [0, 2, 500]], 0, 2, 0));"
+  }
+ ]
+}

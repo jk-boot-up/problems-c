@@ -1,0 +1,63 @@
+# 415. Add Strings — v2: Digit-by-digit with carry
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/add-strings/)
+
+## Problem
+
+Given two non-negative integers as strings, return their sum as a string, without converting the inputs to numbers.
+
+**Example**
+```
+"11"  + "123" → "134"
+"456" + "77"  → "533"
+"0"   + "0"   → "0"
+```
+
+**Constraints**
+* `1 <= length <= 10^4`; no leading zeros except `"0"`
+
+## Approach: Digit-by-digit with carry
+
+> Grade-school addition from the last digit, carrying as you go.
+
+**Column addition.** Walk both strings from the right, adding digits and the carry. A missing digit counts as 0. Keep going while
+either string has digits or a carry is left, then reverse the built string.
+
+* Time: **O(max(m, n))** — one step per digit of the longer number.
+* Space: **O(max(m, n))** — the result.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/add_strings.h` | Interface, with who frees what |
+| `src/add_strings.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_add_strings.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-pad-with-zeros-first](../v1-pad-with-zeros-first/README.md): Pad with zeros first (`O(max(m, n))` time, `O(max(m, n))` space)

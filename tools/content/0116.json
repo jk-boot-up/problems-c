@@ -1,0 +1,31 @@
+{
+ "num": 116,
+ "slug": "populating-next-right-pointers-in-each-node",
+ "title": "Populating Next Right Pointers in Each Node",
+ "diff": "Medium",
+ "topic": "Binary Tree BFS",
+ "cls": "PopulatingNextRightPerfect",
+ "order": 363,
+ "companies": 8,
+ "spec": "In a **perfect** binary tree (all leaves on the same level, every parent has two children), set each `next` pointer to the node on its right,\nor `NULL` at the end of a level. Use O(1) extra space.\n\n**Example**\n```\n[1,2,3,4,5,6,7] → levels linked: 1 → NULL; 2 → 3 → NULL; 4 → 5 → 6 → 7 → NULL\n```\n\n**Constraints**\n* `0 <= n <= 2^12 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Queue by levels",
+   "idea": "Link each node to its successor in the queue as long as the level continues.",
+   "approach": "**Breadth-first search.** The size of the queue at the beginning of a level tells how many nodes belong to it. The last node of the level keeps `NULL`. This works for every tree, not only for perfect ones.\n\n* Time: **O(n)** — each node enters the queue once.\n* Space: **O(n)** — the last level holds half of the nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), L = {}; let Q = [R], d = 0; const W = h => [A.tree('tree', R, { hl: h }), A.arr('queue', Q.map(x => x.val), { noIdx: true }), A.map('next', L)]; A.step('The root is alone on its level.', W({})); while (Q.length) { let n = Q.length; d++; for (; n > 0; n--) { const x = Q.shift(); L[x.val] = n > 1 ? Q[0].val : 'null'; const h = { [x.id]: 'cur', ...(n > 1 ? { [Q[0].id]: 'ok' } : {}) }; if (x.left) Q.push(x.left); if (x.right) Q.push(x.right); A.step(n > 1 ? `${x.val} points to ${L[x.val]}.` : `${x.val} is the last one on level ${d}: null.`, W(h)); } } A.step('All levels are linked.', A.map('Result', L));\n}\nA.scenario('Perfect tree', '[1,2,3,4,5,6,7]', () => run([1, 2, 3, 4, 5, 6, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Use the level above",
+   "idea": "In a perfect tree, link left → right child, and right child → the next node's left child, level by level.",
+   "approach": "**Leftmost walk.** For each level starting at `leftmost`, walk it via `next`: set `node.left.next = node.right` and, if `node.next` exists,\n`node.right.next = node.next.left`. Move to `leftmost.left`.\n\n* Time: **O(n)** — each node once.\n* Space: **O(1)** — pointers only.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr);\n  A.step('Use the next pointers of each level to wire up the level below it.', A.tree('tree', root, { next: true }));\n  for (let lm = root; lm && lm.left; lm = lm.left) {\n    for (let n = lm; n; n = n.next) { n.left.next = n.right; if (n.next) n.right.next = n.next.left; A.step(`At ${n.val}: link ${n.left.val} → ${n.right.val}${n.next ? ` and ${n.right.val} → ${n.next.left.val} (the next node's left child)` : ''}.`, A.tree('tree', root, { next: true, hl: { [n.id]: 'cur', [n.left.id]: 'ok', [n.right.id]: 'ok' } })); }\n  }\n  A.step('Every level is linked.', A.tree('tree', root, { next: true }));\n}\nA.scenario('Perfect tree', '[1,2,3,4,5,6,7]', () => run([1, 2, 3, 4, 5, 6, 7]));"
+  }
+ ]
+}

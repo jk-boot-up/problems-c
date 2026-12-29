@@ -1,0 +1,61 @@
+# 841. Keys and Rooms — v1: Open doors until nothing changes
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Graph General &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/keys-and-rooms/)
+
+## Problem
+
+There are `n` locked rooms except room 0. `rooms[i]` lists the keys found in room `i`. Return `true` if you can visit every room.
+
+**Example**
+```
+[[1],[2],[3],[]]        → true
+[[1,3],[3,0,1],[2],[0]] → false
+```
+
+**Constraints**
+* `2 <= n <= 1000`
+
+## Approach: Open doors until nothing changes
+
+> Go through all open rooms again and again and collect their keys.
+
+**Repeated passes.** In each pass, every open room opens the rooms of its keys. If a pass opens nothing new, the state is final. Rooms are read again in each pass, although their keys do not change.
+
+* Time: **O(n · (n + k))** — up to `n` passes over `n` rooms with `k` keys.
+* Space: **O(n)** — one mark per room.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/keys_and_rooms.h` | Interface, with who frees what |
+| `src/keys_and_rooms.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_keys_and_rooms.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-dfs-from-room-0](../v2-dfs-from-room-0/README.md): DFS from room 0 (`O(n + k)` time, `O(n)` space)

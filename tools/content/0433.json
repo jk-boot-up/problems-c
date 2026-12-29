@@ -1,0 +1,31 @@
+{
+ "num": 433,
+ "slug": "minimum-genetic-mutation",
+ "title": "Minimum Genetic Mutation",
+ "diff": "Medium",
+ "topic": "Graph BFS",
+ "cls": "MinimumGeneticMutation",
+ "order": 95,
+ "companies": 6,
+ "spec": "A gene is an 8-character string over `A, C, G, T`. A mutation changes one character, and every intermediate gene must be in `bank`.\nReturn the minimum number of mutations from `startGene` to `endGene`, or `-1` if impossible. `startGene` may not be in the bank.\n\n**Example**\n```\nInput:  startGene = \"AACCGGTT\", endGene = \"AAACGGTA\", bank = [\"AACCGGTA\",\"AACCGCTA\",\"AAACGGTA\"]\nOutput: 2\n```\n\n**Constraints**\n* `0 <= bank.length <= 10`; all strings have length 8.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all ways",
+   "idea": "Follow each chain of mutations through the bank with backtracking.",
+   "approach": "**Depth-first search.** From the current gene, continue with every unused bank gene that differs in one letter. Afterwards, release the gene again. The shortest chain is known only after all chains have been tried.\n\n* Time: **O(B! · L)** — in the worst case all orders of the `B` bank genes, each compared in `L` letters.\n* Space: **O(B)** — marks and recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s, e, B) {\n  const D = (a, b) => [...a].filter((c, i) => c !== b[i]).length; let m = Infinity; A.step(`From ${s} to ${e}.`, A.arr('bank', B)); const f = (g, P) => { if (g === e) { m = Math.min(m, P.length - 1); A.step(`Goal reached in ${P.length - 1} step${P.length === 2 ? '' : 's'}.`, A.arr('bank', B, { hl: Object.fromEntries(P.slice(1).map(p => [B.indexOf(p), 'ok'])) }), A.stack('chain', P), A.vars({ best: m })); return; } const N = B.map((b, i) => i).filter(i => !P.includes(B[i]) && D(g, B[i]) === 1); A.step(N.length ? `${g}: ${N.length} possible mutation${N.length > 1 ? 's' : ''}.` : `${g}: dead end, go back.`, A.arr('bank', B, { hl: { ...Object.fromEntries(P.slice(1).map(p => [B.indexOf(p), 'sel'])), ...Object.fromEntries(N.map(i => [i, 'cur'])) } }), A.stack('chain', P)); N.forEach(i => f(B[i], [...P, B[i]])); }; f(s, [s]); const r = m === Infinity ? -1 : m; A.step(r < 0 ? 'No chain reaches the goal.' : `The shortest chain has ${r} step${r === 1 ? '' : 's'}.`, A.text('Result', r, r < 0 ? 'bad' : 'ok'));\n}\nA.scenario('Two mutations', 'AACCGGTT → AAACGGTA', () => run('AACCGGTT', 'AAACGGTA', ['AACCGGTA', 'AACCGCTA', 'AAACGGTA']));\nA.scenario('Unreachable', 'AAAAAAAA → CCCCCCCC', () => run('AAAAAAAA', 'CCCCCCCC', ['AAAAAAAC', 'CCCCCCCC']));"
+  },
+  {
+   "v": "v2",
+   "name": "BFS over gene strings",
+   "idea": "Genes are nodes; one-letter changes that land in the bank are edges; BFS gives the fewest mutations.",
+   "approach": "**BFS.** Put the bank in a `HashMap`. From each gene, try all `8 × 3` single-letter changes; any change that is in the bank and not\nyet visited joins the next level.\n\n* Time: **O(B·L·4)** — each bank gene is expanded once, trying 4 letters at each of L = 8 positions.\n* Space: **O(B)** — the bank set and the queue.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(start, end, bank) {\n  const valid = new Set(bank), seen = new Set([start]);\n  const nodes = [start, ...bank.filter(b => b !== start)].map(g => ({ id: g, label: g.slice(0, 4) + '…' }));\n  const diff1 = (a, b) => [...a].filter((c, i) => c !== b[i]).length === 1;\n  const all = [start, ...bank];\n  const edges = []; all.forEach((a, i) => all.forEach((b, j) => i < j && diff1(a, b) && edges.push([a, b])));\n  A.step('Genes are nodes; genes one letter apart are connected. Only genes in the bank may be used.', A.graph('mutation graph', nodes, edges, { hl: { [start]: 'cur', [end]: 'alt' } }), A.hashTable('bank (HashMap)', valid));\n  let q = [start], steps = 0;\n  while (q.length) {\n    if (q.includes(end)) { A.step(`Reached ${end} after ${steps} mutation${steps === 1 ? '' : 's'}.`, A.graph('mutation graph', nodes, edges, { hl: Object.fromEntries([...seen].map(g => [g, g === end ? 'ok' : 'sel'])) }), A.text('Result', steps, 'ok')); return; }\n    const nq = [];\n    for (const g of q) for (let i = 0; i < 8; i++) for (const c of 'ACGT') { const nx = g.slice(0, i) + c + g.slice(i + 1); if (valid.has(nx) && !seen.has(nx)) { seen.add(nx); nq.push(nx); } }\n    steps++;\n    A.step(nq.length ? `Mutation ${steps}: one letter away, in the bank and unseen: ${nq.join(', ')}.` : 'No new genes can be reached.', A.graph('mutation graph', nodes, edges, { hl: Object.fromEntries([...seen].map(g => [g, nq.includes(g) ? 'cur' : 'sel'])) }), A.arr('level', nq));\n    q = nq;\n  }\n  A.step('The target cannot be reached.', A.text('Result', -1, 'bad'));\n}\nA.scenario('Two mutations', 'AACCGGTT → AAACGGTA', () => run('AACCGGTT', 'AAACGGTA', ['AACCGGTA', 'AACCGCTA', 'AAACGGTA']));"
+  }
+ ]
+}

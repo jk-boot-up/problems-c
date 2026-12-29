@@ -1,0 +1,31 @@
+{
+ "num": 925,
+ "slug": "long-pressed-name",
+ "title": "Long Pressed Name",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "LongPressedName",
+ "order": 885,
+ "companies": 6,
+ "spec": "While typing `name`, some keys may have been pressed too long, so that a character appears several times. Return whether `typed` can be the result.\n\n**Example**\n```\nname = \"alex\", typed = \"aaleex\"   → true\nname = \"saeed\", typed = \"ssaaedd\" → false\n```\n\n**Constraints**\n* `1 <= name.length, typed.length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare groups",
+   "idea": "Write both texts as groups of equal characters and compare group by group.",
+   "approach": "**Run lengths.** Both must have the same characters in the same order of groups, and each typed group must be at least as long.\n\n* Time: **O(n + m)** — building and comparing the groups.\n* Space: **O(n + m)** — the groups.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, t) {\n  const G = s => [...s.matchAll(/(.)\\1*/g)].map(m => [m[1], m[0].length]), a = G(n), b = G(t), L = g => g.map(x => `${x[0]} × ${x[1]}`); A.step('Two texts.', A.chars('name', n), A.chars('typed', t)); A.step('Groups of equal characters.', A.arr('name', L(a)), A.arr('typed', L(b))); if (a.length !== b.length) A.step('The number of groups differs.', A.vars({ name: a.length, typed: b.length })); let o = a.length === b.length; for (let i = 0; o && i < a.length; i++) { o = a[i][0] === b[i][0] && a[i][1] <= b[i][1]; A.step(`Group ${i}: ${L(a)[i]} and ${L(b)[i]}${o ? ' fit' : ' do not fit'}.`, A.arr('name', L(a), { hl: { [i]: o ? 'ok' : 'bad' } }), A.arr('typed', L(b), { hl: { [i]: o ? 'ok' : 'bad' } })); } A.step(o ? 'All groups fit.' : 'Not possible.', A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('A character is missing', '\"saeed\"', () => run('saeed', 'ssaaedd'));\nA.scenario('Keys held too long', '\"alex\"', () => run('alex', 'aaleex'));"
+  },
+  {
+   "v": "v2",
+   "name": "Match or repeat",
+   "idea": "Each typed character is either the next one of the name or a repetition of the one before it.",
+   "approach": "**Two pointers.** If the characters are equal, both move on. Otherwise the typed character must equal the previous typed one; it is skipped. In the end, the whole name must have been matched.\n\n* Time: **O(n + m)** — one pass over both.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n, t) {\n  let i = 0; A.step('Follow the typed text.', A.chars('name', n), A.chars('typed', t)); for (let j = 0; j < t.length; j++) { const m = n[i] === t[j], r = !m && j > 0 && t[j] === t[j - 1]; A.step(m ? `${t[j]} is the next character of the name.` : r ? `${t[j]} repeats the character before it.` : `${t[j]} fits neither.`, A.chars('name', n, { hl: { ...Object.fromEntries([...Array(i).keys()].map(k => [k, 'sel'])), [i]: m ? 'ok' : r ? '' : 'bad' } }), A.chars('typed', t, { hl: { [j]: m ? 'ok' : r ? 'alt' : 'bad' } })); if (m) i++; else if (!r) { A.step('Not possible.', A.text('Result', false, 'bad')); return; } } const o = i === n.length; A.step(o ? 'The whole name was typed.' : `${n.slice(i)} is missing.`, A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Keys held too long', '\"alex\"', () => run('alex', 'aaleex'));\nA.scenario('A character is missing', '\"saeed\"', () => run('saeed', 'ssaaedd'));"
+  }
+ ]
+}

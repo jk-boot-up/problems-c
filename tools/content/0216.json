@@ -1,0 +1,31 @@
+{
+ "num": 216,
+ "slug": "combination-sum-iii",
+ "title": "Combination Sum III",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "CombinationSumIII",
+ "order": 376,
+ "companies": 4,
+ "spec": "Find all combinations of `k` **distinct** digits from `1` to `9` that add up to `n`. Return each combination once, in any order.\n\n**Example**\n```\nk = 3, n = 7 → [[1,2,4]]\nk = 3, n = 9 → [[1,2,6],[1,3,5],[2,3,4]]\nk = 4, n = 1 → []\n```\n\n**Constraints**\n* `2 <= k <= 9`, `1 <= n <= 60`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test all bit patterns",
+   "idea": "The digits 1 to 9 have only 512 subsets.",
+   "approach": "**Brute force.** The highest of nine bits stands for 1. Counting down then delivers the combinations in the usual order. Keep a pattern if it has `k` ones and its digits have the sum `n`.\n\n* Time: **O(2⁹ · 9)** — a fixed number of steps for nine digits.\n* Space: **O(1)** — at most nine digits, besides the result.",
+   "tc": "exp",
+   "sc": "1",
+   "trace": "function run(k, n) {\n  const O = []; let t = 0, s = 0; A.step(`Patterns with ${k} ones, digits with the sum ${n}.`, A.chars('digits', '123456789')); for (let m = 511; m > 0; m--) { const b = m.toString(2).padStart(9, '0'), D = [...b].map((c, i) => (c === '1' ? i + 1 : 0)).filter(Boolean); if (D.length !== k) { s++; continue; } t++; const v = D.reduce((x, y) => x + y, 0), o = v === n; if (o) O.push(D.join(' ')); if (o || t <= 4 || t % 9 === 0) A.step(`${D.join(' + ')} = ${v}${o ? ', a hit' : ''}.`, A.chars('pattern', b, { hl: Object.fromEntries(D.map(d => [d - 1, o ? 'ok' : 'bad'])) }), A.arr('found', O, { noIdx: true }), A.vars({ 'patterns with the right size': t })); } A.step(`${O.length} combination${O.length === 1 ? '' : 's'} among ${t} patterns with ${k} digits.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Three hits', 'k = 3, n = 9', () => run(3, 9));\nA.scenario('One hit', 'k = 2, n = 17', () => run(2, 17));"
+  },
+  {
+   "v": "v2",
+   "name": "Backtracking over digits 1–9",
+   "idea": "Pick digits in increasing order and stop a branch as soon as the sum or the count overshoots.",
+   "approach": "**Increasing choices.** Choosing digits in increasing order makes each combination appear once. From `start`, try each digit `d` no larger\nthan the remaining sum, recurse with `d + 1`, then undo. Record the path when it has `k` digits and the remainder is 0.\n\n* Time: **O(C(9, k) · k)** — at most `C(9, k)` complete paths, each copied once.\n* Space: **O(k)** — the recursion depth and path.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(k, n) {\n  const out = [], path = [];\n  A.step(`Pick ${k} distinct digits from 1–9 that sum to ${n}. Digits go in increasing order, so no combination is built twice.`, A.vars({ k, n }));\n  (function dfs(start, left) {\n    if (path.length === k) {\n      if (left === 0) { out.push(path.slice()); A.step(`[${path}] has ${k} digits and sums to ${n}: record it.`, A.stack('path', path), A.arr('found', out.map(c => `[${c}]`), { hl: { [out.length - 1]: 'ok' } })); }\n      else A.step(`[${path}] has ${k} digits but ${left} is still missing. Back up.`, A.stack('path', path), A.vars({ left }));\n      return;\n    }\n    for (let d = start; d <= 9 && d <= left; d++) { path.push(d); dfs(d + 1, left - d); path.pop(); }\n  })(1, n);\n  A.step(`Search finished: ${out.length} combination${out.length === 1 ? '' : 's'}.`, A.arr('found', out.map(c => `[${c}]`)));\n}\nA.scenario('One answer', 'k = 3, n = 7', () => run(3, 7));\nA.scenario('Three answers', 'k = 3, n = 9', () => run(3, 9));"
+  }
+ ]
+}

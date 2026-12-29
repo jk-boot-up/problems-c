@@ -1,0 +1,61 @@
+# 682. Baseball Game — v1: Score stack
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Stack &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/baseball-game/)
+
+## Problem
+
+Process operations: an integer records that score; `"+"` records the sum of the previous two scores; `"D"` records double the previous score;
+`"C"` removes the previous score. Return the sum of the remaining scores.
+
+**Example**
+```
+["5","2","C","D","+"] → 30,   ["5","-2","4","C","D","9","+","+"] → 27
+```
+
+**Constraints**
+* `1 <= operations.length <= 1000`
+
+## Approach: Score stack
+
+> A stack of valid scores: numbers push, '+' adds the top two, 'D' doubles the top, 'C' pops.
+
+**Stack.** Apply each operation to a stack of scores, then sum the stack.
+
+* Time: **O(n)** — O(1) per operation.
+* Space: **O(n)** — the stack.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/baseball_game.h` | Interface, with who frees what |
+| `src/baseball_game.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_baseball_game.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-array-with-a-pointer](../v2-array-with-a-pointer/README.md): Array with a pointer (`O(n)` time, `O(n)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 415,
+ "slug": "add-strings",
+ "title": "Add Strings",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "AddStrings",
+ "order": 420,
+ "companies": 14,
+ "spec": "Given two non-negative integers as strings, return their sum as a string, without converting the inputs to numbers.\n\n**Example**\n```\n\"11\"  + \"123\" → \"134\"\n\"456\" + \"77\"  → \"533\"\n\"0\"   + \"0\"   → \"0\"\n```\n\n**Constraints**\n* `1 <= length <= 10^4`; no leading zeros except `\"0\"`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Pad with zeros first",
+   "idea": "Make both texts equally long, then fill an array from the right.",
+   "approach": "**Same length.** Leading zeros do not change a number. With equal lengths, one index is enough and no conditions are needed. The array has one more place for the last carry.\n\n* Time: **O(max(m, n))** — one step per place.\n* Space: **O(max(m, n))** — padded texts and the array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(x, y) {\n  const n = Math.max(x.length, y.length), a = x.padStart(n, '0'), b = y.padStart(n, '0'), S = new Array(n + 1).fill(' '); let c = 0; A.step(x.length === y.length ? 'Both have the same length.' : 'Fill up the shorter number with zeros.', A.chars('num1', a), A.chars('num2', b)); for (let i = n - 1; i >= 0; i--) { const t = +a[i] + +b[i] + c; S[i + 1] = String(t % 10); A.step(`${a[i]} + ${b[i]} + ${c} = ${t}: write ${t % 10}, carry ${t > 9 ? 1 : 0}.`, A.chars('num1', a, { hl: { [i]: 'cur' } }), A.chars('num2', b, { hl: { [i]: 'cur' } }), A.chars('sum', S, { hl: { [i + 1]: 'ok' } })); c = t > 9 ? 1 : 0; } if (c) S[0] = '1'; A.step(c ? 'The last carry takes the first place.' : 'The first place stays unused.', A.chars('sum', S)); const r = S.join('').trim(); A.step(`${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Different lengths', '456 + 77', () => run('456', '77'));\nA.scenario('One more place', '999 + 1', () => run('999', '1'));"
+  },
+  {
+   "v": "v2",
+   "name": "Digit-by-digit with carry",
+   "idea": "Grade-school addition from the last digit, carrying as you go.",
+   "approach": "**Column addition.** Walk both strings from the right, adding digits and the carry. A missing digit counts as 0. Keep going while\neither string has digits or a carry is left, then reverse the built string.\n\n* Time: **O(max(m, n))** — one step per digit of the longer number.\n* Space: **O(max(m, n))** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  let i = a.length - 1, j = b.length - 1, carry = 0, out = '';\n  A.step(`Add \"${a}\" and \"${b}\" column by column from the right.`, A.chars('num1', a), A.chars('num2', b));\n  while (i >= 0 || j >= 0 || carry) {\n    const x = i >= 0 ? +a[i] : 0, y = j >= 0 ? +b[j] : 0, s = x + y + carry;\n    out = (s % 10) + out;\n    A.step(`${x} + ${y} + carry ${carry} = ${s}: write ${s % 10}, carry ${Math.floor(s / 10)}.`, A.chars('num1', a, i >= 0 ? { hl: { [i]: 'cur' } } : {}), A.chars('num2', b, j >= 0 ? { hl: { [j]: 'cur' } } : {}), A.chars('sum', out, { hl: { 0: 'ok' } }));\n    carry = Math.floor(s / 10); i--; j--;\n  }\n  A.step(`Result: ${out}.`, A.text('Result', out, 'ok'));\n}\nA.scenario('Different lengths', '\"456\" + \"77\"', () => run('456', '77'));\nA.scenario('Carry grows the number', '\"999\" + \"1\"', () => run('999', '1'));"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+# 1025. Divisor Game — v2: Even numbers win
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/divisor-game/)
+
+## Problem
+
+A number `n` is on the board. The player whose turn it is chooses `x` with `0 < x < n` that divides `n` and replaces `n` by `n - x`. Whoever cannot move loses. Alice begins; both play perfectly. Return whether she wins.
+
+**Example**
+```
+2 → true
+3 → false
+```
+
+**Constraints**
+* `1 <= n <= 1000`
+
+## Approach: Even numbers win
+
+> Whoever has an even number can always hand over an odd one.
+
+**Parity as an invariant.** An odd number has only odd divisors, so subtracting one always gives an even number. With an even number, choose `x = 1` and hand over an odd one. So the player with even numbers never gets an odd one, and the loser sits before the odd number 1.
+
+* Time: **O(1)** — one test.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/divisor_game.h` | Interface, with who frees what |
+| `src/divisor_game.c` | Solution |
+| `tests/test_divisor_game.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-table-of-winning-numbers](../v1-table-of-winning-numbers/README.md): Table of winning numbers (`O(n²)` time, `O(n)` space)

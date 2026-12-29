@@ -1,0 +1,31 @@
+{
+ "num": 721,
+ "slug": "accounts-merge",
+ "title": "Accounts Merge",
+ "diff": "Medium",
+ "topic": "Union Find",
+ "cls": "AccountsMerge",
+ "order": 508,
+ "companies": 16,
+ "spec": "`accounts[i]` is a name followed by emails. Accounts that share an email belong to the same person (equal names alone prove nothing). Merge them and\nreturn each person's name followed by their emails in sorted order.\n\n**Example**\n```\n[[John, johnsmith@, john_newyork@], [John, johnsmith@, john00@], [Mary, mary@], [John, johnnybravo@]]\n→ [[John, john00@, john_newyork@, johnsmith@], [Mary, mary@], [John, johnnybravo@]]\n```\n\n**Constraints**\n* `1 <= accounts.length <= 1000`, `2 <= accounts[i].length <= 10`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DFS on the email graph",
+   "idea": "Connect the emails of an account to each other and collect each connected component with a depth-first search.",
+   "approach": "**Emails as nodes.** Link the first email of each account to all its others. Two accounts sharing an email then become one connected component. Walk each\nunvisited component, sort its emails and put the name in front.\n\n* Time: **O(E log E)** — building and walking is linear; sorting dominates.\n* Space: **O(E)** — the adjacency lists.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(acc) {\n  const em = [...new Set(acc.flatMap(a => a.slice(1)))], edges = acc.flatMap(a => a.slice(2).map(e => [a[1], e])), nodes = em.map(e => ({ id: e, label: e })), hl = {}, out = [], seen = new Set();\n  A.step('Each email is a node. Link the emails that appear in one account.', A.grid('accounts', acc), A.graph('emails', nodes, edges));\n  for (const a of acc) { if (seen.has(a[1])) { A.step(`\"${a[1]}\" was already collected.`, A.graph('emails', nodes, edges, { hl })); continue; } const st = [a[1]], comp = []; seen.add(a[1]); while (st.length) { const e = st.pop(); comp.push(e); hl[e] = ['cur', 'ok', 'alt', 'sel'][out.length % 4]; edges.forEach(([x, y]) => { const o = x === e ? y : y === e ? x : null; if (o && !seen.has(o)) { seen.add(o); st.push(o); } }); } out.push([a[0], ...comp.sort()]); A.step(`From \"${a[1]}\" we reach ${comp.join(', ')}. All belong to ${a[0]}.`, A.graph('emails', nodes, edges, { hl }), A.grid('merged', out)); }\n  A.step(`${out.length} people remain.`, A.grid('Result', out));\n}\nA.scenario('Two Johns', '4 accounts', () => run([['John', 'smith@', 'ny@'], ['John', 'smith@', '00@'], ['Mary', 'mary@'], ['John', 'bravo@']]));"
+  },
+  {
+   "v": "v2",
+   "name": "Union–find on accounts",
+   "idea": "Two accounts that share an email belong to one person: union them, then collect the emails of each group.",
+   "approach": "**Group by shared email.** Remember the first account that listed each email. When another account lists it again, union the two accounts. Afterwards\nadd every email to the list of its account's root and sort each list.\n\n* Time: **O(E log E)** — `E` emails in total; sorting dominates.\n* Space: **O(E)** — the email map and the groups.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(acc) {\n  const p = acc.map((_, i) => i), f = x => { while (p[x] !== x) x = p[x]; return x; }, own = new Map(); const G = hl => A.grid('accounts', acc, { hl });\n  A.step('Every account starts as its own group.', G({}), A.arr('parent', p));\n  acc.forEach((a, i) => a.slice(1).forEach((e, j) => { if (own.has(e)) { const o = own.get(e); p[f(i)] = f(o); A.step(`\"${e}\" was already in account ${o}: account ${i} is the same person.`, G({ [`${i},${j + 1}`]: 'ok', [`${o},0`]: 'sel' }), A.arr('parent', p, { hl: { [i]: 'ok' } })); } else { own.set(e, i); A.step(`\"${e}\" is first seen in account ${i}.`, G({ [`${i},${j + 1}`]: 'cur' }), A.arr('parent', p)); } }));\n  const g = {}; [...own].forEach(([e, i]) => (g[f(i)] ||= []).push(e)); const out = Object.entries(g).map(([i, l]) => [acc[i][0], ...l.sort()]);\n  A.step('Collect the emails of each group under its root and sort them.', A.grid('Result', out));\n}\nA.scenario('Two Johns', '4 accounts', () => run([['John', 'smith@', 'ny@'], ['John', 'smith@', '00@'], ['Mary', 'mary@'], ['John', 'bravo@']]));\nA.scenario('A late link', 'the third account joins the first two', () => run([['Ann', 'a@', 'b@'], ['Ann', 'c@', 'd@'], ['Ann', 'b@', 'c@']]));"
+  }
+ ]
+}

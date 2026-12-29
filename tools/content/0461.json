@@ -1,0 +1,31 @@
+{
+ "num": 461,
+ "slug": "hamming-distance",
+ "title": "Hamming Distance",
+ "diff": "Easy",
+ "topic": "Bit Manipulation",
+ "cls": "HammingDistance",
+ "order": 428,
+ "companies": 4,
+ "spec": "Return the number of bit positions where `x` and `y` differ.\n\n**Example**\n```\nx = 1, y = 4 → 2   (0001 vs 0100)\nx = 3, y = 1 → 1\n```\n\n**Constraints**\n* `0 <= x, y <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare the last bits",
+   "idea": "Compare one place after the other from the right.",
+   "approach": "**Bit by bit.** Divide both numbers by 2 until both are 0. The last bits differ if the remainders differ.\n\n* Time: **O(1)** — at most 31 steps.\n* Space: **O(1)**",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(x, y) {\n  const w = Math.max(x, y).toString(2).length, B = v => v.toString(2).padStart(w, '0'), H = {}; let d = 0; A.step('Both numbers in binary.', A.chars(`x = ${x}`, B(x)), A.chars(`y = ${y}`, B(y))); for (let i = w - 1; i >= 0; i--) { const e = B(x)[i] === B(y)[i]; if (!e) d++; H[i] = e ? 'sel' : 'bad'; A.step(e ? `Both bits are ${B(x)[i]}.` : `${B(x)[i]} and ${B(y)[i]} are different.`, A.chars(`x = ${x}`, B(x), { hl: { ...H } }), A.chars(`y = ${y}`, B(y), { hl: { ...H } }), A.vars({ distance: d })); } A.step(`${d}.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Three places', 'x = 1, y = 4', () => run(1, 4));\nA.scenario('Seven places', 'x = 93, y = 73', () => run(93, 73));"
+  },
+  {
+   "v": "v2",
+   "name": "XOR and count bits",
+   "idea": "XOR leaves 1s exactly where the bits differ; count them.",
+   "approach": "**Kernighan's trick.** `z = x ^ y` has a 1 at each differing position. `z &= z - 1` clears the lowest 1-bit; count how many times until\n`z` is 0.\n\n* Time: **O(1)** — at most 31 iterations.\n* Space: **O(1)**.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(x, y) {\n  const b = v => v.toString(2).padStart(8, '0');\n  A.step(`Compare ${x} and ${y} bit by bit.`, A.chars(`x = ${x}`, b(x)), A.chars(`y = ${y}`, b(y)));\n  let z = x ^ y;\n  A.step(`x ^ y = ${z}: a 1 wherever the bits differ.`, A.chars('x ^ y', b(z), { hl: Object.fromEntries([...b(z)].map((c, i) => [i, c === '1' ? 'cur' : ''])) }));\n  let c = 0;\n  while (z) { const before = z; z &= z - 1; c++; A.step(`Clear the lowest 1-bit: ${before} → ${z}. Count = ${c}.`, A.chars('z', b(z)), A.vars({ count: c })); }\n  A.step(`They differ in ${c} position${c === 1 ? '' : 's'}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Example', 'x = 1, y = 4', () => run(1, 4));\nA.scenario('More bits', 'x = 93, y = 73', () => run(93, 73));"
+  }
+ ]
+}

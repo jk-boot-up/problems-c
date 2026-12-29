@@ -1,0 +1,31 @@
+{
+ "num": 168,
+ "slug": "excel-sheet-column-title",
+ "title": "Excel Sheet Column Title",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "ExcelColumnTitle",
+ "order": 371,
+ "companies": 10,
+ "spec": "Given a positive integer `columnNumber`, return its column title as it appears in a spreadsheet: `1 → A`, `26 → Z`, `27 → AA`,\n`28 → AB`, …\n\n**Example**\n```\n1   → \"A\"\n28  → \"AB\"\n701 → \"ZY\"\n```\n\n**Constraints**\n* `1 <= columnNumber <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Length first",
+   "idea": "Subtract all shorter titles, then convert as a usual number in base 26.",
+   "approach": "**Groups by length.** There are 26 titles with one letter, 26² with two, and so on. After all shorter groups are subtracted, the rest is the index inside the group, counted from 0. This index is an ordinary number in base 26 with a fixed number of places, where A stands for 0.\n\n* Time: **O(log n)** — one step per letter.\n* Space: **O(1)** — besides the result.",
+   "tc": "logn",
+   "sc": "1",
+   "trace": "function run(n) {\n  let i = n - 1, s = 26, l = 1; A.step(`Count from 0: index ${i}.`, A.vars({ index: i })); while (i >= s) { A.step(`${s} titles have ${l} letter${l > 1 ? 's' : ''}: subtract them.`, A.vars({ index: i - s, letters: l + 1 })); i -= s; s *= 26; l++; } A.step(`The title has ${l} letter${l > 1 ? 's' : ''} and the index ${i} among them.`, A.vars({ index: i, letters: l })); const T = new Array(l).fill('?'); for (let k = l - 1; k >= 0; k--) { const r = i % 26; T[k] = String.fromCharCode(65 + r); A.step(`${i} mod 26 = ${r}: ${T[k]}.`, A.chars('title', T, { hl: { [k]: 'ok' } }), A.vars({ index: Math.floor(i / 26) })); i = Math.floor(i / 26); } A.step(`${T.join('')}.`, A.text('Result', T.join(''), 'ok'));\n}\nA.scenario('Two letters', '28', () => run(28));\nA.scenario('Three letters', '703', () => run(703));"
+  },
+  {
+   "v": "v2",
+   "name": "Bijective base-26",
+   "idea": "Base 26 with digits 1..26 instead of 0..25, so subtract one before each step.",
+   "approach": "**Shift then divide.** Titles are base 26 with no zero digit. Subtract 1 so the last letter becomes `(n - 1) % 26` (0 → `A`, 25 → `Z`),\nthen continue with `(n - 1) / 26`. Letters come out last-first, so reverse at the end.\n\n* Time: **O(log₂₆ n)** — one letter per step.\n* Space: **O(1)** — at most 7 letters.",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(n) {\n  A.step(`Convert ${n}. There is no zero letter, so each round first subtracts 1, then takes the remainder mod 26.`, A.vars({ n }));\n  let out = '';\n  while (n > 0) {\n    const m = n - 1, ch = String.fromCharCode(65 + (m % 26));\n    out = ch + out;\n    A.step(`${n} − 1 = ${m}; ${m} mod 26 = ${m % 26} → '${ch}'. Continue with ${m} ÷ 26 = ${Math.floor(m / 26)}.`, A.vars({ n, 'n - 1': m, letter: ch }), A.chars('title', out, { hl: { 0: 'cur' } }));\n    n = Math.floor(m / 26);\n  }\n  A.step(`Nothing left. The title is ${out}.`, A.text('Result', out, 'ok'));\n}\nA.scenario('Two letters', '28', () => run(28));\nA.scenario('Z boundary', '701', () => run(701));"
+  }
+ ]
+}

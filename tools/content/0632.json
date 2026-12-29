@@ -1,0 +1,31 @@
+{
+ "num": 632,
+ "slug": "smallest-range-covering-elements-from-k-lists",
+ "title": "Smallest Range Covering Elements from K Lists",
+ "diff": "Hard",
+ "topic": "Heap",
+ "cls": "SmallestRangeKLists",
+ "order": 564,
+ "companies": 10,
+ "spec": "Given `k` sorted lists, return the smallest range `[a, b]` containing at least one number of each. A range is smaller if it is shorter, or equally long with a smaller start.\n\n**Example**\n```\n[[4,10,15,24,26],[0,9,12,20],[5,18,22,30]] → [20,24]\n[[1,2,3],[1,2,3],[1,2,3]]                  → [1,1]\n```\n\n**Constraints**\n* `1 <= k <= 3500`, lists of up to 50 numbers",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Merge and slide a window",
+   "idea": "Sort all numbers with their list number and find the shortest window that has every list.",
+   "approach": "**Minimum window.** After sorting, the answer is the shortest stretch that contains all `k` list numbers. Extend it to the right; while it is complete, record it and shrink from the left.\n\n* Time: **O(N log N)** — sorting everything.\n* Space: **O(N)** — the merged list.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(L) {\n  const a = L.flatMap((l, i) => l.map(x => [x, i])).sort((x, y) => x[0] - y[0]), c = L.map(() => 0); let l = 0, best = null; const V = (r, x) => [A.arr('numbers', a.map(e => e[0]), { ...(l <= r ? { range: [l, r] } : {}), hl: x }), A.arr('from list', a.map(e => e[1]), { noIdx: true })]; A.step('Merge all numbers and remember their list.', V(-1, {}));\n  a.forEach((e, r) => { c[e[1]]++; if (c.every(Boolean)) { const s = l; while (c.every(Boolean)) { if (!best || e[0] - a[l][0] < best[1] - best[0]) best = [a[l][0], e[0]]; c[a[l][1]]--; l++; } A.step(`${e[0]} completes the window. Shrinking from the left gives [${a[l - 1][0]}, ${e[0]}].`, V(r, { [r]: 'cur', [l - 1]: 'ok' }), A.vars({ best: `[${best}]` })); } else A.step(`Add ${e[0]}. List${c.filter(x => !x).length > 1 ? 's' : ''} ${c.flatMap((x, i) => (x ? [] : [i])).join(', ')} still missing.`, V(r, { [r]: 'cur' })); });\n  A.step(`Smallest range: [${best}].`, A.text('Result', `[${best}]`, 'ok'));\n}\nA.scenario('Three lists', '5, 4 and 4 numbers', () => run([[4, 10, 15, 24, 26], [0, 9, 12, 20], [5, 18, 22, 30]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Heap with one element per list",
+   "idea": "Hold one element of every list; the only way to shrink the range is to advance the smallest.",
+   "approach": "**Move the minimum.** A min-heap holds the current element of each list, and a variable the largest of them. Together they give a valid range. Raising the maximum never helps, so replace the minimum by the next element of its list. When a list ends, no further\nrange can include it.\n\n* Time: **O(N log k)** — `N` numbers in total.\n* Space: **O(k)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(L) {\n  const p = L.map(() => 0); let best = null; A.step('Point at the first element of every list.', L.map((l, i) => A.arr(`list ${i}`, l, { hl: { 0: 'cur' } })));\n  for (; ;) { const v = L.map((l, i) => l[p[i]]), mn = Math.min(...v), mx = Math.max(...v), i = v.indexOf(mn), w = !best || mx - mn < best[1] - best[0]; if (w) best = [mn, mx]; const end = p[i] + 1 === L[i].length; A.step(`Range [${mn}, ${mx}], length ${mx - mn}${w ? ': new best' : ''}. ${end ? `List ${i} has no more numbers: stop.` : `Advance the minimum in list ${i}.`}`, L.map((l, k) => A.arr(`list ${k}`, l, { hl: { [p[k]]: v[k] === mn ? 'ok' : v[k] === mx ? 'alt' : 'cur' } })), A.vars({ best: `[${best}]` })); if (end) break; p[i]++; }\n  A.step(`Smallest range: [${best}].`, A.text('Result', `[${best}]`, 'ok'));\n}\nA.scenario('Three lists', '5, 4 and 4 numbers', () => run([[4, 10, 15, 24, 26], [0, 9, 12, 20], [5, 18, 22, 30]]));\nA.scenario('Equal lists', '[1,2,3] three times', () => run([[1, 2, 3], [1, 2, 3], [1, 2, 3]]));"
+  }
+ ]
+}

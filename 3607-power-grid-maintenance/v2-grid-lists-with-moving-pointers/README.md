@@ -1,0 +1,61 @@
+# 3607. Power Grid Maintenance — v2: Grid lists with moving pointers
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Union Find &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/power-grid-maintenance/)
+
+## Problem
+
+Stations `1` to `c` are joined by cables into grids and all start online. Query `[2, x]` takes station `x` offline (cables stay). Query `[1, x]` asks who handles a check of `x`: `x` itself if online, otherwise the online station with the smallest number in its grid, or -1. Return the answers of all queries of type 1.
+
+**Example**
+```
+c = 5, connections = [[1,2],[2,3],[3,4],[4,5]], queries = [[1,3],[2,1],[1,1],[2,2],[1,2]] → [3,2,3]
+c = 3, connections = [], queries = [[1,1],[2,1],[1,1]]                                     → [1,-1]
+```
+
+**Constraints**
+* `c, n <= 10^5`, up to `2 * 10^5` queries
+
+## Approach: Grid lists with moving pointers
+
+> Stations only go offline, so a pointer into the sorted list of each grid never has to go back.
+
+**Union find plus sorted members.** Find the grids with union find. Adding the stations in increasing order gives a sorted list per grid. For a check of an offline station, move the pointer of the grid past all offline stations; the next one is the answer. As no station ever returns, each is passed only once.
+
+* Time: **O((c + n) log c + q)** — unions with path halving; all pointer moves together are O(c).
+* Space: **O(c)** — parents, lists and pointers.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/power_grid_maintenance.h` | Interface, with who frees what |
+| `src/power_grid_maintenance.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_power_grid_maintenance.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-search-the-grid-for-each-check](../v1-search-the-grid-for-each-check/README.md): Search the grid for each check (`O(q · (c + n))` time, `O(c + n)` space)

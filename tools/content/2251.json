@@ -1,0 +1,40 @@
+{
+ "num": 2251,
+ "slug": "number-of-flowers-in-full-bloom",
+ "title": "Number of Flowers in Full Bloom",
+ "diff": "Hard",
+ "topic": "Binary Search",
+ "cls": "FlowersInFullBloom",
+ "order": 610,
+ "companies": 8,
+ "spec": "Flower `i` blooms from `start` to `end`, both inclusive. Person `j` arrives at time `people[j]`. Return for every person how many flowers are in bloom.\n\n**Example**\n```\n[[1,6],[3,7],[9,12],[4,13]], people = [2,3,7,11] → [1,2,2,2]\n[[1,10],[3,3]], people = [3,3,2]                 → [2,2,1]\n```\n\n**Constraints**\n* up to `5 * 10^4` flowers and people, times up to `10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Check every flower for every person",
+   "idea": "Count the intervals that contain the arrival time.",
+   "approach": "**Brute force.** Test `start <= t <= end` for all pairs.\n\n* Time: **O(n · p)** — all pairs.\n* Space: **O(1)** — besides the answer.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(F, P) {\n  const L = F.map(f => f.join('–')), r = []; A.step('Test every flower for each person.', A.arr('flowers', L)); P.forEach(t => { const o = F.map(f => f[0] <= t && t <= f[1]), n = o.filter(Boolean).length; r.push(n); A.step(`Time ${t}: ${n} in bloom.`, A.arr('flowers', L, { hl: Object.fromEntries(o.map((x, i) => [i, x ? 'ok' : 'bad'])) }), A.arr('answer', r)); }); A.step(`Answers: [${r}].`, A.arr('Result', r));\n}\nA.scenario('Four flowers', 'people at 2, 3, 7, 11', () => run([[1, 6], [3, 7], [9, 12], [4, 13]], [2, 3, 7, 11]));"
+  },
+  {
+   "v": "v2",
+   "name": "Difference map",
+   "idea": "Add 1 at every start and subtract 1 after every end; the running sum is the number of open flowers.",
+   "approach": "**Sweep line.** A `TreeMap` stores the changes. Turning them into running sums gives, for each point of change, the number of flowers from then on. `floorEntry` finds the last change before a person arrives.\n\n* Time: **O((n + p) log n)** — map operations.\n* Space: **O(n)** — up to 2n points of change.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(F, P) {\n  const d = {}; A.step('Record +1 at each start and −1 one day after each end.', A.arr('flowers', F.map(f => f.join('–')))); F.forEach(([a, b], i) => { d[a] = (d[a] || 0) + 1; d[b + 1] = (d[b + 1] || 0) - 1; A.step(`Flower ${a}–${b}: +1 at ${a}, −1 at ${b + 1}.`, A.arr('flowers', F.map(f => f.join('–')), { hl: { [i]: 'cur' } }), A.map('changes', d)); }); const K = Object.keys(d).map(Number).sort((x, y) => x - y); let s = 0; const o = {}; K.forEach(k => (o[k] = s += d[k])); A.step('Running sums give the number of open flowers from each day on.', A.arr('from day', K), A.arr('open', K.map(k => o[k]))); const r = P.map(t => { const i = K.filter(k => k <= t).length - 1, x = i < 0 ? 0 : o[K[i]]; A.step(`Time ${t}: ${i < 0 ? 'before the first flower' : `last change at ${K[i]}`}: ${x} open.`, A.arr('from day', K, { hl: { [i]: 'cur' } }), A.arr('open', K.map(k => o[k]), { hl: { [i]: 'ok' } })); return x; }); A.step(`Answers: [${r}].`, A.arr('Result', r));\n}\nA.scenario('Four flowers', 'people at 2, 3, 7, 11', () => run([[1, 6], [3, 7], [9, 12], [4, 13]], [2, 3, 7, 11]));"
+  },
+  {
+   "v": "v3",
+   "name": "Started minus ended",
+   "idea": "At time t, the open flowers are those that have started, without those that have already ended.",
+   "approach": "**Two independent counts.** Which start belongs to which end does not matter. Sort all starts and all ends. The number of starts `<= t` minus the number of ends `< t` is the answer; both come from binary search.\n\n* Time: **O((n + p) log n)** — sorting, then two searches per person.\n* Space: **O(n)** — two sorted arrays.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(F, P) {\n  const s = F.map(f => f[0]).sort((a, b) => a - b), e = F.map(f => f[1]).sort((a, b) => a - b), r = []; A.step('Sort starts and ends separately.', A.arr('flowers', F.map(f => f.join('–'))), A.arr('starts', s), A.arr('ends', e)); P.forEach(t => { const a = s.filter(x => x <= t).length, b = e.filter(x => x < t).length; r.push(a - b); A.step(`Time ${t}: ${a} have started, ${b} have ended before: ${a - b} in bloom.`, A.arr('starts', s, { hl: Object.fromEntries([...Array(a).keys()].map(i => [i, 'ok'])) }), A.arr('ends', e, { hl: Object.fromEntries([...Array(b).keys()].map(i => [i, 'bad'])) }), A.arr('answer', r)); }); A.step(`Answers: [${r}].`, A.arr('Result', r));\n}\nA.scenario('Four flowers', 'people at 2, 3, 7, 11', () => run([[1, 6], [3, 7], [9, 12], [4, 13]], [2, 3, 7, 11]));\nA.scenario('Bloom for one day', 'people at 3, 3, 2', () => run([[1, 10], [3, 3]], [3, 3, 2]));"
+  }
+ ]
+}

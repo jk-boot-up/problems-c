@@ -1,0 +1,31 @@
+{
+ "num": 380,
+ "slug": "insert-delete-getrandom-o1",
+ "title": "Insert Delete GetRandom O(1)",
+ "diff": "Medium",
+ "topic": "Array / String",
+ "cls": "RandomizedSet",
+ "order": 11,
+ "companies": 34,
+ "spec": "Implement `RandomizedSet`:\n* `bool insert(int val)`: inserts `val` if absent. Returns `true` if it was inserted.\n* `bool remove(int val)`: removes `val` if present. Returns `true` if it was removed.\n* `int getRandom()`: returns a random element (the set is non-empty when called); each element must be equally likely.\n\nEvery operation must run in **average O(1)** time.\n\n**Example**\n```\ninsert(1) → true, remove(2) → false, insert(2) → true, getRandom() → 1 or 2,\nremove(1) → true, insert(2) → false, getRandom() → 2\n```\n\n**Constraints**\n* `-2^31 <= val <= 2^31 - 1`\n* At most `2 * 10^5` calls in total.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Only a list",
+   "idea": "Search the list before each insertion and removal.",
+   "approach": "**Without an index.** `getRandom` is fast, because a list has direct access. But finding a value takes a complete search. The hash map of the next version removes exactly this weakness.\n\n* Time: **O(n)** — for `insert` and `remove`; `getRandom` takes O(1).\n* Space: **O(n)** — the list.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(ops) {\n  const L = []; A.step('The list is empty.', A.arr('values', L)); for (const [o, x] of ops) { if (o === 'random') { const i = Math.floor(L.length / 2); A.step(`getRandom: index ${i} was drawn, value ${L[i]}. Every index is equally likely.`, A.arr('values', L, { hl: { [i]: 'ok' } })); continue; } const i = L.indexOf(x), s = i < 0 ? L.length : i + 1; if (o === 'insert') { if (i < 0) L.push(x); A.step(i < 0 ? `insert ${x}: not found after ${s} comparison${s === 1 ? '' : 's'}, append it.` : `insert ${x}: already there, return false.`, A.arr('values', L, { hl: { [i < 0 ? L.length - 1 : i]: i < 0 ? 'ok' : 'bad' } })); } else { A.step(i < 0 ? `remove ${x}: not found, return false.` : `remove ${x}: found at ${i}. All values behind it move up.`, A.arr('values', L, { hl: { [i]: 'bad' } })); if (i >= 0) L.splice(i, 1); } } A.step('Final state.', A.arr('values', L));\n}\nA.scenario('Insert, remove, random', 'insert 10, 20, 30, 40 · remove 20 · getRandom', () => run([['insert', 10], ['insert', 20], ['insert', 30], ['insert', 40], ['remove', 20], ['random']]));\nA.scenario('Duplicate and missing value', 'insert 1, 1 · remove 2, 1', () => run([['insert', 1], ['insert', 1], ['remove', 2], ['insert', 5], ['remove', 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Array plus hash map",
+   "idea": "An array gives O(1) random picks; a value→index map gives O(1) lookups; delete by swapping with the last element.",
+   "approach": "**Growable array + hash map.** We use our own `HashMap` (bucket array + chaining). The list stores values so `getRandom` picks a random index. The map stores each value's index.\nTo remove `val`, move the **last** value into `val`'s slot, update that value's index, and drop the last slot. Nothing shifts.\n\n* Time: **O(1)** — average per operation (hash map + array end operations).\n* Space: **O(n)** — the list and the map each hold every stored value.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "const vals = [], idx = new Map();\nconst view = (hl = {}) => [A.arr('values (growable array)', vals, { hl }), A.hashTable('indexOf (HashMap)', idx)];\nA.step('We keep values in an array for random access, and a map from each value to its index for constant-time lookups.', view());\nfunction insert(v) {\n  if (idx.has(v)) { A.step(`insert(${v}): ${v} is already in the map, so return false.`, view({ [idx.get(v)]: 'bad' })); return; }\n  idx.set(v, vals.length); vals.push(v);\n  A.step(`insert(${v}): append it at index ${vals.length - 1} and record that index in the map. Return true.`, view({ [vals.length - 1]: 'ok' }));\n}\nfunction remove(v) {\n  if (!idx.has(v)) { A.step(`remove(${v}): ${v} is not in the map, so return false.`, view()); return; }\n  const i = idx.get(v), last = vals[vals.length - 1];\n  A.step(`remove(${v}): it sits at index ${i}. Instead of shifting, move the last value ${last} into that slot.`, view({ [i]: 'bad', [vals.length - 1]: 'sel' }));\n  vals[i] = last; idx.set(last, i); vals.pop(); idx.delete(v);\n  A.step(`Drop the last slot, update ${last}'s index to ${i}, and delete ${v} from the map. Return true. Nothing had to shift.`, view(i < vals.length ? { [i]: 'ok' } : {}));\n}\nA.scenario('Insert, remove, random', 'insert 10, 20, 30, 40 · remove 20 · getRandom', () => {\n  [10, 20, 30, 40].forEach(insert); insert(20); remove(20); remove(99);\n  A.step(`getRandom(): pick a random index between 0 and ${vals.length - 1}. Each of the ${vals.length} values is equally likely.`, view({ 1: 'cur' }), A.text('Picked', vals[1], 'ok'));\n});\nA.scenario('Remove the last element', 'insert 1, 2 · remove 2', () => { insert(1); insert(2); remove(2); });"
+  }
+ ]
+}

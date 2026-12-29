@@ -1,0 +1,31 @@
+{
+ "num": 2043,
+ "slug": "simple-bank-system",
+ "title": "Simple Bank System",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "SimpleBankSystem",
+ "order": 511,
+ "companies": 14,
+ "spec": "A bank has accounts `1..n` with starting balances. `transfer(a, b, money)`, `deposit(a, money)` and `withdraw(a, money)` return whether the transaction is\nvalid (the accounts exist and the paying account has enough) and apply it only if it is.\n\n**Example**\n```\nbalance = [10,100,20,50,30]\nwithdraw(3,10) → true, transfer(5,1,20) → true, deposit(5,20) → true\ntransfer(3,4,15) → false (only 10 left), withdraw(10,50) → false (no such account)\n```\n\n**Constraints**\n* `1 <= n <= 10^5`, `0 <= balance[i], money <= 10^12`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Accounts in a hash map",
+   "idea": "Look up each account by its number.",
+   "approach": "**Independent of the numbering.** The map connects each account number to its balance, and `containsKey` replaces the range check. This also works if the numbers have gaps, but it needs more memory and time than an array.\n\n* Time: **O(1)** — per transaction, on average.\n* Space: **O(n)** — one entry per account.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(bal, ops) {\n  const M = new Map(bal.map((x, i) => [i + 1, x])); A.step('Store each account with its balance.', A.hashTable('accounts', M)); for (const [op, a, c, m0] of ops) { const t = op === 'transfer', m = t ? m0 : c, why = t && !M.has(c) ? `there is no account ${c}` : !M.has(a) ? `there is no account ${a}` : op !== 'deposit' && M.get(a) < m ? `account ${a} only has ${M.get(a)}` : ''; if (!why) { M.set(a, M.get(a) + (op === 'deposit' ? m : -m)); if (t) M.set(c, M.get(c) + m); } A.step(`${op}(${t ? `${a}, ${c}, ${m}` : `${a}, ${m}`}): ${why ? `${why}. Nothing changes.` : 'valid, applied.'}`, A.hashTable('accounts', M, { hl: a }), A.text('Returned', !why, why ? 'bad' : 'ok')); }\n}\nA.scenario('Valid and invalid orders', '[10,100,20,50,30]', () => run([10, 100, 20, 50, 30], [['withdraw', 3, 10], ['transfer', 5, 1, 20], ['deposit', 5, 20], ['transfer', 3, 4, 15], ['withdraw', 10, 50]]));\nA.scenario('Transfer to nowhere', '[50,50]', () => run([50, 50], [['transfer', 1, 7, 20], ['transfer', 1, 2, 50], ['withdraw', 1, 1], ['deposit', 1, 5]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Validate, then apply",
+   "idea": "Check that the accounts exist and hold enough money before changing any balance.",
+   "approach": "**All or nothing.** Account numbers start at 1, so account `a` lives at `balance[a - 1]`. Reject any account outside `1..n`. A transfer is a withdrawal\nfollowed by a deposit, but the target must be validated first, so that no money disappears. Amounts reach 10^12, so use `long long`.\n\n* Time: **O(1)** — per transaction.\n* Space: **O(n)** — the balances.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(bal, ops) {\n  const b = bal.slice(), ex = a => a >= 1 && a <= b.length, V = hl => A.arr('balance (account = index + 1)', b, { hl });\n  A.step(`Accounts 1 to ${b.length}. Check first, change afterwards.`, V({}));\n  for (const [op, a, c, m0] of ops) {\n    const m = op === 'transfer' ? m0 : c; let why = !ex(a) ? `account ${a} does not exist` : op === 'transfer' && !ex(c) ? `account ${c} does not exist` : op !== 'deposit' && b[a - 1] < m ? `account ${a} only has ${b[a - 1]}` : '';\n    if (!why) { b[a - 1] += op === 'deposit' ? m : -m; if (op === 'transfer') b[c - 1] += m; }\n    A.step(`${op}(${op === 'transfer' ? `${a}, ${c}, ${m}` : `${a}, ${m}`}): ${why ? why + '. Rejected, nothing changes.' : 'valid, applied.'}`, V({ ...(ex(a) ? { [a - 1]: why ? 'bad' : 'cur' } : {}), ...(op === 'transfer' && ex(c) ? { [c - 1]: why ? 'sel' : 'ok' } : {}) }), A.text('Returned', !why, why ? 'bad' : 'ok'));\n  }\n}\nA.scenario('LeetCode example', '[10,100,20,50,30]', () => run([10, 100, 20, 50, 30], [['withdraw', 3, 10], ['transfer', 5, 1, 20], ['deposit', 5, 20], ['transfer', 3, 4, 15], ['withdraw', 10, 50]]));\nA.scenario('Transfer to nowhere', 'the money must not vanish', () => run([50, 50], [['transfer', 1, 7, 20], ['transfer', 1, 2, 50], ['withdraw', 1, 1]]));"
+  }
+ ]
+}

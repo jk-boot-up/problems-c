@@ -1,0 +1,31 @@
+{
+ "num": 617,
+ "slug": "merge-two-binary-trees",
+ "title": "Merge Two Binary Trees",
+ "diff": "Easy",
+ "topic": "Binary Tree General",
+ "cls": "MergeTwoBinaryTrees",
+ "order": 311,
+ "companies": 7,
+ "spec": "Merge two binary trees: overlapping nodes sum their values; a node present in only one tree is used as is. Return the merged tree.\n\n**Example**\n```\nroot1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7] → [3,4,5,5,4,null,7]\n```\n\n**Constraints**\n* `0 <= nodes <= 2000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursive overlay",
+   "idea": "Overlay the trees: where both have a node, add the values; otherwise take whichever node exists.",
+   "approach": "**Recursion.** If either side is NULL return the other; otherwise add the values into `t1` and merge the children pairwise.\n\n* Time: **O(min(n, m))** — only overlapping nodes are visited.\n* Space: **O(h)** — the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(x, y) {\n  const t1 = A.mkTree(x), t2 = A.mkTree(y), hl = {};\n  A.step('Overlay the second tree on the first.', A.tree('tree 1', t1), A.tree('tree 2', t2));\n  const merge = (a, b) => { if (!a) return b; if (!b) return a; a.val += b.val; hl[a.id] = 'ok'; A.step(`Both trees have a node here: ${a.val - b.val} + ${b.val} = ${a.val}.`, A.tree('merged (tree 1)', t1, { hl: { ...hl, [a.id]: 'cur' } })); a.left = merge(a.left, b.left); a.right = merge(a.right, b.right); return a; };\n  merge(t1, t2);\n  A.step('Where only one tree had a node, that node is used as is.', A.tree('merged', t1, { hl }));\n}\nA.scenario('Classic', 'root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7]', () => run([1, 3, 2, 5], [2, 1, 3, null, 4, null, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Stack of pairs",
+   "idea": "Merge the second tree into the first one without recursion.",
+   "approach": "**Iterative.** The stack holds pairs of nodes that exist in both trees. Add the values. If only the second tree has a child, hang its whole subtree into the first tree. If both have it, push the pair.\n\n* Time: **O(min(n, m))** — one step per common node.\n* Space: **O(min(n, m))** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(x, y) {\n  const P = A.mkTree(x), Q = A.mkTree(y), S = [[P, Q]]; const V = (a, b, h = {}) => [A.tree('root1', P, { hl: { ...(a ? { [a.id]: 'cur' } : {}), ...h } }), A.tree('root2', Q, { hl: b ? { [b.id]: 'cur' } : {} }), A.stack('pairs', S.map(([m, n]) => `${m.val} and ${n.val}`))]; A.step('Begin with both roots.', V()); while (S.length) { const [a, b] = S.pop(), o = a.val, h = {}, T = []; a.val += b.val; for (const k of ['right', 'left']) { if (!a[k] && b[k]) { a[k] = b[k]; h[b[k].id] = 'ok'; T.push(`take over the ${k} subtree`); } else if (a[k] && b[k]) S.push([a[k], b[k]]); } A.step(`${o} + ${b.val} = ${a.val}${T.length ? `, ${T.join(' and ')}` : ''}.`, V(a, b, h)); } A.step('No pair is left.', A.tree('Result', P));\n}\nA.scenario('Different shapes', '[1,3,2,5] and [2,1,3,null,4,null,7]', () => run([1, 3, 2, 5], [2, 1, 3, null, 4, null, 7]));\nA.scenario('Only the root is common', '[1] and [1,2]', () => run([1], [1, 2]));"
+  }
+ ]
+}

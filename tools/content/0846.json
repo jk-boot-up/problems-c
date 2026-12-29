@@ -1,0 +1,31 @@
+{
+ "num": 846,
+ "slug": "hand-of-straights",
+ "title": "Hand of Straights",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "HandOfStraights",
+ "order": 239,
+ "companies": 6,
+ "spec": "Can the cards in `hand` be rearranged into groups of `groupSize` **consecutive** values?\n\n**Example**\n```\nhand = [1,2,3,6,2,3,4,7,8], groupSize = 3 → true ([1,2,3],[2,3,4],[6,7,8])\nhand = [1,2,3,4,5], groupSize = 4          → false\n```\n\n**Constraints**\n* `1 <= hand.length <= 10^4`; `1 <= groupSize <= hand.length`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Take the smallest card from a heap",
+   "idea": "Begin a group with the smallest card and take the following ones out.",
+   "approach": "**Direct simulation.** The smallest remaining card must begin a group, so the rest of the group is fixed. The library heap finds the minimum quickly, but removing a certain card needs a search through the heap.\n\n* Time: **O(n²)** — a linear search for each removed card.\n* Space: **O(n)** — the heap.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(h, k) {\n  const C = h.slice().sort((a, b) => a - b), G = []; A.step(`Build groups of ${k}.`, A.arr('hand', h)); if (h.length % k) { A.step(`${h.length} cards cannot be divided into groups of ${k}.`, A.text('Result', false, 'bad')); return; } while (C.length) { const f = C.shift(), g = [f]; A.step(`${f} is the smallest card and begins a group.`, A.arr('group', g, { noIdx: true, hl: { 0: 'cur' } }), A.arr('other cards', C, { noIdx: true }), A.arr('finished', G, { noIdx: true })); for (let i = 1; i < k; i++) { const j = C.indexOf(f + i); if (j < 0) { A.step(`${f + i} is missing.`, A.arr('group', g, { noIdx: true }), A.arr('other cards', C, { noIdx: true }), A.text('Result', false, 'bad')); return; } g.push(f + i); C.splice(j, 1); } G.push(g.join(' ')); A.step(`Take the following cards: ${g.join(', ')}.`, A.arr('group', g, { noIdx: true, hl: Object.fromEntries(g.map((_, i) => [i, 'ok'])) }), A.arr('other cards', C, { noIdx: true }), A.arr('finished', G, { noIdx: true })); } A.step('All cards are used.', A.arr('finished', G, { noIdx: true }), A.text('Result', true, 'ok'));\n}\nA.scenario('Possible', '[1,2,3,6,2,3,4,7,8], groups of 3', () => run([1, 2, 3, 6, 2, 3, 4, 7, 8], 3));\nA.scenario('Card is missing', '[1,2,4,5,7,9], groups of 2', () => run([1, 2, 4, 5, 7, 9], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort + counts",
+   "idea": "The smallest remaining card must start a group, so greedily build groups from the smallest card up.",
+   "approach": "**Greedy from the smallest.** Count cards in a `HashMap` and sort the distinct values. For each value `v` (ascending) with count `c > 0`,\nit must start `c` groups: every value `v+1 … v+groupSize-1` needs at least `c` copies, which are then used up.\n\n* Time: **O(n log n)** — sorting dominates.\n* Space: **O(n)** — counts and the sorted values.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(hand, k) {\n  const cnt = new Map(); hand.forEach(c => cnt.set(c, (cnt.get(c) || 0) + 1));\n  const vals = [...cnt.keys()].sort((a, b) => a - b), groups = [];\n  A.step(`Count the cards. The smallest remaining card must start a group of ${k}.`, A.hashTable('counts', cnt));\n  for (const v of vals) {\n    const c = cnt.get(v); if (!c) continue;\n    for (let x = v; x < v + k; x++) { const have = cnt.get(x) || 0; if (have < c) { A.step(`${v} must start ${c} group${c > 1 ? 's' : ''}, but only ${have} card${have === 1 ? '' : 's'} of ${x} remain. Impossible.`, A.hashTable('counts', cnt, { hl: x }), A.text('Result', 'false', 'bad')); return; } cnt.set(x, have - c); }\n    for (let g = 0; g < c; g++) groups.push(`[${[...Array(k)].map((_, t) => v + t)}]`);\n    A.step(`Start ${c} group${c > 1 ? 's' : ''} at ${v}: ${[...Array(k)].map((_, t) => v + t).join(', ')}.`, A.hashTable('counts', cnt), A.arr('groups', groups));\n  }\n  A.step('Every card is in a group.', A.text('Result', 'true', 'ok'));\n}\nA.scenario('Possible', 'hand = [1,2,3,6,2,3,4,7,8], groupSize = 3', () => run([1, 2, 3, 6, 2, 3, 4, 7, 8], 3));\nA.scenario('Impossible', 'hand = [1,2,3,4,5], groupSize = 4', () => run([1, 2, 3, 4, 5], 4));"
+  }
+ ]
+}

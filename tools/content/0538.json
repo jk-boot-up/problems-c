@@ -1,0 +1,31 @@
+{
+ "num": 538,
+ "slug": "convert-bst-to-greater-tree",
+ "title": "Convert BST to Greater Tree",
+ "diff": "Medium",
+ "topic": "Binary Search Tree",
+ "cls": "BSTToGreaterTree",
+ "order": 434,
+ "companies": 4,
+ "spec": "Change every node's value in a BST to the sum of its original value and all values **greater** than it.\n\n**Example**\n```\n[4,1,6,0,2,5,7,null,null,null,3,null,null,null,8]\n  → [30,36,21,36,35,26,15,null,null,null,33,null,null,null,8]\n[0,null,1] → [1,null,1]\n```\n\n**Constraints**\n* `0 <= n <= 10^4`; values are unique",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Collect the nodes in order",
+   "idea": "Put all nodes into a sorted list and add from the end.",
+   "approach": "**Two steps.** After the in-order traversal, all larger values stand behind a node in the list. Going backwards, each node gets its own value plus the new value of its successor.\n\n* Time: **O(n)** — traversal and one pass.\n* Space: **O(n)** — references to all nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), L = []; const f = x => { if (!x) return; f(x.left); L.push(x); f(x.right); }; f(R); const W = () => L.map(x => x.val); A.step('The tree.', A.tree('tree', R)); A.step('All nodes in increasing order.', A.tree('tree', R), A.arr('nodes', W())); for (let i = L.length - 2; i >= 0; i--) { const o = L[i].val; L[i].val += L[i + 1].val; A.step(`${o} + ${L[i + 1].val} = ${L[i].val}.`, A.tree('tree', R, { hl: { [L[i].id]: 'ok', [L[i + 1].id]: 'sel' } }), A.arr('nodes', W(), { hl: { [i]: 'ok', [i + 1]: 'sel' } })); } A.step('Done.', A.tree('Result', R));\n}\nA.scenario('Nine nodes', 'values 0 to 8', () => run([4, 1, 6, 0, 2, 5, 7, null, null, null, 3, null, null, null, 8]));"
+  },
+  {
+   "v": "v2",
+   "name": "Reverse in-order with a running sum",
+   "idea": "Visit nodes from largest to smallest (reverse in-order) and keep a running sum.",
+   "approach": "**Right, root, left.** A reverse in-order walk visits values in decreasing order. Keep `sum` of everything visited; add the current value\nto it and store `sum` in the node.\n\n* Time: **O(n)** — every node is visited once.\n* Space: **O(h)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), hl = {}; let sum = 0;\n  A.step('Visit the largest value first: right subtree, then the node, then the left subtree.', A.tree('tree', root), A.vars({ sum }));\n  (function walk(n) {\n    if (!n) return;\n    walk(n.right);\n    const old = n.val; sum += old; n.val = sum; hl[n.id] = 'ok';\n    A.step(`${old}: running sum ${sum - old} + ${old} = ${sum}. Store it.`, A.tree('tree', root, { hl: { ...hl, [n.id]: 'cur' } }), A.vars({ sum }));\n    walk(n.left);\n  })(root);\n  A.step('Every node now holds itself plus everything greater.', A.tree('tree', root, { hl }));\n}\nA.scenario('Example', '[4,1,6,0,2,5,7,null,null,null,3,null,null,null,8]', () => run([4, 1, 6, 0, 2, 5, 7, null, null, null, 3, null, null, null, 8]));"
+  }
+ ]
+}

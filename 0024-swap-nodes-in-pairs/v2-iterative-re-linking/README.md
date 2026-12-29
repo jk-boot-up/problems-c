@@ -1,0 +1,60 @@
+# 24. Swap Nodes in Pairs — v2: Iterative re-linking
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Linked List &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/swap-nodes-in-pairs/)
+
+## Problem
+
+Swap every two adjacent nodes of a linked list and return its head. Change the links, not the values.
+
+**Example**
+```
+1 → 2 → 3 → 4 becomes 2 → 1 → 4 → 3,   1 stays 1,   (empty) stays empty
+```
+
+**Constraints**
+* `0 <= n <= 100`
+
+## Approach: Iterative re-linking
+
+> With a dummy head, repeatedly re-link the next two nodes in swapped order.
+
+**Dummy + pointer.** `prev` sits before a pair `a → b`. Re-link as `prev → b → a → (rest)` and move `prev` to `a`.
+
+* Time: **O(n)** — each pair once.
+* Space: **O(1)** — pointers only.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/swap_nodes_in_pairs.h` | Interface, with who frees what |
+| `src/swap_nodes_in_pairs.c` | Solution |
+| `src/list_node.h` | Linked list node and helpers |
+| `tests/test_swap_nodes_in_pairs.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-recursion](../v1-recursion/README.md): Recursion (`O(n)` time, `O(n)` space)

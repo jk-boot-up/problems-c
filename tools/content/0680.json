@@ -1,0 +1,31 @@
+{
+ "num": 680,
+ "slug": "valid-palindrome-ii",
+ "title": "Valid Palindrome II",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "ValidPalindromeII",
+ "order": 320,
+ "companies": 12,
+ "spec": "Return `true` if `s` can be a palindrome after deleting **at most one** character.\n\n**Example**\n```\n\"aba\" → true,   \"abca\" → true (delete 'c'),   \"abc\" → false\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Delete each letter once",
+   "idea": "Test the text itself and all texts with one letter less.",
+   "approach": "**Brute force.** Build each shortened text and compare it with its reverse.\n\n* Time: **O(n²)** — `n` texts with a comparison each.\n* Space: **O(n)** — one shortened text.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  const p = t => t === [...t].reverse().join(''); const o = p(s); A.step('First test the whole text.', A.chars('s', s)); A.step(o ? `${s} is a palindrome.` : `${s} is no palindrome.`, A.chars('s', s), A.text('reversed', [...s].reverse().join(''))); if (o) { A.step('No deletion is needed.', A.vars({ deleted: 0 })); A.step('Possible.', A.text('Result', true, 'ok')); return; } for (let i = 0; i < s.length; i++) { const t = s.slice(0, i) + s.slice(i + 1), q = p(t); A.step(`Without ${s[i]} at ${i}: ${t} is ${q ? 'a' : 'no'} palindrome.`, A.chars('s', s, { hl: { [i]: q ? 'ok' : 'bad' } }), A.text('text', t, q ? 'ok' : 'bad')); if (q) { A.step('Possible.', A.text('Result', true, 'ok')); return; } } A.step('No deletion helps.', A.text('Result', false, 'bad'));\n}\nA.scenario('One deletion', '\"abca\"', () => run('abca'));\nA.scenario('Impossible', '\"abc\"', () => run('abc'));\nA.scenario('Already a palindrome', '\"aba\"', () => run('aba'));"
+  },
+  {
+   "v": "v2",
+   "name": "Two pointers with one skip",
+   "idea": "Compare from both ends; at the first mismatch, try skipping either the left or the right character.",
+   "approach": "**One chance.** Move inward while the ends match. At the first mismatch, the answer is whether `s[l+1..r]` or `s[l..r-1]` is a palindrome.\n\n* Time: **O(n)** — at most two extra linear checks.\n* Space: **O(1)** — indices only.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const pal = (l, r) => { while (l < r) if (s[l++] !== s[r--]) return false; return true; };\n  for (let l = 0, r = s.length - 1; l < r; l++, r--) {\n    if (s[l] === s[r]) { A.step(`'${s[l]}' = '${s[r]}'. Move inward.`, A.chars('s', s, { hl: { [l]: 'ok', [r]: 'ok' } })); continue; }\n    const a = pal(l + 1, r), b = pal(l, r - 1);\n    A.step(`'${s[l]}' ≠ '${s[r]}'. Try deleting the left one: ${a ? 'palindrome' : 'no'}. Try deleting the right one: ${b ? 'palindrome' : 'no'}.`, A.chars('s', s, { hl: { [l]: 'bad', [r]: 'bad' } }), A.text('Result', String(a || b), a || b ? 'ok' : 'bad'));\n    return;\n  }\n  A.step('Already a palindrome.', A.text('Result', 'true', 'ok'));\n}\nA.scenario('One deletion', 's = \"abca\"', () => run('abca'));"
+  }
+ ]
+}

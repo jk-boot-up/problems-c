@@ -1,0 +1,31 @@
+{
+ "num": 209,
+ "slug": "minimum-size-subarray-sum",
+ "title": "Minimum Size Subarray Sum",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "MinimumSizeSubarraySum",
+ "order": 29,
+ "companies": 15,
+ "spec": "Given positive integers `nums` and a positive `target`, return the minimal length of a contiguous subarray whose sum is\n**at least** `target`. Return `0` if no such subarray exists.\n\n**Example 1**\n```\nInput:  target = 7, nums = [2,3,1,2,4,3]\nOutput: 2   ([4,3])\n```\n\n**Example 2**\n```\nInput:  target = 11, nums = [1,1,1,1,1,1,1,1]\nOutput: 0\n```\n\n**Constraints**\n* `1 <= target <= 10^9`\n* `1 <= nums.length <= 10^5`, `1 <= nums[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Prefix sums + binary search",
+   "idea": "With prefix sums, for each start binary-search the first end whose window sum reaches the target.",
+   "approach": "**Prefix sums.** `pre[i]` = sum of the first `i` values (increasing, since all values are positive). For each `i`,\nbinary-search the smallest `j` with `pre[j] - pre[i] >= target`; the window length is `j - i`.\n\n* Time: **O(n log n)** — n binary searches.\n* Space: **O(n)** — the prefix-sum array.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(target, a) {\n  const n = a.length, pre = [0];\n  a.forEach(x => pre.push(pre[pre.length - 1] + x));\n  A.step('Build prefix sums: pre[j] − pre[i] is the sum of nums[i..j−1]. They only increase, so we can binary-search them.', A.arr('nums', a), A.arr('pre', pre));\n  let best = Infinity;\n  for (let i = 0; i < n; i++) {\n    let lo = i + 1, hi = n;\n    while (lo < hi) { const mid = (lo + hi) >> 1; if (pre[mid] - pre[i] >= target) hi = mid; else lo = mid + 1; }\n    const ok = pre[lo] - pre[i] >= target;\n    if (ok) best = Math.min(best, lo - i);\n    A.step(ok ? `Starting at ${i}, the first end that reaches ${target} is ${lo}, a window of length ${lo - i}.` : `Starting at ${i}, no window reaches ${target}.`, A.arr('pre', pre, { hl: { [i]: 'sel', [lo]: ok ? 'ok' : 'bad' } }), A.arr('nums', a, { range: ok ? [i, lo - 1] : [i, n - 1] }), A.vars({ best: best === Infinity ? '∞' : best }));\n  }\n  A.step(`Minimal length: ${best === Infinity ? 0 : best}.`, A.text('Result', best === Infinity ? 0 : best, 'ok'));\n}\nA.scenario('Classic', 'target = 7, nums = [2,3,1,2,4,3]', () => run(7, [2, 3, 1, 2, 4, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sliding window",
+   "idea": "Grow the window to the right until the sum reaches the target, then shrink it from the left while it still does.",
+   "approach": "**Sliding window.** Extend `right` and add `nums[right]` to `sum`. While `sum >= target`, record the window length and remove\n`nums[left]`, moving `left` forward. All values are positive, so shrinking always lowers the sum.\n\n* Time: **O(n)** — each index enters and leaves the window at most once.\n* Space: **O(1)** — the window bounds and the running sum.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(target, a) {\n  let left = 0, sum = 0, best = Infinity;\n  A.step(`Find the shortest window whose sum is at least ${target}. The window grows on the right and shrinks on the left.`, A.arr('nums', a), A.vars({ target, sum, best: '∞' }));\n  for (let right = 0; right < a.length; right++) {\n    sum += a[right];\n    A.step(`Add nums[${right}] = ${a[right]}. The window sum is ${sum}.${sum >= target ? ' That reaches the target.' : ''}`, A.arr('nums', a, { range: [left, right], ptr: [[left, 'L'], [right, 'R']], hl: { [right]: 'cur' } }), A.vars({ target, sum, best: best === Infinity ? '∞' : best }));\n    while (sum >= target) {\n      best = Math.min(best, right - left + 1);\n      A.step(`The window from ${left} to ${right} has length ${right - left + 1}, so best is ${best}. Try shrinking: remove ${a[left]}.`, A.arr('nums', a, { range: [left, right], ptr: [[left, 'L'], [right, 'R']], hl: { [left]: 'bad' } }), A.vars({ target, sum, best }));\n      sum -= a[left++];\n    }\n  }\n  const res = best === Infinity ? 0 : best;\n  A.step(res ? `The minimal length is ${res}.` : `No window ever reaches ${target}, so the answer is 0.`, A.arr('nums', a), A.text('Result', res, res ? 'ok' : 'bad'));\n}\nA.scenario('Classic', 'target = 7, nums = [2,3,1,2,4,3]', () => run(7, [2, 3, 1, 2, 4, 3]));\nA.scenario('Edge: impossible', 'target = 11, nums = [1,1,1,1,1]', () => run(11, [1, 1, 1, 1, 1]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 709,
+ "slug": "to-lower-case",
+ "title": "To Lower Case",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "ToLowerCase",
+ "order": 324,
+ "companies": 3,
+ "spec": "Return `s` with every uppercase letter replaced by its lowercase version.\n\n**Example**\n```\n\"Hello\" → \"hello\",   \"LOVELY\" → \"lovely\"\n```\n\n**Constraints**\n* `1 <= s.length <= 100`; printable ASCII.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search in the alphabet",
+   "idea": "Look up each letter in the large alphabet and take its partner.",
+   "approach": "**Two alphabets.** This does not need to know how letters are stored. Characters that do not occur among the capital letters stay as they are.\n\n* Time: **O(n)** — at most 26 comparisons per letter.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; let o = ''; A.step('Look up each character.', A.chars('s', s), A.chars('capital letters', L)); [...s].forEach((c, i) => { const k = L.indexOf(c); o += k < 0 ? c : L[k].toLowerCase(); A.step(k < 0 ? `${c} is no capital letter: keep it.` : `${c} is at ${k}: write ${o.at(-1)}.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.chars('capital letters', L, { hl: k < 0 ? {} : { [k]: 'ok' } }), A.chars('out', o, { hl: { [i]: 'ok' } })); }); A.step(`\"${o}\".`, A.text('Result', `\"${o}\"`, 'ok'));\n}\nA.scenario('Mixed letters', '\"HeLLo\"', () => run('HeLLo'));\nA.scenario('Other characters', '\"A1-Z\"', () => run('A1-Z'));"
+  },
+  {
+   "v": "v2",
+   "name": "Character arithmetic",
+   "idea": "Upper-case letters A–Z sit exactly 32 code points below their lower-case versions.",
+   "approach": "**ASCII offset.** For each character in `'A'..'Z'`, add 32 (`'a' - 'A'`); leave others alone.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const a = [...s];\n  a.forEach((c, i) => { const up = c >= 'A' && c <= 'Z'; if (up) a[i] = String.fromCharCode(c.charCodeAt(0) + 32); A.step(up ? `'${c}' (${c.charCodeAt(0)}) + 32 = '${a[i]}' (${a[i].charCodeAt(0)}).` : `'${c}' is not an uppercase letter.`, A.chars('s', a.join(''), { hl: { [i]: up ? 'ok' : 'dim' } })); });\n  A.step(`Result: \"${a.join('')}\".`, A.text('Result', a.join(''), 'ok'));\n}\nA.scenario('Mixed case', 's = \"HeLLo\"', () => run('HeLLo'));"
+  }
+ ]
+}

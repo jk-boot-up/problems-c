@@ -1,0 +1,31 @@
+{
+ "num": 3,
+ "slug": "longest-substring-without-repeating-characters",
+ "title": "Longest Substring Without Repeating Characters",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "LongestSubstring",
+ "order": 30,
+ "companies": 87,
+ "spec": "Given a string `s`, return the length of the longest **substring** (contiguous) that contains no repeated characters.\n\n**Example 1**\n```\nInput:  s = \"abcabcbb\"\nOutput: 3   (\"abc\")\n```\n\n**Example 2**\n```\nInput:  s = \"bbbbb\"\nOutput: 1\n```\n\n**Example 3**\n```\nInput:  s = \"pwwkew\"\nOutput: 3   (\"wke\"; \"pwke\" is a subsequence, not a substring)\n```\n\n**Constraints**\n* `0 <= s.length <= 5 * 10^4`; letters, digits, symbols and spaces.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Window with a hash set",
+   "idea": "Grow the window on the right; while the new character is already inside, shrink from the left.",
+   "approach": "**Sliding window with a set.** The set holds the window's characters. Before adding `s[right]`, remove `s[left]` and advance\n`left` until `s[right]` is no longer in the set.\n\n* Time: **O(n)** — each character is added once and removed at most once.\n* Space: **O(k)** — the set holds at most k distinct characters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const win = new Set();\n  let left = 0, best = 0;\n  A.step('The set holds the characters inside the window.', A.chars('s', s), A.hashTable('window set', win), A.vars({ best }));\n  for (let r = 0; r < s.length; r++) {\n    while (win.has(s[r])) { A.step(`'${s[r]}' is already in the window. Remove '${s[left]}' from the left.`, A.chars('s', s, { range: [left, r - 1], hl: { [left]: 'bad', [r]: 'cur' } }), A.hashTable('window set', win)); win.delete(s[left++]); }\n    win.add(s[r]); best = Math.max(best, r - left + 1);\n    A.step(`Add '${s[r]}'. Window \"${s.slice(left, r + 1)}\", best ${best}.`, A.chars('s', s, { range: [left, r], hl: { [r]: 'ok' } }), A.hashTable('window set', win), A.vars({ best }));\n  }\n  A.step(`Longest length: ${best}. Characters may be removed one by one, but each only once.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 's = \"abcabcbb\"', () => run('abcabcbb'));"
+  },
+  {
+   "v": "v2",
+   "name": "Window with last-seen index",
+   "idea": "Keep a window with no repeats; when a character repeats, jump the left edge just past its previous position.",
+   "approach": "**Sliding window with last positions.** Store the last index of every character. Move `right` across the string; if `s[right]`\nwas last seen at or after `left`, jump `left` to one past that position. The window `left..right` never contains a repeat.\n\n* Time: **O(n)** — each character is processed once; left only jumps forward.\n* Space: **O(k)** — k is the alphabet size (here a fixed array of 128 entries).",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const last = new Map();\n  let left = 0, best = 0, bl = 0;\n  A.step('Move the right edge one character at a time. Remember where each character was last seen.', A.chars('s', s), A.map('last seen', last), A.vars({ left, best }));\n  for (let r = 0; r < s.length; r++) {\n    const c = s[r];\n    if (last.has(c) && last.get(c) >= left) {\n      const old = left; left = last.get(c) + 1;\n      A.step(`'${c}' was last seen at ${last.get(c)}, inside the window. Jump left from ${old} to ${left}.`, A.chars('s', s, { range: [old, r], ptr: [[left, 'L'], [r, 'R']], hl: { [last.get(c)]: 'bad', [r]: 'bad' } }), A.map('last seen', last), A.vars({ left, best }));\n    }\n    last.set(c, r);\n    if (r - left + 1 > best) { best = r - left + 1; bl = left; }\n    A.step(`Window \"${s.slice(left, r + 1)}\" has length ${r - left + 1}. Best so far: ${best}.`, A.chars('s', s, { range: [left, r], ptr: [[left, 'L'], [r, 'R']], hl: { [r]: 'cur' } }), A.map('last seen', last), A.vars({ left, best }));\n  }\n  A.step(`The longest substring without repeats is \"${s.slice(bl, bl + best)}\", length ${best}.`, A.chars('s', s, { range: [bl, bl + best - 1] }), A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 's = \"abcabcbb\"', () => run('abcabcbb'));\nA.scenario('Jump left', 's = \"pwwkew\"', () => run('pwwkew'));\nA.scenario('Edge: old repeat outside the window', 's = \"abba\"', () => run('abba'));"
+  }
+ ]
+}

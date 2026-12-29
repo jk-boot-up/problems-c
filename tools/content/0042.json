@@ -1,0 +1,31 @@
+{
+ "num": 42,
+ "slug": "trapping-rain-water",
+ "title": "Trapping Rain Water",
+ "diff": "Hard",
+ "topic": "Array / String",
+ "cls": "TrappingRainWater",
+ "order": 15,
+ "companies": 68,
+ "spec": "`height[i]` is the height of a bar of width 1. After it rains, how many units of water are trapped between the bars?\n\n**Example 1**\n```\nInput:  height = [0,1,0,2,1,0,1,3,2,1,2,1]\nOutput: 6\n```\n\n**Example 2**\n```\nInput:  height = [4,2,0,3,2,5]\nOutput: 9\n```\n\n**Constraints**\n* `1 <= n <= 2 * 10^4`\n* `0 <= height[i] <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Prefix / suffix maximum arrays",
+   "idea": "Precompute the tallest wall to the left and to the right of every bar.",
+   "approach": "**Precomputed maxima.** `leftMax[i]` = tallest bar in `0..i`, `rightMax[i]` = tallest in `i..n-1`.\nWater at `i` = `min(leftMax[i], rightMax[i]) - height[i]`.\n\n* Time: **O(n)** — three linear passes.\n* Space: **O(n)** — two arrays of maxima.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(h) {\n  const n = h.length, L = [], R = new Array(n);\n  h.forEach((v, i) => (L[i] = Math.max(i ? L[i - 1] : 0, v)));\n  A.step('leftMax[i]: the tallest bar from the left edge up to i.', A.arr('height', h), A.arr('leftMax', L, { hl: L.map((_, i) => [i, 'sel']) }));\n  for (let i = n - 1; i >= 0; i--) R[i] = Math.max(i < n - 1 ? R[i + 1] : 0, h[i]);\n  A.step('rightMax[i]: the tallest bar from i to the right edge.', A.arr('height', h), A.arr('leftMax', L), A.arr('rightMax', R, { hl: R.map((_, i) => [i, 'alt']) }));\n  let water = 0; const W = [];\n  for (let i = 0; i < n; i++) { const w = Math.min(L[i], R[i]) - h[i]; W.push(w); water += w; A.step(`Index ${i}: min(${L[i]}, ${R[i]}) − ${h[i]} = ${w}. Total ${water}.`, A.arr('height', h, { hl: { [i]: 'cur' } }), A.arr('water', W, { hl: { [i]: w ? 'sel' : 'dim' } }), A.vars({ water })); }\n  A.step(`Total trapped water: ${water}. The two helper arrays cost O(n) space.`, A.text('Result', water, 'ok'));\n}\nA.scenario('Basin', 'height = [4,2,0,3,2,5]', () => run([4, 2, 0, 3, 2, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Two pointers",
+   "idea": "Water above a bar is limited by the lower of the tallest walls on each side; two pointers always move the lower side.",
+   "approach": "**Two pointers.** Water at `i` is `min(maxLeft, maxRight) - height[i]`. Keep `l` and `r` at the ends with running `leftMax` and\n`rightMax`. If `leftMax < rightMax`, the left side is the bottleneck for `l`, so its water is exactly `leftMax - height[l]`.\nAdd it and move `l` right. Otherwise do the same on the right.\n\n* Time: **O(n)** — each bar is visited once.\n* Space: **O(1)** — two pointers and two maxima.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(h) {\n  const n = h.length, W = new Array(n).fill(0), H = Math.max(...h);\n  let l = 0, r = n - 1, lm = 0, rm = 0, water = 0;\n  const pic = () => { const g = []; for (let y = H; y >= 1; y--) g.push(h.map(() => '')); return g; };\n  const ghl = (cur) => { const o = []; for (let y = H; y >= 1; y--) h.forEach((v, x) => { if (v >= y) o.push([`${H - y},${x}`, x === cur ? 'bar,cur' : 'bar']); else if (v + W[x] >= y) o.push([`${H - y},${x}`, x === cur ? 'water,cur' : 'water']); }); return o; };\n  A.step('Bars are grey and trapped water is blue. Two pointers start at the ends, each with the tallest wall seen on its side.', A.grid('elevation map', pic(), { hl: ghl(-1) }), A.arr('height', h, { ptr: [[l, 'l'], [r, 'r']] }), A.vars({ leftMax: lm, rightMax: rm, water }));\n  while (l < r) {\n    lm = Math.max(lm, h[l]); rm = Math.max(rm, h[r]);\n    if (lm < rm) {\n      const w = lm - h[l]; W[l] = w; water += w;\n      A.step(`leftMax ${lm} is lower than rightMax ${rm}, so the left side limits index ${l}. Water there is ${lm} − ${h[l]} = ${w}.`, A.grid('elevation map', pic(), { hl: ghl(l) }), A.arr('height', h, { ptr: [[l, 'l'], [r, 'r']], hl: { [l]: 'cur' } }), A.vars({ leftMax: lm, rightMax: rm, water }));\n      l++;\n    } else {\n      const w = rm - h[r]; W[r] = w; water += w;\n      A.step(`rightMax ${rm} is not higher than leftMax ${lm}, so the right side limits index ${r}. Water there is ${rm} − ${h[r]} = ${w}.`, A.grid('elevation map', pic(), { hl: ghl(r) }), A.arr('height', h, { ptr: [[l, 'l'], [r, 'r']], hl: { [r]: 'cur' } }), A.vars({ leftMax: lm, rightMax: rm, water }));\n      r--;\n    }\n  }\n  A.step(`The pointers met. Total trapped water: ${water}.`, A.grid('elevation map', pic(), { hl: ghl(-1) }), A.text('Result', water, 'ok'));\n}\nA.scenario('Basin', 'height = [4,2,0,3,2,5]', () => run([4, 2, 0, 3, 2, 5]));\nA.scenario('Many pools', 'height = [0,1,0,2,1,0,1,3,2,1,2,1]', () => run([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]));\nA.scenario('Edge: staircase holds nothing', 'height = [1,2,3]', () => run([1, 2, 3]));"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+# 1466. Reorder Routes to Make All Paths Lead to the City Zero — v1: Repeated passes over the roads
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Graph General &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/)
+
+## Problem
+
+`n` cities form a tree of `n - 1` one-way roads `connections[i] = [a, b]` (from `a` to `b`). Return the minimum number of roads to reverse
+so that every city can reach city 0.
+
+**Example**
+```
+n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]] → 3
+n = 5, connections = [[1,0],[1,2],[3,2],[3,4]]       → 2
+```
+
+**Constraints**
+* `2 <= n <= 5 * 10^4`
+
+## Approach: Repeated passes over the roads
+
+> Grow the set of reached cities until it contains all.
+
+**Without a graph.** A road with exactly one reached end leads to a new city. If the road points away from the reached side, it must be turned around. One pass can miss roads that become usable later, so the passes are repeated.
+
+* Time: **O(n²)** — up to `n` passes over `n - 1` roads.
+* Space: **O(n)** — one mark per city.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/reorder_routes.h` | Interface, with who frees what |
+| `src/reorder_routes.c` | Solution |
+| `tests/test_reorder_routes.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-dfs-from-city-0-counting-outward-roads](../v2-dfs-from-city-0-counting-outward-roads/README.md): DFS from city 0 counting outward roads (`O(n)` time, `O(n)` space)

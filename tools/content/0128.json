@@ -1,0 +1,31 @@
+{
+ "num": 128,
+ "slug": "longest-consecutive-sequence",
+ "title": "Longest Consecutive Sequence",
+ "diff": "Medium",
+ "topic": "Hashmap",
+ "cls": "LongestConsecutiveSequence",
+ "order": 46,
+ "companies": 36,
+ "spec": "Given an unsorted integer array `nums`, return the length of the longest run of consecutive integers (e.g. 1, 2, 3, 4) that can be\nformed from its values. Your algorithm must run in **O(n)** time.\n\n**Example 1**\n```\nInput:  nums = [100,4,200,1,3,2]\nOutput: 4   (1, 2, 3, 4)\n```\n\n**Example 2**\n```\nInput:  nums = [0,3,7,2,5,8,4,6,0,1]\nOutput: 9\n```\n\n**Constraints**\n* `0 <= nums.length <= 10^5`; `-10^9 <= nums[i] <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort and scan",
+   "idea": "After sorting, consecutive values sit next to each other.",
+   "approach": "**Sort.** Sort, then scan: extend the run when `a[i] == a[i-1] + 1`, ignore duplicates, and reset otherwise.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(log n)** — the sort's recursion stack.",
+   "tc": "nlogn",
+   "sc": "log",
+   "trace": "function run(nums) {\n  const a = nums.slice().sort((x, y) => x - y);\n  let best = 1, len = 1;\n  A.step('Sort the values.', A.arr('nums', nums), A.arr('sorted', a));\n  for (let i = 1; i < a.length; i++) {\n    if (a[i] === a[i - 1]) { A.step(`${a[i]} is a duplicate. Ignore it.`, A.arr('sorted', a, { hl: { [i]: 'dim' } }), A.vars({ run: len, best })); continue; }\n    len = a[i] === a[i - 1] + 1 ? len + 1 : 1; best = Math.max(best, len);\n    A.step(len > 1 ? `${a[i]} follows ${a[i - 1]}, so the run grows to ${len}.` : `${a[i]} does not follow ${a[i - 1]}, so a new run starts.`, A.arr('sorted', a, { hl: { [i]: len > 1 ? 'ok' : 'bad' } }), A.vars({ run: len, best }));\n  }\n  A.step(`Longest run: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 'nums = [100,4,200,1,3,2]', () => run([100, 4, 200, 1, 3, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Hash set, count from run starts",
+   "idea": "Put everything in a set; only start counting from numbers whose predecessor is missing.",
+   "approach": "**Run starts only.** Put all values in a hash set (our own `HashMap`). A value `x` starts a run if `x - 1` is not in the set. Only from such starts,\ncount `x + 1, x + 2, …` while present. Each value is visited by at most one counting walk.\n\n* Time: **O(n)** — every value is counted at most once across all runs.\n* Space: **O(n)** — the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const set = new Set(a), vals = [...set];\n  let best = 0;\n  A.step('Put every value in a set. A value starts a run only if value − 1 is missing.', A.arr('nums', a), A.hashTable('set', set));\n  for (const x of vals) {\n    if (set.has(x - 1)) { A.step(`${x} is not a run start, because ${x - 1} is present. Skip it.`, A.arr('values', vals, { hl: { [vals.indexOf(x)]: 'dim' } }), A.vars({ best })); continue; }\n    let len = 1; while (set.has(x + len)) len++;\n    const run = [...Array(len).keys()].map(t => x + t);\n    best = Math.max(best, len);\n    A.step(`${x} starts a run: ${run.join(', ')}, length ${len}. Best is ${best}.`, A.arr('values', vals, { hl: vals.map((v, i) => [i, run.includes(v) ? (v === x ? 'cur' : 'ok') : '']) }), A.vars({ best }));\n  }\n  A.step(`The longest consecutive run has length ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 'nums = [100,4,200,1,3,2]', () => run([100, 4, 200, 1, 3, 2]));\nA.scenario('Edge: duplicates', 'nums = [1,2,0,1]', () => run([1, 2, 0, 1]));"
+  }
+ ]
+}

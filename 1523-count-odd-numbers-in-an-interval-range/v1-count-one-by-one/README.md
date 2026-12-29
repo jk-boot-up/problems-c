@@ -1,0 +1,60 @@
+# 1523. Count Odd Numbers in an Interval Range — v1: Count one by one
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-odd-numbers-in-an-interval-range/)
+
+## Problem
+
+Return how many odd numbers lie in `[low, high]` (inclusive).
+
+**Example**
+```
+low = 3, high = 7  → 3   (3, 5, 7)
+low = 8, high = 10 → 1   (9)
+```
+
+**Constraints**
+* `0 <= low <= high <= 10^9`
+
+## Approach: Count one by one
+
+> Begin at the first odd number and go on in steps of two.
+
+**Simple loop.** `low | 1` is the first odd number that is not below `low`.
+
+* Time: **O(n)** — for a range with `n` numbers.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/count_odds_in_range.h` | Interface, with who frees what |
+| `src/count_odds_in_range.c` | Solution |
+| `tests/test_count_odds_in_range.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-prefix-count-formula](../v2-prefix-count-formula/README.md): Prefix count formula (`O(1)` time, `O(1)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 2751,
+ "slug": "robot-collisions",
+ "title": "Robot Collisions",
+ "diff": "Hard",
+ "topic": "Stack",
+ "cls": "RobotCollisions",
+ "order": 800,
+ "companies": 6,
+ "spec": "Robots stand at different positions with a health value and a direction `L` or `R`; all move at the same speed. When two meet, the weaker one is removed and the other loses 1 health; equally strong ones are both removed. Return the health of the survivors in the original order.\n\n**Example**\n```\npositions = [3,5,2,6], healths = [10,10,15,12], directions = \"RLRL\"  → [14]\npositions = [1,2,5,6], healths = [10,10,11,11], directions = \"RLRL\" → []\n```\n\n**Constraints**\n* `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Resolve neighbours again and again",
+   "idea": "Search the line for a robot moving right next to one moving left and let them fight.",
+   "approach": "**Simulation without a stack.** The order in which independent pairs fight does not change the result. After each fight, start searching from the beginning.\n\n* Time: **O(n²)** — up to `n` fights with a search each.\n* Space: **O(n)** — the list of robots.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(P, H, D) {\n  const l = P.map((_, i) => i).sort((a, b) => P[a] - P[b]), h = H.slice(); const V = x => A.arr('line', l.map(i => `${D[i] === 'R' ? '→' : '←'} ${h[i]}`), { noIdx: true, hl: x }); A.step('Sort the robots by position.', V({})); for (;;) { const k = l.findIndex((i, q) => q + 1 < l.length && D[i] === 'R' && D[l[q + 1]] === 'L'); if (k < 0) break; const a = l[k], b = l[k + 1]; A.step(`${h[a]} and ${h[b]} move towards each other.`, V({ [k]: 'cur', [k + 1]: 'cur' })); if (h[a] === h[b]) { l.splice(k, 2); A.step('Equally strong: both are removed.', V({})); } else { const w = h[a] > h[b] ? a : b; h[w]--; l.splice(w === a ? k + 1 : k, 1); A.step(`The stronger one goes on with ${h[w]}.`, V({ [k]: 'ok' })); } } A.step('No two robots will meet any more.', A.arr('Result', l.sort((a, b) => a - b).map(i => h[i]), { noIdx: true }));\n}\nA.scenario('Several fights', '5 robots', () => run([1, 2, 3, 4, 5], [9, 3, 4, 7, 5], 'RRRLL'));"
+  },
+  {
+   "v": "v2",
+   "name": "Stack of robots moving right",
+   "idea": "In the order of positions, a robot moving left only meets the robots moving right before it.",
+   "approach": "**Like matching brackets.** Sort the robots by position. A robot moving right goes on the stack. A robot moving left fights with the top of the stack, the nearest one coming towards it, until it is removed or the stack is empty. The start positions decide only the order.\n\n* Time: **O(n log n)** — sorting; each fight removes a robot.\n* Space: **O(n)** — order, stack and health values.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(P, H, D) {\n  const o = P.map((_, i) => i).sort((a, b) => P[a] - P[b]), h = H.slice(), s = []; const V = x => [A.arr('robots by position', o.map(i => (h[i] > 0 ? `${D[i] === 'R' ? '→' : '←'} ${h[i]}` : '✕')), { noIdx: true, hl: Object.fromEntries(Object.entries(x).map(([i, c]) => [o.indexOf(+i), c])) }), A.stack('moving right (health)', s.map(i => h[i]))]; A.step('Sort the robots by position. The numbers are the health values.', V({})); for (const i of o) { if (D[i] === 'R') { s.push(i); A.step(`The robot with health ${h[i]} moves right: push it.`, V({ [i]: 'cur' })); continue; } if (!s.length) { A.step(`The robot with health ${h[i]} moves left and meets nobody.`, V({ [i]: 'ok' })); continue; } while (h[i] > 0 && s.length) { const j = s.at(-1), a = h[i], b = h[j]; h[i] = a > b ? a - 1 : 0; h[j] = b > a ? b - 1 : 0; if (!h[j]) s.pop(); A.step(a === b ? `${b} meets ${a}: both are removed.` : `${b} meets ${a}: ${Math.max(a, b)} wins and drops to ${Math.max(a, b) - 1}.`, V({ [i]: h[i] ? 'ok' : 'bad', [j]: h[j] ? 'ok' : 'bad' })); } } A.step('The survivors in the original order.', A.arr('Result', h.filter(x => x > 0), { noIdx: true }));\n}\nA.scenario('One survivor', '4 robots', () => run([3, 5, 2, 6], [10, 10, 15, 12], 'RLRL'));\nA.scenario('Several fights', '5 robots', () => run([1, 2, 3, 4, 5], [9, 3, 4, 7, 5], 'RRRLL'));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 2035,
+ "slug": "partition-array-into-two-arrays-to-minimize-sum-difference",
+ "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+ "diff": "Hard",
+ "topic": "Two Pointers",
+ "cls": "MinimumPartitionDifference",
+ "order": 560,
+ "companies": 10,
+ "spec": "Divide the `2n` integers of `nums` into two arrays of length `n` so that the absolute difference of their sums is as small as possible. Return that difference.\n\n**Example**\n```\n[3,9,7,3]        → 2\n[-36,36]         → 72\n[2,-1,0,4,-2,-9] → 0\n```\n\n**Constraints**\n* `1 <= n <= 15`, `-10^7 <= nums[i] <= 10^7`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Choose n numbers directly",
+   "idea": "Go through the numbers and put each one in the first or the second array.",
+   "approach": "**Brute force.** Give each number a plus or minus sign, with exactly `n` of each. The difference is the absolute value of the signed sum.\n\n* Time: **O(4^n)** — nearly all ways to choose half of 2n numbers.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length / 2; let best = Infinity; A.step(`Put ${n} numbers in each array, in every possible way.`, A.arr('nums', a));\n  (function f(i, s, d) { if (i === a.length) { best = Math.min(best, Math.abs(d)); A.step(`{${a.filter((_, k) => s[k] > 0)}} and {${a.filter((_, k) => s[k] < 0)}}: difference ${Math.abs(d)}.`, A.arr('nums', a, { hl: Object.fromEntries(s.map((x, k) => [k, x > 0 ? 'sel' : 'alt'])) }), A.vars({ best })); return; } if (s.filter(x => x > 0).length < n) f(i + 1, [...s, 1], d + a[i]); if (s.filter(x => x < 0).length < n) f(i + 1, [...s, -1], d - a[i]); })(0, [], 0);\n  A.step(`Smallest difference: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Four numbers', '[3,9,7,3]', () => run([3, 9, 7, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Meet in the middle",
+   "idea": "Split the input into two halves, list the subset sums of each by size, and pair them up.",
+   "approach": "**Half and half.** Choosing `k` numbers from the left half means choosing `n - k` from the right half. For each `k`, list the sums of both kinds. The chosen total should be as close as possible to half of everything: sort both lists and move two pointers\ntowards each other.\n\n* Time: **O(n · 2^n)** — subset sums and sorting of 2^n values per half.\n* Space: **O(2^n)** — the sums.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(a) {\n  const n = a.length / 2, T = a.reduce((x, y) => x + y), S = h => { const r = Array.from({ length: n + 1 }, () => []); for (let m = 0; m < 1 << n; m++) { let s = 0, c = 0; h.forEach((x, i) => { if (m >> i & 1) { s += x; c++; } }); r[c].push(s); } return r.map(x => x.sort((p, q) => p - q)); }, L = S(a.slice(0, n)), R = S(a.slice(n)); let best = Infinity;\n  A.step(`Total ${T}. One array should come close to ${T / 2}.`, A.arr('nums', a, { range: [0, n - 1] })); A.step('Subset sums of each half, grouped by how many numbers are used.', A.map('left half', Object.fromEntries(L.map((x, i) => [`${i} numbers`, x]))), A.map('right half', Object.fromEntries(R.map((x, i) => [`${i} numbers`, x]))));\n  for (let k = 0; k <= n; k++) for (let i = 0, j = R[n - k].length - 1; i < L[k].length && j >= 0;) { const d = 2 * (L[k][i] + R[n - k][j]) - T; best = Math.min(best, Math.abs(d)); A.step(`${k} from the left, ${n - k} from the right: ${L[k][i]} + ${R[n - k][j]} gives difference ${Math.abs(d)}. ${d < 0 ? 'Too small: next larger on the left.' : 'Large enough: next smaller on the right.'}`, A.arr(`left sums of ${k}`, L[k], { hl: { [i]: 'cur' } }), A.arr(`right sums of ${n - k}`, R[n - k], { hl: { [j]: 'cur' } }), A.vars({ best })); if (d < 0) i++; else j--; }\n  A.step(`Smallest difference: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Four numbers', '[3,9,7,3]', () => run([3, 9, 7, 3]));\nA.scenario('Perfect split', '[2,-1,0,4,-2,-9]', () => run([2, -1, 0, 4, -2, -9]));"
+  }
+ ]
+}

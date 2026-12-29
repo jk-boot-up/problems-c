@@ -1,0 +1,31 @@
+{
+ "num": 7,
+ "slug": "reverse-integer",
+ "title": "Reverse Integer",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "ReverseInteger",
+ "order": 242,
+ "companies": 15,
+ "spec": "Reverse the digits of a signed 32-bit integer `x`. If the result overflows the 32-bit range, return 0. Assume no 64-bit integers are\navailable.\n\n**Example**\n```\n123 → 321,   -123 → -321,   120 → 21,   1534236469 → 0\n```\n\n**Constraints**\n* `-2^31 <= x <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Reverse the text",
+   "idea": "Turn the digits around as text and check the range with a larger type.",
+   "approach": "**Conversion.** Take the absolute value as a `long long`, since `-2147483648` has no positive counterpart in `int`. Reverse its text, parse it, and restore the sign. This breaks the rule of the original problem that no 64-bit numbers may be used, but it is easy to understand.\n\n* Time: **O(log x)** — one step per digit.\n* Space: **O(log x)** — the text.",
+   "tc": "logn",
+   "sc": "logn",
+   "trace": "function run(x) {\n  const s = String(Math.abs(x)); A.step('Leave the sign aside.', A.vars({ x }), A.chars('digits', s)); const r = [...s].reverse(); A.step('Reverse the text.', A.chars('digits', r)); const v = +r.join(''); A.step(r[0] === '0' && r.length > 1 ? `As a number: ${v}. Leading zeros disappear.` : `As a number: ${v}.`, A.vars({ value: v })); const w = x < 0 ? -v : v, o = w >= -2147483648 && w <= 2147483647; A.step(`With the sign: ${w}.`, A.vars({ value: w, smallest: -2147483648, largest: 2147483647 })); A.step(o ? 'It fits into the range.' : 'It is outside of the range: return 0.', A.text('Result', o ? w : 0, o ? 'ok' : 'bad'));\n}\nA.scenario('Negative number', '-123', () => run(-123));\nA.scenario('Too large', '1534236469', () => run(1534236469));\nA.scenario('Zero at the end', '120', () => run(120));"
+  },
+  {
+   "v": "v2",
+   "name": "Digit popping with overflow check",
+   "idea": "Pop digits from the end and push them onto the result, checking for 32-bit overflow before each push.",
+   "approach": "**Check before multiplying.** `rev * 10 + d` overflows exactly when `rev > MAX/10` (or equals it with `d > 7`), and symmetrically for the\nminimum. Java's `%` keeps the sign, so negative numbers work digit by digit.\n\n* Time: **O(log x)** — one step per digit.\n* Space: **O(1)** — one int.",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(x) {\n  let rev = 0;\n  A.step(`Pop the last digit of x and push it onto rev, checking first that rev × 10 + digit still fits in 32 bits.`, A.vars({ x, rev }));\n  while (x !== 0) {\n    const d = x % 10; x = Math.trunc(x / 10);\n    if (rev > 214748364 || (rev === 214748364 && d > 7) || rev < -214748364 || (rev === -214748364 && d < -8)) { A.step(`Pushing ${d} would overflow 32 bits, so the answer is 0.`, A.vars({ x, rev }), A.text('Result', 0, 'bad')); return; }\n    rev = rev * 10 + d;\n    A.step(`Pop ${d}: rev = ${rev}.`, A.vars({ x, rev }));\n  }\n  A.step(`Reversed: ${rev}.`, A.text('Result', rev, 'ok'));\n}\nA.scenario('Negative', 'x = -123', () => run(-123));\nA.scenario('Overflow', 'x = 1534236469', () => run(1534236469));"
+  }
+ ]
+}

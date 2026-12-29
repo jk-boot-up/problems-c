@@ -1,0 +1,31 @@
+{
+ "num": 1647,
+ "slug": "minimum-deletions-to-make-character-frequencies-unique",
+ "title": "Minimum Deletions to Make Character Frequencies Unique",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "UniqueFrequencies",
+ "order": 827,
+ "companies": 5,
+ "spec": "Delete as few characters as possible so that no two different letters have the same frequency. Return the number of deletions.\n\n**Example**\n```\n\"aab\"      → 0\n\"aaabbbcc\" → 2\n\"ceabaacb\" → 2\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`, lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Set of used frequencies",
+   "idea": "Lower each frequency until it is unused.",
+   "approach": "**No sorting.** Take the letters in any order. While the frequency is already taken, delete one more character. The order does not change the total number of deletions.\n\n* Time: **O(n)** — at most `n` deletions in total.\n* Space: **O(1)** — at most 26 values in the set.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const c = {}; [...s].sort().forEach(x => (c[x] = (c[x] || 0) + 1)); const U = new Set(); let d = 0; A.step('Count the letters.', A.chars('s', s), A.map('frequency', c)); for (const k of Object.keys(c)) { const o = c[k]; while (c[k] && U.has(c[k])) { c[k]--; d++; } if (c[k]) U.add(c[k]); A.step(o === c[k] ? `${k}: frequency ${o} is free.` : `${k}: ${o} is taken, delete ${o - c[k]} to get ${c[k]}.`, A.map('frequency', c, { hl: k }), A.hashTable('used', U, { hl: c[k] }), A.vars({ deletions: d })); } A.step(`${d} deletions.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Two equal frequencies', '\"aaabbbcc\"', () => run('aaabbbcc'));"
+  },
+  {
+   "v": "v2",
+   "name": "Sorted frequencies with a limit",
+   "idea": "In falling order, each frequency must be smaller than the one before it.",
+   "approach": "**Falling limits.** Sort the 26 frequencies. From the largest on, a letter may keep at most one less than the previous letter kept, but never less than 0. Everything above is deleted.\n\n* Time: **O(n)** — counting; sorting 26 numbers is constant.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const c = {}; [...s].forEach(x => (c[x] = (c[x] || 0) + 1)); const E = Object.entries(c).sort((a, b) => b[1] - a[1]), F = E.map(e => e[1]); let l = Infinity, d = 0; A.step('Count the letters and sort by frequency.', A.chars('s', s), A.arr('letter', E.map(e => e[0]), { noIdx: true }), A.arr('frequency', F, { noIdx: true })); F.forEach((f, i) => { const k = Math.min(f, l); d += f - k; F[i] = k; A.step(`${E[i][0]}: ${l === Infinity ? 'no limit' : `at most ${l}`}, ${f === k ? `keep all ${f}` : `delete ${f - k}, keep ${k}`}.`, A.arr('letter', E.map(e => e[0]), { noIdx: true, hl: { [i]: 'cur' } }), A.arr('frequency', F, { noIdx: true, hl: { [i]: f === k ? 'ok' : 'bad' } }), A.vars({ deletions: d })); l = Math.max(0, k - 1); }); A.step(`${d} deletions.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Two equal frequencies', '\"aaabbbcc\"', () => run('aaabbbcc'));\nA.scenario('Frequencies down to zero', '\"abcdd\"', () => run('abcdd'));"
+  }
+ ]
+}

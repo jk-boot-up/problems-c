@@ -1,0 +1,31 @@
+{
+ "num": 3019,
+ "slug": "number-of-changing-keys",
+ "title": "Number of Changing Keys",
+ "diff": "Easy",
+ "topic": "String",
+ "cls": "ChangingKeys",
+ "order": 994,
+ "companies": 4,
+ "spec": "A user typed the letters of `s`. Return how often the key changed; upper and lower case of the same letter use the same key.\n\n**Example**\n```\n\"aAbBcC\"   → 2\n\"AaAaAaaA\" → 0\n```\n\n**Constraints**\n* `1 <= s.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Convert to lower case",
+   "idea": "Convert first, then compare neighbouring letters.",
+   "approach": "**Library function.** Easy to read and independent of bit patterns.\n\n* Time: **O(n)** — conversion and one pass.\n* Space: **O(n)** — the converted string.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const t = s.toLowerCase(); let n = 0; A.step('Convert to lower case.', A.chars('s', s), A.chars('keys', t)); for (let i = 1; i < t.length; i++) { const d = t[i] !== t[i - 1]; if (d) n++; A.step(`${t[i - 1]} and ${t[i]}: ${d ? 'different' : 'equal'}.`, A.chars('keys', t, { hl: { [i - 1]: d ? 'bad' : 'ok', [i]: d ? 'bad' : 'ok' } }), A.vars({ changes: n })); } A.step(`${n} change${n === 1 ? '' : 's'}.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Three keys', '\"aAbBcC\"', () => run('aAbBcC'));"
+  },
+  {
+   "v": "v2",
+   "name": "Ignore the case bit",
+   "idea": "Upper and lower case of a letter differ in exactly one bit.",
+   "approach": "**XOR of neighbours.** In ASCII, `a` and `A` differ only in the bit with value 32. The lower five bits are the number of the letter. If the XOR of two neighbours has no bit set there, they use the same key.\n\n* Time: **O(n)** — one comparison per neighbour pair.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let n = 0; const B = c => c.charCodeAt(0).toString(2).padStart(8, '0'); A.step('Compare neighbours without the case bit.', A.chars('s', s)); for (let i = 1; i < s.length; i++) { const d = (s.charCodeAt(i) ^ s.charCodeAt(i - 1)) & 31; if (d) n++; A.step(`${s[i - 1]} and ${s[i]}: ${d ? 'different keys' : 'the same key'}.`, A.chars('s', s, { hl: { [i - 1]: d ? 'bad' : 'ok', [i]: d ? 'bad' : 'ok' } }), A.grid('bits', [[...B(s[i - 1])], [...B(s[i])]], { hl: Object.fromEntries([0, 1].map(r => [`${r},2`, 'alt'])) }), A.vars({ changes: n })); } A.step(`${n} change${n === 1 ? '' : 's'}.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Three keys', '\"aAbBcC\"', () => run('aAbBcC'));\nA.scenario('One key only', '\"AaAaA\"', () => run('AaAaA'));"
+  }
+ ]
+}

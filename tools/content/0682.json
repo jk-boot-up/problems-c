@@ -1,0 +1,31 @@
+{
+ "num": 682,
+ "slug": "baseball-game",
+ "title": "Baseball Game",
+ "diff": "Easy",
+ "topic": "Stack",
+ "cls": "BaseballGame",
+ "order": 321,
+ "companies": 6,
+ "spec": "Process operations: an integer records that score; `\"+\"` records the sum of the previous two scores; `\"D\"` records double the previous score;\n`\"C\"` removes the previous score. Return the sum of the remaining scores.\n\n**Example**\n```\n[\"5\",\"2\",\"C\",\"D\",\"+\"] → 30,   [\"5\",\"-2\",\"4\",\"C\",\"D\",\"9\",\"+\",\"+\"] → 27\n```\n\n**Constraints**\n* `1 <= operations.length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Score stack",
+   "idea": "A stack of valid scores: numbers push, '+' adds the top two, 'D' doubles the top, 'C' pops.",
+   "approach": "**Stack.** Apply each operation to a stack of scores, then sum the stack.\n\n* Time: **O(n)** — O(1) per operation.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(ops) {\n  const st = [];\n  ops.forEach((op, i) => {\n    let msg;\n    if (op === '+') { st.push(st[st.length - 1] + st[st.length - 2]); msg = `'+': record ${st[st.length - 3]} + ${st[st.length - 2]} = ${st[st.length - 1]}.`; }\n    else if (op === 'D') { st.push(2 * st[st.length - 1]); msg = `'D': record double the last score, ${st[st.length - 1]}.`; }\n    else if (op === 'C') { const g = st.pop(); msg = `'C': cancel the last score (${g}).`; }\n    else { st.push(+op); msg = `Record ${op}.`; }\n    A.step(msg, A.arr('operations', ops, { hl: { [i]: 'cur' } }), A.stack('scores', st));\n  });\n  const sum = st.reduce((s, x) => s + x, 0);\n  A.step(`Total: ${sum}.`, A.text('Result', sum, 'ok'));\n}\nA.scenario('Classic', '[\"5\",\"2\",\"C\",\"D\",\"+\"]', () => run(['5', '2', 'C', 'D', '+']));"
+  },
+  {
+   "v": "v2",
+   "name": "Array with a pointer",
+   "idea": "Keep the scores and the total in plain variables.",
+   "approach": "**Without a second pass.** The number of operations limits the number of scores, so an array is large enough. The total is updated with every operation.\n\n* Time: **O(n)** — one step per operation.\n* Space: **O(n)** — the array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(O) {\n  const S = Array(O.length).fill(''); let k = 0, t = 0; A.step('Handle the operations in order.', A.arr('operations', O), A.arr('scores', S)); O.forEach((o, i) => { let m; if (o === 'C') { k--; t -= S[k]; m = `C removes ${S[k]}`; S[k] = ''; } else { S[k] = o === 'D' ? 2 * S[k - 1] : o === '+' ? S[k - 1] + S[k - 2] : +o; m = o === 'D' ? `D doubles ${S[k - 1]}: ${S[k]}` : o === '+' ? `+ adds ${S[k - 2]} and ${S[k - 1]}: ${S[k]}` : `New score ${o}`; t += S[k++]; } A.step(`${m}. Total ${t}.`, A.arr('operations', O, { hl: { [i]: 'cur' } }), A.arr('scores', S, { hl: k ? { [k - 1]: 'ok' } : {} }), A.vars({ size: k, total: t })); }); A.step(`${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('All operations', '5, 2, C, D, +', () => run(['5', '2', 'C', 'D', '+']));\nA.scenario('Negative score', '5, -2, 4, C, D, 9, +, +', () => run(['5', '-2', '4', 'C', 'D', '9', '+', '+']));"
+  }
+ ]
+}

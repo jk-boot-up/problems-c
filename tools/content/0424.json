@@ -1,0 +1,31 @@
+{
+ "num": 424,
+ "slug": "longest-repeating-character-replacement",
+ "title": "Longest Repeating Character Replacement",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "LongestRepeatingReplacement",
+ "order": 211,
+ "companies": 19,
+ "spec": "You may change at most `k` characters of `s` (uppercase letters). Return the length of the longest substring containing a single\nrepeated letter after the changes.\n\n**Example**\n```\ns = \"ABAB\", k = 2 → 4,   s = \"AABABBA\", k = 1 → 4\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`; `0 <= k <= s.length`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from each start",
+   "idea": "Count letters while going right, and stop when too many must be replaced.",
+   "approach": "**Brute force.** In a part, all letters except the most frequent one must be replaced. The largest count can be updated with each new letter.\n\n* Time: **O(n²)** — up to `n` steps per start.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s, k) {\n  let b = 0; A.step(`At most ${k} letter${k === 1 ? '' : 's'} may be replaced.`, A.chars('s', s)); for (let i = 0; i < s.length; i++) { const C = {}; let m = 0, j = i; for (; j < s.length; j++) { C[s[j]] = (C[s[j]] || 0) + 1; m = Math.max(m, C[s[j]]); if (j - i + 1 - m > k) break; } const n = j - i > b; b = Math.max(b, j - i); A.step(`Start ${i}: ${j < s.length ? `at ${j}, too many letters differ` : 'the end is reached'}, length ${j - i}${n ? ', a new maximum' : ''}.`, A.chars('s', s, { range: [i, j - 1], hl: { [i]: 'cur', [j]: 'bad' } }), A.map('count', C), A.vars({ best: b })); } A.step(`Longest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('One replacement', '\"AABABBA\"', () => run('AABABBA', 1));\nA.scenario('Two replacements', '\"ABAB\"', () => run('ABAB', 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Sliding window with max count",
+   "idea": "A window is fixable if its length minus its most frequent letter count is at most k.",
+   "approach": "**Window that never shrinks.** Track letter counts and `maxCount` (the highest count seen in any window). If\n`windowLength - maxCount > k`, move the left edge by one. `maxCount` never needs to decrease: only a larger `maxCount` can produce a longer\nvalid window, so the window size only grows when the answer grows.\n\n* Time: **O(n)** — each index enters and leaves once.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, k) {\n  const cnt = {}; let left = 0, maxc = 0, best = 0;\n  A.step(`A window is fine if its length minus its most common letter count is at most ${k} (the letters we would change).`, A.chars('s', s), A.vars({ k }));\n  for (let r = 0; r < s.length; r++) {\n    cnt[s[r]] = (cnt[s[r]] || 0) + 1; maxc = Math.max(maxc, cnt[s[r]]);\n    let shrunk = false;\n    if (r - left + 1 - maxc > k) { cnt[s[left]]--; left++; shrunk = true; }\n    best = Math.max(best, r - left + 1);\n    A.step(`Add '${s[r]}'. The window needs ${r - left + 1 - maxc + (shrunk ? 1 : 0)} change${shrunk ? `s, more than ${k}, so slide the left edge` : 's'}. Best: ${best}.`, A.chars('s', s, { range: [left, r], hl: { [r]: 'cur' } }), A.map('counts in window', cnt), A.vars({ maxCount: maxc, best }));\n  }\n  A.step(`Longest length: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('k = 1', 's = \"AABABBA\"', () => run('AABABBA', 1));"
+  }
+ ]
+}

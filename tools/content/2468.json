@@ -1,0 +1,31 @@
+{
+ "num": 2468,
+ "slug": "split-message-based-on-limit",
+ "title": "Split Message Based on Limit",
+ "diff": "Hard",
+ "topic": "Enumeration",
+ "cls": "SplitMessage",
+ "order": 1076,
+ "companies": 4,
+ "spec": "Split `message` into parts with the suffix `<a/b>` (part `a` of `b`). All parts have exactly the length `limit`, only the last one may be shorter. Use as few parts as possible; return an empty array if it is impossible.\n\n**Example**\n```\n\"short message\", limit = 15 → [\"short mess<1/2>\",\"age<2/2>\"]\n```\n\n**Constraints**\n* up to `10^4` letters and spaces, `1 <= limit <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Really split every time",
+   "idea": "Cut the message for 1, 2, 3, … parts until everything fits.",
+   "approach": "**Simulation.** For each number of parts, add up the space part by part. No formula is needed, but the work is repeated.\n\n* Time: **O(n²)** — up to `n` attempts with up to `n` parts.\n* Space: **O(n)** — the parts.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(m, l) {\n  A.step(`Try 1, 2, 3, … parts of length ${l}.`, A.chars('message', m)); for (let b = 1; b <= m.length; b++) { const R = []; let f = 0; for (let i = 1; i <= b; i++) { const s = `<${i}/${b}>`, t = Math.min(m.length, f + l - s.length); R.push(m.slice(f, t) + s); f = t; } const o = f === m.length; A.step(`${b} part${b > 1 ? 's' : ''}: ${o ? 'everything fits' : `${m.length - f} characters are left over`}.`, A.chars('message', m, { hl: Object.fromEntries([...m].map((_, i) => [i, i < f ? 'ok' : 'bad'])) }), A.arr('parts', R)); if (o) { A.step(`${b} parts.`, A.arr('Result', R)); return; } } }\nA.scenario('Several parts', 'limit = 9', () => run('hello my friend', 9));"
+  },
+  {
+   "v": "v2",
+   "name": "Find the number of parts first",
+   "idea": "For a given number of parts, the space for the message is easy to compute; take the smallest number that is enough.",
+   "approach": "**Count digits.** With `b` parts, all suffixes together take `3b` characters for `<`, `/`, `>`, then `b · len(b)` for the totals, and the digits of all numbers 1 to `b`. The last sum grows with `b`. The parts are enough if `b · limit` minus these characters is at least the message length. If not even one character fits beside `<b/b>`, stop. Then cut the message.\n\n* Time: **O(n)** — at most `n` tests, then one pass.\n* Space: **O(n)** — the parts.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(m, l) {\n  let b = 0, d = 0; A.step(`${m.length} characters, parts of length ${l}.`, A.chars('message', m)); for (;;) { b++; const g = String(b).length; d += g; if (3 + 2 * g >= l) { A.step(`${b} parts: the suffix <${b}/${b}> alone already fills ${l} characters.`, A.vars({ parts: b })); A.step('No larger number helps.', A.vars({ 'suffix length': 3 + 2 * g, limit: l })); A.step('Impossible.', A.vars({ parts: 'none' })); A.step('Empty answer.', A.text('Result', '[]', 'bad')); return; } const s = b * (l - 3 - g) - d, o = s >= m.length; A.step(`${b} part${b > 1 ? 's' : ''}: ${b} · ${l} − ${3 * b} − ${b * g} − ${d} = ${s} characters of space, ${o ? 'enough' : 'too few'}.`, A.vars({ parts: b, space: s, needed: m.length })); if (o) break; } const R = []; for (let i = 1, f = 0; i <= b; i++) { const s = `<${i}/${b}>`, t = Math.min(m.length, f + l - s.length); R.push(m.slice(f, t) + s); A.step(`Part ${i}: ${t - f} characters and ${s}.`, A.chars('message', m, { range: [f, t - 1] }), A.arr('parts', R)); f = t; } A.step(`${b} part${b > 1 ? 's' : ''}.`, A.arr('Result', R));\n}\nA.scenario('Several parts', 'limit = 9', () => run('hello my friend', 9));\nA.scenario('Two parts', 'limit = 15', () => run('short message', 15));\nA.scenario('Suffix is too long', 'limit = 5', () => run('abc', 5));"
+  }
+ ]
+}

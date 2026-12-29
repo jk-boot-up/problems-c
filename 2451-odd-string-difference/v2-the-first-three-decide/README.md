@@ -1,0 +1,60 @@
+# 2451. Odd String Difference — v2: The first three decide
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Strings &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/odd-string-difference/)
+
+## Problem
+
+All words have equal length. The differences between neighbouring letters are the same for all words except one. Return this word.
+
+**Example**
+```
+["adc","wzy","abc"]       → "abc"
+["aaa","bob","ccc","ddd"] → "bob"
+```
+
+**Constraints**
+* `3 <= words.length <= 100`, words of `2` to `20` letters
+
+## Approach: The first three decide
+
+> Among three words, at least two share the common pattern.
+
+**Compare with the first word.** Two words have the same differences if the distance between their letters is the same at every index. If the first two agree, the odd one comes later: find it. If not, one of these two is odd, and the third word tells which.
+
+* Time: **O(n · m)** — each word is compared once; `m` is the word length.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/odd_string.h` | Interface, with who frees what |
+| `src/odd_string.c` | Solution |
+| `tests/test_odd_string.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-group-by-differences](../v1-group-by-differences/README.md): Group by differences (`O(n · m)` time, `O(m)` space)

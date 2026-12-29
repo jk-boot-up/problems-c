@@ -1,0 +1,31 @@
+{
+ "num": 1381,
+ "slug": "design-a-stack-with-increment-operation",
+ "title": "Design a Stack With Increment Operation",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "CustomStack",
+ "order": 466,
+ "companies": 5,
+ "spec": "Implement `CustomStack`:\n\n* `CustomStack(int maxSize)` — pushes beyond `maxSize` elements are ignored.\n* `void push(int x)`, `int pop()` (returns `-1` when empty).\n* `void increment(int k, int val)` — add `val` to the bottom `k` elements (all of them if fewer).\n\n**Example**\n```\nCustomStack(3); push(1); push(2); pop() → 2; push(2); push(3); push(4) (ignored);\nincrement(5,100); increment(2,100); pop() → 103; pop() → 202; pop() → 201; pop() → -1\n```\n\n**Constraints**\n* `1 <= maxSize, x, k <= 1000`; up to 1000 calls of each function",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Change the values directly",
+   "idea": "Add the amount to each of the lowest k elements.",
+   "approach": "**Direct translation.** The stack is an array with a counter. `push` and `pop` are fast, but `increment` touches up to `k` values.\n\n* Time: **O(k)** — for `increment`; O(1) for `push` and `pop`.\n* Space: **O(maxSize)** — the array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(m, O) {\n  const V = Array(m).fill(''); let s = 0; A.step(`Room for ${m} numbers.`, A.arr('values', V), A.vars({ size: s })); for (const [o, a, b] of O) { if (o === 'push') { const f = s < m; if (f) V[s++] = a; A.step(f ? `push(${a}).` : `push(${a}): the stack is full, ignore it.`, A.arr('values', V, { hl: f ? { [s - 1]: 'ok' } : {} }), A.vars({ size: s })); } else if (o === 'pop') { const r = s ? V[--s] : -1; if (r !== -1) V[s] = ''; A.step(`pop() returns ${r}.`, A.arr('values', V, { hl: r !== -1 ? { [s]: 'bad' } : {} }), A.vars({ size: s })); } else { const n = Math.min(a, s); for (let i = 0; i < n; i++) V[i] += b; A.step(`increment(${a}, ${b}) changes ${n} value${n === 1 ? '' : 's'}.`, A.arr('values', V, { hl: Object.fromEntries([...Array(n).keys()].map(i => [i, 'cur'])) }), A.vars({ size: s })); } }\n}\nA.scenario('Room for three', 'maxSize 3', () => run(3, [['push', 1], ['push', 2], ['pop'], ['push', 2], ['push', 3], ['push', 4], ['inc', 5, 100], ['inc', 2, 100], ['pop'], ['pop'], ['pop'], ['pop']]));"
+  },
+  {
+   "v": "v2",
+   "name": "Lazy increments",
+   "idea": "Store pending increments lazily at the top affected index and pass them down when that element is popped.",
+   "approach": "**Lazy tags.** Keep `inc[i]`: an amount to be added to elements `0..i`. `increment(k, val)` adds `val` to `inc[min(k, size) - 1]` only.\nWhen popping index `i`, return `stack[i] + inc[i]` and move `inc[i]` down to `inc[i - 1]`, since it also applies below.\n\n* Time: **O(1)** — every operation.\n* Space: **O(maxSize)** — one value and one pending increment per place.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(max, ops) {\n  const st = [], inc = new Array(max).fill(0);\n  const view = () => [A.arr('stack', st.length ? st : ['·']), A.arr('lazy inc', inc, { hl: Object.fromEntries(inc.map((v, i) => [i, v ? 'cur' : ''])) })];\n  A.step(`A stack of at most ${max}. inc[i] is an amount owed to elements 0..i.`, ...view());\n  ops.forEach(([op, a, b]) => {\n    if (op === 'push') { const ok = st.length < max; if (ok) st.push(a); A.step(ok ? `push(${a}).` : `push(${a}) ignored: the stack is full.`, ...view()); }\n    else if (op === 'inc') { const top = Math.min(a, st.length) - 1; if (top >= 0) inc[top] += b; A.step(`increment(${a}, ${b}): record +${b} at index ${top} only, O(1).`, ...view()); }\n    else { if (!st.length) { A.step('pop() on an empty stack → −1.', ...view()); return; } const i = st.length - 1, v = st.pop() + inc[i]; if (i > 0) inc[i - 1] += inc[i]; const pass = inc[i]; inc[i] = 0; A.step(`pop() → ${v - pass} + ${pass} = ${v}.${i > 0 && pass ? ` Pass the +${pass} down to index ${i - 1}.` : ''}`, ...view(), A.text('Returned', v, 'ok')); }\n  });\n}\nA.scenario('Example', 'maxSize 3', () => run(3, [['push', 1], ['push', 2], ['pop'], ['push', 2], ['push', 3], ['push', 4], ['inc', 5, 100], ['inc', 2, 100], ['pop'], ['pop'], ['pop'], ['pop']]));"
+  }
+ ]
+}

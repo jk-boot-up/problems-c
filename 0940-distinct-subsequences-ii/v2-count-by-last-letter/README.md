@@ -1,0 +1,61 @@
+# 940. Distinct Subsequences II — v2: Count by last letter
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Dynamic Programming &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/distinct-subsequences-ii/)
+
+## Problem
+
+Return the number of different non-empty subsequences of `s`, modulo `10^9 + 7`.
+
+**Example**
+```
+"abc" → 7
+"aba" → 6   (a, b, ab, ba, aa, aba)
+"aaa" → 3
+```
+
+**Constraints**
+* `1 <= s.length <= 2000`, lowercase letters
+
+## Approach: Count by last letter
+
+> All subsequences that end with a letter are replaced when this letter appears again.
+
+**Endings.** `ends[c]` is the number of different subsequences that end with `c`. For a new letter `c`, append it to every subsequence so far and to the empty one: `total + 1` strings. Every old string ending with `c` is among them, so this value replaces the old one instead of being added.
+
+* Time: **O(n)** — constant work per letter.
+* Space: **O(1)** — 26 values and the total.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/distinct_subsequences.h` | Interface, with who frees what |
+| `src/distinct_subsequences.c` | Solution |
+| `tests/test_distinct_subsequences.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-collect-them-in-a-set](../v1-collect-them-in-a-set/README.md): Collect them in a set (`O(n · 2^n)` time, `O(n · 2^n)` space)

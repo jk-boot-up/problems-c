@@ -1,0 +1,31 @@
+{
+ "num": 1091,
+ "slug": "shortest-path-in-binary-matrix",
+ "title": "Shortest Path in Binary Matrix",
+ "diff": "Medium",
+ "topic": "Graph BFS",
+ "cls": "ShortestPathBinaryMatrix",
+ "order": 454,
+ "companies": 11,
+ "spec": "In an `n × n` grid of `0` (open) and `1` (blocked), return the number of cells on the shortest path from the top-left to the\nbottom-right moving in any of the 8 directions through open cells, or `-1`.\n\n**Example**\n```\n[[0,1],[1,0]]                 → 2\n[[0,0,0],[1,1,0],[1,1,0]]     → 4\n[[1,0,0],[1,1,0],[1,1,0]]     → -1\n```\n\n**Constraints**\n* `1 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "8-direction BFS",
+   "idea": "BFS over the 8-connected open cells from the top-left; the first time it reaches the bottom-right is the shortest path.",
+   "approach": "**BFS.** Every move costs the same, so breadth-first search finds the shortest path. Start from `(0,0)` with length 1 (if it is open), mark\ncells when they are queued, and explore all 8 neighbours. The length when `(n-1, n-1)` is dequeued is the answer.\n\n* Time: **O(n²)** — each cell once, 8 neighbours.\n* Space: **O(n²)** — the queue and marks.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(g) {\n  const n = g.length, dist = g.map(r => r.map(v => (v ? '■' : ''))), q = [[0, 0]];\n  if (g[0][0] || g[n - 1][n - 1]) { A.step('A corner is blocked: no path.', A.grid('grid', g), A.text('Result', -1, 'bad')); return; }\n  dist[0][0] = 1;\n  A.step('BFS from the top-left. Each cell shows the path length when it is first reached (8 directions allowed).', A.grid('distance', dist, { hl: { '0,0': 'cur' } }));\n  let level = 1;\n  while (q.length) {\n    const next = [];\n    for (const [r, c] of q) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const a = r + dr, b = c + dc; if (a < 0 || b < 0 || a >= n || b >= n || g[a][b] || dist[a][b] !== '') continue; dist[a][b] = level + 1; next.push([a, b]); }\n    if (dist[n - 1][n - 1] !== '' && typeof dist[n - 1][n - 1] === 'number') { A.step(`The bottom-right is reached with length ${dist[n - 1][n - 1]}.`, A.grid('distance', dist, { hl: { [`${n - 1},${n - 1}`]: 'ok' } }), A.text('Result', dist[n - 1][n - 1], 'ok')); return; }\n    if (!next.length) break;\n    level++;\n    A.step(`Length ${level}: ${next.length} new cell${next.length === 1 ? '' : 's'}.`, A.grid('distance', dist, { hl: Object.fromEntries(next.map(([a, b]) => [`${a},${b}`, 'cur'])) }));\n    q.length = 0; q.push(...next);\n  }\n  A.step('The search ran out of cells.', A.text('Result', -1, 'bad'));\n}\nA.scenario('Detour', '3 × 3', () => run([[0, 0, 0], [1, 1, 0], [1, 1, 0]]));\nA.scenario('Diagonal', '4 × 4', () => run([[0, 0, 1, 0], [1, 0, 1, 0], [1, 1, 0, 1], [0, 0, 0, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefer cells near the goal",
+   "idea": "A* search visits first where the shortest total way is still possible.",
+   "approach": "**Estimate the rest.** From `(r, c)`, at least `max(n-1-r, n-1-c)` more steps are needed. The heap is ordered by the length so far plus this estimate. Since the estimate is never too large, the first arrival at the goal is optimal. In open areas, far fewer cells are visited than with a plain search.\n\n* Time: **O(n² log n)** — each cell can enter the heap; often much less.\n* Space: **O(n²)** — distances and heap.",
+   "tc": "nlogn",
+   "sc": "n2",
+   "trace": "function run(G) {\n  const n = G.length, L = G.map(r => r.map(() => '')), Q = [[n, 0, 0, 1]], D = {}; if (G[0][0] || G[n - 1][n - 1]) return; L[0][0] = 1; let v = 0; const V = h => [A.grid('grid', G, { hl: { ...D, ...h } }), A.grid('length', L)]; A.step(`The best possible length is ${n}.`, V({ '0,0': 'cur' })); while (Q.length) { Q.sort((x, y) => x[0] - y[0]); const [e, r, c, s] = Q.shift(); if (r === n - 1 && c === n - 1) { A.step(`The goal is reached with length ${s}.`, V({ [`${r},${c}`]: 'ok' }), A.vars({ visited: v })); A.step(`${s}.`, A.text('Result', s, 'ok')); return; } if (s > L[r][c]) continue; v++; const N = []; for (let a = Math.max(0, r - 1); a <= Math.min(n - 1, r + 1); a++) for (let b = Math.max(0, c - 1); b <= Math.min(n - 1, c + 1); b++) { if (G[a][b] || (L[a][b] !== '' && L[a][b] <= s + 1)) continue; L[a][b] = s + 1; Q.push([s + 1 + Math.max(n - 1 - a, n - 1 - b), a, b, s + 1]); N.push(`${a},${b}`); } D[`${r},${c}`] = 'sel'; A.step(`Visit (${r}, ${c}) with length ${s}, total at least ${e}: ${N.length} new neighbour${N.length === 1 ? '' : 's'}.`, V({ ...Object.fromEntries(N.map(k => [k, 'alt'])), [`${r},${c}`]: 'cur' }), A.vars({ visited: v })); } A.step('The heap is empty: no way.', A.text('Result', -1, 'bad'));\n}\nA.scenario('Open area', '4 × 4, one blocked cell', () => run([[0, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 0], [0, 0, 0, 0]]));\nA.scenario('Detour', '4 × 4 with a wall', () => run([[0, 0, 1, 0], [1, 0, 1, 0], [1, 1, 0, 1], [0, 0, 0, 0]]));\nA.scenario('No way', '3 × 3', () => run([[0, 1, 0], [1, 1, 0], [0, 0, 0]]));"
+  }
+ ]
+}

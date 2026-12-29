@@ -1,0 +1,63 @@
+# 211. Design Add and Search Words Data Structure — v2: Trie with wildcard DFS
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Trie &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/design-add-and-search-words-data-structure/)
+
+## Problem
+
+Design `WordDictionary`:
+* `addWord(word)`: add a lowercase word;
+* `search(word)`: `true` if any added word matches, where `.` matches **any one letter**.
+
+**Example**
+```
+addWord("bad"); addWord("dad"); addWord("mad");
+search("pad") → false; search("bad") → true; search(".ad") → true; search("b..") → true
+```
+
+**Constraints**
+* `1 <= word.length <= 25`; at most 2 dots per search; at most `10^4` calls.
+
+## Approach: Trie with wildcard DFS
+
+> A trie handles exact letters directly; a '.' wildcard branches into every existing child.
+
+**Trie + DFS.** Insert as in a normal trie. `search(i, node)`: for a letter follow that child; for `.` try every non-NULL child
+recursively. Succeed at the end only if the node marks a word end.
+
+* Time: **O(L)** — per add; search is O(26^d · L) with d dots (here at most 2).
+* Space: **O(total letters)** — the trie nodes.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/word_dictionary.h` | Interface, with who frees what |
+| `src/word_dictionary.c` | Solution |
+| `tests/test_word_dictionary.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-words-by-length](../v1-words-by-length/README.md): Words by length (`O(k · L)` time, `O(total letters)` space)

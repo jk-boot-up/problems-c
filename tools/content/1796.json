@@ -1,0 +1,31 @@
+{
+ "num": 1796,
+ "slug": "second-largest-digit-in-a-string",
+ "title": "Second Largest Digit in a String",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "SecondLargestDigit",
+ "order": 936,
+ "companies": 5,
+ "spec": "Return the second largest different digit that occurs in `s`, or -1.\n\n**Example**\n```\n\"dfa12321afd\" → 2\n\"abc1111\"     → -1\n```\n\n**Constraints**\n* `1 <= s.length <= 500`, lowercase letters and digits",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Mark the digits",
+   "idea": "Mark which of the ten digits occur and read the marks from the top.",
+   "approach": "**Ten marks.** Independent of the order in the text. The second mark from the top is the answer.\n\n* Time: **O(n)** — one pass, plus ten marks.\n* Space: **O(1)** — ten marks.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const M = new Array(10).fill(''); A.step('One mark per digit.', A.chars('s', s), A.arr('seen', M)); [...s].forEach((c, i) => { if (c < '0' || c > '9' || M[c]) return; M[c] = '✓'; A.step(`Mark ${c}.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.arr('seen', M, { hl: { [c]: 'cur' } })); }); let f = 0, r = -1; for (let d = 9; d >= 0 && f < 2; d--) if (M[d]) { f++; if (f === 2) r = d; A.step(f === 1 ? `Largest digit: ${d}.` : `Next one below: ${d}.`, A.arr('seen', M, { hl: { [d]: f === 1 ? 'alt' : 'ok' } })); } A.step(r < 0 ? 'There is no second digit.' : `Second largest: ${r}.`, A.text('Result', r, r < 0 ? 'bad' : 'ok'));\n}\nA.scenario('Three different digits', '\"dfa12321afd\"', () => run('dfa12321afd'));\nA.scenario('Only one digit', '\"abc1111\"', () => run('abc1111'));"
+  },
+  {
+   "v": "v2",
+   "name": "Keep the two largest",
+   "idea": "Update the largest and the second largest digit in one pass.",
+   "approach": "**Two variables.** A digit above `first` pushes it down to `second`. A digit between the two replaces `second`. A digit equal to `first` must be ignored.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let a = -1, b = -1; A.step('No digit yet.', A.chars('s', s), A.vars({ first: a, second: b })); [...s].forEach((c, i) => { if (c < '0' || c > '9') return; const d = +c; let t; if (d > a) { b = a; a = d; t = `${d} is the new largest digit.`; } else if (d < a && d > b) { b = d; t = `${d} is the new second largest.`; } else t = `${d} changes nothing.`; A.step(t, A.chars('s', s, { hl: { [i]: t.includes('new') ? 'ok' : 'cur' } }), A.vars({ first: a, second: b })); }); A.step(b < 0 ? 'There is no second digit.' : `Second largest: ${b}.`, A.text('Result', b, b < 0 ? 'bad' : 'ok'));\n}\nA.scenario('Three different digits', '\"dfa12321afd\"', () => run('dfa12321afd'));\nA.scenario('Only one digit', '\"abc1111\"', () => run('abc1111'));"
+  }
+ ]
+}

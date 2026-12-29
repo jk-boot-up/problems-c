@@ -1,0 +1,31 @@
+{
+ "num": 68,
+ "slug": "text-justification",
+ "title": "Text Justification",
+ "diff": "Hard",
+ "topic": "Array / String",
+ "cls": "TextJustification",
+ "order": 23,
+ "companies": 33,
+ "spec": "Given `words` and a width `maxWidth`, format the text so that every line has exactly `maxWidth` characters and is fully justified.\n* Pack as many words as fit on each line (greedy), with at least one space between words.\n* Spread extra spaces as evenly as possible between words; if they don't divide evenly, the **left** gaps get more.\n* The **last line**, and any line with a single word, is left-justified and padded with spaces on the right.\n\n**Example**\n```\nInput:  words = [\"This\",\"is\",\"an\",\"example\",\"of\",\"text\",\"justification.\"], maxWidth = 16\nOutput: [\"This    is    an\",\n         \"example  of text\",\n         \"justification.  \"]\n```\n\n**Constraints**\n* `1 <= words.length <= 300`, `1 <= words[i].length <= 20`\n* `words[i].length <= maxWidth <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Hand out spaces one by one",
+   "idea": "Append single spaces to the words in turn until the line is full.",
+   "approach": "**Round robin.** Collect the words of a line. For a full line, go around all words except the last and append one space each time. The left gaps automatically get the extra ones, without a division. The last line and lines with one word are filled at the end.\n\n* Time: **O(L)** — one step per character of the output.\n* Space: **O(maxWidth)** — the words of one line.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(W, w) {\n  const O = []; let L = [], n = 0; const D = x => x.replaceAll(' ', '·'); A.step(`Lines of width ${w}. A dot shows a space.`, A.arr('words', W)); W.forEach((x, k) => { if (n + L.length + x.length > w) { const g = Math.max(1, L.length - 1), f = w - n; A.step(`\"${x}\" does not fit. Hand out ${f} space${f === 1 ? '' : 's'} to ${g} gap${g > 1 ? 's' : ''}.`, A.arr('line', L, { noIdx: true })); for (let i = 0; i < f; i++) L[i % g] += ' '; O.push(L.join('')); A.step('The line is full.', A.arr('line', L.map(D), { noIdx: true }), A.arr('lines', O.map(D), { hl: { [O.length - 1]: 'ok' } })); L = []; n = 0; } L.push(x); n += x.length; A.step(`Add \"${x}\".`, A.arr('words', W, { hl: { [k]: 'cur' } }), A.arr('line', L, { noIdx: true })); }); O.push(L.join(' ').padEnd(w)); A.step('The last line is aligned to the left.', A.arr('Result', O.map(D)));\n}\nA.scenario('Three lines', 'maxWidth = 16', () => run(['This', 'is', 'an', 'example', 'of', 'text', 'justification.'], 16));\nA.scenario('Single long word', 'maxWidth = 12', () => run(['to', 'acknowledge', 'it', 'all'], 12));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy line packing",
+   "idea": "Greedily pack words per line, then spread the spare spaces across gaps, giving the extra ones to the leftmost gaps.",
+   "approach": "**Greedy lines + space distribution.** Starting at word `i`, extend `j` while `lettersLength + (j - i) <= maxWidth`.\nFor a normal line with `gaps = j - i - 1`, total spaces = `maxWidth - letters`; each gap gets `spaces / gaps` and the first\n`spaces % gaps` gaps get one more. The last line and single-word lines are joined with one space and right-padded.\n\n* Time: **O(L)** — L is the total number of output characters (lines × maxWidth); each is written once.\n* Space: **O(maxWidth)** — the builder for the current line, apart from the output.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(words, W) {\n  const lines = [];\n  let i = 0;\n  A.step(`Pack words greedily into lines of width ${W}, then spread the leftover spaces.`, A.arr('words', words));\n  while (i < words.length) {\n    let j = i, letters = 0;\n    while (j < words.length && letters + words[j].length + (j - i) <= W) { letters += words[j].length; j++; }\n    const hl = words.map((_, t) => [t, t < i ? 'dim' : t < j ? 'sel' : '']);\n    A.step(`Words ${i} to ${j - 1} fit: ${letters} letters plus at least ${j - i - 1} single spaces is at most ${W}.${j < words.length ? ` Adding \"${words[j]}\" would overflow.` : ''}`, A.arr('words', words, { hl }));\n    const gaps = j - i - 1;\n    let line;\n    if (j === words.length || gaps === 0) {\n      line = words.slice(i, j).join(' '); line += ' '.repeat(W - line.length);\n      A.step(j === words.length ? 'This is the last line, so it is left-justified and padded on the right.' : 'A single word on a line is padded on the right.', A.chars('line', line.replace(/ /g, '·'), { noIdx: true, hl: [...line].map((c, t) => [t, c === ' ' ? 'alt' : 'ok']) }));\n    } else {\n      const sp = W - letters, base = Math.floor(sp / gaps), extra = sp % gaps;\n      line = '';\n      for (let k = i; k < j; k++) { line += words[k]; if (k < j - 1) line += ' '.repeat(base + (k - i < extra ? 1 : 0)); }\n      A.step(`${sp} spaces across ${gaps} gaps: each gets ${base}${extra ? `, and the first ${extra} get one extra` : ''}.`, A.chars('line', line.replace(/ /g, '·'), { noIdx: true, hl: [...line].map((c, t) => [t, c === ' ' ? 'alt' : 'ok']) }));\n    }\n    lines.push(line); i = j;\n  }\n  A.step('All lines are exactly the same width.', A.grid('output', lines.map(l => [...l].map(c => (c === ' ' ? '·' : c)))));\n}\nA.scenario('Classic example', 'maxWidth = 16', () => run(['This', 'is', 'an', 'example', 'of', 'text', 'justification.'], 16));\nA.scenario('Single long word', 'maxWidth = 12', () => run(['to', 'acknowledge', 'it', 'all'], 12));"
+  }
+ ]
+}

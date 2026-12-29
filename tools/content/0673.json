@@ -1,0 +1,31 @@
+{
+ "num": 673,
+ "slug": "number-of-longest-increasing-subsequence",
+ "title": "Number of Longest Increasing Subsequence",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "NumberOfLIS",
+ "order": 442,
+ "companies": 6,
+ "spec": "Return the number of **longest strictly increasing** subsequences of `nums`.\n\n**Example**\n```\n[1,3,5,4,7] → 2   ([1,3,4,7] and [1,3,5,7])\n[2,2,2,2,2] → 5   (each single element)\n```\n\n**Constraints**\n* `1 <= nums.length <= 2000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all subsequences",
+   "idea": "Extend each increasing subsequence and count the longest ones.",
+   "approach": "**Backtracking.** Every increasing subsequence is built once. A longer one resets the counter, an equally long one increases it.\n\n* Time: **O(2ⁿ)** — for increasing numbers.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a) {\n  let l = 0, c = 0; A.step('Build all increasing subsequences.', A.arr('nums', a)); const f = P => { const n = P.length > l; if (n) { l = P.length; c = 0; } const e = P.length === l; if (e) c++; A.step(`${P.map(i => a[i]).join(', ')}: ${n ? 'longer than all before' : e ? 'equally long' : 'shorter'}.`, A.arr('nums', a, { hl: Object.fromEntries(P.map(i => [i, e ? 'ok' : 'sel'])) }), A.vars({ longest: l, count: c })); for (let i = P.at(-1) + 1; i < a.length; i++) if (a[i] > a[P.at(-1)]) f([...P, i]); }; a.forEach((_, i) => f([i])); A.step(`${c} of length ${l}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Two ways', '[1,3,5,4,7]', () => run([1, 3, 5, 4, 7]));\nA.scenario('Equal numbers', '[2,2,2]', () => run([2, 2, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Length and count DP",
+   "idea": "Alongside the LIS length ending at each index, keep how many subsequences achieve it.",
+   "approach": "**Two arrays.** `len[i]` is the longest increasing subsequence ending at `i`, `cnt[i]` how many reach that length. For each `j < i` with\n`nums[j] < nums[i]`: a longer chain `len[j] + 1 > len[i]` replaces the count with `cnt[j]`; an equal one adds `cnt[j]`. Finally add up the\ncounts of all positions whose length is the maximum.\n\n* Time: **O(n²)** — each number is compared with all numbers before it.\n* Space: **O(n)** — a length and a counter per number.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const n = nums.length, len = new Array(n).fill(1), cnt = new Array(n).fill(1);\n  A.step('len[i]: longest increasing subsequence ending at i. cnt[i]: how many reach that length.', A.arr('nums', nums), A.arr('len', len), A.arr('cnt', cnt));\n  for (let i = 1; i < n; i++) {\n    const hl = { [i]: 'ok' };\n    for (let j = 0; j < i; j++) { if (nums[j] >= nums[i]) continue; hl[j] = 'cur'; if (len[j] + 1 > len[i]) { len[i] = len[j] + 1; cnt[i] = cnt[j]; } else if (len[j] + 1 === len[i]) cnt[i] += cnt[j]; }\n    A.step(`${nums[i]}: extends the smaller values before it (orange). len = ${len[i]}, ways = ${cnt[i]}.`, A.arr('nums', nums, { hl }), A.arr('len', len, { hl: { [i]: 'ok' } }), A.arr('cnt', cnt, { hl: { [i]: 'ok' } }));\n  }\n  const best = Math.max(...len), total = cnt.reduce((s, c, i) => s + (len[i] === best ? c : 0), 0);\n  A.step(`The longest length is ${best}. Add the counts where len = ${best}: ${total}.`, A.arr('len', len, { hl: Object.fromEntries(len.map((l, i) => [i, l === best ? 'ok' : 'dim'])) }), A.text('Result', total, 'ok'));\n}\nA.scenario('Example', '[1,3,5,4,7]', () => run([1, 3, 5, 4, 7]));\nA.scenario('Three ways', '[1,2,4,3,5,4,7,2]', () => run([1, 2, 4, 3, 5, 4, 7, 2]));"
+  }
+ ]
+}

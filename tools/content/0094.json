@@ -1,0 +1,31 @@
+{
+ "num": 94,
+ "slug": "binary-tree-inorder-traversal",
+ "title": "Binary Tree Inorder Traversal",
+ "diff": "Easy",
+ "topic": "Binary Tree General",
+ "cls": "InorderTraversal",
+ "order": 176,
+ "companies": 6,
+ "spec": "Return the **inorder** traversal (left, node, right) of a binary tree's values.\n\n**Example**\n```\n[1,null,2,3] → [1,3,2]\n```\n\n**Constraints**\n* `0 <= n <= 100`\n\n**Follow-up:** iteratively.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursive",
+   "idea": "inorder(left), visit, inorder(right).",
+   "approach": "**Recursion.** The call stack plays the role of the explicit stack.\n\n* Time: **O(n)** — one call per node.\n* Space: **O(h)** — the recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), out = [], done = {};\n  (function walk(n) { if (!n) return; walk(n.left); out.push(n.val); done[n.id] = 'ok'; A.step(`Left of ${n.val} done: visit ${n.val}.`, A.tree('tree', root, { hl: { ...done, [n.id]: 'cur' } }), A.arr('inorder', out)); walk(n.right); })(root);\n}\nA.scenario('Five nodes', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Iterative with a stack",
+   "idea": "Left subtree, node, right subtree; iteratively, a stack holds the path of nodes still waiting to be visited.",
+   "approach": "**Stack.** Push the left spine; pop a node, record it, move to its right child, and repeat.\n\n* Time: **O(n)** — each node is pushed and popped once.\n* Space: **O(h)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), st = [], out = [], done = {}; let cur = root;\n  while (cur || st.length) {\n    while (cur) { st.push(cur); cur = cur.left; }\n    cur = st.pop(); out.push(cur.val); done[cur.id] = 'ok';\n    A.step(`Pop ${cur.val}: its left side is finished, so visit it. Then go to its right child.`, A.tree('tree', root, { hl: { ...done, ...Object.fromEntries(st.map(n => [n.id, 'sel'])), [cur.id]: 'cur' } }), A.stack('stack', st.map(n => n.val)), A.arr('inorder', out));\n    cur = cur.right;\n  }\n}\nA.scenario('Five nodes', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));"
+  }
+ ]
+}

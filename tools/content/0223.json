@@ -1,0 +1,31 @@
+{
+ "num": 223,
+ "slug": "rectangle-area",
+ "title": "Rectangle Area",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "RectangleArea",
+ "order": 379,
+ "companies": 9,
+ "spec": "Two axis-aligned rectangles are given by their bottom-left `(ax1, ay1)`, `(bx1, by1)` and top-right `(ax2, ay2)`, `(bx2, by2)` corners.\nReturn the total area they cover.\n\n**Example**\n```\nax1=-3, ay1=0, ax2=3, ay2=4, bx1=0, by1=-1, bx2=9, by2=2 → 45\nax1=-2, ay1=-2, ax2=2, ay2=2, bx1=-2, by1=-2, bx2=2, by2=2 → 16\n```\n\n**Constraints**\n* `-10^4 <= all coordinates <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Cut the plane into stripes",
+   "idea": "Sort all borders and add the area of each covered field.",
+   "approach": "**Compressed coordinates.** The two rectangles have at most four different borders in each direction, which gives nine fields. Each field lies completely inside or outside of a rectangle, so testing its lower left corner is enough. With `n` rectangles, the same idea costs O(n³).\n\n* Time: **O(1)** — nine fields.\n* Space: **O(1)** — eight borders.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  const X = [a[0], a[2], b[0], b[2]].sort((x, y) => x - y), Y = [a[1], a[3], b[1], b[3]].sort((x, y) => x - y), G = [0, 1, 2].map(() => ['', '', '']), H = {}; let s = 0; A.step('Sort all borders.', A.arr('x borders', X), A.arr('y borders', Y)); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const I = r => r[0] <= X[i] && X[i] < r[2] && r[1] <= Y[j] && Y[j] < r[3], p = I(a), q = I(b), f = (X[i + 1] - X[i]) * (Y[j + 1] - Y[j]), k = `${2 - j},${i}`; if (p || q) s += f; G[2 - j][i] = f; H[k] = p && q ? 'alt' : p ? 'ok' : q ? 'sel' : 'bad'; A.step(`x ${X[i]} to ${X[i + 1]}, y ${Y[j]} to ${Y[j + 1]}: area ${f}, ${!f ? 'no field' : p && q ? 'in both' : p ? 'only in A' : q ? 'only in B' : 'outside'}.`, A.grid('fields', G, { hl: H }), A.vars({ area: s })); } A.step(`Total area ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Partial overlap', 'A(-3,0,3,4), B(0,-1,9,2)', () => run([-3, 0, 3, 4], [0, -1, 9, 2]));\nA.scenario('Separate', 'A(0,0,1,1), B(2,2,3,3)', () => run([0, 0, 1, 1], [2, 2, 3, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Inclusion–exclusion",
+   "idea": "Add both areas and subtract the overlap, whose sides are clamped at zero.",
+   "approach": "**Inclusion–exclusion.** The overlap is a rectangle from `max` of the left/bottom edges to `min` of the right/top edges. Its width and\nheight are clamped at 0 when the rectangles do not meet. Answer: `areaA + areaB - overlap`.\n\n* Time: **O(1)** — a fixed number of comparisons and multiplications.\n* Space: **O(1)**.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {\n  const a = (ax2 - ax1) * (ay2 - ay1), b = (bx2 - bx1) * (by2 - by1);\n  A.step(`Rectangle A spans x ${ax1}..${ax2}, y ${ay1}..${ay2}. Rectangle B spans x ${bx1}..${bx2}, y ${by1}..${by2}.`, A.vars({ A: `(${ax1},${ay1})–(${ax2},${ay2})`, B: `(${bx1},${by1})–(${bx2},${by2})` }));\n  A.step(`Area A = ${ax2 - ax1} × ${ay2 - ay1} = ${a}. Area B = ${bx2 - bx1} × ${by2 - by1} = ${b}.`, A.vars({ areaA: a, areaB: b }));\n  const w = Math.max(0, Math.min(ax2, bx2) - Math.max(ax1, bx1)), h = Math.max(0, Math.min(ay2, by2) - Math.max(ay1, by1));\n  A.step(`Overlap width = min(${ax2}, ${bx2}) − max(${ax1}, ${bx1}) → ${w}; height = min(${ay2}, ${by2}) − max(${ay1}, ${by1}) → ${h}. Overlap area ${w * h}.`, A.vars({ overlapW: w, overlapH: h, overlap: w * h }));\n  A.step(`Counted twice, so subtract it once: ${a} + ${b} − ${w * h} = ${a + b - w * h}.`, A.text('Result', a + b - w * h, 'ok'));\n}\nA.scenario('Partial overlap', 'A(-3,0,3,4), B(0,-1,9,2)', () => run(-3, 0, 3, 4, 0, -1, 9, 2));\nA.scenario('Disjoint', 'A(0,0,1,1), B(2,2,3,3)', () => run(0, 0, 1, 1, 2, 2, 3, 3));"
+  }
+ ]
+}

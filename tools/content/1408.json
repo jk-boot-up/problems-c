@@ -1,0 +1,31 @@
+{
+ "num": 1408,
+ "slug": "string-matching-in-an-array",
+ "title": "String Matching in an Array",
+ "diff": "Easy",
+ "topic": "Trie",
+ "cls": "WordsInWords",
+ "order": 1041,
+ "companies": 5,
+ "spec": "Return all strings in `words` that are a substring of another word, in any order. All words are different.\n\n**Example**\n```\n[\"mass\",\"as\",\"hero\",\"superhero\"] → [\"as\",\"hero\"]\n[\"leetcode\",\"et\",\"code\"]         → [\"et\",\"code\"]\n[\"blue\",\"green\",\"bu\"]            → []\n```\n\n**Constraints**\n* up to `100` words with up to `30` letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all pairs",
+   "idea": "Test for each word whether another one contains it.",
+   "approach": "**Brute force.** Stop at the first word that contains it.\n\n* Time: **O(n² · L²)** — all pairs with a simple substring search.\n* Space: **O(1)** — besides the result.",
+   "tc": "n3",
+   "sc": "1",
+   "trace": "function run(W) {\n  const O = []; A.step('Compare each word with all others.', A.arr('words', W)); W.forEach((w, i) => { for (let j = 0; j < W.length; j++) { if (i === j) continue; const p = W[j].indexOf(w), o = p >= 0; A.step(`${w} in ${W[j]}: ${o ? 'yes' : 'no'}.`, A.arr('words', W, { hl: { [i]: 'cur', [j]: o ? 'ok' : 'bad' } }), A.chars('other', W[j], o ? { range: [p, p + w.length - 1], hl: Object.fromEntries([...w].map((_, k) => [p + k, 'ok'])) } : {}), A.arr('found', O, { noIdx: true })); if (o) { O.push(w); break; } } }); A.step(`${O.length} words.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two matches', '4 words', () => run(['mass', 'as', 'hero', 'superhero']));"
+  },
+  {
+   "v": "v2",
+   "name": "Trie of all suffixes",
+   "idea": "Every substring is the beginning of a suffix; count how many suffixes pass each node.",
+   "approach": "**Suffix trie.** Insert every suffix of every word and count the visits per node. A word occurs in itself once, so if the node at its end has more than one visit, there is another occurrence. A word cannot occur twice in itself at full length, so this one lies in another word.\n\n* Time: **O(n · L²)** — `L` is the length of a word; it has `L` suffixes.\n* Space: **O(n · L²)** — the nodes.",
+   "tc": "n3",
+   "sc": "n3",
+   "trace": "function run(W) {\n  const C = {}, O = []; A.step('Insert all suffixes of all words. The table shows the visits of each path in the trie.', A.arr('words', W)); W.forEach((w, k) => { for (let f = 0; f < w.length; f++) for (let i = f + 1; i <= w.length; i++) { const s = w.slice(f, i); C[s] = (C[s] || 0) + 1; } const S = [...w].map((_, f) => w.slice(f)); A.step(`${w}: insert ${S.join(', ')}.`, A.arr('words', W, { hl: { [k]: 'cur' } }), A.map('visits of the words so far', Object.fromEntries(W.map(x => [x, C[x] || 0])), { hl: w }), A.vars({ nodes: Object.keys(C).length })); }); W.forEach((w, k) => { const o = C[w] > 1; if (o) O.push(w); A.step(`${w} was visited ${C[w]} time${C[w] > 1 ? 's' : ''}: ${o ? 'it is also in another word' : 'only by itself'}.`, A.arr('words', W, { hl: { [k]: o ? 'ok' : 'bad' } }), A.arr('found', O, { noIdx: true })); }); A.step(`${O.length} words.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two matches', '4 words', () => run(['mass', 'as', 'hero', 'superhero']));\nA.scenario('No match', '3 words', () => run(['blue', 'green', 'bu']));"
+  }
+ ]
+}

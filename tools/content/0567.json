@@ -1,0 +1,31 @@
+{
+ "num": 567,
+ "slug": "permutation-in-string",
+ "title": "Permutation in String",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "PermutationInString",
+ "order": 210,
+ "companies": 15,
+ "spec": "Return `true` if `s2` contains a permutation of `s1` as a substring.\n\n**Example**\n```\ns1 = \"ab\", s2 = \"eidbaooo\" → true (\"ba\"),   s1 = \"ab\", s2 = \"eidboaoo\" → false\n```\n\n**Constraints**\n* `1 <= s1.length, s2.length <= 10^4`; lowercase letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Remove found letters",
+   "idea": "For each start, strike out the letters of s1 one after the other.",
+   "approach": "**Brute force.** Begin a new list of the wanted letters at every index of `s2`. Each following letter must still be in the list and is removed. If the list becomes empty, a permutation is found.\n\n* Time: **O(n · m²)** — `m` is the length of `s1`; each removal searches the list.\n* Space: **O(m)** — the list.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(p, s) {\n  A.step(`Search a permutation of ${p}.`, A.chars('s2', s)); for (let b = 0; b + p.length <= s.length; b++) { let r = [...p], i = b; while (r.length) { const k = r.indexOf(s[i]); if (k < 0) break; r.splice(k, 1); i++; } const o = !r.length; A.step(o ? `From ${b}: all letters are struck out.` : `From ${b}: ${s[i]} is not among the wanted letters ${r.join(', ')}.`, A.chars('s2', s, { range: [b, b + p.length - 1], hl: { ...Object.fromEntries([...Array(i - b).keys()].map(k => [b + k, 'ok'])), ...(o ? {} : { [i]: 'bad' }) } }), A.arr('still wanted', r, { noIdx: true })); if (o) { A.step('Contained.', A.text('Result', true, 'ok')); return; } } A.step('No start works.', A.text('Result', false, 'bad'));\n}\nA.scenario('Found', '\"ab\" in \"eidbaooo\"', () => run('ab', 'eidbaooo'));\nA.scenario('Not found', '\"ab\" in \"eidboaoo\"', () => run('ab', 'eidboaoo'));"
+  },
+  {
+   "v": "v2",
+   "name": "Fixed window with counts",
+   "idea": "Slide a window of length |s1| over s2; a permutation exists when the window's letter counts equal s1's.",
+   "approach": "**Counts + matches.** Keep `need[26]` (s1 minus window) and `zero` = how many letters currently have `need == 0`. Each letter entering or\nleaving the window updates one count and `zero` in O(1); `zero == 26` means the window is a permutation.\n\n* Time: **O(n)** — n = |s2|.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s1, s2) {\n  const k = s1.length, need = {}; [...s1].forEach(c => (need[c] = (need[c] || 0) + 1));\n  const cnt = {};\n  A.step(`Slide a window of ${k} letters over s2 and compare its letter counts with those of \"${s1}\".`, A.chars('s2', s2), A.map('counts in s1', need));\n  for (let i = 0; i < s2.length; i++) {\n    cnt[s2[i]] = (cnt[s2[i]] || 0) + 1;\n    if (i >= k) { cnt[s2[i - k]]--; if (!cnt[s2[i - k]]) delete cnt[s2[i - k]]; }\n    if (i >= k - 1) {\n      const ok = Object.keys(need).every(c => need[c] === cnt[c]) && Object.keys(cnt).length === Object.keys(need).length;\n      A.step(`Window \"${s2.slice(i - k + 1, i + 1)}\": ${ok ? 'same counts, so it is a permutation of s1.' : 'counts differ.'}`, A.chars('s2', s2, { range: [i - k + 1, i], hl: ok ? Object.fromEntries([...Array(k)].map((_, t) => [i - k + 1 + t, 'ok'])) : {} }), A.map('window counts', cnt));\n      if (ok) { A.step('Found a permutation.', A.text('Result', 'true', 'ok')); return; }\n    }\n  }\n  A.step('No window matched.', A.text('Result', 'false', 'bad'));\n}\nA.scenario('Found', 's1 = \"ab\", s2 = \"eidbaooo\"', () => run('ab', 'eidbaooo'));"
+  }
+ ]
+}

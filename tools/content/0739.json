@@ -1,0 +1,31 @@
+{
+ "num": 739,
+ "slug": "daily-temperatures",
+ "title": "Daily Temperatures",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "DailyTemperatures",
+ "order": 213,
+ "companies": 25,
+ "spec": "For each day, return how many days you must wait for a **warmer** temperature (0 if none).\n\n**Example**\n```\n[73,74,75,71,69,72,76,73] → [1,1,4,2,1,1,0,0]\n```\n\n**Constraints**\n* `1 <= n <= 10^5`; `30 <= temperatures[i] <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Look ahead from each day",
+   "idea": "Go forward until a warmer day appears.",
+   "approach": "**Brute force.** For falling temperatures, every day looks at all later ones.\n\n* Time: **O(n²)** — up to `n` steps per day.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  const n = a.length, R = a.map(() => ''); A.step('Search the next warmer day for each day.', A.arr('temperatures', a)); a.forEach((x, i) => { let j = i + 1; while (j < n && a[j] <= x) j++; R[i] = j < n ? j - i : 0; A.step(j < n ? `Day ${i} with ${x}: day ${j} is warmer, wait ${j - i}.` : `Day ${i} with ${x}: no warmer day follows.`, A.arr('temperatures', a, { range: [i, Math.min(j, n - 1)], hl: { [i]: 'cur', [j]: 'ok' } }), A.arr('wait', R, { hl: { [i]: 'ok' } })); }); A.step('All days.', A.arr('Result', R));\n}\nA.scenario('Eight days', '73, 74, 75, 71, 69, 72, 76, 73', () => run([73, 74, 75, 71, 69, 72, 76, 73]));\nA.scenario('Getting colder', '60, 50, 40, 70', () => run([60, 50, 40, 70]));"
+  },
+  {
+   "v": "v2",
+   "name": "Monotonic stack",
+   "idea": "A stack holds days still waiting for a warmer day; each new day resolves all colder days on the stack.",
+   "approach": "**Decreasing stack of indices.** For each day `i`, while today is warmer than the day on top of the stack, pop it and set\n`answer[top] = i - top`. Then push `i`.\n\n* Time: **O(n)** — each index is pushed and popped once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(t) {\n  const ans = new Array(t.length).fill(''), st = [];\n  A.step('The stack holds days still waiting for a warmer day.', A.arr('temperatures', t), A.arr('answer', ans));\n  t.forEach((x, i) => {\n    const res = [];\n    while (st.length && t[st[st.length - 1]] < x) { const j = st.pop(); ans[j] = i - j; res.push(j); }\n    st.push(i);\n    A.step(res.length ? `Day ${i} (${x}) is warmer than day${res.length > 1 ? 's' : ''} ${res.join(', ')}. Their wait ends now.` : `Day ${i} (${x}) warms nobody on the stack. It waits too.`, A.arr('temperatures', t, { hl: { [i]: 'cur', ...Object.fromEntries(res.map(j => [j, 'ok'])) } }), A.stack('waiting days', st.map(j => `${j}:${t[j]}`)), A.arr('answer', ans, { hl: Object.fromEntries(res.map(j => [j, 'ok'])) }));\n  });\n  st.forEach(j => (ans[j] = 0));\n  A.step('Days left on the stack never get warmer: their answer is 0.', A.arr('answer', ans));\n}\nA.scenario('Classic', '[73,74,75,71,69,72,76,73]', () => run([73, 74, 75, 71, 69, 72, 76, 73]));"
+  }
+ ]
+}

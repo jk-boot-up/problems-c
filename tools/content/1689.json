@@ -1,0 +1,31 @@
+{
+ "num": 1689,
+ "slug": "partitioning-into-minimum-number-of-deci-binary-numbers",
+ "title": "Partitioning Into Minimum Number Of Deci-Binary Numbers",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "DeciBinaryPartition",
+ "order": 1060,
+ "companies": 4,
+ "spec": "A deci-binary number has only the digits 0 and 1 and no leading zeros. Return the smallest count of such numbers with the sum `n` (given as text).\n\n**Example**\n```\n\"32\"    → 3   (10 + 11 + 11)\n\"82734\" → 8\n```\n\n**Constraints**\n* up to `10^5` digits",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Subtract the numbers really",
+   "idea": "Take away one deci-binary number after the other until 0 is left.",
+   "approach": "**Simulation.** In each round, subtract 1 from every digit that is not 0. This is the largest deci-binary number that fits below the rest.\n\n* Time: **O(n)** — at most nine rounds over all digits.\n* Space: **O(n)** — the digits.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  let d = [...s].map(Number), c = 0; A.step('Subtract 1 wherever it is possible.', A.arr('rest', d, { noIdx: true })); while (d.some(x => x)) { const p = d.map(x => (x ? 1 : 0)); d = d.map(x => Math.max(0, x - 1)); c++; A.step(`Subtract ${+p.join('')}.`, A.arr('number', p, { noIdx: true, hl: Object.fromEntries(p.map((x, i) => [i, x ? 'ok' : ''])) }), A.arr('rest', d, { noIdx: true }), A.vars({ count: c })); } A.step('Nothing is left.', A.arr('rest', d, { noIdx: true })); A.step(`${c} numbers.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Two digits', '\"32\"', () => run('32'));\nA.scenario('Five digits', '\"42531\"', () => run('42531'));"
+  },
+  {
+   "v": "v2",
+   "name": "Largest digit",
+   "idea": "Each deci-binary number adds at most 1 to every place, so the largest digit decides.",
+   "approach": "**Lower limit that is reached.** A digit `d` needs at least `d` numbers with a 1 in this place. With as many numbers as the largest digit, all places can be filled independently: number `i` has a 1 wherever the digit is at least `i`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let m = 0; A.step('Search the largest digit.', A.chars('n', s)); [...s].forEach((c, i) => { const b = +c > m; m = Math.max(m, +c); A.step(`${c}: ${b ? 'a new maximum' : 'not larger'}.`, A.chars('n', s, { hl: { [i]: b ? 'ok' : 'cur' } }), A.vars({ largest: m })); }); const G = [...Array(m).keys()].map(i => [...s].map(c => (+c > i ? 1 : 0))); A.step(`These ${m} numbers have the sum ${s}.`, A.grid('deci-binary numbers', G, { hl: Object.fromEntries(G.flatMap((r, i) => r.flatMap((x, j) => (x ? [[`${i},${j}`, 'ok']] : [])))) })); A.step(`${m} numbers.`, A.text('Result', m, 'ok'));\n}\nA.scenario('Two digits', '\"32\"', () => run('32'));\nA.scenario('Five digits', '\"42531\"', () => run('42531'));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 2011,
+ "slug": "final-value-of-variable-after-performing-operations",
+ "title": "Final Value of Variable After Performing Operations",
+ "diff": "Easy",
+ "topic": "Simulation",
+ "cls": "VariableOperations",
+ "order": 1045,
+ "companies": 5,
+ "spec": "The operations `++X` and `X++` increase X by 1, `--X` and `X--` decrease it by 1. X begins with 0. Return the final value.\n\n**Example**\n```\n[\"--X\",\"X++\",\"X++\"]       → 1\n[\"X++\",\"++X\",\"--X\",\"X--\"] → 0\n```\n\n**Constraints**\n* up to `100` operations",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare the texts",
+   "idea": "Handle the four operations with a switch.",
+   "approach": "**Direct translation.** Easy to extend by further operations.\n\n* Time: **O(n)** — one comparison of short texts per operation.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(O) {\n  let x = 0; A.step('Carry out one operation after the other.', A.arr('operations', O), A.vars({ X: x })); O.forEach((o, i) => { const u = o.includes('+'); x += u ? 1 : -1; A.step(`${o} ${u ? 'increases' : 'decreases'} X to ${x}.`, A.arr('operations', O, { hl: { [i]: u ? 'ok' : 'bad' } }), A.vars({ X: x })); }); A.step(`X is ${x}.`, A.text('Result', x, 'ok'));\n}\nA.scenario('Up and down', '4 operations', () => run(['X++', '++X', '--X', 'X--']));"
+  },
+  {
+   "v": "v2",
+   "name": "Look at the middle character",
+   "idea": "The character at index 1 is the sign in every operation.",
+   "approach": "**Common position.** In all four texts, the middle character is `+` or `-`. The ASCII codes are 43 and 45, so `44 - code` is directly +1 or -1.\n\n* Time: **O(n)** — one character per operation.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(O) {\n  let x = 0; A.step('The middle character decides.', A.arr('operations', O), A.vars({ X: x })); O.forEach((o, i) => { const c = o.charCodeAt(1); x += 44 - c; A.step(`${o}: 44 − ${c} = ${44 - c}.`, A.arr('operations', O, { hl: { [i]: 'cur' } }), A.chars('operation', o, { hl: { 1: c === 43 ? 'ok' : 'bad' } }), A.vars({ X: x })); }); A.step(`X is ${x}.`, A.text('Result', x, 'ok'));\n}\nA.scenario('Up and down', '4 operations', () => run(['X++', '++X', '--X', 'X--']));\nA.scenario('Mostly up', '3 operations', () => run(['--X', 'X++', 'X++']));"
+  }
+ ]
+}

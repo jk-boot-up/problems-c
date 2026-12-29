@@ -1,0 +1,31 @@
+{
+ "num": 1493,
+ "slug": "longest-subarray-of-1s-after-deleting-one-element",
+ "title": "Longest Subarray of 1's After Deleting One Element",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "LongestSubarrayAfterDeleting",
+ "order": 261,
+ "companies": 8,
+ "spec": "Delete exactly one element from a binary array. Return the length of the longest non-empty subarray of only `1`s in the result (0 if none).\n\n**Example**\n```\n[1,1,0,1] → 3,   [0,1,1,1,0,1,1,0,1] → 5,   [1,1,1] → 2\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Ones on both sides",
+   "idea": "Store the length of the run ending before and starting behind each index.",
+   "approach": "**Delete each number once.** If index `i` is deleted, the run ending at `i - 1` joins the run starting at `i + 1`. Both lengths come from one pass in each direction. This also covers an array of ones only, since one number must always be deleted.\n\n* Time: **O(n)** — three passes.\n* Space: **O(n)** — two arrays.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, L = [0], R = new Array(n + 1).fill(0); a.forEach((x, i) => (L[i + 1] = x ? L[i] + 1 : 0)); for (let i = n - 1; i >= 0; i--) R[i] = a[i] ? R[i + 1] + 1 : 0; let b = 0; A.step('Count the ones in a row from the left.', A.arr('nums', a), A.arr('before each index', L.slice(0, n))); A.step('Count the ones in a row from the right.', A.arr('nums', a), A.arr('behind each index', R.slice(1))); for (let i = 0; i < n; i++) { const s = L[i] + R[i + 1], m = s > b; b = Math.max(b, s); A.step(`Delete index ${i}: ${L[i]} + ${R[i + 1]} = ${s}${m ? ', a new maximum' : ''}.`, A.arr('nums', a, { hl: { ...Object.fromEntries([...Array(L[i]).keys()].map(k => [i - 1 - k, m ? 'ok' : 'sel'])), ...Object.fromEntries([...Array(R[i + 1]).keys()].map(k => [i + 1 + k, m ? 'ok' : 'sel'])), [i]: 'bad' } }), A.vars({ best: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two runs join', '[0,1,1,1,0,1,1,0,1]', () => run([0, 1, 1, 1, 0, 1, 1, 0, 1]));\nA.scenario('Only ones', '[1,1,1]', () => run([1, 1, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sliding window with one zero",
+   "idea": "A window with at most one zero; its length minus one (the deleted element) is a candidate.",
+   "approach": "**At most one zero.** Same as Max Consecutive Ones III with `k = 1`, but one element must be deleted, so the answer is the window length\nminus 1 (this also covers an all-ones array).\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — a counter.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let left = 0, zeros = 0, best = 0;\n  for (let r = 0; r < a.length; r++) {\n    if (!a[r]) zeros++;\n    while (zeros > 1) { if (!a[left++]) zeros--; }\n    best = Math.max(best, r - left);\n    A.step(`Window ${left}..${r} has ${zeros} zero${zeros === 1 ? '' : 's'}; deleting one element leaves ${r - left} ones. Best ${best}.`, A.arr('nums', a, { range: [left, r], hl: Object.fromEntries(a.map((v, i) => [i, i >= left && i <= r && !v ? 'bad' : ''])) }), A.vars({ best }));\n  }\n  A.step(`Answer: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 'nums = [0,1,1,1,0,1,1,0,1]', () => run([0, 1, 1, 1, 0, 1, 1, 0, 1]));"
+  }
+ ]
+}

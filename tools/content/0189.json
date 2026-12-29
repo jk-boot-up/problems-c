@@ -1,0 +1,31 @@
+{
+ "num": 189,
+ "slug": "rotate-array",
+ "title": "Rotate Array",
+ "diff": "Medium",
+ "topic": "Array / String",
+ "cls": "RotateArray",
+ "order": 5,
+ "companies": 23,
+ "spec": "Rotate the integer array `nums` to the right by `k` steps, in place. `k` is non-negative and may be larger than the array length.\n\n**Example 1**\n```\nInput:  nums = [1,2,3,4,5,6,7], k = 3\nOutput: [5,6,7,1,2,3,4]\n```\n\n**Example 2**\n```\nInput:  nums = [-1,-100,3,99], k = 2\nOutput: [3,99,-1,-100]\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`\n* `-2^31 <= nums[i] <= 2^31 - 1`\n* `0 <= k <= 10^5`\n\n**Follow-up:** can you do it in place with O(1) extra space?",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extra array",
+   "idea": "Write each value straight to its final index (i + k) % n in a copy, then copy back.",
+   "approach": "**Copy to the target positions.** Value at `i` belongs at `(i + k) % n`. Fill a new array, then copy it back into `nums`.\n\n* Time: **O(n)** — two linear passes.\n* Space: **O(n)** — the temporary array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const n = a.length, out = new Array(n).fill('');\n  A.step(`Each value at index i moves to index (i + ${k}) mod ${n}. Build the result in a separate array.`, A.arr('nums', a), A.arr('rotated', out));\n  a.forEach((x, i) => { out[(i + k) % n] = x; A.step(`nums[${i}] = ${x} goes to index (${i} + ${k}) mod ${n} = ${(i + k) % n}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('rotated', out, { hl: { [(i + k) % n]: 'ok' } })); });\n  A.step('Copy the result back into nums. It works, but needs a second array of size n.', A.arr('nums', out, { hl: out.map((_, i) => [i, 'ok']) }), A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Rotate by 3', 'nums = [1..7], k = 3', () => run([1, 2, 3, 4, 5, 6, 7], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Triple reversal",
+   "idea": "Rotate right by k with three reversals: the whole array, then the first k, then the rest.",
+   "approach": "**Triple reversal.** Let `k = k % n`. Reverse the whole array: the last `k` values move to the front, but in reverse order.\nThen reverse the first `k` values and the remaining `n - k` values to restore their order.\n\n* Time: **O(n)** — every element is swapped at most twice.\n* Space: **O(1)** — swaps happen in place.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, k0) {\n  const n = a.length, k = k0 % n;\n  A.step(`Rotate right by ${k0}${k0 !== k ? `, which is the same as ${k} because rotating by ${n} changes nothing` : ''}. We use three reversals and no extra array.`, A.arr('nums', a, { hl: a.map((_, i) => [i, i >= n - k ? 'alt' : '']) }), A.vars({ k, n }));\n  function rev(lo, hi, what) {\n    if (lo >= hi) { A.step(`Reverse ${what}: nothing to do.`, A.arr('nums', a)); return; }\n    A.step(`Reverse ${what}: indices ${lo} to ${hi}.`, A.arr('nums', a, { range: [lo, hi], ptr: [[lo, 'lo'], [hi, 'hi']] }));\n    while (lo < hi) {\n      [a[lo], a[hi]] = [a[hi], a[lo]];\n      A.step(`Swap positions ${lo} and ${hi}.`, A.arr('nums', a, { hl: { [lo]: 'cur', [hi]: 'cur' }, ptr: [[lo, 'lo'], [hi, 'hi']] }));\n      lo++; hi--;\n    }\n  }\n  rev(0, n - 1, 'the whole array');\n  A.step(`The last ${k} values are now at the front, but in reverse order.`, A.arr('nums', a, { hl: a.map((_, i) => [i, i < k ? 'alt' : '']) }));\n  rev(0, k - 1, `the first ${k} values`);\n  rev(k, n - 1, 'the rest');\n  A.step('Each part is back in order, so the array is rotated.', A.arr('nums', a, { hl: a.map((_, i) => [i, 'ok']) }), A.text('Result', JSON.stringify(a), 'ok'));\n}\nA.scenario('Rotate by 3', 'nums = [1..7], k = 3', () => run([1, 2, 3, 4, 5, 6, 7], 3));\nA.scenario('k larger than n', 'nums = [1,2,3], k = 4', () => run([1, 2, 3], 4));"
+  }
+ ]
+}

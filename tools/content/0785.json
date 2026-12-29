@@ -1,0 +1,31 @@
+{
+ "num": 785,
+ "slug": "is-graph-bipartite",
+ "title": "Is Graph Bipartite?",
+ "diff": "Medium",
+ "topic": "Graph General",
+ "cls": "IsGraphBipartite",
+ "order": 331,
+ "companies": 10,
+ "spec": "`graph[u]` lists the neighbours of node `u` in an undirected graph (possibly disconnected). Return `true` if the nodes can be split into two\nsets so that every edge joins nodes from different sets.\n\n**Example**\n```\n[[1,2,3],[0,2],[0,1,3],[0,2]] → false\n[[1,3],[0,2],[1,3],[0,2]]     → true\n```\n\n**Constraints**\n* `1 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Union-find",
+   "idea": "All neighbours of a node must be on the same side.",
+   "approach": "**Join the opposite side.** For each node, join all its neighbours into one group. If a node is in the same group as one of its neighbours, both would need the same color, which is impossible. No colors need to be stored.\n\n* Time: **O(V + E)** — nearly constant work per edge, thanks to path shortening.\n* Space: **O(V)** — one parent per node.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(G, P) {\n  const F = G.map((_, i) => i), f = x => (F[x] === x ? x : f(F[x])), N = P.map(([x, y], i) => ({ id: i, label: String(i), x, y })), E = []; G.forEach((l, i) => l.forEach(j => i < j && E.push([i, j]))); const V = h => [A.graph('graph', N, E, { hl: h }), A.arr('group of each node', F.map((_, i) => f(i)))]; A.step('Neighbours of a node must be on the same side.', V({})); for (let i = 0; i < G.length; i++) { for (const j of G[i]) { if (f(i) === f(j)) { A.step(`${i} and its neighbour ${j} are in one group: a contradiction.`, V({ [i]: 'bad', [j]: 'bad' })); A.step('Not bipartite.', A.text('Result', false, 'bad')); return; } F[f(j)] = f(G[i][0]); } A.step(`Join the neighbours of ${i}: ${G[i].join(', ')}.`, V({ [i]: 'cur', ...Object.fromEntries(G[i].map(j => [j, 'ok'])) })); } A.step('No node is in the group of a neighbour.', A.text('Result', true, 'ok'));\n}\nconst Q = [[70, 40], [250, 40], [250, 160], [70, 160]];\nA.scenario('Square', 'four nodes in a circle', () => run([[1, 3], [0, 2], [1, 3], [0, 2]], Q));\nA.scenario('Triangle inside', 'square with a diagonal', () => run([[1, 2, 3], [0, 2], [0, 1, 3], [0, 2]], Q));"
+  },
+  {
+   "v": "v2",
+   "name": "BFS two-colouring",
+   "idea": "Two-colour the graph with BFS; an edge between two nodes of the same colour means it is not bipartite.",
+   "approach": "**Colouring.** For every uncoloured node, start a BFS, colouring it 1 and each neighbour the opposite colour. A neighbour that already has\nthe same colour proves an odd cycle.\n\n* Time: **O(V + E)** — each node and edge once.\n* Space: **O(V)** — colours and queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(g) {\n  const n = g.length, nodes = g.map((_, i) => ({ id: i, label: i })), edges = []; g.forEach((ns, u) => ns.forEach(v => u < v && edges.push([u, v])));\n  const color = new Array(n).fill(0);\n  const hl = () => Object.fromEntries(color.map((c, i) => [i, c === 1 ? 'sel' : c === -1 ? 'alt' : '']));\n  for (let s = 0; s < n; s++) {\n    if (color[s]) continue; color[s] = 1; const q = [s];\n    A.step(`Colour node ${s} blue and spread outward, alternating colours.`, A.graph('graph', nodes, edges, { hl: hl() }));\n    while (q.length) { const u = q.shift(); for (const v of g[u]) { if (color[v] === color[u]) { A.step(`Nodes ${u} and ${v} are joined but have the same colour: not bipartite.`, A.graph('graph', nodes, edges.map(e => [...e, '', (e[0] === u && e[1] === v) || (e[0] === v && e[1] === u) ? 'bad' : '']), { hl: { ...hl(), [u]: 'bad', [v]: 'bad' } }), A.text('Result', 'false', 'bad')); return; } if (!color[v]) { color[v] = -color[u]; q.push(v); A.step(`Node ${v} gets the opposite colour of ${u}.`, A.graph('graph', nodes, edges, { hl: hl() })); } } }\n  }\n  A.step('Every edge joins a blue node and a purple node: bipartite.', A.graph('graph', nodes, edges, { hl: hl() }), A.text('Result', 'true', 'ok'));\n}\nA.scenario('Bipartite square', '[[1,3],[0,2],[1,3],[0,2]]', () => run([[1, 3], [0, 2], [1, 3], [0, 2]]));\nA.scenario('Triangle inside', '[[1,2,3],[0,2],[0,1,3],[0,2]]', () => run([[1, 2, 3], [0, 2], [0, 1, 3], [0, 2]]));"
+  }
+ ]
+}

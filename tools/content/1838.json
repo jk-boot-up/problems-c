@@ -1,0 +1,31 @@
+{
+ "num": 1838,
+ "slug": "frequency-of-the-most-frequent-element",
+ "title": "Frequency of the Most Frequent Element",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "MostFrequentAfterIncrements",
+ "order": 490,
+ "companies": 10,
+ "spec": "In one operation you may increase any element by 1. With at most `k` operations, return the largest possible frequency of a single value.\n\n**Example**\n```\nnums = [1,2,4],    k = 5 → 3   (raise 1 and 2 to 4)\nnums = [1,4,8,13], k = 5 → 2\nnums = [3,9,6],    k = 2 → 1\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`, `1 <= nums[i] <= 10^5`, `1 <= k <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Raise to each number",
+   "idea": "For every number, raise the next smaller ones as long as k allows it.",
+   "approach": "**Brute force after sorting.** The final value is one of the given numbers. The cheapest numbers to raise are the next smaller ones, which stand directly to the left.\n\n* Time: **O(n²)** — up to `n` steps to the left for each number.\n* Space: **O(1)** — the array is sorted in place.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  a = a.slice().sort((x, y) => x - y); let b = 0; A.step('Sort the numbers.', A.arr('nums', a), A.vars({ k })); for (let i = 0; i < a.length; i++) { let l = k, j = i; while (j >= 0 && a[i] - a[j] <= l) l -= a[i] - a[j--]; const n = i - j > b; b = Math.max(b, i - j); A.step(`Raise to ${a[i]}: ${i - j} number${i - j > 1 ? 's' : ''} for ${k - l} step${k - l === 1 ? '' : 's'}${j >= 0 ? `; ${a[j]} would need ${a[i] - a[j]}, but ${l} ${l === 1 ? 'is' : 'are'} left` : ''}${n ? '. A new maximum' : ''}.`, A.arr('nums', a, { range: [j + 1, i], hl: { [i]: 'cur', ...(j >= 0 ? { [j]: 'bad' } : {}) } }), A.vars({ left: l, best: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('All three', '[1,2,4], k = 5', () => run([1, 2, 4], 5));\nA.scenario('Large distances', '[1,4,8,13], k = 5', () => run([1, 4, 8, 13], 5));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort + sliding window",
+   "idea": "Sort; a window can all be raised to its largest value if largest × length − window sum ≤ k.",
+   "approach": "**Raise to the right end.** Only increases are allowed, so the target value should be an existing element and the elements raised to it\nshould be the closest smaller ones. After sorting, a window `[lo, hi]` can be made all equal to `nums[hi]` at a cost of\n`nums[hi] · len - sum`. Grow `hi`; shrink `lo` while the cost exceeds `k`. Use `long long` for the product.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(1)** — besides sorting.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(nums, k) {\n  const a = nums.slice().sort((x, y) => x - y); let sum = 0, lo = 0, best = 0;\n  A.step(`Sort. Try to raise a window of numbers up to its right end, spending at most ${k}.`, A.arr('sorted', a), A.vars({ k }));\n  for (let hi = 0; hi < a.length; hi++) {\n    sum += a[hi]; let dropped = 0;\n    while (a[hi] * (hi - lo + 1) - sum > k) { sum -= a[lo++]; dropped++; }\n    const cost = a[hi] * (hi - lo + 1) - sum; best = Math.max(best, hi - lo + 1);\n    A.step(`Target ${a[hi]}: ${dropped ? `drop ${dropped} from the left; ` : ''}raising the window costs ${a[hi]} × ${hi - lo + 1} − ${sum} = ${cost}.`, A.arr('sorted', a, { range: [lo, hi], hl: { [hi]: 'cur' } }), A.vars({ cost, best }));\n  }\n  A.step(`Best frequency: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('All three', '[1,2,4], k = 5', () => run([1, 2, 4], 5));\nA.scenario('Window slides', '[1,4,8,13], k = 5', () => run([1, 4, 8, 13], 5));"
+  }
+ ]
+}

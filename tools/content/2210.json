@@ -1,0 +1,31 @@
+{
+ "num": 2210,
+ "slug": "count-hills-and-valleys-in-an-array",
+ "title": "Count Hills and Valleys in an Array",
+ "diff": "Easy",
+ "topic": "Array",
+ "cls": "HillsAndValleys",
+ "order": 1039,
+ "companies": 5,
+ "spec": "Equal neighbours form one group. A group is a hill if the closest different values on both sides are smaller, and a valley if both are larger. Groups at the border do not count. Return the number of hills and valleys.\n\n**Example**\n```\n[2,4,1,1,6,5] → 3\n[6,6,5,5,4,1] → 0\n```\n\n**Constraints**\n* `3 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search both neighbours",
+   "idea": "For the first element of each group, go left and right to the next different value.",
+   "approach": "**Definition as code.** Equal values are skipped on both sides with loops. Only the first element of a group counts.\n\n* Time: **O(n²)** — both searches can go through the whole array.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let c = 0; A.step('Find the next different value on both sides.', A.arr('nums', a)); for (let i = 1; i < a.length; i++) { if (a[i] === a[i - 1]) { A.step(`Index ${i} belongs to the group before it.`, A.arr('nums', a, { hl: { [i]: 'sel' } }), A.vars({ count: c })); continue; } let r = i; while (r < a.length && a[r] === a[i]) r++; if (r === a.length) { A.step(`${a[i]} has no different value on the right.`, A.arr('nums', a, { hl: { [i]: 'bad' } }), A.vars({ count: c })); break; } const h = a[i - 1] < a[i] && a[r] < a[i], v = a[i - 1] > a[i] && a[r] > a[i]; if (h || v) c++; A.step(`${a[i]} between ${a[i - 1]} and ${a[r]}: ${h ? 'a hill' : v ? 'a valley' : 'neither'}.`, A.arr('nums', a, { hl: { [i - 1]: 'cur', [r]: 'cur', [i]: h || v ? 'ok' : 'bad' } }), A.vars({ count: c })); } A.step(`${c} hills and valleys.`, A.text('Result', c, c ? 'ok' : 'bad'));\n}\nA.scenario('Hills and a valley', '[2,4,1,1,6,5]', () => run([2, 4, 1, 1, 6, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Remember the last different value",
+   "idea": "Skip equal neighbours and keep the last value that was different.",
+   "approach": "**Test at the end of a group.** At index `i` with `nums[i] != nums[i + 1]`, a group ends. Its right neighbour is `nums[i + 1]`, its left neighbour is the last different value `left`. Both must be on the same side. Afterwards, this group becomes the new left neighbour.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let c = 0, l = a[0]; A.step('Look at each group of equal values once.', A.arr('nums', a), A.vars({ left: l })); for (let i = 1; i < a.length - 1; i++) { const x = a[i], r = a[i + 1]; if (x === r) { A.step(`${x} is followed by the same value: wait for the end of the group.`, A.arr('nums', a, { hl: { [i]: 'sel', [i + 1]: 'sel' } }), A.vars({ left: l, count: c })); continue; } const h = l < x && r < x, v = l > x && r > x; if (h || v) c++; A.step(`${l}, ${x}, ${r}: ${h ? 'a hill' : v ? 'a valley' : 'neither'}.`, A.arr('nums', a, { hl: { [i]: h ? 'ok' : v ? 'alt' : 'bad', [i + 1]: 'cur' } }), A.vars({ left: l, count: c })); l = x; } A.step(`${c} hills and valleys.`, A.text('Result', c, c ? 'ok' : 'bad'));\n}\nA.scenario('Hills and a valley', '[2,4,1,1,6,5]', () => run([2, 4, 1, 1, 6, 5]));\nA.scenario('Only downwards', '[6,6,5,5,4,1]', () => run([6, 6, 5, 5, 4, 1]));"
+  }
+ ]
+}

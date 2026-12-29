@@ -1,0 +1,31 @@
+{
+ "num": 387,
+ "slug": "first-unique-character-in-a-string",
+ "title": "First Unique Character in a String",
+ "diff": "Easy",
+ "topic": "Arrays & Hashing",
+ "cls": "FirstUniqueCharacter",
+ "order": 297,
+ "companies": 23,
+ "spec": "Return the index of the first character of `s` that does not repeat, or `-1`.\n\n**Example**\n```\n\"leetcode\" → 0,   \"loveleetcode\" → 2,   \"aabb\" → -1\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`; lowercase letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "First equals last",
+   "idea": "A letter is unique if its first and its last position are the same.",
+   "approach": "**Library search.** For each index, ask for the first and the last occurrence of its letter. No counters are needed, but each question may read the whole string.\n\n* Time: **O(n²)** — up to `n` steps per letter.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s) {\n  A.step('Ask for the first and last position of each letter.', A.chars('s', s)); for (let i = 0; i < s.length; i++) { const f = s.indexOf(s[i]), l = s.lastIndexOf(s[i]), o = f === l; A.step(`${s[i]}: first ${f}, last ${l}${o ? '. It is unique' : ''}.`, A.chars('s', s, { hl: { [f]: o ? 'ok' : 'bad', [l]: o ? 'ok' : 'bad' } })); if (o) { A.step(`Index ${i}.`, A.text('Result', i, 'ok')); return; } } A.step('No letter is unique.', A.text('Result', -1, 'bad'));\n}\nA.scenario('Found after some letters', 'loveleetcode', () => run('loveleetcode'));\nA.scenario('No unique letter', 'aabb', () => run('aabb'));"
+  },
+  {
+   "v": "v2",
+   "name": "Counting array",
+   "idea": "Count every letter, then return the first index whose letter has count 1.",
+   "approach": "**Two passes.** Count letters in an `int[26]`, then scan for the first letter with count 1.\n\n* Time: **O(n)** — two passes.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const cnt = {}; [...s].forEach(c => (cnt[c] = (cnt[c] || 0) + 1));\n  A.step('Count every letter.', A.chars('s', s), A.map('counts', cnt));\n  for (let i = 0; i < s.length; i++) {\n    if (cnt[s[i]] === 1) { A.step(`'${s[i]}' at index ${i} appears once: the first unique character.`, A.chars('s', s, { hl: { [i]: 'ok' } }), A.text('Result', i, 'ok')); return; }\n    A.step(`'${s[i]}' appears ${cnt[s[i]]} times.`, A.chars('s', s, { hl: { [i]: 'bad' } }));\n  }\n  A.step('Every character repeats.', A.text('Result', -1, 'bad'));\n}\nA.scenario('loveleetcode', 's = \"loveleetcode\"', () => run('loveleetcode'));"
+  }
+ ]
+}

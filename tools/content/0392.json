@@ -1,0 +1,40 @@
+{
+ "num": 392,
+ "slug": "is-subsequence",
+ "title": "Is Subsequence",
+ "diff": "Easy",
+ "topic": "Two Pointers",
+ "cls": "IsSubsequence",
+ "order": 25,
+ "companies": 13,
+ "spec": "Return `true` if `s` is a **subsequence** of `t`: that is, `s` can be formed by deleting some (possibly zero) characters\nof `t` without changing the order of the rest.\n\n**Example 1**\n```\nInput:  s = \"abc\", t = \"ahbgdc\"\nOutput: true\n```\n\n**Example 2**\n```\nInput:  s = \"axc\", t = \"ahbgdc\"\nOutput: false\n```\n\n**Constraints**\n* `0 <= s.length <= 100`, `0 <= t.length <= 10^4`, lowercase letters only.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion",
+   "idea": "Compare the first characters and continue with the rests.",
+   "approach": "**Two rules.** An empty `s` is always contained. If the first characters are equal, both move on; otherwise, only `t` does.\n\n* Time: **O(n)** — `n` is the length of `t`; one call per character.\n* Space: **O(n)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, t) {\n  A.step('Compare the first characters.', A.chars('s', s), A.chars('t', t)); const f = (i, j) => { if (i === s.length) { A.step('s is used up.', A.chars('s', s, { hl: Object.fromEntries([...s].map((_, k) => [k, 'ok'])) })); return true; } if (j === t.length) { A.step(`t is used up, but ${s.slice(i)} is still missing.`, A.chars('s', s, { hl: { [i]: 'bad' } })); return false; } const e = s[i] === t[j]; A.step(e ? `${s[i]} found: both move on.` : `${t[j]} is not ${s[i]}: only t moves on.`, A.chars('s', s, { hl: { [i]: e ? 'ok' : 'cur' } }), A.chars('t', t, { hl: { [j]: e ? 'ok' : 'bad' } }), A.vars({ depth: j })); return f(e ? i + 1 : i, j + 1); }; const r = f(0, 0); A.step(r ? 'A subsequence.' : 'Not a subsequence.', A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('Contained', '\"abc\" in \"ahbgdc\"', () => run('abc', 'ahbgdc'));\nA.scenario('Letter is missing', '\"axc\" in \"ahbgdc\"', () => run('axc', 'ahbgdc'));"
+  },
+  {
+   "v": "v2",
+   "name": "Two pointers",
+   "idea": "Walk through t once; advance the pointer in s each time its current character appears.",
+   "approach": "**Two pointers.** `i` walks `s`, `j` walks `t`. Whenever `s[i] == t[j]`, advance `i`. Always advance `j`.\n`s` is a subsequence if `i` reaches `s.length()`.\n\n* Time: **O(n)** — n is the length of t; each character of t is checked once.\n* Space: **O(1)** — two indices.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, t) {\n  let i = 0;\n  const hs = [], ht = [];\n  A.step('Walk through t once. Each time t has the next character we need from s, move forward in s.', A.chars('s', s, { ptr: [[0, 'i']] }), A.chars('t', t, { ptr: [[0, 'j']] }));\n  for (let j = 0; j < t.length && i < s.length; j++) {\n    if (s[i] === t[j]) { hs.push([i, 'ok']); ht.push([j, 'ok']); A.step(`t[${j}] = '${t[j]}' is the character we need. Matched s[${i}].`, A.chars('s', s, { ptr: [[i + 1, 'i']], hl: hs.slice() }), A.chars('t', t, { ptr: [[j, 'j']], hl: ht.concat([[j, 'cur']]) })); i++; }\n    else A.step(`t[${j}] = '${t[j]}' is not '${s[i]}'. Skip it.`, A.chars('s', s, { ptr: [[i, 'i']], hl: hs.concat([[i, 'sel']]) }), A.chars('t', t, { ptr: [[j, 'j']], hl: ht.concat([[j, 'dim']]) }));\n  }\n  const ok = i === s.length;\n  A.step(ok ? 'Every character of s was found in order, so the answer is true.' : `t ran out before we found '${s[i]}', so the answer is false.`, A.chars('s', s, { hl: ok ? hs : hs.concat([[i, 'bad']]) }), A.chars('t', t, { hl: ht }), A.text('Result', String(ok), ok ? 'ok' : 'bad'));\n}\nA.scenario('Is a subsequence', 's = \"abc\", t = \"ahbgdc\"', () => run('abc', 'ahbgdc'));\nA.scenario('Not a subsequence', 's = \"axc\", t = \"ahbgdc\"', () => run('axc', 'ahbgdc'));"
+  },
+  {
+   "v": "v3",
+   "name": "Positions of each letter",
+   "idea": "Prepare sorted positions, then jump with a binary search.",
+   "approach": "**Good for many questions.** For each letter, store where it occurs in `t`. For the next character of `s`, search the first position behind the current one. With many texts `s` for the same `t`, the preparation happens only once.\n\n* Time: **O(n + m log n)** — preparation, then one search for each of the `m` characters.\n* Space: **O(n)** — all positions.",
+   "tc": "logn",
+   "sc": "n",
+   "trace": "function run(s, t) {\n  const P = {}; [...t].forEach((c, j) => (P[c] ??= []).push(j)); const M = c => A.map('positions', Object.fromEntries(Object.entries(P).map(([k, v]) => [k, v.join(', ')])), { hl: c }); A.step('Store the positions of each letter.', A.chars('t', t), M('')); let n = 0; const H = {}; for (let i = 0; i < s.length; i++) { const p = (P[s[i]] || []).find(x => x >= n), o = p !== undefined; if (o) H[p] = 'ok'; A.step(o ? `${s[i]}: the first position from ${n} on is ${p}.` : `${s[i]}: no position from ${n} on.`, A.chars('s', s, { hl: { [i]: o ? 'ok' : 'bad' } }), A.chars('t', t, { hl: { ...H } }), M(s[i])); if (!o) { A.step('Not a subsequence.', A.text('Result', false, 'bad')); return; } n = p + 1; } A.step('All letters were found in order.', A.text('Result', true, 'ok'));\n}\nA.scenario('Contained', '\"abc\" in \"ahbgdc\"', () => run('abc', 'ahbgdc'));\nA.scenario('Letter too early', '\"acb\" in \"abac\"', () => run('acb', 'abac'));"
+  }
+ ]
+}

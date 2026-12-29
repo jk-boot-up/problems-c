@@ -1,0 +1,40 @@
+{
+ "num": 215,
+ "slug": "kth-largest-element-in-an-array",
+ "title": "Kth Largest Element in an Array",
+ "diff": "Medium",
+ "topic": "Heap",
+ "cls": "KthLargest",
+ "order": 120,
+ "companies": 32,
+ "spec": "Return the `k`-th largest element of `nums` (in sorted order, not the k-th distinct value). Can you solve it without sorting?\n\n**Example**\n```\nnums = [3,2,1,5,6,4], k = 2        → 5\nnums = [3,2,3,1,2,4,5,5,6], k = 4  → 4\n```\n\n**Constraints**\n* `1 <= k <= nums.length <= 10^5`; `-10^4 <= nums[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort",
+   "idea": "Sort and read index n − k.",
+   "approach": "**Sort.** `qsort` then return `nums[n - k]`.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(log n)** — the sort's recursion stack (on a copy).",
+   "tc": "nlogn",
+   "sc": "log",
+   "trace": "function run(nums, k) {\n  const s = nums.slice().sort((x, y) => x - y);\n  A.step('Sort everything.', A.arr('nums', nums), A.arr('sorted', s));\n  A.step(`The ${k}th largest is at index ${s.length - k}: ${s[s.length - k]}. Sorting did far more work than needed.`, A.arr('sorted', s, { hl: { [s.length - k]: 'ok' } }), A.text('Result', s[s.length - k], 'ok'));\n}\nA.scenario('k = 2', 'nums = [3,2,1,5,6,4]', () => run([3, 2, 1, 5, 6, 4], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Min-heap of size k",
+   "idea": "Keep the k largest values seen so far in a min-heap; its top is the k-th largest.",
+   "approach": "**Bounded heap.** Push each value; when the heap holds more than `k` values, pop the smallest. At the end the heap's minimum is the\nk-th largest.\n\n* Time: **O(n log k)** — n pushes on a heap of size k.\n* Space: **O(k)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(nums, k) {\n  const heap = [];\n  nums.forEach((x, i) => {\n    heap.push(x); heap.sort((a, b) => a - b);\n    let dropped = null; if (heap.length > k) dropped = heap.shift();\n    A.step(`Add ${x}.${dropped !== null ? ` The heap has more than ${k} values, so drop the smallest, ${dropped}.` : ''}`, A.arr('nums', nums, { hl: { [i]: 'cur' } }), A.arr(`min-heap (keeps the ${k} largest)`, heap, { hl: { 0: 'alt' } }));\n  });\n  A.step(`The top of the heap, ${heap[0]}, is the ${k}th largest.`, A.text('Result', heap[0], 'ok'));\n}\nA.scenario('k = 2', 'nums = [3,2,1,5,6,4]', () => run([3, 2, 1, 5, 6, 4], 2));"
+  },
+  {
+   "v": "v3",
+   "name": "Quickselect",
+   "idea": "Quickselect: partition around a pivot and recurse only into the side that holds the k-th largest.",
+   "approach": "**Quickselect with a random pivot.** The k-th largest is at index `n - k` in sorted order. Partition the range around a random pivot\n(three-way, so many duplicates stay fast); if the target index falls in the \"equal\" block, done; otherwise continue in the left or\nright part only.\n\n* Time: **O(n)** — on average, since each round keeps about half of the range (worst case O(n²)).\n* Space: **O(1)** — partitioning is in place and the loop is iterative.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(nums, k) {\n  const a = nums.slice(), target = a.length - k; let lo = 0, hi = a.length - 1, round = 0;\n  A.step(`The ${k}th largest value sits at index ${target} once sorted. Partition around a pivot and keep only the side containing index ${target}.`, A.arr('nums', a, { ptr: [[target, 'target']] }));\n  const pivots = [5, 3, 2, 4, 1, 6];\n  while (true) {\n    const pivot = a.slice(lo, hi + 1).includes(pivots[round % pivots.length]) ? pivots[round % pivots.length] : a[lo]; round++;\n    let lt = lo, i = lo, gt = hi;\n    while (i <= gt) { if (a[i] < pivot) { [a[lt], a[i]] = [a[i], a[lt]]; lt++; i++; } else if (a[i] > pivot) { [a[i], a[gt]] = [a[gt], a[i]]; gt--; } else i++; }\n    const hl = {}; for (let t = lo; t <= hi; t++) hl[t] = t < lt ? 'sel' : t > gt ? 'alt' : 'cur';\n    A.step(`Pivot ${pivot}: smaller values to the left (blue), equal in the middle (orange), larger to the right (purple).`, A.arr('nums', a, { range: [lo, hi], ptr: [[target, 'target']], hl }));\n    if (target < lt) { hi = lt - 1; A.step(`Index ${target} is in the smaller part. Discard everything else.`, A.arr('nums', a, { range: [lo, hi], ptr: [[target, 'target']] })); }\n    else if (target > gt) { lo = gt + 1; A.step(`Index ${target} is in the larger part. Discard everything else.`, A.arr('nums', a, { range: [lo, hi], ptr: [[target, 'target']] })); }\n    else { A.step(`Index ${target} falls in the pivot's block, so the ${k}th largest is ${pivot}.`, A.arr('nums', a, { hl: { [target]: 'ok' } }), A.text('Result', pivot, 'ok')); return; }\n  }\n}\nA.scenario('k = 2', 'nums = [3,2,1,5,6,4]', () => run([3, 2, 1, 5, 6, 4], 2));\nA.scenario('With duplicates', 'nums = [3,2,3,1,2,4,5,5,6], k = 4', () => run([3, 2, 3, 1, 2, 4, 5, 5, 6], 4));"
+  }
+ ]
+}

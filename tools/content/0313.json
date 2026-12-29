@@ -1,0 +1,31 @@
+{
+ "num": 313,
+ "slug": "super-ugly-number",
+ "title": "Super Ugly Number",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "SuperUglyNumber",
+ "order": 398,
+ "companies": 5,
+ "spec": "A **super ugly number** is a positive integer whose prime factors all appear in the array `primes`. Return the `n`-th super ugly number\n(1 is the first). The answer fits in a 32-bit signed integer.\n\n**Example**\n```\nn = 12, primes = [2,7,13,19] → 32\n   (1,2,4,7,8,13,14,16,19,26,28,32)\nn = 1,  primes = [2,3,5]     → 1\n```\n\n**Constraints**\n* `1 <= n <= 10^5`, `1 <= primes.length <= 100`, primes are distinct and sorted",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Heap of candidates",
+   "idea": "Take the smallest number and add its products with all primes.",
+   "approach": "**Priority queue.** Every super ugly number is a smaller one times a prime. The same product can be created in several ways, so equal numbers are removed together. Most of the products are never needed. They can exceed 32 bits, so use `long long`.\n\n* Time: **O(n · k · log(n · k))** — `k` products per number, each with a heap operation.\n* Space: **O(n · k)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(n, P) {\n  let H = [1]; const O = []; A.step('Begin with 1.', A.arr('primes', P), A.arr('heap, sorted', H, { noIdx: true })); while (O.length < n) { H.sort((a, b) => a - b); const x = H[0], d = H.filter(y => y === x).length; H = H.filter(y => y !== x); O.push(x); if (O.length === n) { A.step(`${x} is number ${n}.`, A.arr('numbers', O, { noIdx: true, hl: { [n - 1]: 'ok' } }), A.text('Result', x, 'ok')); return; } P.forEach(p => H.push(x * p)); H.sort((a, b) => a - b); A.step(`Take ${x}${d > 1 ? ` (${d} times in the heap)` : ''} and add ${P.map(p => x * p).join(', ')}.`, A.arr('numbers', O, { noIdx: true, hl: { [O.length - 1]: 'ok' } }), A.arr('heap, sorted', H.slice(0, 12), { noIdx: true })); }\n}\nA.scenario('Four primes', 'n = 8, primes 2, 7, 13, 19', () => run(8, [2, 7, 13, 19]));\nA.scenario('Repeated products', 'n = 7, primes 2, 3, 5', () => run(7, [2, 3, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "One pointer per prime",
+   "idea": "The three-pointer merge from Ugly Number II, with one pointer per prime.",
+   "approach": "**k-way merge.** Every super ugly number is a smaller one times some prime. Keep a pointer `idx[j]` per prime: the smallest number not\nyet multiplied by `primes[j]`. The next number is the smallest candidate `ugly[idx[j]] * primes[j]`; advance every pointer that produced\nit to skip duplicates. Candidates can exceed 32 bits, so use `long long`.\n\n* Time: **O(n · k)** — `k` candidates per number.\n* Space: **O(n + k)** — the sequence and pointers.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(n, primes) {\n  const u = [1], idx = primes.map(() => 0);\n  A.step(`Primes [${primes}]. Each prime has a pointer to the smallest number it has not multiplied yet.`, A.arr('ugly', u), A.arr('pointer per prime', idx));\n  for (let i = 1; i < n; i++) {\n    const cand = primes.map((p, j) => u[idx[j]] * p), next = Math.min(...cand);\n    u.push(next);\n    const moved = primes.filter((p, j) => cand[j] === next);\n    primes.forEach((p, j) => { if (cand[j] === next) idx[j]++; });\n    A.step(`Candidates ${cand.join(', ')}. Take ${next}; advance the pointer of ${moved.join(' and ')}.`, A.arr('ugly', u, { hl: { [i]: 'ok' } }), A.arr('candidates', cand, { hl: Object.fromEntries(cand.map((c, j) => [j, c === next ? 'ok' : ''])) }));\n  }\n  A.step(`The ${n}th super ugly number is ${u[n - 1]}.`, A.text('Result', u[n - 1], 'ok'));\n}\nA.scenario('Example', 'n = 12, primes = [2,7,13,19]', () => run(12, [2, 7, 13, 19]));"
+  }
+ ]
+}

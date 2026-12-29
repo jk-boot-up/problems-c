@@ -1,0 +1,31 @@
+{
+ "num": 3195,
+ "slug": "find-the-minimum-area-to-cover-all-ones-i",
+ "title": "Find the Minimum Area to Cover All Ones I",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "AreaCoveringOnes",
+ "order": 988,
+ "companies": 5,
+ "spec": "Return the smallest area of a rectangle with horizontal and vertical sides that contains all ones of the binary grid. There is at least one 1.\n\n**Example**\n```\n[[0,1,0],[1,0,1]] → 6\n[[1,0],[0,0]]     → 1\n```\n\n**Constraints**\n* up to `1000 × 1000` cells",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Remove empty border lines",
+   "idea": "Shrink the grid from all four sides until each side touches a one.",
+   "approach": "**From outside to inside.** Remove empty rows at the top and the bottom, then empty columns at the left and the right. With many ones near the border, only a few cells are read.\n\n* Time: **O(m · n)** — each cell at most twice.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(G) {\n  let t = 0, b = G.length - 1, l = 0, r = G[0].length - 1; const E = (a, c, d, e) => { for (let i = a; i <= c; i++) for (let j = d; j <= e; j++) if (G[i][j]) return false; return true; }, V = (x, c) => { const h = {}; for (let i = t; i <= b; i++) for (let j = l; j <= r; j++) h[`${i},${j}`] = 'sel'; for (let i = x[0]; i <= x[1]; i++) for (let j = x[2]; j <= x[3]; j++) h[`${i},${j}`] = c; return A.grid('grid', G, { hl: h }); }; A.step('Begin with the whole grid.', A.grid('grid', G)); const S = [['Top row', () => [t, t, l, r], () => t++], ['Bottom row', () => [b, b, l, r], () => b--], ['Left column', () => [t, b, l, l], () => l++], ['Right column', () => [t, b, r, r], () => r--]]; for (const [n, f, g] of S) for (;;) { const x = f(), e = E(...x); A.step(`${n}: ${e ? 'empty, remove it' : 'contains a one, stop'}.`, V(x, e ? 'bad' : 'ok')); if (!e) break; g(); } const a = (b - t + 1) * (r - l + 1); A.step(`${b - t + 1} rows · ${r - l + 1} columns = ${a}.`, A.text('Result', a, 'ok'));\n}\nA.scenario('Empty border', '4 × 5', () => run([[0, 0, 0, 0, 0], [0, 0, 1, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 0, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Bounding box",
+   "idea": "The rectangle is determined by the first and last row and column with a one.",
+   "approach": "**Minimum and maximum.** Each side must reach the outermost one in its direction, and this is also enough. Update four borders at every 1.\n\n* Time: **O(m · n)** — each cell once.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(G) {\n  let t = 99, b = -1, l = 99, r = -1; A.step('Go through all cells.', A.grid('grid', G)); G.forEach((q, i) => q.forEach((x, j) => { if (!x) return; t = Math.min(t, i); b = i; l = Math.min(l, j); r = Math.max(r, j); const h = {}; for (let a = t; a <= b; a++) for (let c = l; c <= r; c++) h[`${a},${c}`] = 'sel'; h[`${i},${j}`] = 'cur'; A.step(`A one in row ${i}, column ${j}.`, A.grid('grid', G, { hl: h }), A.vars({ rows: `${t} to ${b}`, columns: `${l} to ${r}` })); })); const a = (b - t + 1) * (r - l + 1); A.step(`${b - t + 1} rows · ${r - l + 1} columns = ${a}.`, A.text('Result', a, 'ok'));\n}\nA.scenario('Ones on three sides', '2 × 3', () => run([[0, 1, 0], [1, 0, 1]]));\nA.scenario('Empty border', '4 × 5', () => run([[0, 0, 0, 0, 0], [0, 0, 1, 0, 0], [0, 1, 0, 1, 0], [0, 0, 0, 0, 0]]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1668,
+ "slug": "maximum-repeating-substring",
+ "title": "Maximum Repeating Substring",
+ "diff": "Easy",
+ "topic": "String Matching",
+ "cls": "MaximumRepeating",
+ "order": 990,
+ "companies": 4,
+ "spec": "Return the largest `k` for which `word` repeated `k` times is a substring of `sequence` (0 if the word does not occur).\n\n**Example**\n```\n\"ababc\", \"ab\" → 2\n\"ababc\", \"ba\" → 1\n\"ababc\", \"ac\" → 0\n```\n\n**Constraints**\n* up to `100` letters each",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Append and search",
+   "idea": "Make the pattern longer as long as it still occurs.",
+   "approach": "**Direct search.** If `k` repetitions occur, fewer do too, so stop at the first failure.\n\n* Time: **O(n³ / m)** — up to `n / m` searches with a pattern of up to `n` letters.\n* Space: **O(n)** — the pattern.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(s, w) {\n  let p = w, k = 0; A.step('Search longer and longer patterns.', A.chars('sequence', s), A.chars('word', w)); for (;;) { const i = s.indexOf(p); A.step(i < 0 ? `\"${p}\" does not occur.` : `\"${p}\" occurs at index ${i}.`, A.chars('sequence', s, i < 0 ? {} : { range: [i, i + p.length - 1], hl: Object.fromEntries([...p].map((_, j) => [i + j, 'ok'])) }), A.chars('pattern', p, i < 0 ? { hl: { [p.length - 1]: 'bad' } } : {})); if (i < 0) break; k++; p += w; } A.step(`${k} repetition${k === 1 ? '' : 's'}.`, A.text('Result', k, k ? 'ok' : 'bad'));\n}\nA.scenario('Three in a row', '\"abcababab\"', () => run('abcababab', 'ab'));"
+  },
+  {
+   "v": "v2",
+   "name": "KMP and run lengths",
+   "idea": "Find all ends of the word, then count how many of them follow each other at the right distance.",
+   "approach": "**Two steps in one pass.** KMP tells at every index whether the word ends here. If it does, the number of repetitions ending here is one more than the number that ended `word.length()` places earlier.\n\n* Time: **O(n + m)** — `n` letters of the sequence, `m` of the word.\n* Space: **O(n + m)** — prefix function and run lengths.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, w) {\n  const m = w.length, R = new Array(s.length).fill(0); let b = 0; A.step(`Where does \"${w}\" end?`, A.chars('sequence', s), A.chars('word', w)); for (let i = 0; i < s.length; i++) { const o = i >= m - 1 && s.slice(i - m + 1, i + 1) === w; if (o) R[i] = (i >= m ? R[i - m] : 0) + 1; b = Math.max(b, R[i]); if (i < m - 1) continue; A.step(o ? `The word ends at ${i}: ${i >= m ? R[i - m] : 0} repetition${(i >= m ? R[i - m] : 0) === 1 ? '' : 's'} before it, so ${R[i]}.` : `No match ends at ${i}.`, A.chars('sequence', s, { range: [i - m + 1, i], hl: o ? Object.fromEntries([...Array(m).keys()].map(k => [i - k, 'ok'])) : { [i]: 'bad' } }), A.arr('run', R, { hl: { [i]: 'cur', [i >= m && o ? i - m : -1]: 'alt' } }), A.vars({ best: b })); } A.step(`${b} repetition${b === 1 ? '' : 's'}.`, A.text('Result', b, b ? 'ok' : 'bad'));\n}\nA.scenario('Three in a row', '\"abcababab\"', () => run('abcababab', 'ab'));\nA.scenario('Overlapping matches', '\"abaababaab\"', () => run('abaababaab', 'aba'));"
+  }
+ ]
+}

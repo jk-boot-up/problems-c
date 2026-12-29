@@ -1,0 +1,31 @@
+{
+ "num": 859,
+ "slug": "buddy-strings",
+ "title": "Buddy Strings",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "BuddyStrings",
+ "order": 951,
+ "companies": 5,
+ "spec": "Return whether swapping exactly two letters (at different indices) of `s` gives `goal`.\n\n**Example**\n```\n\"ab\", \"ba\" → true\n\"ab\", \"ab\" → false\n\"aa\", \"aa\" → true\n```\n\n**Constraints**\n* up to `2 * 10^4` lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try every swap",
+   "idea": "Swap each pair of indices and compare.",
+   "approach": "**Brute force.** Follows the definition exactly; only for short strings.\n\n* Time: **O(n³)** — `n²` swaps with one comparison of length `n` each.\n* Space: **O(n)** — the characters.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(s, g) {\n  const a = [...s]; A.step('Try every swap.', A.chars('s', s), A.chars('goal', g)); for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { [a[i], a[j]] = [a[j], a[i]]; const o = a.join('') === g; A.step(`Swap ${i} and ${j}: ${a.join('')}${o ? ' is the goal' : ''}.`, A.chars('swapped', a, { hl: { [i]: o ? 'ok' : 'cur', [j]: o ? 'ok' : 'cur' } }), A.chars('goal', g)); if (o) { A.step('One swap is enough.', A.text('Result', true, 'ok')); return; } [a[i], a[j]] = [a[j], a[i]]; } A.step('No swap works.', A.text('Result', false, 'bad'));\n}\nA.scenario('Two crossed differences', '\"abcde\"', () => run('abcde', 'adcbe'));"
+  },
+  {
+   "v": "v2",
+   "name": "Look at the differences",
+   "idea": "Either exactly two places differ crosswise, or the strings are equal and some letter occurs twice.",
+   "approach": "**Two cases.** Equal strings: the swap must not change anything, so two equal letters are needed. Otherwise: remember the first differing index; at the second one, the letters must be crossed; there must be no third.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — 26 marks.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, g) {\n  const D = [], H = {}; A.step('Compare both strings.', A.chars('s', s), A.chars('goal', g)); for (let i = 0; i < s.length; i++) { const e = s[i] === g[i]; if (!e) D.push(i); H[i] = e ? 'sel' : 'cur'; A.step(e ? `Index ${i}: equal.` : `Index ${i}: ${s[i]} and ${g[i]} differ.`, A.chars('s', s, { hl: H }), A.chars('goal', g, { hl: H }), A.vars({ differences: D.length })); if (D.length > 2) break; } const t = new Set(s).size < s.length; let o, m; if (!D.length) { o = t; m = t ? 'Equal strings with a repeated letter: swap the two equal ones.' : 'Equal strings without a repeated letter: every swap changes something.'; } else if (D.length === 2) { o = s[D[0]] === g[D[1]] && s[D[1]] === g[D[0]]; m = o ? 'The two differences are crossed: one swap solves them.' : 'The two differences are not crossed.'; } else { o = false; m = `${D.length === 1 ? 'One difference' : 'More than two differences'}: one swap cannot solve this.`; } A.step(m, A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Two crossed differences', '\"abcde\"', () => run('abcde', 'adcbe'));\nA.scenario('Equal with a repeated letter', '\"abca\"', () => run('abca', 'abca'));\nA.scenario('Too many differences', '\"abcd\"', () => run('abcd', 'badc'));"
+  }
+ ]
+}

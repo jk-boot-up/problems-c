@@ -1,0 +1,31 @@
+{
+ "num": 783,
+ "slug": "minimum-distance-between-bst-nodes",
+ "title": "Minimum Distance Between BST Nodes",
+ "diff": "Easy",
+ "topic": "Binary Search Tree",
+ "cls": "MinimumDistanceBST",
+ "order": 330,
+ "companies": 4,
+ "spec": "Return the minimum difference between the values of any two different nodes of a BST.\n\n**Example**\n```\n[4,2,6,1,3] → 1,   [1,0,48,null,null,12,49] → 1\n```\n\n**Constraints**\n* `2 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sorted list",
+   "idea": "Write all values in order and compare the neighbours.",
+   "approach": "**Two steps.** The in-order traversal of a search tree delivers sorted values. In a sorted list, the smallest difference lies between two neighbours.\n\n* Time: **O(n)** — traversal and one pass.\n* Space: **O(n)** — the values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), L = []; const f = x => { if (!x) return; f(x.left); L.push(x.val); A.step(`Write ${x.val}.`, A.tree('tree', R, { hl: { [x.id]: 'cur' } }), A.arr('values', L, { hl: { [L.length - 1]: 'ok' } })); f(x.right); }; A.step('Visit the nodes in order.', A.tree('tree', R)); f(R); let b = Infinity; for (let i = 1; i < L.length; i++) { const d = L[i] - L[i - 1], n = d < b; b = Math.min(b, d); A.step(`${L[i]} - ${L[i - 1]} = ${d}${n ? ', a new minimum' : ''}.`, A.arr('values', L, { hl: { [i - 1]: n ? 'ok' : 'cur', [i]: n ? 'ok' : 'cur' } }), A.vars({ best: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Five nodes', '[4,2,6,1,3]', () => run([4, 2, 6, 1, 3]));\nA.scenario('Wide gaps', '[20,8,35,null,13]', () => run([20, 8, 35, null, 13]));"
+  },
+  {
+   "v": "v2",
+   "name": "In-order with previous value",
+   "idea": "In-order traversal visits BST values in sorted order; the minimum gap is between neighbours.",
+   "approach": "**Sorted neighbours.** Iterative in-order traversal; compare each value with the previous one.\n\n* Time: **O(n)** — each node once.\n* Space: **O(h)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), seq = [], hl = {}; let prev = null, best = Infinity;\n  (function ino(n) { if (!n) return; ino(n.left); seq.push(n.val); hl[n.id] = 'ok'; if (prev !== null) { best = Math.min(best, n.val - prev); } A.step(prev === null ? `Smallest value: ${n.val}.` : `${n.val} − ${prev} = ${n.val - prev}. Minimum so far ${best}.`, A.tree('BST', root, { hl: { ...hl, [n.id]: 'cur' } }), A.arr('in-order', seq)); prev = n.val; ino(n.right); })(root);\n  A.step(`Minimum distance: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', '[4,2,6,1,3]', () => run([4, 2, 6, 1, 3]));"
+  }
+ ]
+}

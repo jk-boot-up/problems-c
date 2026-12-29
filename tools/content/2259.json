@@ -1,0 +1,31 @@
+{
+ "num": 2259,
+ "slug": "remove-digit-from-number-to-maximize-result",
+ "title": "Remove Digit From Number to Maximize Result",
+ "diff": "Easy",
+ "topic": "Greedy",
+ "cls": "RemoveDigit",
+ "order": 981,
+ "companies": 5,
+ "spec": "Remove exactly one occurrence of `digit` from `number` so that the result is as large as possible.\n\n**Example**\n```\n\"123\", '3'  → \"12\"\n\"1231\", '1' → \"231\"\n\"551\", '5'  → \"51\"\n```\n\n**Constraints**\n* `2 <= number.length <= 100`, digits 1 to 9",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all removals",
+   "idea": "Build each possible result and keep the largest.",
+   "approach": "**Brute force.** All candidates have equal length, so comparing texts is the same as comparing numbers.\n\n* Time: **O(n²)** — up to `n` candidates of length `n`.\n* Space: **O(n)** — the candidates.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, d) {\n  let b = ''; A.step(`Remove each ${d} once.`, A.chars('number', s)); [...s].forEach((c, i) => { if (c !== d) return; const t = s.slice(0, i) + s.slice(i + 1), o = t > b; if (o) b = t; A.step(`Without index ${i}: ${t}${o ? ', the best so far' : ''}.`, A.chars('number', s, { hl: { [i]: 'bad' } }), A.vars({ candidate: t, best: b })); }); A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Three candidates', '\"53525\", digit 5', () => run('53525', '5'));"
+  },
+  {
+   "v": "v2",
+   "name": "First smaller neighbour",
+   "idea": "Removing the digit helps most at the first place where a larger digit follows.",
+   "approach": "**Compare with the next digit.** All results have the same length, so the first difference decides. After the removal, the next digit moves to this place. If it is larger, the result improves, and earlier is better. If this never happens, each removal makes the number smaller at some place, so take the last occurrence.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, d) {\n  let c = -1; const n = s.length; A.step(`Which ${d} should go?`, A.chars('number', s, { hl: Object.fromEntries([...s].flatMap((x, i) => (x === d ? [[i, 'sel']] : []))) })); for (let i = 0; i < n; i++) { if (s[i] !== d) continue; c = i; const b = i + 1 < n && s[i + 1] > d; A.step(i + 1 < n ? `Index ${i}: the next digit ${s[i + 1]} is ${b ? 'larger, remove here' : `not larger than ${d}`}.` : `Index ${i}: the last digit, nothing follows.`, A.chars('number', s, { hl: { [i]: 'cur', [i + 1]: b ? 'ok' : 'bad' } })); if (b) break; } const r = s.slice(0, c) + s.slice(c + 1); A.step(`Remove index ${c}.`, A.chars('number', s, { hl: { [c]: 'bad' } }), A.chars('result', r)); A.step(`${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('A larger digit follows', '\"53525\", digit 5', () => run('53525', '5'));\nA.scenario('Early improvement', '\"1231\", digit 1', () => run('1231', '1'));"
+  }
+ ]
+}

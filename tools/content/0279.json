@@ -1,0 +1,40 @@
+{
+ "num": 279,
+ "slug": "perfect-squares",
+ "title": "Perfect Squares",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "PerfectSquares",
+ "order": 194,
+ "companies": 10,
+ "spec": "Return the least number of perfect squares (`1, 4, 9, 16, …`) that sum to `n`.\n\n**Example**\n```\n12 → 3 (4 + 4 + 4),   13 → 2 (4 + 9)\n```\n\n**Constraints**\n* `1 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion",
+   "idea": "Subtract each possible square and solve the rest.",
+   "approach": "**Direct translation.** The number of squares for `n` is 1 plus the smallest result for `n - s·s`. The same rests are solved again and again.\n\n* Time: **O(√nⁿ)** — an upper bound; up to `√n` calls per level.\n* Space: **O(n)** — recursion depth, if only ones are subtracted.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(n) {\n  let c = 0; const C = {}, B = {}, Q = [], b = x => { if (x in B) return B[x]; if (!x) return (B[x] = []); let r = null; for (let s = 1; s * s <= x; s++) { const y = b(x - s * s); if (!r || y.length + 1 < r.length) r = [s * s, ...y]; } return (B[x] = r); }; const f = x => { c++; C[x] = (C[x] || 0) + 1; for (let s = 1; s * s <= x; s++) f(x - s * s); }; f(n); A.step(`Which squares can be subtracted from ${n}?`, A.vars({ n })); for (let x = 1; x <= n; x++) { const O = []; for (let s = 1; s * s <= x; s++) O.push(`${s * s} + rest ${x - s * s}`); A.step(`Rest ${x} is solved ${C[x] || 0} time${C[x] === 1 ? '' : 's'}: best ${b(x).join(' + ')}.`, A.arr('choices', O, { noIdx: true }), A.vars({ rest: x, squares: b(x).length })); } A.step(`${c} calls in total.`, A.vars({ calls: c })); A.step(`${n} = ${b(n).join(' + ')}.`, A.text('Result', b(n).length, 'ok'));\n}\nA.scenario('Large square is not best', 'n = 12', () => run(12));"
+  },
+  {
+   "v": "v2",
+   "name": "DP over amounts",
+   "idea": "dp[n] = 1 + min over squares s ≤ n of dp[n − s]: the last square used, plus the best way to make the rest.",
+   "approach": "**Coin change with square coins.** `dp[0] = 0`; for each `i`, try every square `j² <= i`: `dp[i] = min(dp[i], dp[i - j²] + 1)`.\n\n* Time: **O(n·√n)** — √n squares for each amount.\n* Space: **O(n)** — the dp array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n) {\n  const dp = [0];\n  A.step('dp[i] is the fewest squares adding up to i. dp[0] = 0.', A.arr('dp', dp));\n  for (let i = 1; i <= n; i++) {\n    let best = Infinity, via = 0;\n    for (let j = 1; j * j <= i; j++) if (dp[i - j * j] + 1 < best) { best = dp[i - j * j] + 1; via = j * j; }\n    dp.push(best);\n    A.step(`dp[${i}]: the best last square is ${via}, so 1 + dp[${i - via}] = ${best}.`, A.arr('dp', dp, { hl: { [i]: 'ok', [i - via]: 'sel' } }));\n  }\n  A.step(`${n} needs ${dp[n]} square${dp[n] > 1 ? 's' : ''}.`, A.text('Result', dp[n], 'ok'));\n}\nA.scenario('n = 12', '4 + 4 + 4', () => run(12));"
+  },
+  {
+   "v": "v3",
+   "name": "Theorem of Lagrange",
+   "idea": "Four squares are always enough, so test the cases 1, 2 and 4 directly.",
+   "approach": "**Number theory.** Every number is the sum of at most four squares. Exactly four are needed only for numbers of the form `4ᵃ · (8b + 7)`. A square needs one, and a sum of two squares can be found by trying the first one. Everything else needs three.\n\n* Time: **O(√n)** — trying one square; the class shown in the chart is the next larger one.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  const q = x => Number.isInteger(Math.sqrt(x)); A.step(`At most four squares are needed for ${n}.`, A.vars({ n })); if (q(n)) { A.step(`${n} is ${Math.sqrt(n)}².`, A.vars({ root: Math.sqrt(n) })); A.step('One square.', A.text('Result', 1, 'ok')); return; } A.step(`${n} is no square.`, A.vars({ root: Math.sqrt(n).toFixed(3) })); let r = n; while (r % 4 === 0) { r /= 4; A.step(`Divide by 4: ${r}.`, A.vars({ rest: r })); } A.step(`${r} mod 8 = ${r % 8}${r % 8 === 7 ? ': four squares are necessary' : ': fewer than four are enough'}.`, A.vars({ rest: r, 'mod 8': r % 8 })); if (r % 8 === 7) { A.step('Four squares.', A.text('Result', 4, 'ok')); return; } for (let s = 1; s * s <= n; s++) { const o = q(n - s * s); A.step(`${n} - ${s * s} = ${n - s * s}: ${o ? 'a square' : 'no square'}.`, A.vars({ first: s * s, second: n - s * s })); if (o) { A.step('Two squares.', A.text('Result', 2, 'ok')); return; } } A.step('Only three is left.', A.text('Result', 3, 'ok'));\n}\nA.scenario('Three squares', 'n = 12', () => run(12));\nA.scenario('Two squares', 'n = 13', () => run(13));\nA.scenario('Four squares', 'n = 28', () => run(28));"
+  }
+ ]
+}

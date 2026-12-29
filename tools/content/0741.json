@@ -1,0 +1,31 @@
+{
+ "num": 741,
+ "slug": "cherry-pickup",
+ "title": "Cherry Pickup",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "CherryPickup",
+ "order": 517,
+ "companies": 14,
+ "spec": "An `n x n` grid holds `1` (cherry), `0` (empty) or `-1` (thorn). Walk from the top-left to the bottom-right moving right or down, then back moving left or up,\npicking up cherries (each only once) and avoiding thorns. Return the most cherries, or `0` if there is no way through.\n\n**Example**\n```\n[[0,1,-1],[1,0,-1],[1,1,1]]  → 5\n[[1,1,-1],[1,-1,1],[-1,1,1]] → 0\n```\n\n**Constraints**\n* `1 <= n <= 50`, both corners are free of thorns",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Memoized recursion over both walkers",
+   "idea": "Recurse on (r1, c1, r2) with a cache; the fourth coordinate follows from the step count.",
+   "approach": "**Top-down.** `best(r1, c1, r2)` is the most cherries both walkers can still collect; `c2 = r1 + c1 - r2`. Try all four combinations of moves and cache the result.\nSame number of states as the table, but all of them stay in memory.\n\n* Time: **O(n³)** — states, four moves each.\n* Space: **O(n³)** — the cache.",
+   "tc": "n3",
+   "sc": "n3",
+   "trace": "function run(g) {\n  const n = g.length, memo = new Map(); let hits = 0; A.step('best(r1, c1, r2) asks how much two walkers can still collect.', A.grid('grid', g));\n  const f = (a, b, c) => { const d = a + b - c; if (a === n || b === n || c === n || d === n || g[a][b] < 0 || g[c][d] < 0) return -99; if (a === n - 1 && b === n - 1) return g[a][b]; const k = `${a},${b},${c}`; if (memo.has(k)) { hits++; return memo.get(k); } const v = Math.max(f(a + 1, b, c + 1), f(a, b + 1, c), f(a + 1, b, c), f(a, b + 1, c + 1)) + g[a][b] + (a === c ? 0 : g[c][d]); memo.set(k, v); A.step(`Walkers at (${a},${b}) and (${c},${d}): ${v < -50 ? 'no way through' : `${v} still to collect`}. Remember it.`, A.grid('grid', g, { hl: { [`${a},${b}`]: 'cur', [`${c},${d}`]: a === c ? 'cur' : 'alt' } }), A.vars({ states: memo.size, 'cache hits': hits })); return v; };\n  const r = Math.max(0, f(0, 0, 0)); A.step(`Result: ${r} cherries.`, A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('LeetCode example', '3 × 3', () => run([[0, 1, -1], [1, 0, -1], [1, 1, 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Two walkers at once",
+   "idea": "Going there and back equals two walkers going there together; track both by diagonal.",
+   "approach": "**Two walkers.** The way back, reversed, is another way there. So send two walkers from the start at the same time. After `t` steps they stand on the same\ndiagonal, so rows `r1` and `r2` describe the state (`c = t - r`). They share a cell only if `r1 == r2`; then count its cherry once. Each state comes from four\nearlier ones: each walker came from above or from the left.\n\n* Time: **O(n³)** — 2n diagonals times n² pairs of rows.\n* Space: **O(n²)** — one table per diagonal.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(g) {\n  const n = g.length, N = -99; let dp = [[...Array(n)].map((_, i) => i ? N : g[0][0]), ...Array.from({ length: n - 1 }, () => new Array(n).fill(N))]; const s = m => m.map(r => r.map(v => v < -50 ? '✗' : v));\n  A.step('Send two walkers from the start together. Both only move right or down.', A.grid('grid', g, { hl: { '0,0': 'cur' } }), A.grid('dp[row 1][row 2]', s(dp)));\n  for (let t = 1; t <= 2 * n - 2; t++) { const nx = Array.from({ length: n }, () => new Array(n).fill(N)), hl = {}; for (let a = Math.max(0, t - n + 1); a <= Math.min(n - 1, t); a++) { hl[`${a},${t - a}`] = g[a][t - a] < 0 ? 'bad' : 'cur'; for (let b = a; b <= Math.min(n - 1, t); b++) { const x = g[a][t - a], y = g[b][t - b]; if (x < 0 || y < 0) continue; nx[a][b] = Math.max(dp[a][b], a ? dp[a - 1][b] : N, b > a ? dp[a][b - 1] : N, a ? dp[a - 1][b - 1] : N) + (a === b ? x : x + y); } } dp = nx; A.step(`Step ${t}: both walkers are on this diagonal. Each pair of rows keeps its best haul.`, A.grid('grid', g, { hl }), A.grid('dp[row 1][row 2]', s(dp))); }\n  const r = Math.max(0, dp[n - 1][n - 1]); A.step(r ? `Both arrive with ${r} cherries in total.` : 'Thorns block every way through.', A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('LeetCode example', '3 × 3', () => run([[0, 1, -1], [1, 0, -1], [1, 1, 1]]));\nA.scenario('Blocked', '3 × 3', () => run([[1, 1, -1], [1, -1, 1], [-1, 1, 1]]));"
+  }
+ ]
+}

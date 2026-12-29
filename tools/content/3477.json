@@ -1,0 +1,31 @@
+{
+ "num": 3477,
+ "slug": "fruits-into-baskets-ii",
+ "title": "Fruits Into Baskets II",
+ "diff": "Easy",
+ "topic": "Segment Tree",
+ "cls": "FruitsIntoBaskets",
+ "order": 1038,
+ "companies": 5,
+ "spec": "Each fruit type is placed from left to right into the leftmost free basket with at least its quantity; each basket holds only one type. Return how many types remain without a basket.\n\n**Example**\n```\nfruits = [4,2,5], baskets = [3,5,4] → 1\nfruits = [3,6,1], baskets = [6,4,7] → 0\n```\n\n**Constraints**\n* `1 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Look at each basket",
+   "idea": "Search the first free and sufficient basket from the left.",
+   "approach": "**Simulation.** With at most 100 baskets, two loops are completely sufficient.\n\n* Time: **O(n²)** — all baskets for each type.\n* Space: **O(n)** — a mark per basket.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(F, B) {\n  const U = {}; let u = 0; A.step('Place the fruits from left to right.', A.arr('fruits', F), A.arr('baskets', B)); F.forEach((f, k) => { let b = 0; for (; b < B.length; b++) { const o = !U[b] && B[b] >= f; A.step(`Fruit ${f}, basket ${b}: ${U[b] ? 'already used' : o ? 'fits' : 'too small'}.`, A.arr('fruits', F, { hl: { [k]: 'cur' } }), A.arr('baskets', B, { hl: { ...U, [b]: o ? 'ok' : 'bad' } }), A.vars({ unplaced: u })); if (o) break; } if (b === B.length) { u++; A.step(`Fruit ${f} remains.`, A.arr('fruits', F, { hl: { [k]: 'bad' } }), A.vars({ unplaced: u })); } else U[b] = 'sel'; }); A.step(`${u} type${u === 1 ? '' : 's'} without a basket.`, A.text('Result', u, u ? 'bad' : 'ok'));\n}\nA.scenario('One type is left', '3 baskets', () => run([4, 2, 5], [3, 5, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Leftmost basket that is large enough",
+   "idea": "A segment tree over the capacities finds the first fitting basket on the way down.",
+   "approach": "**Maximum of each range.** Every node stores the largest free capacity of its range. If the root is too small, no basket fits. Otherwise, go down: to the left child if its maximum is sufficient, else to the right one. The leaf reached is the leftmost fitting basket; set it to 0 and update the way up.\n\n* Time: **O(n log n)** — one way down and up per fruit.\n* Space: **O(n)** — the tree.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(F, B) {\n  let z = 1, u = 0; while (z < B.length) z *= 2; const M = new Array(2 * z).fill(0); B.forEach((b, i) => (M[z + i] = b)); for (let i = z - 1; i; i--) M[i] = Math.max(M[2 * i], M[2 * i + 1]); const T = P => { const h = {}, b = i => { if (i >= 2 * z) return null; const n = A.node(M[i]); if (P && i in P) h[n.id] = P[i]; n.left = b(2 * i); n.right = b(2 * i + 1); return n; }; const r = b(1); return A.tree('largest free capacity', r, { hl: h }); }; A.step('Leaves are the baskets, inner nodes the maximum below.', A.arr('fruits', F), A.arr('baskets', B), T()); F.forEach((f, k) => { if (M[1] < f) { u++; A.step(`Fruit ${f}: even the largest capacity ${M[1]} is too small.`, A.arr('fruits', F, { hl: { [k]: 'bad' } }), T({ 1: 'bad' }), A.vars({ unplaced: u })); return; } let n = 1; const P = { 1: 'cur' }; while (n < z) { n = M[2 * n] >= f ? 2 * n : 2 * n + 1; P[n] = 'cur'; } P[n] = 'ok'; A.step(`Fruit ${f}: go left whenever the maximum there is sufficient. Basket ${n - z} is found.`, A.arr('fruits', F, { hl: { [k]: 'cur' } }), T(P)); M[n] = 0; while ((n >>= 1)) M[n] = Math.max(M[2 * n], M[2 * n + 1]); A.step('Mark the basket as used and update the maxima above.', A.arr('fruits', F, { hl: { [k]: 'ok' } }), T(P), A.vars({ unplaced: u })); }); A.step(`${u} type${u === 1 ? '' : 's'} without a basket.`, A.text('Result', u, u ? 'bad' : 'ok'));\n}\nA.scenario('One type is left', '3 baskets', () => run([4, 2, 5], [3, 5, 4]));\nA.scenario('Everything fits', '4 baskets', () => run([3, 6, 1, 2], [6, 4, 7, 2]));"
+  }
+ ]
+}

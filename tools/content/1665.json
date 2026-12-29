@@ -1,0 +1,31 @@
+{
+ "num": 1665,
+ "slug": "minimum-initial-energy-to-finish-tasks",
+ "title": "Minimum Initial Energy to Finish Tasks",
+ "diff": "Hard",
+ "topic": "Greedy",
+ "cls": "MinimumEffort",
+ "order": 722,
+ "companies": 6,
+ "spec": "Task `[actual, minimum]` can only be started with at least `minimum` energy and uses `actual` of it. In a freely chosen order, return the smallest initial energy that allows all tasks.\n\n**Example**\n```\n[[1,2],[2,4],[4,8]]                   → 8\n[[1,3],[2,4],[10,11],[10,12],[8,9]]   → 32\n```\n\n**Constraints**\n* `1 <= tasks.length <= 10^5`, `actual <= minimum <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Backwards from the last task",
+   "idea": "Go through the tasks in reverse and compute the energy needed before each.",
+   "approach": "**Need before a task.** If `need` energy is required after a task, then `max(minimum, need + actual)` is required before it. Start with 0 after the last task, which is the one with the smallest reserve.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(1)** — besides sorting.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(T) {\n  const o = T.slice().sort((a, b) => a[1] - a[0] - b[1] + b[0]), L = o.map(t => `uses ${t[0]}, needs ${t[1]}`); let n = 0; A.step('Sort by the reserve, smallest first: this is the reversed order of work.', A.arr('tasks, last one first', L, { noIdx: true })); o.forEach((t, i) => { const p = n; n = Math.max(t[1], n + t[0]); A.step(`Before this task: max(${t[1]}, ${p} + ${t[0]}) = ${n}.`, A.arr('tasks, last one first', L, { noIdx: true, hl: { [i]: 'cur' } }), A.vars({ need: n })); }); A.step(`Initial energy ${n}.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Five tasks', '5 tasks', () => run([[1, 3], [2, 4], [10, 11], [10, 12], [8, 9]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Largest reserve first",
+   "idea": "Do the tasks with the largest difference between required and used energy first.",
+   "approach": "**Sort by `minimum - actual`.** What a task requires but does not use is still there for later tasks, so tasks with a large reserve come early. Swapping two neighbours in the wrong order never raises the need. Then go through the tasks: if the current energy is below the minimum, the initial energy had to be higher by the difference.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(1)** — besides sorting.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(T) {\n  const o = T.slice().sort((a, b) => a[0] - a[1] - b[0] + b[1]), L = o.map(t => `uses ${t[0]}, needs ${t[1]}`); let s = 0, e = 0; A.step('Sort by the reserve: needed minus used, largest first.', A.arr('tasks', L, { noIdx: true }), A.arr('reserve', o.map(t => t[1] - t[0]))); o.forEach((t, i) => { const d = Math.max(0, t[1] - e); s += d; e += d - t[0]; A.step(`${d ? `Energy is short by ${d}: start with that much more. ` : 'Enough energy. '}After the task, ${e} is left.`, A.arr('tasks', L, { noIdx: true, hl: { [i]: d ? 'cur' : 'ok' } }), A.vars({ initial: s, energy: e })); }); A.step(`Initial energy ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Growing reserve', '3 tasks', () => run([[1, 2], [2, 4], [4, 8]]));\nA.scenario('Five tasks', '5 tasks', () => run([[1, 3], [2, 4], [10, 11], [10, 12], [8, 9]]));"
+  }
+ ]
+}

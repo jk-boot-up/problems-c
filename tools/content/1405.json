@@ -1,0 +1,31 @@
+{
+ "num": 1405,
+ "slug": "longest-happy-string",
+ "title": "Longest Happy String",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "LongestHappyString",
+ "order": 468,
+ "companies": 6,
+ "spec": "A string is **happy** if it uses only `'a'`, `'b'`, `'c'`, never contains `\"aaa\"`, `\"bbb\"` or `\"ccc\"`, and uses at most `a`, `b`, `c`\ncopies of each letter. Return any longest happy string (`\"\"` if none).\n\n**Example**\n```\na = 1, b = 1, c = 7 → \"ccaccbcc\"  (length 8)\na = 7, b = 1, c = 0 → \"aabaa\"     (length 5)\n```\n\n**Constraints**\n* `0 <= a, b, c <= 100`, `a + b + c > 0`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Heap of letters",
+   "idea": "Take the most frequent letter from a heap, or the second one if necessary.",
+   "approach": "**Greedy with a priority queue.** If the most frequent letter would be the third equal one in a row, use the next letter of the heap instead. This version also works for more than three letters.\n\n* Time: **O(a + b + c)** — one letter per step; the heap has at most three entries.\n* Space: **O(1)** — the heap, besides the result.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, b, c) {\n  let H = [['a', a], ['b', b], ['c', c]].filter(x => x[1]), o = ''; const V = () => A.arr('heap', H.map(x => `${x[0]}: ${x[1]}`), { noIdx: true }); const srt = () => H.sort((x, y) => y[1] - x[1]); srt(); A.step('The most frequent letter is on top.', V()); while (H.length) { let m = H.shift(), t = ''; if (o.length > 1 && o.at(-1) === m[0] && o.at(-2) === m[0]) { if (!H.length) { A.step(`Only ${m[0]} is left, but it would be the third in a row.`, A.chars('text', o, { hl: { [o.length - 1]: 'bad', [o.length - 2]: 'bad' } })); break; } const s = H.shift(); H.push(m); t = `${m[0]} would be the third in a row, so take ${s[0]}`; m = s; } o += m[0]; if (--m[1]) H.push(m); srt(); A.step(`${t || `Take ${m[0]}`}.`, A.chars('text', o, { hl: { [o.length - 1]: t ? 'alt' : 'ok' } }), V()); } A.step(`\"${o}\".`, A.text('Result', `\"${o}\"`, 'ok'));\n}\nA.scenario('One large count', 'a = 1, b = 1, c = 7', () => run(1, 1, 7));\nA.scenario('Two letters', 'a = 4, b = 2, c = 0', () => run(4, 2, 0));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy by remaining count",
+   "idea": "Always append the letter with the most copies left, unless that would make three in a row; then use the next one.",
+   "approach": "**Spend the biggest pile.** Repeatedly try the letters from most to fewest remaining copies. Append the first one that would not create\nthree equal letters in a row. Stop when nothing can be appended. Using the largest pile whenever allowed keeps the others available as\nseparators for as long as possible.\n\n* Time: **O(a + b + c)** — one letter per round (sorting three items is constant).\n* Space: **O(1)** — besides the output.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, b, c) {\n  const left = { a, b, c }; let s = '';\n  A.step('Each round, use the letter with the most copies left, unless it would make three in a row.', A.map('copies left', left), A.chars('string', ' '));\n  while (true) {\n    const order = Object.keys(left).sort((x, y) => left[y] - left[x]); let used = null, skipped = null;\n    for (const ch of order) { if (!left[ch]) break; if (s.endsWith(ch + ch)) { skipped = ch; continue; } used = ch; break; }\n    if (!used) { A.step(skipped ? `Only '${skipped}' is left, and it would make three in a row. Stop.` : 'No letters are left. Stop.', A.map('copies left', left), A.chars('string', s || ' ')); break; }\n    s += used; left[used]--;\n    A.step(skipped ? `'${skipped}' would make three in a row; use '${used}' instead.` : `Use '${used}', the largest pile.`, A.map('copies left', left), A.chars('string', s, { hl: { [s.length - 1]: skipped ? 'alt' : 'ok' } }));\n  }\n  A.step(`Happy string of length ${s.length}: \"${s}\".`, A.text('Result', s, 'ok'));\n}\nA.scenario('One big pile', 'a = 1, b = 1, c = 7', () => run(1, 1, 7));"
+  }
+ ]
+}

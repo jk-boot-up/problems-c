@@ -1,0 +1,31 @@
+{
+ "num": 142,
+ "slug": "linked-list-cycle-ii",
+ "title": "Linked List Cycle II",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "LinkedListCycleII",
+ "order": 184,
+ "companies": 11,
+ "spec": "Return the node where the cycle in a linked list begins, or `NULL` if there is no cycle. Do not modify the list.\n\n**Example**\n```\n3 → 2 → 0 → -4 → (back to 2)   → the node with value 2\n1 → 2 → (back to 1)            → the node with value 1\n```\n\n**Constraints**\n* `0 <= n <= 10^4`\n\n**Follow-up:** O(1) memory.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Visited-node set",
+   "idea": "The first node visited twice is the start of the cycle.",
+   "approach": "**`HashMap` of nodes.** Walk the list; the first node already in the set is where the cycle begins.\n\n* Time: **O(n)** — each node once.\n* Space: **O(n)** — the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(vals, pos) {\n  const n = vals.length, seen = new Set();\n  for (let i = 0; ; i = i + 1 < n ? i + 1 : pos) {\n    if (seen.has(i)) { A.step(`Node ${vals[i]} is visited a second time: the cycle starts here.`, A.list('list', vals, { hl: { [i]: 'ok' }, note: `back to ${vals[pos]}` }), A.text('Result', vals[i], 'ok')); return; }\n    seen.add(i);\n    A.step(`Visit ${vals[i]}.`, A.list('list', vals, { hl: Object.fromEntries([...seen].map(k => [k, k === i ? 'cur' : 'sel'])), note: `back to ${vals[pos]}` }), A.hashTable('visited', new Set([...seen].map(k => 'node' + vals[k]))));\n  }\n}\nA.scenario('Cycle at index 2', '1→2→3→4→5→6 → back to 3', () => run([1, 2, 3, 4, 5, 6], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Floyd: meet, then find the entrance",
+   "idea": "After slow and fast meet, a pointer from the head and one from the meeting point reach the cycle start together.",
+   "approach": "**Floyd's algorithm, phase 2.** Let `a` be the distance from the head to the cycle start. When slow and fast meet, slow has walked\n`a + b`, fast `2(a + b)`, so `a + b` is a multiple of the cycle length. Walking `a` more steps from the meeting point therefore lands on\nthe cycle start, exactly when a pointer from the head gets there.\n\n* Time: **O(n)** — two linear phases.\n* Space: **O(1)** — two pointers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals, pos) {\n  const n = vals.length, nx = i => (i + 1 < n ? i + 1 : pos), note = `back to ${vals[pos]}`;\n  let slow = 0, fast = 0;\n  do { slow = nx(slow); fast = nx(nx(fast)); A.step(`Phase 1: slow → ${vals[slow]}, fast → ${vals[fast]}.`, A.list('list', vals, { ptr: [[slow, 'slow'], [fast, 'fast']], note })); } while (slow !== fast);\n  A.step(`They meet at ${vals[slow]}. Phase 2: start p at the head and move p and slow one step at a time.`, A.list('list', vals, { ptr: [[0, 'p'], [slow, 'slow']], hl: { [slow]: 'sel' }, note }));\n  let p = 0;\n  while (p !== slow) { p = nx(p); slow = nx(slow); A.step(`p → ${vals[p]}, slow → ${vals[slow]}.`, A.list('list', vals, { ptr: [[p, 'p'], [slow, 'slow']], note })); }\n  A.step(`They meet at ${vals[p]}: the start of the cycle.`, A.list('list', vals, { hl: { [p]: 'ok' }, note }), A.text('Result', `node ${vals[p]} (index ${p})`, 'ok'));\n}\nA.scenario('Cycle at index 2', '1→2→3→4→5→6 → back to 3', () => run([1, 2, 3, 4, 5, 6], 2));"
+  }
+ ]
+}

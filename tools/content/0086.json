@@ -1,0 +1,31 @@
+{
+ "num": 86,
+ "slug": "partition-list",
+ "title": "Partition List",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "PartitionList",
+ "order": 65,
+ "companies": 5,
+ "spec": "Given the head of a linked list and a value `x`, rearrange it so that all nodes **less than** `x` come before nodes greater than or\nequal to `x`. Keep the original relative order inside each part.\n\n**Example 1**\n```\nInput:  1 → 4 → 3 → 2 → 5 → 2, x = 3\nOutput: 1 → 2 → 2 → 4 → 3 → 5\n```\n\n**Example 2**\n```\nInput:  2 → 1, x = 2\nOutput: 1 → 2\n```\n\n**Constraints**\n* `0 <= n <= 200`; `-100 <= Node.val <= 100`; `-200 <= x <= 200`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Collect the values",
+   "idea": "Write the small values first and the others afterwards.",
+   "approach": "**Two passes with a list.** Walk through the nodes twice: first for the values below `x`, then for the rest. The order inside both groups stays. At the end, the values are written back into the nodes.\n\n* Time: **O(n)** — three walks.\n* Space: **O(n)** — the values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L, x) {\n  const V = []; A.step(`Values below ${x} go first.`, A.list('list', L)); for (const s of [true, false]) L.forEach((v, i) => { if (v < x !== s) return; V.push(v); A.step(`${s ? 'First' : 'Second'} walk: collect ${v}.`, A.list('list', L, { hl: { [i]: 'cur' } }), A.arr('values', V, { hl: { [V.length - 1]: s ? 'ok' : 'alt' } })); }); A.step('Write the values back into the nodes.', A.list('Result', V));\n}\nA.scenario('Six nodes', '1→4→3→2→5→2, x = 3', () => run([1, 4, 3, 2, 5, 2], 3));\nA.scenario('Two nodes', '2→1, x = 2', () => run([2, 1], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Two chains",
+   "idea": "Build two chains, nodes below x and the rest, preserving order, then join them.",
+   "approach": "**Two dummy heads.** Append each node to the `less` chain or the `rest` chain. Then terminate `rest` and link `less`'s tail to `rest`'s head.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — nodes are re-linked, not copied.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, x) {\n  const less = [], rest = [];\n  A.step(`Send each node to one of two chains: less than ${x}, or the rest.`, A.list('list', a), A.list('less', less), A.list('rest', rest));\n  a.forEach((v, i) => {\n    (v < x ? less : rest).push(v);\n    A.step(`${v} ${v < x ? '<' : '≥'} ${x}: append it to ${v < x ? 'less' : 'rest'}.`, A.list('list', a, { hl: { [i]: 'cur' } }), A.list('less', less, { hl: v < x ? { [less.length - 1]: 'ok' } : {} }), A.list('rest', rest, { hl: v >= x ? { [rest.length - 1]: 'alt' } : {} }));\n  });\n  const out = less.concat(rest);\n  A.step('Link the tail of less to the head of rest.', A.list('result', out, { hl: out.map((_, i) => [i, i < less.length ? 'ok' : 'alt']) }));\n}\nA.scenario('Classic', '1→4→3→2→5→2, x = 3', () => run([1, 4, 3, 2, 5, 2], 3));"
+  }
+ ]
+}

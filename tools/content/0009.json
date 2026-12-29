@@ -1,0 +1,31 @@
+{
+ "num": 9,
+ "slug": "palindrome-number",
+ "title": "Palindrome Number",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "PalindromeNumber",
+ "order": 130,
+ "companies": 26,
+ "spec": "Return `true` if the integer `x` reads the same forward and backward.\n\n**Example**\n```\n121 → true,   -121 → false (reads 121-),   10 → false\n```\n\n**Constraints**\n* `-2^31 <= x <= 2^31 - 1`\n\n**Follow-up:** solve it without converting to a string.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare as a string",
+   "idea": "Convert to a string and compare characters from both ends.",
+   "approach": "**String two pointers.** `String.valueOf(x)`, then compare `s[i]` with `s[n-1-i]`.\n\n* Time: **O(log n)** — the string has about log₁₀ n characters.\n* Space: **O(log n)** — the string.",
+   "tc": "log",
+   "sc": "log",
+   "trace": "function run(x) {\n  const s = String(x);\n  for (let i = 0, j = s.length - 1; i < j; i++, j--) {\n    const ok = s[i] === s[j];\n    A.step(`'${s[i]}' vs '${s[j]}': ${ok ? 'match' : 'mismatch'}.`, A.chars('x as text', s, { hl: { [i]: ok ? 'ok' : 'bad', [j]: ok ? 'ok' : 'bad' } }));\n    if (!ok) { A.step('Not a palindrome.', A.text('Result', 'false', 'bad')); return; }\n  }\n  A.step('All pairs matched.', A.text('Result', 'true', 'ok'));\n}\nA.scenario('Odd length', 'x = 12321', () => run(12321));"
+  },
+  {
+   "v": "v2",
+   "name": "Reverse half the digits",
+   "idea": "Reverse only the lower half of the digits and compare it with the upper half; no overflow, no strings.",
+   "approach": "**Half reversal.** Negative numbers and numbers ending in 0 (except 0) are not palindromes. Pop digits from `x` onto `rev` while\n`x > rev`. Then `x == rev` (even length) or `x == rev / 10` (odd length, the middle digit sits in `rev`).\n\n* Time: **O(log n)** — half of the digits are processed.\n* Space: **O(1)** — two ints.",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(x) {\n  const orig = x;\n  A.step('First, two quick checks: a negative number, or a number ending in 0 (other than 0 itself), can never be a palindrome.', A.chars('x', String(x)));\n  if (x < 0 || (x % 10 === 0 && x !== 0)) { A.step(x < 0 ? 'A negative number has a minus sign on only one end, so it is not a palindrome.' : 'It ends in 0 but does not start with 0, so it is not a palindrome.', A.chars('x', String(x)), A.text('Result', 'false', 'bad')); return; }\n  let rev = 0;\n  A.step('Move digits from the end of x onto rev until rev has caught up with x.', A.chars('x', String(x)), A.vars({ x, rev }));\n  while (x > rev) { const d = x % 10; rev = rev * 10 + d; x = Math.floor(x / 10); A.step(`Pop digit ${d}: x = ${x}, rev = ${rev}.`, A.chars('x', String(x)), A.chars('rev', String(rev), { hl: { [String(rev).length - 1]: 'ok' } }), A.vars({ x, rev })); }\n  const ok = x === rev || x === Math.floor(rev / 10);\n  A.step(x === rev ? `x and rev are both ${x}: an even-length palindrome.` : x === Math.floor(rev / 10) ? `Dropping the middle digit from rev gives ${Math.floor(rev / 10)}, which equals x: an odd-length palindrome.` : `${x} does not match ${rev}: not a palindrome.`, A.text('Result', String(ok), ok ? 'ok' : 'bad'));\n}\nA.scenario('Odd length', 'x = 12321', () => run(12321));\nA.scenario('Not a palindrome', 'x = 1231', () => run(1231));\nA.scenario('Edge: negative', 'x = -121', () => run(-121));"
+  }
+ ]
+}

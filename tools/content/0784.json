@@ -1,0 +1,31 @@
+{
+ "num": 784,
+ "slug": "letter-case-permutation",
+ "title": "Letter Case Permutation",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "LetterCasePermutation",
+ "order": 761,
+ "companies": 6,
+ "spec": "Each letter of `s` may become lower or upper case. Return all possible strings in any order.\n\n**Example**\n```\n\"a1b2\" → [\"a1b2\",\"a1B2\",\"A1b2\",\"A1B2\"]\n\"3z4\"  → [\"3z4\",\"3Z4\"]\n```\n\n**Constraints**\n* `1 <= s.length <= 12`, letters and digits",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Grow a list",
+   "idea": "Extend all strings built so far by the next character.",
+   "approach": "**Breadth first.** Start with one empty string. A digit is appended to every string; a letter replaces the list by one with both versions of each string.\n\n* Time: **O(n · 2^k)** — copying all strings.\n* Space: **O(n · 2^k)** — the whole list exists all the time.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(s) {\n  let o = ['']; A.step('Start with an empty string.', A.chars('s', s)); [...s].forEach((c, i) => { const l = /[a-z]/i.test(c); o = o.flatMap(t => (l ? [t + c.toLowerCase(), t + c.toUpperCase()] : [t + c])); A.step(l ? `Letter ${c}: the list doubles to ${o.length}.` : `Digit ${c}: append it everywhere.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.arr('strings', o, { noIdx: true })); }); A.step(`${o.length} strings.`, A.arr('Result', o, { noIdx: true }));\n}\nA.scenario('Letters and digits', '\"a1b2\"', () => run('a1b2'));"
+  },
+  {
+   "v": "v2",
+   "name": "Backtracking over the letters",
+   "idea": "Every letter doubles the number of results; digits only pass through.",
+   "approach": "**One array, two choices.** Go through the positions. At a letter, continue once with the lower and once with the upper case; the bit 32 is the only difference between the two. At the end, the array is one result.\n\n* Time: **O(n · 2^k)** — `k` letters, each result is copied.\n* Space: **O(n)** — array and recursion, besides the result.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s) {\n  const o = [], a = [...s]; A.step('Decide the case letter by letter.', A.chars('s', a)); const W = c => (c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase()); (function f(i) { if (i === a.length) { o.push(a.join('')); A.step(`Complete: \"${a.join('')}\".`, A.chars('s', a, { hl: Object.fromEntries(a.map((_, k) => [k, 'ok'])) }), A.arr('results', o, { noIdx: true })); return; } f(i + 1); if (!/[a-z]/i.test(a[i])) return; a[i] = W(a[i]); A.step(`Back at position ${i}: change to ${a[i]}.`, A.chars('s', a, { hl: { [i]: 'cur' } }), A.arr('results', o, { noIdx: true })); f(i + 1); a[i] = W(a[i]); })(0); A.step(`${o.length} strings.`, A.arr('Result', o, { noIdx: true }));\n}\nA.scenario('Letters and digits', '\"a1b2\"', () => run('a1b2'));\nA.scenario('Three letters', '\"xYz\"', () => run('xYz'));"
+  }
+ ]
+}

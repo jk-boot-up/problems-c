@@ -1,0 +1,31 @@
+{
+ "num": 662,
+ "slug": "maximum-width-of-binary-tree",
+ "title": "Maximum Width of Binary Tree",
+ "diff": "Medium",
+ "topic": "Binary Tree BFS",
+ "cls": "MaximumWidth",
+ "order": 317,
+ "companies": 8,
+ "spec": "The width of a level is the number of positions between its leftmost and rightmost non-NULL nodes, counting the NULL positions in between\nas they would appear in a complete tree. Return the maximum width over all levels (it fits in 32 bits).\n\n**Example**\n```\n[1,3,2,5,3,null,9]               → 4\n[1,3,2,5,null,null,9,6,null,7]   → 7\n```\n\n**Constraints**\n* `1 <= n <= 3000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "BFS with position indices",
+   "idea": "Number nodes like a heap (left = 2i, right = 2i + 1); a level's width is last index − first index + 1.",
+   "approach": "**Positions.** BFS with each node's position: children of `p` are `2p` and `2p + 1`. To avoid huge numbers, renumber each level relative to its\nfirst position before expanding. Width = last − first + 1.\n\n* Time: **O(n)** — each node once.\n* Space: **O(w)** — the widest level.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr); let q = [[root, 0]], best = 0;\n  for (let lvl = 0; q.length; lvl++) {\n    const first = q[0][1], last = q[q.length - 1][1], w = last - first + 1; best = Math.max(best, w);\n    A.step(`Level ${lvl}: positions ${q.map(([, p]) => p).join(', ')}. Width = ${last} − ${first} + 1 = ${w}. Best ${best}.`, A.tree('tree', root, { hl: Object.fromEntries(q.map(([n]) => [n.id, 'cur'])) }), A.vars({ width: w, best }));\n    q = q.flatMap(([n, p]) => [[n.left, 2 * (p - first)], [n.right, 2 * (p - first) + 1]].filter(([c]) => c));\n  }\n  A.step(`Maximum width: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Gaps count', '[1,3,2,5,null,null,9,6,null,7]', () => run([1, 3, 2, 5, null, null, 9, 6, null, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "First position of each level",
+   "idea": "A depth-first search compares each node with the leftmost node of its level.",
+   "approach": "**Recursion with positions.** Children of position `p` get `2p` and `2p + 1`. The left child is visited first, so the first node seen on a level is its leftmost one. Subtracting this first position on each level keeps the numbers small.\n\n* Time: **O(n)** — each node is visited once.\n* Space: **O(h)** — recursion depth and one entry per level; up to `n` for a chain.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), F = [], D = {}; let w = 0; A.step('The root has position 0.', A.tree('tree', R)); const f = (x, d, p) => { if (!x) return; const n = d === F.length; if (n) F.push(p); const c = p - F[d] + 1, m = c > w; w = Math.max(w, c); D[x.id] = 'sel'; A.step(`${x.val}: level ${d}, position ${p}${n ? ', the leftmost here' : `, width ${c}`}${m && !n ? '. A new maximum' : ''}.`, A.tree('tree', R, { hl: { ...D, [x.id]: m ? 'ok' : 'cur' } }), A.arr('first position by level', F), A.vars({ widest: w })); f(x.left, d + 1, 2 * p); f(x.right, d + 1, 2 * p + 1); }; f(R, 0, 0); A.step(`Width ${w}.`, A.text('Result', w, 'ok'));\n}\nA.scenario('Gaps count', '[1,3,2,5,null,null,9,6,null,7]', () => run([1, 3, 2, 5, null, null, 9, 6, null, 7]));"
+  }
+ ]
+}

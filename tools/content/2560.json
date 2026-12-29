@@ -1,0 +1,31 @@
+{
+ "num": 2560,
+ "slug": "house-robber-iv",
+ "title": "House Robber IV",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "HouseRobberFour",
+ "order": 674,
+ "companies": 7,
+ "spec": "A robber never robs two neighbouring houses and takes at least `k` houses. The capability is the largest amount taken from a single house. Return the smallest possible capability.\n\n**Example**\n```\n[2,3,5,9], k = 2   → 5\n[2,7,9,3,1], k = 2 → 2\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`, `1 <= nums[i] <= 10^9`, `k <= (n + 1) / 2`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DP over houses and count",
+   "idea": "Compute the smallest capability for every number of houses.",
+   "approach": "**Rob or skip.** `best[j]` for the first `i` houses is the smaller of skipping house `i`, and robbing it: the larger of its amount and `best[j - 1]` two houses earlier.\n\n* Time: **O(n · k)** — each house and count.\n* Space: **O(k)** — three rows.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  let p = [0, ...new Array(k).fill(Infinity)], l = p.slice(); const S = r => r.map(x => (x === Infinity ? '–' : x)); A.step('Column j holds the smallest capability for j houses.', A.arr('nums', a), A.arr('best', S(l))); a.forEach((x, i) => { const n = [0]; for (let j = 1; j <= k; j++) n[j] = Math.min(l[j], Math.max(x, p[j - 1])); const ch = Object.fromEntries(n.map((v, j) => [j, v !== l[j] ? 'ok' : ''])); A.step(`House ${i} with ${x}: rob it on top of the row two houses back, or skip it.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('two houses back', S(p)), A.arr('best', S(n), { hl: ch })); p = l; l = n; }); A.step(`Smallest capability: ${l[k]}.`, A.text('Result', l[k], 'ok'));\n}\nA.scenario('Cheap houses at the ends', '[2,7,9,3,1], k = 2', () => run([2, 7, 9, 3, 1], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Search the capability",
+   "idea": "For a given limit, greedily rob every allowed house; find the smallest limit that reaches k.",
+   "approach": "**Binary search on the answer.** With a limit `c`, take each house with `nums[i] <= c` as early as possible and skip the next one; this gives the most houses. More limit never means fewer houses, so search for the smallest `c` that allows `k`.\n\n* Time: **O(n log V)** — `V` is the largest amount.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let lo = 1, hi = Math.max(...a); A.step(`Search the smallest limit that allows ${k} houses.`, A.arr('nums', a), A.vars({ low: lo, high: hi })); while (lo < hi) { const m = (lo + hi) >> 1, hl = {}; let c = 0; for (let i = 0; i < a.length; i++) if (a[i] <= m) { hl[i] = 'ok'; c++; i++; } A.step(`Limit ${m}: ${c} house${c === 1 ? '' : 's'}. ${c >= k ? 'Enough: try less.' : 'Too few: allow more.'}`, A.arr('nums', a, { hl }), A.vars({ low: lo, high: hi })); if (c >= k) hi = m; else lo = m + 1; } A.step(`Smallest capability: ${lo}.`, A.text('Result', lo, 'ok'));\n}\nA.scenario('Rising amounts', '[2,3,5,9], k = 2', () => run([2, 3, 5, 9], 2));\nA.scenario('Cheap houses at the ends', '[2,7,9,3,1], k = 2', () => run([2, 7, 9, 3, 1], 2));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 87,
+ "slug": "scramble-string",
+ "title": "Scramble String",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "ScrambleString",
+ "order": 356,
+ "companies": 5,
+ "spec": "A string is scrambled by splitting it into two non-empty parts, optionally swapping them, and scrambling each part recursively. Return\n`true` if `s2` is a scrambled string of `s1`.\n\n**Example**\n```\n\"great\", \"rgeat\" → true,   \"abcde\", \"caebd\" → false,   \"a\", \"a\" → true\n```\n\n**Constraints**\n* `1 <= s1.length <= 30`; `s2.length == s1.length`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Memoized recursion with pruning",
+   "idea": "s2 is a scramble of s1 if some split of s1 matches s2's halves either in order or swapped, recursively.",
+   "approach": "**Recursion + memo.** `scr(a, b)`: equal strings are true; different letter counts are false. Otherwise try every split length `k`:\n(`a[..k]` ~ `b[..k]` and `a[k..]` ~ `b[k..]`) or (`a[..k]` ~ `b[n-k..]` and `a[k..]` ~ `b[..n-k]`). Memoize on `(a, b)` in a `HashMap`.\n\n* Time: **O(n⁴)** — O(n³) distinct substring pairs, each trying O(n) splits.\n* Space: **O(n³)** — the memo.",
+   "tc": "n",
+   "sc": "n3",
+   "trace": "function run(s1, s2) {\n  const memo = new Map(); const calls = [];\n  const same = (a, b) => [...a].sort().join('') === [...b].sort().join('');\n  const scr = (a, b) => {\n    if (a === b) return true;\n    const key = a + '#' + b; if (memo.has(key)) return memo.get(key);\n    if (!same(a, b)) { memo.set(key, false); return false; }\n    const n = a.length; let r = false;\n    for (let k = 1; k < n && !r; k++) {\n      const keep = scr(a.slice(0, k), b.slice(0, k)) && scr(a.slice(k), b.slice(k));\n      const swap = !keep && scr(a.slice(0, k), b.slice(n - k)) && scr(a.slice(k), b.slice(0, n - k));\n      r = keep || swap;\n      if (n === s1.length || r) calls.push(`\"${a}\" | split ${k}: ${keep ? 'halves match in order' : swap ? 'halves match swapped' : 'no match'}`);\n      if (r && n === s1.length) A.step(`Split \"${a}\" after ${k} letters: \"${a.slice(0, k)}\" + \"${a.slice(k)}\". ${keep ? 'Both halves are scrambles of the matching halves of s2.' : 'Swapped, the halves match s2.'}`, A.chars('s1', s1, { range: [0, k - 1] }), A.chars('s2', s2, keep ? { range: [0, k - 1] } : { range: [n - k, n - 1] }), A.arr('decisions', calls.slice(-6)));\n    }\n    memo.set(key, r); return r;\n  };\n  A.step('Try every split of s1. Each half must be a scramble of the matching part of s2, either in order or swapped. Letter counts prune early.', A.chars('s1', s1), A.chars('s2', s2));\n  const res = scr(s1, s2);\n  A.step(res ? 's2 is a scramble of s1.' : 'No split works.', A.vars({ memoEntries: memo.size }), A.text('Result', String(res), res ? 'ok' : 'bad'));\n}\nA.scenario('great → rgeat', 's1 = \"great\", s2 = \"rgeat\"', () => run('great', 'rgeat'));"
+  },
+  {
+   "v": "v2",
+   "name": "Table by length",
+   "idea": "Decide all pairs of parts from short to long.",
+   "approach": "**Bottom-up DP.** `ok[length][i][j]` tells whether the part of `s1` from `i` and the part of `s2` from `j` can be scrambled into each other. For each cut, compare front with front and back with back, or crosswise after a swap. All shorter lengths are already finished.\n\n* Time: **O(n⁴)** — `n³` entries with up to `n` cuts; the chart has no class above n³.\n* Space: **O(n³)** — the table.",
+   "tc": "n3",
+   "sc": "n3",
+   "trace": "function run(s, t) {\n  const n = s.length, K = Array.from({ length: n + 1 }, () => Array.from({ length: n }, () => Array(n).fill(''))); A.step('Row i: part of s1 from i. Column j: part of s2 from j.', A.chars('s1', s), A.chars('s2', t)); for (let l = 1; l <= n; l++) { for (let i = 0; i + l <= n; i++) for (let j = 0; j + l <= n; j++) { let f = l === 1 && s[i] === t[j], w = ''; for (let k = 1; k < l && !f; k++) { if (K[k][i][j] && K[l - k][i + k][j + k]) { f = true; w = `cut after ${k}, not swapped`; } else if (K[k][i][j + l - k] && K[l - k][i + k][j]) { f = true; w = `cut after ${k}, swapped`; } } K[l][i][j] = f ? '✓' : ''; if (f && l > 1) A.step(`Length ${l}: ${s.slice(i, i + l)} and ${t.slice(j, j + l)} fit, ${w}.`, A.chars('s1', s, { range: [i, i + l - 1] }), A.chars('s2', t, { range: [j, j + l - 1] }), A.grid(`length ${l}`, K[l], { hl: { [`${i},${j}`]: 'ok' } })); } if (l === 1) A.step('Length 1: equal letters.', A.chars('s1', s), A.chars('s2', t), A.grid('length 1', K[1], { hl: Object.fromEntries(K[1].flatMap((q, i) => q.map((x, j) => [x, `${i},${j}`])).filter(p => p[0]).map(p => [p[1], 'ok'])) })); } const o = !!K[n][0][0]; A.step(o ? 'The whole texts fit.' : 'The whole texts do not fit.', A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Possible', '\"great\" and \"rgeat\"', () => run('great', 'rgeat'));\nA.scenario('Impossible', '\"abcde\" and \"caebd\"', () => run('abcde', 'caebd'));"
+  }
+ ]
+}

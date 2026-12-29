@@ -1,0 +1,31 @@
+{
+ "num": 29,
+ "slug": "divide-two-integers",
+ "title": "Divide Two Integers",
+ "diff": "Medium",
+ "topic": "Bit Manipulation",
+ "cls": "DivideTwoIntegers",
+ "order": 350,
+ "companies": 7,
+ "spec": "Divide two integers **without** using multiplication, division or mod. The quotient truncates toward zero. If the result overflows 32 bits,\nreturn `2^31 - 1`.\n\n**Example**\n```\n10 / 3 = 3,   7 / -3 = -2,   -2147483648 / -1 = 2147483647\n```\n\n**Constraints**\n* `-2^31 <= dividend, divisor <= 2^31 - 1`; `divisor != 0`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Exponential subtraction",
+   "idea": "Subtract the largest doubled divisor (divisor·2^k) that still fits, adding 2^k to the quotient each time.",
+   "approach": "**Doubling.** Work with negative numbers (they have the larger range). Repeatedly find the largest `divisor << k` that still fits in the\nremaining dividend, subtract it and add `1 << k` to the quotient. Handle the single overflow case `MIN / -1` first.\n\n* Time: **O(log² n)** — at most 31 outer rounds, each doubling up to 31 times.\n* Space: **O(1)** — a few ints.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(x, y) {\n  let a = Math.abs(x), q = 0; const b = Math.abs(y);\n  A.step(`Divide ${a} by ${b} using only subtraction and doubling.`, A.vars({ remaining: a, quotient: q }));\n  while (a >= b) {\n    let chunk = b, mult = 1; const ladder = [`${b}×1`];\n    while (a >= chunk * 2) { chunk *= 2; mult *= 2; ladder.push(`${chunk / mult * mult}×${mult}`); }\n    a -= chunk; q += mult;\n    A.step(`Double ${b} until the next doubling would be too big: ${b} × ${mult} = ${chunk}. Subtract it; quotient += ${mult}.`, A.arr('doublings tried', ladder, { hl: { [ladder.length - 1]: 'ok' } }), A.vars({ remaining: a, quotient: q }));\n  }\n  const res = (x < 0) !== (y < 0) ? -q : q;\n  A.step(`Remaining ${a} is less than ${b}. Apply the sign: ${res}.`, A.text('Result', res, 'ok'));\n}\nA.scenario('100 / 7', 'dividend = 100, divisor = 7', () => run(100, 7));"
+  },
+  {
+   "v": "v2",
+   "name": "Long division in base 2",
+   "idea": "Decide each binary digit of the quotient from the highest to the lowest.",
+   "approach": "**Shift and subtract.** If the shifted divisor `divisor · 2ⁱ` fits into the rest, bit `i` of the quotient is 1 and the amount is subtracted. This always takes 32 steps. Here, `long long` is used for simplicity; the original problem allows only 32-bit numbers, where one would calculate with negative values.\n\n* Time: **O(log n)** — 32 steps for 32-bit numbers.\n* Space: **O(1)**",
+   "tc": "logn",
+   "sc": "1",
+   "trace": "function run(a, b) {\n  let r = Math.abs(a), q = 0; const d = Math.abs(b); let k = 0; while (d * 2 ** (k + 1) <= r) k++; A.step(`Divide ${r} by ${d}. The highest bit that can be set is ${k}.`, A.vars({ rest: r, divisor: d })); const B = []; for (let i = k; i >= 0; i--) { const v = d * 2 ** i, o = v <= r; if (o) { r -= v; q += 2 ** i; } B.push(o ? 1 : 0); A.step(`Bit ${i}: ${d} · ${2 ** i} = ${v} ${o ? `fits, ${r} is left` : 'is too large'}.`, A.chars('quotient', B.map(String), { hl: { [B.length - 1]: o ? 'ok' : 'bad' } }), A.vars({ rest: r, quotient: q })); } const s = (a < 0) !== (b < 0) ? -q : q; A.step(`The quotient is ${s}, the rest ${r} is ignored.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Two positive numbers', '100 / 7', () => run(100, 7));\nA.scenario('Different signs', '43 / -3', () => run(43, -3));"
+  }
+ ]
+}

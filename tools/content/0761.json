@@ -1,0 +1,31 @@
+{
+ "num": 761,
+ "slug": "special-binary-string",
+ "title": "Special Binary String",
+ "diff": "Hard",
+ "topic": "Recursion",
+ "cls": "SpecialBinaryString",
+ "order": 541,
+ "companies": 11,
+ "spec": "A binary string is **special** if it has as many 0s as 1s and every prefix has at least as many 1s as 0s. In one move you may swap two neighbouring non-empty special substrings. Return the largest string\n(alphabetically) you can reach.\n\n**Example**\n```\n\"11011000\" → \"11100100\"\n\"10\"       → \"10\"\n```\n\n**Constraints**\n* `1 <= s.length <= 50`, `s` is special",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Explore all swaps",
+   "idea": "Search every string that can be reached by swaps and keep the largest.",
+   "approach": "**State search.** Starting from `s`, swap every pair of neighbouring special substrings, collect new strings in a set and continue from them. The largest string found is the answer.\n\n* Time: **O(C(n) · n⁴)** — `C(n)` reachable strings, which grows like 2^n, with all pairs of neighbouring substrings tried in each.\n* Space: **O(C(n) · n)** — the set of strings, also growing like 2^n.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(s) {\n  const sp = t => { let o = 0; for (const c of t) { o += c === '1' ? 1 : -1; if (o < 0) return false; } return o === 0 && t.length > 0; }; const seen = [s], q = [s]; let best = s; A.step('Collect every string that can be reached.', A.chars('s', s));\n  while (q.length) { const t = q.shift(); if (t > best) best = t; const nw = []; for (let i = 0; i < t.length; i++) for (let j = i + 2; j < t.length; j++) for (let k = j + 2; k <= t.length; k++) if (sp(t.slice(i, j)) && sp(t.slice(j, k))) { const n = t.slice(0, i) + t.slice(j, k) + t.slice(i, j) + t.slice(k); if (!seen.includes(n)) { seen.push(n); q.push(n); nw.push(n); } } A.step(`From \"${t}\": ${nw.length ? `new ${nw.join(', ')}` : 'nothing new'}.`, A.chars('current', t), A.arr('seen', seen, { noIdx: true }), A.vars({ best })); }\n  A.step(`Largest: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Swap inside a block', '\"11011000\"', () => run('11011000'));\nA.scenario('Three outer blocks', '\"10110010\"', () => run('10110010'));"
+  },
+  {
+   "v": "v2",
+   "name": "Recursively sort the blocks",
+   "idea": "Read 1 as an opening and 0 as a closing bracket: sort the outer blocks in descending order, after doing the same inside each.",
+   "approach": "**Balanced brackets.** Cut the string into blocks that cannot be divided further: each starts with 1 and ends with the 0 that balances it. Improve the inside of each block recursively. Neighbouring blocks can be swapped, so they can be put in any order;\ndescending order gives the largest string.\n\n* Time: **O(n²)** — up to n/2 nesting levels, each copying and comparing O(n) characters.\n* Space: **O(n²)** — substrings held along the recursion.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(s0) {\n  A.step('Read 1 as \"(\" and 0 as \")\". The string is a balanced bracket expression.', A.chars('s', s0), A.text('as brackets', s0.replaceAll('1', '(').replaceAll('0', ')')));\n  const f = (s, d) => { if (!s) return ''; const b = []; let o = 0, st = 0; const raw = []; for (let i = 0; i < s.length; i++) { o += s[i] === '1' ? 1 : -1; if (!o) { raw.push(s.slice(st, i + 1)); st = i + 1; } } A.step(`Level ${d}: \"${s}\" splits into ${raw.length} block${raw.length > 1 ? 's' : ''}.`, A.chars('part', s), A.arr('blocks', raw)); raw.forEach(r => b.push('1' + f(r.slice(1, -1), d + 1) + '0')); b.sort().reverse(); A.step(`Level ${d}: with the insides improved, sort the blocks in descending order.`, A.arr('blocks', b), A.text('joined', b.join(''))); return b.join(''); };\n  const r = f(s0, 1); A.step(`Largest string: ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Swap inside a block', '\"11011000\"', () => run('11011000'));\nA.scenario('Swap outside and inside', '\"1011011000\"', () => run('1011011000'));"
+  }
+ ]
+}

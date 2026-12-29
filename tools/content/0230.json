@@ -1,0 +1,31 @@
+{
+ "num": 230,
+ "slug": "kth-smallest-element-in-a-bst",
+ "title": "Kth Smallest Element in a BST",
+ "diff": "Medium",
+ "topic": "Binary Search Tree",
+ "cls": "KthSmallestBST",
+ "order": 86,
+ "companies": 10,
+ "spec": "Given the root of a BST and an integer `k`, return the `k`-th smallest value (1-indexed).\n\n**Example 1**\n```\nInput:  root = [3,1,4,null,2], k = 1\nOutput: 1\n```\n\n**Example 2**\n```\nInput:  root = [5,3,6,2,4,null,null,1], k = 3\nOutput: 3\n```\n\n**Constraints**\n* `1 <= k <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Full in-order list",
+   "idea": "Collect every value in sorted order, then index k − 1.",
+   "approach": "**Collect everything.** A recursive in-order traversal fills a list; return `list.get(k - 1)`.\n\n* Time: **O(n)** — the whole tree is traversed even for small k.\n* Space: **O(n)** — the list.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, k) {\n  const root = A.mkTree(arr), vals = [], hl = {};\n  (function ino(n) { if (!n) return; ino(n.left); vals.push(n.val); hl[n.id] = 'sel'; A.step(`Collect ${n.val}.`, A.tree('BST', root, { hl }), A.arr('sorted values', vals)); ino(n.right); })(root);\n  A.step(`The answer is values[${k - 1}] = ${vals[k - 1]}, but we visited all ${vals.length} nodes.`, A.arr('sorted values', vals, { hl: { [k - 1]: 'ok' } }), A.text('Result', vals[k - 1], 'ok'));\n}\nA.scenario('k = 3', '[5,3,6,2,4,null,null,1]', () => run([5, 3, 6, 2, 4, null, null, 1], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Iterative in-order, stop early",
+   "idea": "Walk the BST in order and stop at the k-th visited node.",
+   "approach": "**Stack-based in-order.** Push the left spine; pop a node (the next smallest), decrement `k`; when `k` hits 0, return it. Otherwise\npush the left spine of its right child.\n\n* Time: **O(h + k)** — descend once, then pop k nodes.\n* Space: **O(h)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, k) {\n  const root = A.mkTree(arr), st = [], hl = {}; let n = root, count = 0;\n  A.step(`Walk the BST in order with a stack and stop at the ${k}th node.`, A.tree('BST', root));\n  while (true) {\n    for (; n; n = n.left) { st.push(n); hl[n.id] = 'sel'; }\n    n = st.pop(); count++;\n    if (count === k) { hl[n.id] = 'ok'; A.step(`Pop ${n.val}: it is visit number ${k}. Stop here; the rest of the tree is never touched.`, A.tree('BST', root, { hl }), A.stack('stack', st.map(x => x.val)), A.text('Result', n.val, 'ok')); return; }\n    hl[n.id] = 'dim';\n    A.step(`Pop ${n.val}: visit number ${count}. Continue with its right subtree.`, A.tree('BST', root, { hl: { ...hl, [n.id]: 'cur' } }), A.stack('stack', st.map(x => x.val)));\n    n = n.right;\n  }\n}\nA.scenario('k = 3', '[5,3,6,2,4,null,null,1]', () => run([5, 3, 6, 2, 4, null, null, 1], 3));"
+  }
+ ]
+}

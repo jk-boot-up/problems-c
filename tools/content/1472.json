@@ -1,0 +1,31 @@
+{
+ "num": 1472,
+ "slug": "design-browser-history",
+ "title": "Design Browser History",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "BrowserHistory",
+ "order": 590,
+ "companies": 9,
+ "spec": "A browser starts on `homepage`. `visit(url)` opens a page and clears the forward history. `back(steps)` and `forward(steps)` move as far as possible up to `steps` and return the current page.\n\n**Example**\n```\nvisit google, facebook, youtube; back(1) → facebook, back(1) → google\nforward(1) → facebook; visit linkedin; forward(2) → linkedin\nback(2) → google, back(7) → leetcode\n```\n\n**Constraints**\n* up to `5000` calls, `1 <= steps <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Two stacks",
+   "idea": "Pages behind and pages ahead are two stacks; steps move pages between them.",
+   "approach": "**Move page by page.** `back` pushes the current page on the forward stack and pops the previous one; `forward` does the reverse. `visit` clears the forward stack.\n\n* Time: **O(steps)** — per move; clearing is paid for by earlier visits.\n* Space: **O(n)** — both stacks.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(home, ops) {\n  const b = [], f = []; let c = home; const V = () => [A.arr('behind (top on the right)', b, { noIdx: true }), A.text('current', c, 'ok'), A.arr('ahead (top on the left)', f, { noIdx: true })]; A.step('Two stacks around the current page.', V()); for (const [o, x] of ops) { if (o === 'visit') { b.push(c); c = x; f.length = 0; A.step(`visit ${x}: the old page goes behind, the pages ahead are cleared.`, V()); } else { let n = 0; for (; n < x && (o === 'back' ? b : f).length; n++) { if (o === 'back') { f.unshift(c); c = b.pop(); } else { b.push(c); c = f.shift(); } } A.step(`${o}(${x}): moved ${n} page${n === 1 ? '' : 's'}.`, V()); } }\n}\nA.scenario('LeetCode example', '10 calls', () => run('leetcode', [['visit', 'google'], ['visit', 'facebook'], ['visit', 'youtube'], ['back', 1], ['back', 1], ['forward', 1], ['visit', 'linkedin'], ['forward', 2], ['back', 2], ['back', 7]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Array with two bounds",
+   "idea": "Keep the pages in a list; visiting overwrites the next slot and cuts off everything after it.",
+   "approach": "**An index and an end.** `at` is the current page and `last` the final valid one. Moving is arithmetic with a limit. A visit writes to `at + 1` and sets `last` there, so older pages behind it are simply ignored.\n\n* Time: **O(1)** — per call.\n* Space: **O(n)** — the visited pages.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(home, ops) {\n  const p = [home]; let a = 0, l = 0; const V = c => A.arr('pages', p, { range: [0, l], hl: { ...Object.fromEntries(p.map((_, i) => [i, i > l ? 'bad' : ''])), [a]: c } }); A.step(`Start on ${home}.`, V('ok')); for (const [o, x] of ops) { if (o === 'visit') { l = ++a; p[a] = x; A.step(`visit ${x}: write it at ${a}; nothing after it is valid.`, V('ok')); } else { a = o === 'back' ? Math.max(0, a - x) : Math.min(l, a + x); A.step(`${o}(${x}): now on ${p[a]}.`, V('cur')); } }\n}\nA.scenario('LeetCode example', '10 calls', () => run('leetcode', [['visit', 'google'], ['visit', 'facebook'], ['visit', 'youtube'], ['back', 1], ['back', 1], ['forward', 1], ['visit', 'linkedin'], ['forward', 2], ['back', 2], ['back', 7]]));\nA.scenario('Old pages are cut off', 'visit after going back', () => run('home', [['visit', 'a'], ['visit', 'b'], ['visit', 'c'], ['back', 3], ['visit', 'd'], ['forward', 5]]));"
+  }
+ ]
+}

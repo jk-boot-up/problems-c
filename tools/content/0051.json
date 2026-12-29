@@ -1,0 +1,31 @@
+{
+ "num": 51,
+ "slug": "n-queens",
+ "title": "N-Queens",
+ "diff": "Hard",
+ "topic": "Backtracking",
+ "cls": "NQueens",
+ "order": 165,
+ "companies": 17,
+ "spec": "Return all distinct solutions to the `n`-queens puzzle as boards of strings, where `'Q'` is a queen and `'.'` an empty square.\n\n**Example**\n```\nn = 4 → [[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"], [\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]]\n```\n\n**Constraints**\n* `1 <= n <= 9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test all orders of columns",
+   "idea": "Each row gets a different column; test the diagonals at the end.",
+   "approach": "**Brute force over permutations.** Different columns are ensured from the start. Only complete boards are tested: two queens share a diagonal if their distance in rows equals their distance in columns. Most orders have a conflict in the first rows already, but this is noticed late.\n\n* Time: **O(n! · n²)** — all orders, each with a comparison of all pairs.\n* Space: **O(n)** — one order, besides the result.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(n) {\n  let k = 0, t = 0; A.step('One queen per row, all in different columns.', A.vars({ n })); const f = p => { if (p.length === n) { t++; let x = null; for (let a = 0; a < n && !x; a++) for (let b = a + 1; b < n && !x; b++) if (b - a === Math.abs(p[a] - p[b])) x = [a, b]; if (!x) k++; const G = p.map(c => [...Array(n).keys()].map(j => (j === c ? 'Q' : '.'))); A.step(x ? `Columns ${p.join(', ')}: rows ${x[0]} and ${x[1]} share a diagonal.` : `Columns ${p.join(', ')}: a solution.`, A.grid('board', G, { hl: Object.fromEntries((x || [...p.keys()]).map(r => [`${r},${p[r]}`, x ? 'bad' : 'ok'])) }), A.vars({ tested: t, solutions: k })); return; } for (let c = 0; c < n; c++) if (!p.includes(c)) f([...p, c]); }; f([]); A.step(`${k} solutions in ${t} orders.`, A.text('Result', k, 'ok'));\n}\nA.scenario('Four queens', 'n = 4', () => run(4));"
+  },
+  {
+   "v": "v2",
+   "name": "Backtracking with attack sets",
+   "idea": "Row by row, place a queen in a column not attacked by column or either diagonal; record full boards.",
+   "approach": "**Backtracking.** Row by row, try each column whose `col[c]`, `d1[r + c]` and `d2[r - c + n - 1]` flags are free. When all rows are\nfilled, build the board strings.\n\n* Time: **O(n!)** — at most n choices in the first row, n − 1 in the next, and so on.\n* Space: **O(n)** — the flags and current placement (plus the output).",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(n) {\n  const qs = []; let count = 0;\n  const board = () => { const g = [...Array(n)].map(() => new Array(n).fill('')); qs.forEach((c, r) => (g[r][c] = '♛')); return g; };\n  (function place(r) {\n    if (r === n) { count++; A.step(`Board #${count} complete.`, A.grid('board', board(), { hl: qs.map((c, rr) => [`${rr},${c}`, 'ok']) })); return; }\n    for (let c = 0; c < n; c++) {\n      if (qs.some((cc, rr) => cc === c || Math.abs(cc - c) === r - rr)) continue;\n      qs.push(c); A.step(`Row ${r}: column ${c} is safe.`, A.grid('board', board(), { hl: qs.map((cc, rr) => [`${rr},${cc}`, rr === r ? 'cur' : 'sel']) }));\n      place(r + 1); qs.pop();\n    }\n  })(0);\n  A.step(`${count} boards for n = ${n}.`, A.text('Result', count, 'ok'));\n}\nA.scenario('n = 4', 'two boards', () => run(4));"
+  }
+ ]
+}

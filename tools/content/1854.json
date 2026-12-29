@@ -1,0 +1,31 @@
+{
+ "num": 1854,
+ "slug": "maximum-population-year",
+ "title": "Maximum Population Year",
+ "diff": "Easy",
+ "topic": "Prefix Sum",
+ "cls": "MaximumPopulationYear",
+ "order": 844,
+ "companies": 6,
+ "spec": "`logs[i] = [birth, death]`; a person counts from the year of birth up to the year before death. Return the earliest year with the largest population.\n\n**Example**\n```\n[[1993,1999],[2000,2010]]             → 1993\n[[1950,1961],[1960,1971],[1970,1981]] → 1960\n```\n\n**Constraints**\n* `1 <= logs.length <= 100`, years 1950 to 2050",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count for each birth year",
+   "idea": "The population is largest in some year of birth; count the living people there.",
+   "approach": "**Candidates.** The population only rises when somebody is born, so the earliest maximum is a birth year. Count for each of them; for ties, take the earlier one.\n\n* Time: **O(n²)** — `n` candidates, `n` people each.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(L) {\n  let m = 0, y = 0; const T = L.map(p => p.join('–')); A.step('Check every year of birth.', A.arr('logs', T, { noIdx: true })); L.forEach(([b], i) => { const o = L.map(p => p[0] <= b && b < p[1]), n = o.filter(Boolean).length; if (n > m || (n === m && b < y)) { m = n; y = b; } A.step(`${b}: ${n} alive.`, A.arr('logs', T, { noIdx: true, hl: Object.fromEntries(o.map((x, j) => [j, x ? 'ok' : ''])) }), A.vars({ best: m, year: y })); }); A.step(`Year ${y}.`, A.text('Result', y, 'ok'));\n}\nA.scenario('Four people', '4 people', () => run([[1980, 2000], [1990, 1995], [1994, 2010], [1995, 2005]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Births and deaths per year",
+   "idea": "Record +1 for a birth and -1 for a death and add up over the years.",
+   "approach": "**Difference array.** The population changes only in years with a birth or a death. The prefix sum over 101 years gives the population of each; a strict comparison keeps the earliest maximum.\n\n* Time: **O(n)** — plus 101 years.\n* Space: **O(1)** — 101 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(L) {\n  const Y = [...new Set(L.flat())].sort((a, b) => a - b), c = Y.map(() => 0); A.step('Record the changes per year. Only years with a change are shown.', A.arr('logs', L.map(p => p.join('–')), { noIdx: true }), A.arr('year', Y, { noIdx: true }), A.arr('change', c, { noIdx: true })); for (const [b, d] of L) { c[Y.indexOf(b)]++; c[Y.indexOf(d)]--; A.step(`${b} to ${d}: +1 and −1.`, A.arr('year', Y, { noIdx: true, hl: { [Y.indexOf(b)]: 'ok', [Y.indexOf(d)]: 'bad' } }), A.arr('change', c, { noIdx: true })); } let a = 0, m = 0, y = 0; Y.forEach((q, i) => { a += c[i]; if (a > m) { m = a; y = q; } A.step(`${q}: ${a} alive.`, A.arr('year', Y, { noIdx: true, hl: { [i]: 'cur' } }), A.arr('change', c, { noIdx: true, hl: { [i]: 'cur' } }), A.vars({ alive: a, best: m, year: y })); }); A.step(`Year ${y}.`, A.text('Result', y, 'ok'));\n}\nA.scenario('Overlapping lives', '3 people', () => run([[1950, 1961], [1960, 1971], [1970, 1981]]));\nA.scenario('Four people', '4 people', () => run([[1980, 2000], [1990, 1995], [1994, 2010], [1995, 2005]]));"
+  }
+ ]
+}

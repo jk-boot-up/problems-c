@@ -1,0 +1,31 @@
+{
+ "num": 539,
+ "slug": "minimum-time-difference",
+ "title": "Minimum Time Difference",
+ "diff": "Medium",
+ "topic": "Sorting",
+ "cls": "MinimumTimeDifference",
+ "order": 830,
+ "companies": 6,
+ "spec": "Return the smallest difference in minutes between any two of the times `\"HH:MM\"`. The clock wraps around at midnight.\n\n**Example**\n```\n[\"23:59\",\"00:00\"]         → 1\n[\"00:00\",\"23:59\",\"00:00\"] → 0\n```\n\n**Constraints**\n* `2 <= timePoints.length <= 2 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort the times",
+   "idea": "After sorting, only neighbours can be closest.",
+   "approach": "**Independent of the range.** Convert to minutes, sort, compare neighbours, and finally the last with the first plus one day.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the minutes.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(T) {\n  const M = T.map(t => +t.slice(0, 2) * 60 + +t.slice(3)); A.step('Convert the times into minutes.', A.arr('times', T, { noIdx: true }), A.arr('minutes', M, { noIdx: true })); M.sort((a, b) => a - b); let b = M[0] + 1440 - M.at(-1); A.step(`Sort. Across midnight, the difference is ${b}.`, A.arr('minutes', M, { noIdx: true, hl: { 0: 'alt', [M.length - 1]: 'alt' } }), A.vars({ best: b })); for (let i = 1; i < M.length; i++) { b = Math.min(b, M[i] - M[i - 1]); A.step(`${M[i]} − ${M[i - 1]} = ${M[i] - M[i - 1]}.`, A.arr('minutes', M, { noIdx: true, hl: { [i - 1]: 'cur', [i]: 'cur' } }), A.vars({ best: b })); } A.step(`Smallest difference: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Across midnight', '4 times', () => run(['23:50', '08:15', '00:05', '13:40']));"
+  },
+  {
+   "v": "v2",
+   "name": "Mark the minutes of the day",
+   "idea": "A day has only 1440 minutes, so marks replace sorting.",
+   "approach": "**Buckets.** Mark every minute that occurs; a minute that is marked twice gives 0. Then walk through the day and compare neighbouring marks. The last and the first mark are neighbours across midnight.\n\n* Time: **O(n)** — plus a walk over 1440 minutes.\n* Space: **O(1)** — 1440 marks.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(T) {\n  const M = T.map(t => +t.slice(0, 2) * 60 + +t.slice(3)), S = []; const F = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; A.step('Translate each time into minutes since midnight.', A.arr('times', T, { noIdx: true })); for (let i = 0; i < T.length; i++) { if (S.includes(M[i])) { A.step(`Minute ${M[i]} is marked already.`, A.arr('times', T, { noIdx: true, hl: { [i]: 'ok' } })); A.step('Two equal times.', A.text('Result', 0, 'ok')); return; } S.push(M[i]); A.step(`Mark minute ${M[i]}.`, A.arr('times', T, { noIdx: true, hl: { [i]: 'cur' } }), A.arr('marked minutes', S.slice().sort((a, b) => a - b), { noIdx: true })); } S.sort((a, b) => a - b); let b = 1440; for (let i = 1; i < S.length; i++) { b = Math.min(b, S[i] - S[i - 1]); A.step(`${F(S[i - 1])} to ${F(S[i])}: ${S[i] - S[i - 1]} minutes.`, A.arr('marked minutes', S, { noIdx: true, hl: { [i - 1]: 'cur', [i]: 'cur' } }), A.vars({ best: b })); } const w = S[0] + 1440 - S.at(-1); b = Math.min(b, w); A.step(`Across midnight, ${F(S.at(-1))} to ${F(S[0])}: ${w} minutes.`, A.arr('marked minutes', S, { noIdx: true, hl: { 0: 'alt', [S.length - 1]: 'alt' } }), A.vars({ best: b })); A.step(`Smallest difference: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Across midnight', '4 times', () => run(['23:50', '08:15', '00:05', '13:40']));\nA.scenario('Equal times', '3 times', () => run(['07:30', '23:59', '07:30']));"
+  }
+ ]
+}

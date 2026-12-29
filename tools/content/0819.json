@@ -1,0 +1,31 @@
+{
+ "num": 819,
+ "slug": "most-common-word",
+ "title": "Most Common Word",
+ "diff": "Easy",
+ "topic": "Hashmap",
+ "cls": "MostCommonWord",
+ "order": 680,
+ "companies": 7,
+ "spec": "Return the most frequent word of `paragraph` that is not in `banned`, in lower case. Upper and lower case do not matter, and punctuation separates words. The answer is unique.\n\n**Example**\n```\n\"Bob hit a ball, the hit BALL flew far after it was hit.\", banned = [\"hit\"] → \"ball\"\n\"a.\", banned = []                                                           → \"a\"\n```\n\n**Constraints**\n* `1 <= paragraph.length <= 1000`; symbols are `!?',;.` and space",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all words",
+   "idea": "Split the text and count each word with a loop over all words.",
+   "approach": "**No map.** For every word that is not banned, count equal words in the list and keep the best.\n\n* Time: **O(w² · l)** — `w` words of length `l`, all pairs compared.\n* Space: **O(n)** — the list of words.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(p, ban) {\n  const W = p.toLowerCase().split(/[^a-z]+/).filter(Boolean); let b = '', m = 0; A.step('Split the text into words.', A.arr('words', W, { noIdx: true })); W.forEach((w, i) => { if (ban.includes(w)) { A.step(`\"${w}\" is banned.`, A.arr('words', W, { noIdx: true, hl: { [i]: 'bad' } })); return; } const n = W.filter(x => x === w).length; if (n > m) { m = n; b = w; } A.step(`\"${w}\" occurs ${n} time${n > 1 ? 's' : ''}.`, A.arr('words', W, { noIdx: true, hl: Object.fromEntries(W.map((x, j) => [j, x === w ? 'ok' : ''])) }), A.vars({ best: b, count: m })); }); A.step(`Most common: \"${b}\".`, A.text('Result', b, 'ok'));\n}\nA.scenario('One banned word', 'banned: hit', () => run('Bob hit a ball, the hit BALL flew.', ['hit']));"
+  },
+  {
+   "v": "v2",
+   "name": "Count while reading",
+   "idea": "Read letter by letter; at the end of each word, count it unless it is banned.",
+   "approach": "**One pass.** Collect lower-case letters in a buffer. Any other character (or the end) finishes a word: look it up in the set of banned words, count it in a hash map and compare with the best count so far.\n\n* Time: **O(n + b)** — text length plus the length of the banned words.\n* Space: **O(n + b)** — map and set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(p, ban) {\n  const W = p.toLowerCase().split(/[^a-z]+/).filter(Boolean), c = {}; let b = ''; A.step('Split the text into lower-case words.', A.arr('words', W, { noIdx: true }), A.arr('banned', ban, { noIdx: true })); W.forEach((w, i) => { const x = ban.includes(w); if (!x) { c[w] = (c[w] || 0) + 1; if (c[w] > (c[b] || 0)) b = w; } A.step(x ? `\"${w}\" is banned: skip it.` : `\"${w}\" seen ${c[w]} time${c[w] > 1 ? 's' : ''}.`, A.arr('words', W, { noIdx: true, hl: { [i]: x ? 'bad' : 'cur' } }), A.map('count', c, { hl: w }), A.vars({ best: b || '–' })); }); A.step(`Most common: \"${b}\".`, A.text('Result', b, 'ok'));\n}\nA.scenario('One banned word', 'banned: hit', () => run('Bob hit a ball, the hit BALL flew.', ['hit']));\nA.scenario('Nothing banned', 'no banned words', () => run('To be, or not to be; to see!', []));"
+  }
+ ]
+}

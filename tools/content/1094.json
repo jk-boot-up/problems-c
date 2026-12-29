@@ -1,0 +1,40 @@
+{
+ "num": 1094,
+ "slug": "car-pooling",
+ "title": "Car Pooling",
+ "diff": "Medium",
+ "topic": "Prefix Sum",
+ "cls": "CarPooling",
+ "order": 495,
+ "companies": 11,
+ "spec": "A car with `capacity` empty seats drives east only. `trips[i] = [passengers, from, to]` picks up passengers at `from` and drops them at\n`to`. Return whether every trip can be served.\n\n**Example**\n```\ntrips = [[2,1,5],[3,3,7]], capacity = 4 → false\ntrips = [[2,1,5],[3,3,7]], capacity = 5 → true\n```\n\n**Constraints**\n* `1 <= trips.length <= 1000`, `0 <= from < to <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count at each boarding",
+   "idea": "The car can only become too full where somebody gets in.",
+   "approach": "**Brute force.** For the start of each trip, add the passengers of all trips that are running at this place. A trip that ends there does not count any more.\n\n* Time: **O(n²)** — all pairs of trips.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(T, k) {\n  const N = T.map(t => `${t[0]} from ${t[1]} to ${t[2]}`); A.step('Test each place where somebody gets in.', A.arr('trips', N), A.vars({ capacity: k })); for (let i = 0; i < T.length; i++) { const x = T[i][1], R = T.map((_, j) => j).filter(j => T[j][1] <= x && x < T[j][2]), p = R.reduce((a, j) => a + T[j][0], 0); A.step(`At ${x}: ${R.map(j => T[j][0]).join(' + ')} = ${p} passengers${p > k ? ', too many' : ''}.`, A.arr('trips', N, { hl: Object.fromEntries(R.map(j => [j, p > k ? 'bad' : 'ok'])) }), A.vars({ place: x, passengers: p, capacity: k })); if (p > k) { A.step('Not possible.', A.text('Result', false, 'bad')); return; } } A.step('The car is never too full.', A.text('Result', true, 'ok'));\n}\nA.scenario('Too full', 'capacity 4', () => run([[2, 1, 5], [3, 3, 7]], 4));\nA.scenario('Fits', 'capacity 5', () => run([[2, 1, 5], [3, 3, 7], [4, 7, 9]], 5));"
+  },
+  {
+   "v": "v2",
+   "name": "Heap of running trips",
+   "idea": "Go through the trips by start and let passengers out in time.",
+   "approach": "**Simulation.** Sort by start. Before new passengers get in, remove all trips from the heap whose end has been reached. The heap is ordered by the end, so they are on top.\n\n* Time: **O(n log n)** — sorting, and each trip enters and leaves the heap once.\n* Space: **O(n)** — sorted copy and heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(T, k) {\n  T = T.slice().sort((a, b) => a[1] - b[1]); const N = T.map(t => `${t[0]} from ${t[1]} to ${t[2]}`), Q = []; let p = 0; const V = i => [A.arr('trips', N, { hl: { [i]: 'cur' } }), A.arr('running, by end', Q.map(t => `${t[0]} until ${t[2]}`), { noIdx: true }), A.vars({ passengers: p, capacity: k })]; A.step('Sort the trips by start.', V(-1)); for (let i = 0; i < T.length; i++) { const t = T[i]; Q.sort((a, b) => a[2] - b[2]); while (Q.length && Q[0][2] <= t[1]) { const e = Q.shift(); p -= e[0]; A.step(`At ${e[2]}, ${e[0]} passengers have left.`, V(i)); } p += t[0]; Q.push(t); Q.sort((a, b) => a[2] - b[2]); A.step(`At ${t[1]}, ${t[0]} get in: ${p} in the car.`, V(i)); if (p > k) { A.step('Too many.', A.text('Result', false, 'bad')); return; } } A.step('The car was never too full.', A.text('Result', true, 'ok'));\n}\nA.scenario('Too full', 'capacity 4', () => run([[2, 1, 5], [3, 3, 7]], 4));\nA.scenario('Leaving and entering at one place', 'capacity 11', () => run([[3, 2, 7], [3, 7, 9], [8, 3, 9]], 11));"
+  },
+  {
+   "v": "v3",
+   "name": "Difference array sweep",
+   "idea": "Record passenger changes at each pick-up and drop-off point, then sweep the road keeping a running load.",
+   "approach": "**Difference array.** Add `passengers` at `from` and subtract at `to` (they leave before anyone boards there). Sweep positions `0..1000`\nkeeping a running sum; if it ever exceeds `capacity`, return `false`.\n\n* Time: **O(n + L)** — `L = 1001` positions.\n* Space: **O(L)** — one entry per position of the road.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(trips, cap) {\n  const L = Math.max(...trips.map(t => t[2])) + 1, ch = new Array(L).fill(0);\n  trips.forEach(([p, f, t]) => { ch[f] += p; ch[t] -= p; });\n  A.step(`Mark +passengers at each pick-up and −passengers at each drop-off.`, A.grid('trips [n, from, to]', trips), A.arr('change at position', ch));\n  let load = 0; const loads = [];\n  for (let x = 0; x < L; x++) {\n    load += ch[x]; loads.push(load);\n    if (ch[x]) A.step(`Position ${x}: ${ch[x] > 0 ? '+' : ''}${ch[x]} → ${load} on board${load > cap ? `, more than ${cap} seats!` : '.'}`, A.arr('load', loads, { hl: { [x]: load > cap ? 'bad' : 'ok' } }), A.vars({ capacity: cap }));\n    if (load > cap) { A.step('The car is over capacity.', A.text('Result', 'false', 'bad')); return; }\n  }\n  A.step('The load never exceeded the capacity.', A.text('Result', 'true', 'ok'));\n}\nA.scenario('Too full', 'capacity 4', () => run([[2, 1, 5], [3, 3, 7]], 4));\nA.scenario('Fits', 'capacity 5', () => run([[2, 1, 5], [3, 3, 7]], 5));"
+  }
+ ]
+}

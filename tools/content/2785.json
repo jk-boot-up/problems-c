@@ -1,0 +1,31 @@
+{
+ "num": 2785,
+ "slug": "sort-vowels-in-a-string",
+ "title": "Sort Vowels in a String",
+ "diff": "Medium",
+ "topic": "Strings",
+ "cls": "SortVowels",
+ "order": 1037,
+ "companies": 5,
+ "spec": "Consonants keep their places. The vowels (`a e i o u`, in lower and upper case) are rearranged by ascending ASCII value; capitals come first. Return the new string.\n\n**Example**\n```\n\"lEetcOde\" → \"lEOtcede\"\n\"lYmpH\"    → \"lYmpH\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`, only letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort the vowels",
+   "idea": "Take out all vowels, sort them, and put them back.",
+   "approach": "**Library sort.** Sorting characters uses their ASCII values, so capitals come first automatically.\n\n* Time: **O(n log n)** — sorting the vowels.\n* Space: **O(n)** — vowels and the new string.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s) {\n  const I = [...s].flatMap((c, i) => ('aeiouAEIOU'.includes(c) ? [i] : [])), v = I.map(i => s[i]), o = [...s]; A.step('Take out the vowels.', A.chars('s', s, { hl: Object.fromEntries(I.map(i => [i, 'alt'])) }), A.arr('vowels', v)); v.sort(); A.step('Sort them.', A.arr('vowels', v)); I.forEach((i, k) => { o[i] = v[k]; A.step(`Write ${v[k]} to index ${i}.`, A.chars('out', o, { hl: { [i]: 'ok' } }), A.arr('vowels', v, { hl: { [k]: 'cur' } })); }); A.step(`${o.join('')}.`, A.text('Result', o.join(''), 'ok'));\n}\nA.scenario('Capitals first', '\"lEetcOde\"', () => run('lEetcOde'));"
+  },
+  {
+   "v": "v2",
+   "name": "Counting sort",
+   "idea": "There are only ten different vowels; count them and write them back in order.",
+   "approach": "**Ten counters.** Count each vowel. Go through the string again: whenever a vowel stands there, write the smallest one that is left.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the new string.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const V = [...'AEIOUaeiou'], C = V.map(v => [...s].filter(c => c === v).length), o = [...s]; const M = h => A.map('left', Object.fromEntries(V.map((v, i) => [v, C[i]]).filter(e => e[1])), { hl: h }); A.step('Count the vowels.', A.chars('s', s, { hl: Object.fromEntries([...s].flatMap((c, i) => (V.includes(c) ? [[i, 'alt']] : []))) }), M()); let n = 0; o.forEach((c, i) => { if (!V.includes(c)) { A.step(`${c} is a consonant and stays.`, A.chars('out', o, { hl: { [i]: 'sel' } }), M()); return; } while (!C[n]) n++; o[i] = V[n]; C[n]--; A.step(`Place of a vowel: write ${V[n]}.`, A.chars('out', o, { hl: { [i]: 'ok' } }), M(V[n])); }); A.step(`${o.join('')}.`, A.text('Result', o.join(''), 'ok'));\n}\nA.scenario('Capitals first', '\"lEetcOde\"', () => run('lEetcOde'));\nA.scenario('No vowels', '\"lYmpH\"', () => run('lYmpH'));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 83,
+ "slug": "remove-duplicates-from-sorted-list",
+ "title": "Remove Duplicates from Sorted List",
+ "diff": "Easy",
+ "topic": "Linked List",
+ "cls": "DeduplicateSortedList",
+ "order": 609,
+ "companies": 8,
+ "spec": "Given the head of a sorted linked list, delete duplicates so that each value appears once.\n\n**Example**\n```\n[1,1,2]     → [1,2]\n[1,1,2,3,3] → [1,2,3]\n```\n\n**Constraints**\n* up to 300 nodes",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion",
+   "idea": "Clean the rest of the list first, then drop the head if it repeats.",
+   "approach": "**Trust the rest.** After the recursive call, the list behind the head has no duplicates. If its first value equals the head's, the head is not needed.\n\n* Time: **O(n)** — one call per node.\n* Space: **O(n)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  A.step('Go to the end, then work backwards.', A.list('list', a)); let r = [a.at(-1)]; A.step('The last node alone has no duplicates.', A.list('cleaned rest', r, { hl: { 0: 'ok' } })); for (let i = a.length - 2; i >= 0; i--) { const d = a[i] === r[0]; if (!d) r = [a[i], ...r]; A.step(d ? `${a[i]} is already first in the rest: drop this node.` : `${a[i]} is new: put it in front.`, A.list('list', a, { hl: { [i]: d ? 'bad' : 'cur' } }), A.list('cleaned rest', r, { hl: { 0: 'ok' } })); } A.step('The head is reached.', A.list('Result', r));\n}\nA.scenario('Two pairs', '[1,1,2,3,3]', () => run([1, 1, 2, 3, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Skip equal neighbours",
+   "idea": "In a sorted list equal values are neighbours, so unlink the next node while it repeats the current one.",
+   "approach": "**One pointer.** Stay on the current node. If the next node has the same value, link past it; only otherwise move on. Not moving after a deletion handles three or more copies.\n\n* Time: **O(n)** — every node once.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  const L = a.slice(); let i = 0; A.step('Start at the head.', A.list('list', L, { hl: { 0: 'cur' } })); while (i < L.length - 1) { if (L[i + 1] === L[i]) { A.step(`The next value is ${L[i]} again: link past it.`, A.list('list', L, { hl: { [i]: 'cur', [i + 1]: 'bad' } })); L.splice(i + 1, 1); } else { A.step(`${L[i + 1]} is new: move on.`, A.list('list', L, { hl: { [i]: 'sel', [i + 1]: 'cur' } })); i++; } } A.step('The end is reached.', A.list('Result', L));\n}\nA.scenario('Two pairs', '[1,1,2,3,3]', () => run([1, 1, 2, 3, 3]));\nA.scenario('Three copies', '[1,1,1,2]', () => run([1, 1, 1, 2]));"
+  }
+ ]
+}

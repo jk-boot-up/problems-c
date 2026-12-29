@@ -1,0 +1,31 @@
+{
+ "num": 120,
+ "slug": "triangle",
+ "title": "Triangle",
+ "diff": "Medium",
+ "topic": "Multidimensional DP",
+ "cls": "Triangle",
+ "order": 141,
+ "companies": 9,
+ "spec": "Given a `triangle` of numbers, return the minimum path sum from top to bottom. From row `i`, index `j`, you may move to index `j` or\n`j + 1` of the next row.\n\n**Example**\n```\n   2\n  3 4\n 6 5 7\n4 1 8 3\nOutput: 11   (2 + 3 + 5 + 1)\n```\n\n**Constraints**\n* `1 <= triangle.length <= 200`\n\n**Follow-up:** O(n) extra space, n = number of rows.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion",
+   "idea": "From each number, go to both neighbours in the next row.",
+   "approach": "**Direct translation.** The smallest sum from a number is its value plus the better way below. Inner numbers belong to many ways and are computed again each time.\n\n* Time: **O(2ⁿ)** — `n` rows with two choices each.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(T) {\n  const n = T.length; let b = Infinity, B = null, c = 0; const G = T.map(r => [...r, ...new Array(n - r.length).fill('')]); A.step('Try all ways from the top to the bottom.', A.grid('triangle', G)); const f = (r, i, s, P) => { s += T[r][i]; P = [...P, i]; if (r === n - 1) { c++; const m = s < b; if (m) { b = s; B = P; } A.step(`${P.map((j, k) => T[k][j]).join(' + ')} = ${s}${m ? ', the best so far' : ''}.`, A.grid('triangle', G, { hl: Object.fromEntries(P.map((j, k) => [`${k},${j}`, m ? 'ok' : 'sel'])) }), A.vars({ ways: c, best: b })); return; } f(r + 1, i, s, P); f(r + 1, i + 1, s, P); }; f(0, 0, 0, []); A.step(`Smallest sum ${b}.`, A.grid('triangle', G, { hl: Object.fromEntries(B.map((j, k) => [`${k},${j}`, 'ok'])) }), A.text('Result', b, 'ok'));\n}\nA.scenario('Four rows', '[[2],[3,4],[6,5,7],[4,1,8,3]]', () => run([[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Bottom-up with one row",
+   "idea": "Work from the bottom row up: each cell adds the cheaper of the two cells below it.",
+   "approach": "**Bottom-up.** Copy the last row into `best`. For each row going up, `best[j] = row[j] + min(best[j], best[j + 1])`. Then `best[0]` is the answer.\n\n* Time: **O(n²)** — every cell is processed once.\n* Space: **O(n)** — one row of partial sums.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(tri) {\n  const n = tri.length, W = n, g = tri.map(r => r.concat(new Array(W - r.length).fill(''))), best = new Array(n + 1).fill(0);\n  const view = (msg, i, j) => A.step(msg, A.grid('triangle', g, { hl: { ...(i >= 0 ? { [`${i},${j}`]: 'cur' } : {}), ...(i >= 0 && i + 1 < n ? { [`${i + 1},${j}`]: 'sel', [`${i + 1},${j + 1}`]: 'sel' } : {}) } }), A.arr('best (from below)', best.slice(0, n)));\n  view('Work upward. Below the last row, every path costs 0.', -1, 0);\n  for (let i = n - 1; i >= 0; i--) for (let j = 0; j <= i; j++) {\n    const m = Math.min(best[j], best[j + 1]); best[j] = tri[i][j] + m; g[i][j] = `${tri[i][j]}→${best[j]}`;\n    view(`Row ${i}, position ${j}: ${tri[i][j]} plus the cheaper of the two below (${m}) = ${best[j]}.`, i, j);\n  }\n  A.step(`The minimum path sum is ${best[0]}.`, A.text('Result', best[0], 'ok'));\n}\nA.scenario('Four rows', '[[2],[3,4],[6,5,7],[4,1,8,3]]', () => run([[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]]));"
+  }
+ ]
+}

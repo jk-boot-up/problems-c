@@ -1,0 +1,31 @@
+{
+ "num": 2065,
+ "slug": "maximum-path-quality-of-a-graph",
+ "title": "Maximum Path Quality of a Graph",
+ "diff": "Hard",
+ "topic": "Backtracking",
+ "cls": "MaximumPathQuality",
+ "order": 998,
+ "companies": 4,
+ "spec": "A path starts and ends at node 0 and takes at most `maxTime` seconds; nodes and edges can be used several times. Its quality is the sum of the values of all different nodes on it. Return the largest quality. Each node has at most four edges, and each edge takes at least 10 seconds.\n\n**Example**\n```\nvalues = [0,32,10,43], [[0,1,10],[1,2,15],[0,3,10]], maxTime = 49 → 75\n```\n\n**Constraints**\n* up to `1000` nodes and `2000` edges, `10 <= time, maxTime <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Walk in all directions",
+   "idea": "Follow every edge as long as there is time and check at node 0.",
+   "approach": "**Plain backtracking.** No preparation; the quality only counts when the walk is back at node 0. Many walks end somewhere without having enough time to return.\n\n* Time: **O(4^(T/10))** — at most ten edges with four choices each.\n* Space: **O(n + m)** — the graph.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(V, E, T, P) {\n  const N = P.map(([x, y], i) => ({ id: i, label: `${i}: ${V[i]}`, x, y })), S = []; let b = 0; A.step('Follow every edge as long as there is time.', A.graph('graph', N, E)); const f = (u, l) => { S.push(u); const q = [...new Set(S)].reduce((s, x) => s + V[x], 0); if (!u) b = Math.max(b, q); A.step(`Walk ${S.join(' → ')}: ${l} seconds left. ${u ? 'Not at node 0' : `Back at 0 with quality ${q}`}.`, A.graph('graph', N, E, { hl: { ...Object.fromEntries(S.map(x => [x, 'ok'])), [u]: 'cur' } }), A.vars({ best: b })); for (const [x, y, t] of E) { const v = x === u ? y : y === u ? x : -1; if (v >= 0 && t <= l) f(v, l - t); } S.pop(); }; f(0, T); A.step(`Best quality ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Only one branch fits', 'maxTime = 30', () => run([5, 10, 15, 20], [[0, 1, 10], [1, 2, 10], [0, 3, 10]], 30, [[180, 40], [80, 100], [80, 200], [300, 100]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Walk only if there is time to return",
+   "idea": "Use the shortest ways back to node 0 to cut off hopeless walks early.",
+   "approach": "**Backtracking with a return time.** Dijkstra first gives the shortest time from each node back to 0. During the walk, an edge is only taken if afterwards the way home still fits. A counter per node makes sure that values count only at the first visit.\n\n* Time: **O(4^(T/10))** — `T` is `maxTime`: at most ten edges with four choices; plus O(m log n) for Dijkstra.\n* Space: **O(n + m)** — graph and distances.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(V, E, T, P) {\n  const n = V.length, D = V.map(() => Infinity); D[0] = 0; for (let k = 0; k < n; k++) for (const [a, b, t] of E) { D[b] = Math.min(D[b], D[a] + t); D[a] = Math.min(D[a], D[b] + t); } const N = P.map(([x, y], i) => ({ id: i, label: `${i}: ${V[i]}`, x, y })), S = []; let b = 0; A.step('Each node shows its number and value, each edge its time.', A.graph('graph', N, E)); A.step('Shortest time back to node 0.', A.graph('graph', N, E), A.arr('home', D)); const G = u => A.graph('graph', N, E, { hl: { ...Object.fromEntries(S.map(x => [x, 'ok'])), [u]: 'cur' } }); const f = (u, l) => { S.push(u); const q = [...new Set(S)].reduce((s, x) => s + V[x], 0), w = q > b; b = Math.max(b, q); A.step(`Walk ${S.join(' → ')}: quality ${q}, ${l} seconds left, ${D[u]} needed for the way home.`, G(u), A.vars({ best: b })); for (const [x, y, t] of E) { const v = x === u ? y : y === u ? x : -1; if (v >= 0 && l - t >= D[v]) f(v, l - t); } S.pop(); }; f(0, T); A.step(`Best quality ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two branches fit', 'maxTime = 49', () => run([0, 32, 10, 43], [[0, 1, 10], [1, 2, 15], [0, 3, 10]], 49, [[180, 40], [80, 100], [80, 200], [300, 100]]));\nA.scenario('Only one branch fits', 'maxTime = 30', () => run([5, 10, 15, 20], [[0, 1, 10], [1, 2, 10], [0, 3, 10]], 30, [[180, 40], [80, 100], [80, 200], [300, 100]]));"
+  }
+ ]
+}

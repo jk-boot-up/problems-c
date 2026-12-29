@@ -1,0 +1,62 @@
+# 1217. Minimum Cost to Move Chips to The Same Position — v2: Count odd and even
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-cost-to-move-chips-to-the-same-position/)
+
+## Problem
+
+Moving a chip by 2 costs 0, moving it by 1 costs 1. Return the lowest cost to bring all chips to one position.
+
+**Example**
+```
+[1,2,3]        → 1
+[2,2,2,3,3]    → 2
+[1,1000000000] → 1
+```
+
+**Constraints**
+* `1 <= position.length <= 100`, positions up to `10^9`
+
+## Approach: Count odd and even
+
+> Moves by 2 are free, so only the parity of a position matters.
+
+**Two piles.** All chips on even positions can gather for free, and so can the odd ones. Then the smaller pile moves by 1.
+
+* Time: **O(n)** — one pass.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/move_chips.h` | Interface, with who frees what |
+| `src/move_chips.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_move_chips.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-try-each-position-as-target](../v1-try-each-position-as-target/README.md): Try each position as target (`O(n²)` time, `O(1)` space)

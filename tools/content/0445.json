@@ -1,0 +1,31 @@
+{
+ "num": 445,
+ "slug": "add-two-numbers-ii",
+ "title": "Add Two Numbers II",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "AddTwoNumbersII",
+ "order": 422,
+ "companies": 7,
+ "spec": "Two non-empty linked lists hold non-negative integers with the **most significant digit first**. Return their sum as a list in the same\norder, without reversing the input lists.\n\n**Example**\n```\n[7,2,4,3] + [5,6,4] → [7,8,0,7]    (7243 + 564 = 7807)\n[2,4,3]   + [5,6,4] → [8,0,7]\n[0] + [0]           → [0]\n```\n\n**Constraints**\n* `1 <= length <= 100`; no leading zeros except the number 0",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Two stacks",
+   "idea": "Digits are stored most-significant first, so push them on stacks to add from the end.",
+   "approach": "**Stacks.** Push each list's digits onto a stack, so popping yields digits from least significant. Add with a carry, and **prepend** each\nresult digit as a new head node, which builds the answer in the right order.\n\n* Time: **O(m + n)** — each digit is pushed and popped once.\n* Space: **O(m + n)** — the stacks.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(x, y) {\n  const a = x.slice(), b = y.slice(), out = []; let carry = 0;\n  A.step('Push each list onto a stack; the last digit ends up on top.', A.list('l1', x), A.list('l2', y), A.stack('stack 1', a), A.stack('stack 2', b));\n  while (a.length || b.length || carry) {\n    const p = a.length ? a.pop() : 0, q = b.length ? b.pop() : 0, s = p + q + carry;\n    out.unshift(s % 10);\n    A.step(`Pop ${p} and ${q}; ${p} + ${q} + carry ${carry} = ${s}. New head node ${s % 10}, carry ${Math.floor(s / 10)}.`, A.stack('stack 1', a), A.stack('stack 2', b), A.list('result', out, { hl: { 0: 'ok' } }));\n    carry = Math.floor(s / 10);\n  }\n  A.step(`Sum: [${out}].`, A.list('result', out));\n}\nA.scenario('Example', '[7,2,4,3] + [5,6,4]', () => run([7, 2, 4, 3], [5, 6, 4]));\nA.scenario('Final carry', '[9,9,9] + [1]', () => run([9, 9, 9], [1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Reverse the lists",
+   "idea": "Turn both lists around, add from the lowest digit, and build the result backwards.",
+   "approach": "**No extra memory.** After reversing, the lowest digits are in front, as in \"Add Two Numbers\". Each new digit is put in front of the result, so the result already has the right order. The input lists are changed.\n\n* Time: **O(m + n)** — reversing and adding.\n* Space: **O(1)** — besides the result.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(x, y) {\n  A.step('The highest digits are in front.', A.list('l1', x), A.list('l2', y)); const a = x.slice().reverse(), b = y.slice().reverse(), R = []; let c = 0; A.step('Reverse both lists.', A.list('l1', a), A.list('l2', b)); for (let i = 0; i < Math.max(a.length, b.length) || c; i++) { const p = a[i] ?? 0, q = b[i] ?? 0, s = p + q + c; R.unshift(s % 10); A.step(`${p} + ${q} + ${c} = ${s}: put ${s % 10} in front, carry ${s > 9 ? 1 : 0}.`, A.list('l1', a, { hl: { [i]: 'cur' } }), A.list('l2', b, { hl: { [i]: 'cur' } }), A.list('result', R, { hl: { 0: 'ok' } })); c = s > 9 ? 1 : 0; } A.step('Done.', A.list('Result', R));\n}\nA.scenario('Different lengths', '7243 + 564', () => run([7, 2, 4, 3], [5, 6, 4]));\nA.scenario('One more digit', '999 + 1', () => run([9, 9, 9], [1]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 410,
+ "slug": "split-array-largest-sum",
+ "title": "Split Array Largest Sum",
+ "diff": "Hard",
+ "topic": "Binary Search",
+ "cls": "SplitArrayLargestSum",
+ "order": 418,
+ "companies": 23,
+ "spec": "Split `nums` into `k` non-empty contiguous subarrays so that the **largest** subarray sum is as small as possible. Return that sum.\n\n**Example**\n```\nnums = [7,2,5,10,8], k = 2 → 18   ([7,2,5] and [10,8])\nnums = [1,2,3,4,5],  k = 2 → 9\nnums = [1,4,4],      k = 3 → 4\n```\n\n**Constraints**\n* `1 <= nums.length <= 1000`, `0 <= nums[i] <= 10^6`, `1 <= k <= min(50, nums.length)`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DP over prefixes and pieces",
+   "idea": "best[j][i] = the best largest sum for the first i numbers in j pieces, trying every position for the last cut.",
+   "approach": "**DP.** With prefix sums, `best[j][i] = min over p < i of max(best[j-1][p], sum(p..i-1))`. The answer is `best[k][n]`.\n\n* Time: **O(k · n²)** — `k · n` states, each trying `n` cut positions.\n* Space: **O(k · n)** — the table.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(nums, k) {\n  const n = nums.length, pre = [0]; nums.forEach(v => pre.push(pre[pre.length - 1] + v));\n  const INF = Infinity, best = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(INF)); best[0][0] = 0;\n  const show = () => best.map(r => r.map(v => (v === INF ? '∞' : v)));\n  A.step('best[j][i]: smallest possible largest sum for the first i numbers cut into j pieces.', A.arr('nums', nums), A.grid('best', show()));\n  for (let j = 1; j <= k; j++) {\n    for (let i = 1; i <= n; i++) for (let p = j - 1; p < i; p++) if (best[j - 1][p] !== INF) best[j][i] = Math.min(best[j][i], Math.max(best[j - 1][p], pre[i] - pre[p]));\n    A.step(`Row j = ${j} filled: every split of each prefix into ${j} piece${j > 1 ? 's' : ''}.`, A.grid('best', show(), { hl: Object.fromEntries(Array.from({ length: n + 1 }, (_, i) => [`${j},${i}`, 'cur'])) }));\n  }\n  A.step(`best[${k}][${n}] = ${best[k][n]}.`, A.grid('best', show(), { hl: { [`${k},${n}`]: 'ok' } }), A.text('Result', best[k][n], 'ok'));\n}\nA.scenario('Example', '[7,2,5,10,8], k = 2', () => run([7, 2, 5, 10, 8], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search on the cap",
+   "idea": "Binary search on the answer: can the array be cut into at most k pieces whose sums stay below a cap?",
+   "approach": "**Feasibility is monotone.** For a cap `c`, greedily extend the current piece until the next number would exceed `c`, then start a new\npiece. If that needs at most `k` pieces, any larger cap works too. Binary search `c` between `max(nums)` (each number must fit) and\n`sum(nums)` (one piece). Fewer than `k` pieces is fine, since pieces can always be split further.\n\n* Time: **O(n log S)** — `S` is the sum; each check is linear.\n* Space: **O(1)**.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(nums, k) {\n  let lo = Math.max(...nums), hi = nums.reduce((a, b) => a + b, 0);\n  A.step(`The answer is at least the biggest number (${lo}) and at most the total (${hi}). Binary search on that cap.`, A.arr('nums', nums), A.vars({ k, lo, hi }));\n  while (lo < hi) {\n    const cap = Math.floor((lo + hi) / 2), cut = []; let sum = 0, cnt = 1;\n    nums.forEach((v, i) => { if (sum + v > cap) { cnt++; sum = 0; cut.push(i); } sum += v; });\n    const hl = {}; let g = 0; nums.forEach((_, i) => { if (cut.includes(i)) g++; hl[i] = g % 2 ? 'alt' : 'cur'; });\n    A.step(`Cap ${cap}: greedy pieces need ${cnt}. ${cnt <= k ? `That is ≤ ${k}, so try a smaller cap.` : `More than ${k}, so the cap must grow.`}`, A.arr('nums', nums, { hl }), A.vars({ lo, hi, cap, pieces: cnt }));\n    if (cnt <= k) hi = cap; else lo = cap + 1;\n  }\n  A.step(`lo = hi = ${lo}: the smallest possible largest sum.`, A.text('Result', lo, 'ok'));\n}\nA.scenario('Example', '[7,2,5,10,8], k = 2', () => run([7, 2, 5, 10, 8], 2));"
+  }
+ ]
+}

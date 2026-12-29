@@ -1,0 +1,31 @@
+{
+ "num": 1456,
+ "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+ "title": "Maximum Number of Vowels in a Substring of Given Length",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "MaxVowels",
+ "order": 259,
+ "companies": 7,
+ "spec": "Return the maximum number of vowels in any substring of `s` with length `k`.\n\n**Example**\n```\ns = \"abciiidef\", k = 3 → 3,   s = \"aeiou\", k = 2 → 2,   s = \"leetcode\", k = 3 → 2\n```\n\n**Constraints**\n* `1 <= k <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count each part again",
+   "idea": "For every start, count the vowels among the next k letters.",
+   "approach": "**Brute force.** Neighbouring parts share `k - 1` letters, but nothing is reused.\n\n* Time: **O(n · k)** — `k` letters per start.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s, k) {\n  let b = 0; A.step(`Test all parts of length ${k}.`, A.chars('s', s)); for (let i = 0; i + k <= s.length; i++) { const V = [...Array(k).keys()].map(j => i + j).filter(j => 'aeiou'.includes(s[j])), n = V.length > b; b = Math.max(b, V.length); A.step(`${s.slice(i, i + k)}: ${V.length} vowel${V.length === 1 ? '' : 's'}${n ? ', a new maximum' : ''}.`, A.chars('s', s, { range: [i, i + k - 1], hl: Object.fromEntries(V.map(j => [j, n ? 'ok' : 'sel'])) }), A.vars({ best: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Three letters', '\"abciiidef\", k = 3', () => run('abciiidef', 3));\nA.scenario('No vowel', '\"rhythms\", k = 4', () => run('rhythms', 4));"
+  },
+  {
+   "v": "v2",
+   "name": "Fixed sliding window",
+   "idea": "Slide a window of size k, counting vowels that enter and leave.",
+   "approach": "**Rolling count.** Add 1 when a vowel enters the window, subtract 1 when one leaves; track the maximum.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — a counter.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, k) {\n  const v = c => 'aeiou'.includes(c); let cnt = 0, best = 0;\n  for (let i = 0; i < s.length; i++) {\n    cnt += v(s[i]); if (i >= k) cnt -= v(s[i - k]); best = Math.max(best, cnt);\n    A.step(`Window ending at ${i}: ${cnt} vowel${cnt === 1 ? '' : 's'}. Best ${best}.`, A.chars('s', s, { range: [Math.max(0, i - k + 1), i], hl: Object.fromEntries([...s].map((c, t) => [t, t >= i - k + 1 && t <= i && v(c) ? 'ok' : ''])) }), A.vars({ count: cnt, best }));\n  }\n  A.step(`Maximum: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('k = 3', 's = \"abciiidef\"', () => run('abciiidef', 3));"
+  }
+ ]
+}

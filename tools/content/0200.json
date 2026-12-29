@@ -1,0 +1,31 @@
+{
+ "num": 200,
+ "slug": "number-of-islands",
+ "title": "Number of Islands",
+ "diff": "Medium",
+ "topic": "Graph General",
+ "cls": "NumberOfIslands",
+ "order": 88,
+ "companies": 74,
+ "spec": "Given an `m × n` grid of `'1'` (land) and `'0'` (water), count the **islands**. An island is a group of land cells connected\nhorizontally or vertically; the grid is surrounded by water.\n\n**Example 1**\n```\nInput:\n11110\n11010\n11000\n00000\nOutput: 1\n```\n\n**Example 2**\n```\nInput:\n11000\n11000\n00100\n00011\nOutput: 3\n```\n\n**Constraints**\n* `1 <= m, n <= 300`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "BFS flood fill",
+   "idea": "Same scan, but explore each island breadth-first with a queue.",
+   "approach": "**Queue instead of stack.** Each new land cell is enqueued and marked; neighbours are explored level by level.\n\n* Time: **O(m·n)** — each cell is processed once.\n* Space: **O(min(m, n))** — the BFS frontier of a grid stays roughly as wide as its smaller side.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(rows) {\n  const g = rows.map(r => [...r]), m = g.length, n = g[0].length, color = {};\n  let count = 0;\n  for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) {\n    if (g[r][c] !== '1') continue;\n    count++; let q = [[r, c]]; g[r][c] = '0'; let wave = 0;\n    while (q.length) {\n      q.forEach(([x, y]) => (color[`${x},${y}`] = wave ? 'sel' : 'cur'));\n      A.step(`Island #${count}, BFS wave ${wave}: ${q.length} cell${q.length > 1 ? 's' : ''}.`, A.grid('grid', g.map(rw => rw.map(() => '')), { hl: Object.entries(color).concat(rows.flatMap((rw, i) => [...rw].map((ch, j) => (ch === '1' && !color[`${i},${j}`] ? [`${i},${j}`, 'bar'] : null)).filter(Boolean))) }), A.vars({ islands: count }));\n      q.forEach(([x, y]) => (color[`${x},${y}`] = 'ok'));\n      const nq = [];\n      for (const [x, y] of q) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy; if (a >= 0 && a < m && b >= 0 && b < n && g[a][b] === '1') { g[a][b] = '0'; nq.push([a, b]); } }\n      q = nq; wave++;\n    }\n  }\n  A.step(`${count} islands.`, A.text('Result', count, 'ok'));\n}\nA.scenario('One big island', 'the first example', () => run(['11110', '11010', '11000', '00000']));"
+  },
+  {
+   "v": "v2",
+   "name": "DFS flood fill",
+   "idea": "Scan the grid; each unvisited land cell starts a new island, which a flood fill sinks completely.",
+   "approach": "**Flood fill.** For each `'1'`, count one island and run DFS to turn the whole connected region into `'0'`, so it is never counted\nagain. (Iterative DFS with an explicit stack avoids deep recursion on large islands.)\n\n* Time: **O(m·n)** — each cell is visited a constant number of times.\n* Space: **O(m·n)** — the stack in the worst case (one giant island).",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(rows) {\n  const g = rows.map(r => [...r]), m = g.length, n = g[0].length, color = {};\n  const hues = ['ok', 'sel', 'alt', 'cur'];\n  const view = () => A.grid('grid', g.map(r => r.map(() => '')), { hl: Object.entries(color).concat(rows.flatMap((r, i) => [...r].map((ch, j) => (ch === '1' && !color[`${i},${j}`] ? [`${i},${j}`, 'bar'] : null)).filter(Boolean))) });\n  let count = 0;\n  A.step('Grey cells are unvisited land. Scan the grid; each new land cell starts an island, and a flood fill colours all of it.', view(), A.vars({ islands: 0 }));\n  for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) {\n    if (g[r][c] !== '1') continue;\n    count++; const hue = hues[(count - 1) % hues.length];\n    const st = [[r, c]]; g[r][c] = '0'; color[`${r},${c}`] = hue; let size = 1;\n    while (st.length) { const [x, y] = st.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy; if (a >= 0 && a < m && b >= 0 && b < n && g[a][b] === '1') { g[a][b] = '0'; color[`${a},${b}`] = hue; st.push([a, b]); size++; } } }\n    A.step(`Land at (${r},${c}) is new: island #${count}. The flood fill marks all ${size} of its cells as visited.`, view(), A.vars({ islands: count }));\n  }\n  A.step(`The scan is complete. There ${count === 1 ? 'is 1 island' : `are ${count} islands`}.`, view(), A.text('Result', count, 'ok'));\n}\nA.scenario('Three islands', 'the second example', () => run(['11000', '11000', '00100', '00011']));\nA.scenario('One big island', 'the first example', () => run(['11110', '11010', '11000', '00000']));"
+  }
+ ]
+}

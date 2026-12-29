@@ -1,0 +1,40 @@
+{
+ "num": 350,
+ "slug": "intersection-of-two-arrays-ii",
+ "title": "Intersection of Two Arrays II",
+ "diff": "Easy",
+ "topic": "Arrays & Hashing",
+ "cls": "IntersectionOfTwoArraysII",
+ "order": 299,
+ "companies": 9,
+ "spec": "Return the intersection of `nums1` and `nums2`, where each value appears as many times as it shows in **both** arrays, in any order.\n\n**Example**\n```\n[1,2,2,1], [2,2] → [2,2],   [4,9,5], [9,4,9,8,4] → [4,9]\n```\n\n**Constraints**\n* `1 <= length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Strike out matches",
+   "idea": "Search each number in the other array and mark the place as used.",
+   "approach": "**Brute force.** Every place of `nums2` can be used only once, so a number appears as often as it occurs in both arrays.\n\n* Time: **O(m · n)** — one search per number.\n* Space: **O(n)** — marks for `nums2`, besides the result.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const O = [], U = {}; A.step('Search each number of nums1 in nums2.', A.arr('nums1', a), A.arr('nums2', b)); a.forEach((x, i) => { const j = b.findIndex((y, k) => y === x && !U[k]), o = j >= 0; if (o) { U[j] = 'sel'; O.push(x); } A.step(o ? `${x} found at ${j}: use this place.` : `No unused ${x} is left.`, A.arr('nums1', a, { hl: { [i]: o ? 'ok' : 'bad' } }), A.arr('nums2', b, { hl: { ...U, ...(o ? { [j]: 'ok' } : {}) } }), A.arr('result', O, { noIdx: true })); }); A.step('Done.', A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two equal numbers', '[1,2,2,1] and [2,2]', () => run([1, 2, 2, 1], [2, 2]));\nA.scenario('One place each', '[2,2,3] and [3,2]', () => run([2, 2, 3], [3, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort and walk together",
+   "idea": "Two pointers move through both sorted arrays.",
+   "approach": "**Merge pattern.** Equal numbers form a pair, and both pointers move on. Otherwise, the pointer at the smaller number moves. This also fits if the arrays are already sorted or too large for the memory.\n\n* Time: **O(m log m + n log n)** — sorting; the walk is linear.\n* Space: **O(m + n)** — sorted copies.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  a = a.slice().sort((x, y) => x - y); b = b.slice().sort((x, y) => x - y); const O = []; let i = 0, j = 0; A.step('Sort both arrays.', A.arr('nums1', a), A.arr('nums2', b)); while (i < a.length && j < b.length) { const x = a[i], y = b[j]; if (x === y) O.push(x); A.step(x === y ? `${x} on both sides: a pair.` : `${Math.min(x, y)} is smaller: move this pointer.`, A.arr('nums1', a, { hl: { [i]: x === y ? 'ok' : x < y ? 'bad' : 'cur' } }), A.arr('nums2', b, { hl: { [j]: x === y ? 'ok' : y < x ? 'bad' : 'cur' } }), A.arr('result', O, { noIdx: true })); if (x <= y) i++; if (y <= x) j++; } A.step('One array is finished.', A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Pair of equal numbers', '[1,2,2,1] and [2,2]', () => run([1, 2, 2, 1], [2, 2]));\nA.scenario('Different counts', '[4,9,5] and [9,4,9,8,4]', () => run([4, 9, 5], [9, 4, 9, 8, 4]));"
+  },
+  {
+   "v": "v3",
+   "name": "Hash map counts",
+   "idea": "Count nums1 in a hash map; each value of nums2 that still has a count left is matched once.",
+   "approach": "**Counting.** Count `nums1` in a `HashMap`. For each value of `nums2` with a positive count, output it and decrement the count.\n\n* Time: **O(m + n)** — linear map operations.\n* Space: **O(m)** — the map.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const cnt = new Map(); a.forEach(x => cnt.set(x, (cnt.get(x) || 0) + 1)); const out = [];\n  A.step('Count the values of nums1.', A.arr('nums1', a), A.hashTable('counts', cnt));\n  b.forEach((x, i) => { const c = cnt.get(x) || 0; if (c) { cnt.set(x, c - 1); out.push(x); } A.step(c ? `${x} still has ${c} copy${c > 1 ? 'ies' : ''} in nums1: match one.` : `No copy of ${x} left in nums1.`, A.arr('nums2', b, { hl: { [i]: c ? 'ok' : 'dim' } }), A.hashTable('counts', cnt, { hl: x }), A.arr('result', out)); });\n}\nA.scenario('Repeats', 'nums1 = [1,2,2,1], nums2 = [2,2]', () => run([1, 2, 2, 1], [2, 2]));"
+  }
+ ]
+}

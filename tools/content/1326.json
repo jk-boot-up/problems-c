@@ -1,0 +1,31 @@
+{
+ "num": 1326,
+ "slug": "minimum-number-of-taps-to-open-to-water-a-garden",
+ "title": "Minimum Number of Taps to Open to Water a Garden",
+ "diff": "Hard",
+ "topic": "Greedy",
+ "cls": "MinTapsToWaterGarden",
+ "order": 533,
+ "companies": 13,
+ "spec": "A garden runs from 0 to `n` with a tap at every integer point. Tap `i` waters `[i - ranges[i], i + ranges[i]]`. Return the minimum number of taps to open so the whole garden is watered, or\n-1.\n\n**Example**\n```\nn = 5, ranges = [3,4,1,1,0,0] → 1\nn = 3, ranges = [0,0,0,0]     → -1\n```\n\n**Constraints**\n* `1 <= n <= 10^4`, `0 <= ranges[i] <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DP over the covered length",
+   "idea": "dp[x] is the fewest taps that water 0 to x; each tap improves every point in its range.",
+   "approach": "**Relax ranges.** Handle taps from left to right. A tap covering `[l, r]` can water up to any `x` in it at the cost `dp[l] + 1`, since everything up to `l` is watered already.\n\n* Time: **O(n · R)** — `R` is the largest range.\n* Space: **O(n)** — the table.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(n, r) {\n  const dp = new Array(n + 1).fill('∞'); dp[0] = 0; const v = x => x === '∞' ? 1e9 : x; A.step('dp[x] is the fewest taps that water 0 to x.', A.arr('ranges', r), A.arr('dp', dp));\n  r.forEach((x, i) => { const l = Math.max(0, i - x), e = Math.min(n, i + x); for (let k = l + 1; k <= e; k++) if (v(dp[l]) + 1 < v(dp[k])) dp[k] = v(dp[l]) + 1; A.step(`Tap ${i} covers ${l} to ${e}: these points cost at most dp[${l}] + 1.`, A.arr('ranges', r, { hl: { [i]: 'cur' } }), A.arr('dp', dp, { range: [l, e] })); });\n  const a = dp[n] === '∞' ? -1 : dp[n]; A.step(`dp[${n}] gives ${a}.`, A.text('Result', a, a < 0 ? 'bad' : 'ok'));\n}\nA.scenario('Three taps', 'n = 7', () => run(7, [1, 2, 1, 0, 2, 1, 0, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy reach",
+   "idea": "For each left end remember how far right a tap can reach, then jump greedily like in Jump Game II.",
+   "approach": "**Jump game in disguise.** `reach[l]` is the farthest right end among taps whose left end is `l`. Move along the garden, tracking the farthest reachable point. When the current tap's coverage\nends, open the tap that got that farthest point. If it does not get past the current point, there is a dry gap.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the reach array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, r) {\n  const R = new Array(n + 1).fill(0); r.forEach((x, i) => { const l = Math.max(0, i - x); R[l] = Math.max(R[l], Math.min(n, i + x)); });\n  A.step('For every left end, keep the farthest right end of any tap starting there.', A.arr('ranges', r), A.arr('reach', R)); let taps = 0, end = 0, far = 0;\n  for (let i = 0; i < n; i++) { far = Math.max(far, R[i]); if (i === end) { if (far <= i) { A.step(`Watered up to ${i} and no tap goes further: a dry gap.`, A.arr('reach', R, { hl: { [i]: 'bad' } }), A.text('Result', -1, 'bad')); return; } taps++; end = far; A.step(`Coverage ends at ${i}. Open the tap that reaches ${far}.`, A.arr('reach', R, { range: [0, i], hl: { [i]: 'cur' } }), A.vars({ taps, 'watered up to': end })); } else A.step(`Point ${i} is already wet. Farthest reach known: ${far}.`, A.arr('reach', R, { hl: { [i]: 'sel' } }), A.vars({ taps, farthest: far })); }\n  A.step(`${taps} tap${taps === 1 ? '' : 's'} water everything.`, A.text('Result', taps, 'ok'));\n}\nA.scenario('One tap is enough', 'n = 5', () => run(5, [3, 4, 1, 1, 0, 0]));\nA.scenario('Three taps', 'n = 7', () => run(7, [1, 2, 1, 0, 2, 1, 0, 1]));\nA.scenario('Dry gap', 'n = 4, ranges = [1,1,0,0,0]', () => run(4, [1, 1, 0, 0, 0]));"
+  }
+ ]
+}

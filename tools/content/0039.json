@@ -1,0 +1,31 @@
+{
+ "num": 39,
+ "slug": "combination-sum",
+ "title": "Combination Sum",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "CombinationSum",
+ "order": 103,
+ "companies": 25,
+ "spec": "Given **distinct** positive `candidates` and a `target`, return all unique combinations whose sum is `target`. Each candidate may be\nused **any number of times**. Two combinations are different if some number is used a different number of times.\n\n**Example**\n```\nInput:  candidates = [2,3,6,7], target = 7\nOutput: [[2,2,3],[7]]\n```\n\n**Constraints**\n* `1 <= candidates.length <= 30`; `2 <= candidates[i] <= 40`; `1 <= target <= 40`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Build up by sums",
+   "idea": "Collect all combinations for every sum from 0 to the target.",
+   "approach": "**Table of combinations.** `ways[s]` holds all combinations with the sum `s`. Take the candidates one after the other; each combination for `s - candidate` plus the candidate is one for `s`. Since candidates are added in order, no combination appears twice. All smaller sums are stored as well, also those that never lead to the target.\n\n* Time: **O(T · C)** — `T` is the target, `C` the number of stored combinations with their lengths; exponential in the worst case.\n* Space: **O(T · C)** — all combinations of all sums.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(C, t) {\n  const W = [...Array(t + 1)].map(() => []); W[0].push([]); const F = () => A.map('combinations by sum', Object.fromEntries(W.map((l, s) => [s, l.map(c => c.join('+') || 'empty').join(', ') || '–']))); A.step('Only the sum 0 is possible: with nothing.', A.arr('candidates', C), F()); for (const c of C.slice().sort((a, b) => a - b)) { for (let s = c; s <= t; s++) { if (!W[s - c].length) continue; for (const w of W[s - c].slice()) W[s].push([...w, c]); A.step(`Add ${c} to the combinations of ${s - c}: sum ${s}.`, A.arr('candidates', C, { hl: { [C.indexOf(c)]: 'cur' } }), F()); } } A.step(`${W[t].length} combination${W[t].length === 1 ? '' : 's'} for ${t}.`, A.arr('Result', W[t].map(c => c.join('+')), { noIdx: true }));\n}\nA.scenario('Target 7', '[2,3,6,7]', () => run([2, 3, 6, 7], 7));\nA.scenario('Target 8', '[2,3,5]', () => run([2, 3, 5], 8));"
+  },
+  {
+   "v": "v2",
+   "name": "Sorted backtracking",
+   "idea": "Try candidates in sorted order, allowing reuse; stop a branch as soon as a candidate exceeds what remains.",
+   "approach": "**Backtracking from a start index.** Sort the candidates. `bt(start, remaining)`: if `remaining == 0`, record the path. Otherwise for\n`i >= start`, break once `candidates[i] > remaining`; else push it and recurse with the **same** `i` (reuse allowed).\n\n* Time: **O(N^(T/M))** — roughly, with T the target and M the smallest candidate (the depth of the search tree).\n* Space: **O(T/M)** — the recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(cands, target) {\n  const c = cands.slice().sort((x, y) => x - y), out = [], path = [];\n  A.step(`Sorted candidates: [${c}]. Each may be reused. Stop a branch once a candidate is larger than what remains.`, A.arr('candidates', c), A.vars({ target }));\n  (function bt(start, rem) {\n    if (rem === 0) { out.push('[' + path + ']'); A.step(`[${path}] adds up to ${target}. Record it.`, A.stack('path', path), A.arr('found', out, { hl: { [out.length - 1]: 'ok' } })); return; }\n    for (let i = start; i < c.length; i++) {\n      if (c[i] > rem) { A.step(`${c[i]} is larger than the remaining ${rem}. Every candidate after it is too, so stop this branch.`, A.arr('candidates', c, { hl: { [i]: 'bad' } }), A.stack('path', path), A.vars({ remaining: rem })); break; }\n      path.push(c[i]);\n      A.step(`Take ${c[i]}: ${rem - c[i]} remains.`, A.arr('candidates', c, { hl: { [i]: 'cur' } }), A.stack('path', path), A.vars({ remaining: rem - c[i] }));\n      bt(i, rem - c[i]);\n      path.pop();\n    }\n  })(0, target);\n  A.step(`Combinations: ${out.join(', ')}.`, A.arr('found', out));\n}\nA.scenario('Target 7', 'candidates = [2,3,6,7]', () => run([2, 3, 6, 7], 7));"
+  }
+ ]
+}

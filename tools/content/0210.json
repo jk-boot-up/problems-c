@@ -1,0 +1,31 @@
+{
+ "num": 210,
+ "slug": "course-schedule-ii",
+ "title": "Course Schedule II",
+ "diff": "Medium",
+ "topic": "Graph General",
+ "cls": "CourseScheduleII",
+ "order": 93,
+ "companies": 34,
+ "spec": "Same setup as Course Schedule: `prerequisites[i] = [a, b]` means `b` before `a`. Return **an ordering** of all courses that respects\nevery prerequisite, or an empty array if impossible. Any valid order is accepted.\n\n**Example 1**\n```\nInput:  numCourses = 2, prerequisites = [[1,0]]\nOutput: [0,1]\n```\n\n**Example 2**\n```\nInput:  numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]\nOutput: [0,1,2,3] or [0,2,1,3]\n```\n\n**Constraints**\n* `1 <= numCourses <= 2000`; pairs are unique.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Depth-first search",
+   "idea": "A course is finished after all of its requirements, so write it down when its call ends.",
+   "approach": "**Post-order.** Each course calls all courses it needs, and is appended afterwards. Three states detect cycles: not visited, in progress, done. Reaching a course that is in progress means a circle, so no order exists.\n\n* Time: **O(V + E)** — each course and each requirement once.\n* Space: **O(V + E)** — lists, states and recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, E) {\n  const S = {}, O = [], N = [...Array(n).keys()].map(i => ({ id: i })), G = E.map(([a, b]) => [a, b]), V = () => [A.graph('course → requirement', N, G, { directed: true, hl: { ...S } }), A.arr('order', O, { noIdx: true })]; A.step('Each arrow leads to a required course.', V()); const f = c => { if (S[c]) { A.step(S[c] === 'ok' ? `Course ${c} is already done.` : `Course ${c} is still in progress: a circle.`, V()); return S[c] === 'ok'; } S[c] = 'cur'; A.step(`Begin course ${c}: first all requirements.`, V()); for (const [a, b] of E) if (a === c && !f(b)) return false; S[c] = 'ok'; O.push(c); A.step(`Everything for ${c} is done: write it down.`, V()); return true; }; for (let c = 0; c < n; c++) if (!S[c] && !f(c)) { A.step('There is no order.', A.text('Result', '[]', 'bad')); return; } A.step('All courses are ordered.', A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two ways to the last course', '4 courses', () => run(4, [[1, 0], [2, 0], [3, 1], [3, 2]]));\nA.scenario('Circle', '3 courses', () => run(3, [[0, 1], [1, 2], [2, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Kahn's topological sort",
+   "idea": "Kahn's algorithm produces a valid order directly: the order in which courses become ready.",
+   "approach": "**Kahn's algorithm, recording the order.** Repeatedly take a course with in-degree 0, append it to the answer, and decrement its\ndependants. If fewer than `numCourses` were taken, there is a cycle: return `[]`.\n\n* Time: **O(V + E)** — each course and edge is processed once.\n* Space: **O(V + E)** — adjacency lists, in-degrees, the queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, pre) {\n  const nodes = [...Array(n).keys()].map(i => ({ id: i, label: i })), edges = pre.map(([a, b]) => [b, a]);\n  const indeg = new Array(n).fill(0), next = [...Array(n)].map(() => []);\n  pre.forEach(([a, b]) => { next[b].push(a); indeg[a]++; });\n  const q = [], order = [], done = {}; for (let i = 0; i < n; i++) if (!indeg[i]) q.push(i);\n  A.step('Courses with no prerequisites are ready. The order in which courses become ready is a valid schedule.', A.graph('courses', nodes, edges, { directed: true }), A.arr('in-degree', indeg), A.arr('ready', q));\n  while (q.length) {\n    const c = q.shift(); order.push(c); done[c] = 'ok';\n    next[c].forEach(d => { if (--indeg[d] === 0) q.push(d); });\n    A.step(`Take ${c}; its dependants lose a prerequisite.`, A.graph('courses', nodes, edges, { directed: true, hl: { ...done, [c]: 'cur' } }), A.arr('in-degree', indeg), A.arr('ready', q), A.arr('order', order, { hl: { [order.length - 1]: 'ok' } }));\n  }\n  A.step(order.length === n ? `Order: [${order}].` : 'A cycle blocks some courses, so the answer is [].', A.text('Result', JSON.stringify(order.length === n ? order : []), order.length === n ? 'ok' : 'bad'));\n}\nA.scenario('Diamond', 'n = 4, [[1,0],[2,0],[3,1],[3,2]]', () => run(4, [[1, 0], [2, 0], [3, 1], [3, 2]]));\nA.scenario('Six courses', 'n = 6, [[2,0],[2,1],[3,2],[4,2],[5,3],[5,4]]', () => run(6, [[2, 0], [2, 1], [3, 2], [4, 2], [5, 3], [5, 4]]));"
+  }
+ ]
+}

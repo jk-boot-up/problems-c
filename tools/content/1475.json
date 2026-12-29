@@ -1,0 +1,31 @@
+{
+ "num": 1475,
+ "slug": "final-prices-with-a-special-discount-in-a-shop",
+ "title": "Final Prices With a Special Discount in a Shop",
+ "diff": "Easy",
+ "topic": "Monotonic Stack",
+ "cls": "FinalPrices",
+ "order": 473,
+ "companies": 7,
+ "spec": "Item `i` costs `prices[i]`. Its discount is `prices[j]` for the **first** `j > i` with `prices[j] <= prices[i]` (no discount if none).\nReturn the final prices.\n\n**Example**\n```\n[8,4,6,2,3] → [4,2,4,2,3]\n[1,2,3,4,5] → [1,2,3,4,5]\n[10,1,1,6]  → [9,0,1,6]\n```\n\n**Constraints**\n* `1 <= prices.length <= 500`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Look ahead for each price",
+   "idea": "Search the first later price that is not higher.",
+   "approach": "**Brute force.** The first match behind the price is the discount. Without a match, the price stays.\n\n* Time: **O(n²)** — for increasing prices, every search runs to the end.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  const O = a.slice(); A.step('Search a discount for each price.', A.arr('prices', a)); a.forEach((x, i) => { let j = i + 1; const S = {}; while (j < a.length && a[j] > x) S[j++] = 'bad'; const o = j < a.length; if (o) O[i] -= a[j]; A.step(o ? `${x} - ${a[j]} = ${O[i]}.` : `No later price is ${x} or lower.`, A.arr('prices', a, { hl: { ...S, ...(o ? { [j]: 'ok' } : {}), [i]: 'cur' } }), A.arr('final prices', O, { hl: { [i]: 'ok' } })); }); A.step('Done.', A.arr('Result', O));\n}\nA.scenario('Mixed prices', '[8,4,6,2,3]', () => run([8, 4, 6, 2, 3]));\nA.scenario('Equal prices', '[10,1,1,6]', () => run([10, 1, 1, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Next smaller-or-equal with a stack",
+   "idea": "Each item's discount is the next item to its right that costs no more; a monotonic stack finds all of them in one pass.",
+   "approach": "**Pending items.** Keep a stack of indices still waiting for their discount (their prices increase up the stack). When a new price is `<=`\nthe price on top, that top item gets this discount: pop it and subtract. Then push the new index.\n\n* Time: **O(n)** — each price is pushed and popped at most once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(prices) {\n  const out = prices.slice(), st = [];\n  A.step('Walk the prices. The stack holds items still waiting for a cheaper-or-equal item to their right.', A.arr('prices', prices), A.stack('waiting (index)', st));\n  prices.forEach((p, j) => {\n    const got = [];\n    while (st.length && prices[st[st.length - 1]] >= p) { const i = st.pop(); out[i] -= p; got.push(i); }\n    st.push(j);\n    A.step(got.length ? `${p} is ≤ the waiting price${got.length > 1 ? 's' : ''} at ${got.join(', ')}: they get ${p} off.` : `${p}: nobody waiting is ≥ it. It starts waiting.`, A.arr('prices', prices, { hl: { [j]: 'cur', ...Object.fromEntries(got.map(i => [i, 'ok'])) } }), A.arr('final', out, { hl: Object.fromEntries(got.map(i => [i, 'ok'])) }), A.stack('waiting (index)', st));\n  });\n  A.step(`Items still waiting pay full price. Final: [${out}].`, A.arr('final', out));\n}\nA.scenario('Example', '[8,4,6,2,3]', () => run([8, 4, 6, 2, 3]));"
+  }
+ ]
+}

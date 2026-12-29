@@ -1,0 +1,31 @@
+{
+ "num": 1345,
+ "slug": "jump-game-iv",
+ "title": "Jump Game IV",
+ "diff": "Hard",
+ "topic": "Graph BFS",
+ "cls": "JumpToEqualValues",
+ "order": 771,
+ "companies": 6,
+ "spec": "From index `i` you may go to `i + 1`, `i - 1`, or any `j` with `arr[j] == arr[i]`. Return the smallest number of steps from the first to the last index.\n\n**Example**\n```\n[100,-23,-23,404,100,23,23,23,3,404] → 3\n[7]                                  → 0\n[7,6,9,6,9,6,9,7]                    → 1\n```\n\n**Constraints**\n* `1 <= arr.length <= 5 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Scan for equal values each time",
+   "idea": "Look through the whole array for every index taken from the queue.",
+   "approach": "**Without preparation.** The same search, but the equal values are looked for again and again. With many equal numbers this becomes slow.\n\n* Time: **O(n²)** — a scan per index.\n* Space: **O(n)** — steps and queue.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, D = a.map(() => ''); D[0] = 0; const Q = [0]; A.step('Start at index 0.', A.arr('arr', a), A.arr('steps', D)); while (D[n - 1] === '') { const i = Q.shift(), N = []; a.forEach((x, j) => { if (D[j] === '' && (x === a[i] || Math.abs(i - j) === 1)) { D[j] = D[i] + 1; Q.push(j); N.push(j); } }); A.step(`From index ${i} (value ${a[i]}): ${N.length ? `reach ${N.join(', ')}` : 'nothing new'}.`, A.arr('arr', a, { hl: { ...Object.fromEntries(N.map(j => [j, 'ok'])), [i]: 'cur' } }), A.arr('steps', D), A.arr('queue', Q, { noIdx: true })); } A.step(`${D[n - 1]} steps.`, A.text('Result', D[n - 1], 'ok'));\n}\nA.scenario('Large group on the way', '[1,2,7,7,7,2,3]', () => run([1, 2, 7, 7, 7, 2, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "BFS that uses each value once",
+   "idea": "When one index of a value is reached, all others are one step away; afterwards the group can be deleted.",
+   "approach": "**Clear used groups.** Equal values form a complete graph with up to n² edges. But a breadth-first search needs them only once: the first index of the group adds all the others, and then the group is removed from the map.\n\n* Time: **O(n)** — each index is queued once, each group used once.\n* Space: **O(n)** — groups, marks and queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, D = a.map(() => ''), G = new Set(a); D[0] = 0; let L = [0]; A.step('Start at index 0.', A.arr('arr', a, { hl: { 0: 'cur' } }), A.arr('steps', D)); for (let s = 1; L.length; s++) { const N = [], u = []; for (const i of L) { const x = [i + 1, i - 1]; if (G.has(a[i])) { G.delete(a[i]); const e = a.map((v, j) => j).filter(j => a[j] === a[i]); if (e.length > 1) u.push(a[i]); x.push(...e); } for (const j of x) if (j >= 0 && j < n && D[j] === '') { D[j] = s; N.push(j); } } A.step(`Step ${s}: reach ${N.length ? `ind${N.length > 1 ? 'ices' : 'ex'} ${N.join(', ')}` : 'nothing new'}.${u.length ? ` The group${u.length > 1 ? 's' : ''} of ${u.join(', ')} ${u.length > 1 ? 'are' : 'is'} used up.` : ''}`, A.arr('arr', a, { hl: { ...Object.fromEntries(L.map(i => [i, 'sel'])), ...Object.fromEntries(N.map(i => [i, i === n - 1 ? 'ok' : 'cur'])) } }), A.arr('steps', D)); if (N.includes(n - 1)) { A.step(`${s} steps.`, A.text('Result', s, 'ok')); return; } L = N; }\n}\nA.scenario('Jump back once', '10 numbers', () => run([100, -23, -23, 404, 100, 23, 23, 23, 3, 404]));\nA.scenario('Large group on the way', '[1,2,7,7,7,2,3]', () => run([1, 2, 7, 7, 7, 2, 3]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 204,
+ "slug": "count-primes",
+ "title": "Count Primes",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "CountPrimes",
+ "order": 375,
+ "companies": 14,
+ "spec": "Return the number of prime numbers **strictly less than** `n`.\n\n**Example**\n```\n10 → 4    (2, 3, 5, 7)\n0  → 0\n1  → 0\n```\n\n**Constraints**\n* `0 <= n <= 5 * 10^6`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Trial division",
+   "idea": "Test each number for a divisor up to its square root.",
+   "approach": "**Trial division.** For each `x < n`, try divisors `2..√x`. Simple, but every number pays for its own test.\n\n* Time: **O(n√n)** — up to `√x` divisions for each `x`.\n* Space: **O(1)**.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(n) {\n  const nums = Array.from({ length: n }, (_, i) => i), hl = { 0: 'dim', 1: 'dim' };\n  A.step(`Test every number below ${n} on its own.`, A.arr('numbers', nums, { hl }));\n  let count = 0;\n  for (let x = 2; x < n; x++) {\n    let d = 2; while (d * d <= x && x % d) d++;\n    const prime = d * d > x; if (prime) count++; hl[x] = prime ? 'ok' : 'bad';\n    A.step(prime ? `${x}: no divisor up to √${x}, so it is prime.` : `${x} is divisible by ${d}.`, A.arr('numbers', nums, { hl, ptr: { [x]: 'x' } }), A.vars({ primes: count }));\n  }\n  A.step(`${count} primes below ${n}.`, A.text('Result', count, 'ok'));\n}\nA.scenario('Below 10', 'n = 10', () => run(10));"
+  },
+  {
+   "v": "v2",
+   "name": "Sieve of Eratosthenes",
+   "idea": "Cross out multiples of each prime, starting at its square; whatever survives is prime.",
+   "approach": "**Sieve.** Walk `i` upward. If `i` is not crossed out, it is prime: count it and cross out `i·i, i·i + i, …` (smaller multiples were\ncrossed out by smaller primes already). Use `long long` for `i·i` so large `i` does not overflow.\n\n* Time: **O(n log log n)** — the classic sieve bound.\n* Space: **O(n)** — one flag per number.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(n) {\n  const nums = Array.from({ length: n }, (_, i) => i), comp = new Array(n).fill(false), hl = { 0: 'dim', 1: 'dim' };\n  A.step(`Find the primes below ${n}. 0 and 1 are not prime.`, A.arr('numbers', nums, { hl }));\n  let count = 0, said = false;\n  for (let i = 2; i < n; i++) {\n    if (comp[i]) continue;\n    count++; hl[i] = 'ok';\n    const crossed = [];\n    for (let j = i * i; j < n; j += i) if (!comp[j]) { comp[j] = true; crossed.push(j); hl[j] = 'bad'; }\n    if (crossed.length) A.step(`${i} survived, so it is prime. Cross out its multiples from ${i}² = ${i * i}: ${crossed.join(', ')}.`, A.arr('numbers', nums, { hl, ptr: { [i]: 'p' } }), A.vars({ primes: count }));\n    else if (i * i >= n && !said) { said = true; A.step(`${i}² ≥ ${n}: no more crossing out is needed. Every number still standing is prime.`, A.arr('numbers', nums, { hl, ptr: { [i]: 'p' } }), A.vars({ primes: count })); }\n  }\n  A.step(`${count} primes below ${n}.`, A.arr('numbers', nums, { hl }), A.text('Result', count, 'ok'));\n}\nA.scenario('Below 30', 'n = 30', () => run(30));\nA.scenario('Below 10', 'n = 10', () => run(10));"
+  }
+ ]
+}

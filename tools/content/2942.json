@@ -1,0 +1,31 @@
+{
+ "num": 2942,
+ "slug": "find-words-containing-character",
+ "title": "Find Words Containing Character",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "WordsContaining",
+ "order": 923,
+ "companies": 5,
+ "spec": "Return the indices of all words that contain the letter `x`, in any order.\n\n**Example**\n```\n[\"leet\",\"code\"], \"e\"            → [0,1]\n[\"abc\",\"bcd\",\"aaaa\",\"cbc\"], \"a\" → [0,2]\n[\"abc\",\"bcd\",\"aaaa\",\"cbc\"], \"z\" → []\n```\n\n**Constraints**\n* up to `50` words with up to `50` letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "A set of letters per word",
+   "idea": "Turn each word into a number with one bit per letter, then test a single bit.",
+   "approach": "**Bitmask.** Bit 0 stands for `a`, bit 25 for `z`. Once the masks exist, each further question about another letter would take only one operation per word.\n\n* Time: **O(L)** — every letter is read once.\n* Space: **O(1)** — one number per word at a time.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(W, x) {\n  const F = []; A.step(`Collect the letters of each word, then ask for ${x}.`, A.arr('words', W)); W.forEach((w, i) => { const S = [...new Set(w)].sort(), h = S.includes(x), m = S.reduce((t, c) => t | (1 << (c.charCodeAt(0) - 97)), 0); if (h) F.push(i); A.step(`\"${w}\" has the letters ${S.join(', ')}: ${h ? `the bit for ${x} is set` : `the bit for ${x} is not set`}.`, A.arr('words', W, { hl: { [i]: h ? 'ok' : 'bad' } }), A.arr('letters', S, { noIdx: true, hl: { [S.indexOf(x)]: 'ok' } }), A.vars({ mask: m.toString(2) }), A.arr('found', F, { noIdx: true })); }); A.step(`${F.length} word${F.length === 1 ? '' : 's'}.`, A.arr('Result', F, { noIdx: true }));\n}\nA.scenario('Two of four', 'x = \"a\"', () => run(['abc', 'bcd', 'aaaa', 'cbc'], 'a'));\nA.scenario('No hit', 'x = \"z\"', () => run(['abc', 'bcd', 'xy'], 'z'));"
+  },
+  {
+   "v": "v2",
+   "name": "Search each word",
+   "idea": "Collect the indices of the words in which the letter is found.",
+   "approach": "**indexOf.** It returns the first position or -1, and stops at the first hit.\n\n* Time: **O(L)** — `L` is the number of all letters.\n* Space: **O(1)** — besides the result.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(W, x) {\n  const F = []; A.step(`Search ${x} in each word.`, A.arr('words', W)); W.forEach((w, i) => { const k = w.indexOf(x); if (k >= 0) F.push(i); A.step(k < 0 ? `\"${w}\" does not contain ${x}.` : `\"${w}\" has ${x} at index ${k}.`, A.arr('words', W, { hl: { [i]: 'cur' } }), A.chars('word', w, { hl: k < 0 ? {} : { [k]: 'ok' } }), A.arr('found', F, { noIdx: true })); }); A.step(`${F.length} word${F.length === 1 ? '' : 's'}.`, A.arr('Result', F, { noIdx: true }));\n}\nA.scenario('Two of four', 'x = \"a\"', () => run(['abc', 'bcd', 'aaaa', 'cbc'], 'a'));\nA.scenario('No hit', 'x = \"z\"', () => run(['abc', 'bcd', 'xy'], 'z'));"
+  }
+ ]
+}

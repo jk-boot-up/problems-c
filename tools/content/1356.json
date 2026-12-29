@@ -1,0 +1,31 @@
+{
+ "num": 1356,
+ "slug": "sort-integers-by-the-number-of-1-bits",
+ "title": "Sort Integers by The Number of 1 Bits",
+ "diff": "Easy",
+ "topic": "Sorting",
+ "cls": "SortByBits",
+ "order": 1087,
+ "companies": 4,
+ "spec": "Sort the numbers by the count of ones in their binary representation; for equal counts, by value.\n\n**Example**\n```\n[0,1,2,3,4,5,6,7,8] → [0,1,2,4,8,3,5,6,7]\n```\n\n**Constraints**\n* up to `500` numbers up to `10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Insertion sort with two criteria",
+   "idea": "Move each number to the left as long as its neighbour belongs behind it.",
+   "approach": "**Own comparison.** `before(a, b)` compares the bit counts first and then the values.\n\n* Time: **O(n²)** — up to `n` moves per number.\n* Space: **O(1)** — in place.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  a = a.slice(); const B = x => x.toString(2).split('1').length - 1; const V = h => [A.arr('arr', a, { hl: h }), A.arr('number of ones', a.map(B))]; A.step('Sort by the number of ones, then by value.', V({})); for (let i = 1; i < a.length; i++) { const x = a[i]; let j = i; while (j && (B(x) !== B(a[j - 1]) ? B(x) < B(a[j - 1]) : x < a[j - 1])) { a[j] = a[j - 1]; j--; } a[j] = x; A.step(j === i ? `${x} stays.` : `${x} moves from ${i} to ${j}.`, V({ [j]: 'ok' })); } A.step('Sorted.', A.arr('Result', a));\n}\nA.scenario('Different counts', '[7,8,3,5,1]', () => run([7, 8, 3, 5, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "One number as the key",
+   "idea": "Put the number of bits in front of the value, so ordinary sorting does both comparisons.",
+   "approach": "**Combined key.** `bits · 100000 + value` is sorted first by the bits and then by the value, because each value is smaller than 100000. After sorting, `key % 100000` gives the value back. A primitive array needs no comparator.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the keys.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  const K = [], B = x => x.toString(2).split('1').length - 1; A.step('The numbers in binary.', A.arr('arr', a), A.arr('in binary', a.map(x => x.toString(2)))); a.forEach((x, i) => { K.push(B(x) * 100000 + x); A.step(`${x} has ${B(x)} one${B(x) === 1 ? '' : 's'}: key ${K[i]}.`, A.arr('arr', a, { hl: { [i]: 'cur' } }), A.arr('keys', K, { hl: { [i]: 'ok' } })); }); K.sort((x, y) => x - y); A.step('Sort the keys.', A.arr('keys', K)); A.step('Remove the bit counts from the keys.', A.arr('Result', K.map(x => x % 100000)));\n}\nA.scenario('Different counts', '[7,8,3,5,1]', () => run([7, 8, 3, 5, 1]));\nA.scenario('Equal counts', '[16,2,8,4]', () => run([16, 2, 8, 4]));"
+  }
+ ]
+}

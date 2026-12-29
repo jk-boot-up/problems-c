@@ -1,0 +1,40 @@
+{
+ "num": 768,
+ "slug": "max-chunks-to-make-sorted-ii",
+ "title": "Max Chunks To Make Sorted II",
+ "diff": "Hard",
+ "topic": "Monotonic Stack",
+ "cls": "MaxChunksSorted",
+ "order": 908,
+ "companies": 5,
+ "spec": "Split `arr` into as many chunks as possible so that sorting each chunk separately gives the sorted array. Return the number of chunks.\n\n**Example**\n```\n[5,4,3,2,1] → 1\n[2,1,3,4,4] → 4\n```\n\n**Constraints**\n* `1 <= arr.length <= 2000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare with the sorted array",
+   "idea": "A chunk can end where the prefix has the same sum as the sorted prefix.",
+   "approach": "**Prefix sums.** The sorted prefix has the smallest possible sum for its length. Equal sums therefore mean equal numbers in both prefixes.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the sorted copy.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = a.slice().sort((x, y) => x - y); let p = 0, q = 0, c = 0, f = 0; A.step('Compare the prefix sums with those of the sorted array.', A.arr('arr', a), A.arr('sorted', s)); a.forEach((x, i) => { p += x; q += s[i]; const o = p === q; if (o) c++; A.step(`Sums ${p} and ${q}${o ? ': a chunk ends here' : ''}.`, A.arr('arr', a, { range: [f, i], hl: { [i]: o ? 'ok' : 'cur' } }), A.arr('sorted', s, { range: [f, i], hl: { [i]: o ? 'ok' : 'cur' } }), A.vars({ chunks: c })); if (o) f = i + 1; }); A.step(`${c} chunk${c === 1 ? '' : 's'}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Chunks are joined', '[1,4,2,3,6,5]', () => run([1, 4, 2, 3, 6, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Maximum on the left, minimum on the right",
+   "idea": "A cut is possible where nothing on the left is larger than anything on the right.",
+   "approach": "**Two directions.** Compute the smallest number from each index to the end. While reading from the left, keep the maximum; if it is at most the minimum of the rest, cut here.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the minima.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, m = a.slice(); for (let i = n - 2; i >= 0; i--) m[i] = Math.min(m[i], m[i + 1]); let M = 0, c = 1; A.step('Smallest number from each index to the end.', A.arr('arr', a), A.arr('minimum from here', m)); for (let i = 0; i < n - 1; i++) { M = Math.max(M, a[i]); const o = M <= m[i + 1]; if (o) c++; A.step(`Up to ${i}: maximum ${M}. The rest begins with minimum ${m[i + 1]}: ${o ? 'cut' : 'no cut'}.`, A.arr('arr', a, { range: [0, i] }), A.arr('minimum from here', m, { hl: { [i + 1]: o ? 'ok' : 'bad' } }), A.vars({ chunks: c })); } A.step(`${c} chunk${c === 1 ? '' : 's'}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Chunks are joined', '[1,4,2,3,6,5]', () => run([1, 4, 2, 3, 6, 5]));"
+  },
+  {
+   "v": "v3",
+   "name": "Stack of chunk maxima",
+   "idea": "A smaller number merges all chunks whose maximum is larger.",
+   "approach": "**Maximum per chunk.** The stack holds the maxima of the chunks so far, in rising order. A number that is at least as large as the top starts its own chunk. A smaller one must come before all larger numbers, so every chunk with a larger maximum is joined; the joined chunk keeps the largest maximum.\n\n* Time: **O(n)** — each element is pushed and popped at most once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const S = []; A.step('Each stack entry is the maximum of a chunk.', A.arr('arr', a), A.stack('maxima', S)); a.forEach((x, i) => { const t = S.at(-1), m = S.length ? Math.max(x, t) : x; let k = 0; while (S.length && S.at(-1) > x) { S.pop(); k++; } S.push(m); A.step(k ? `${x} is smaller than ${k} maxim${k > 1 ? 'a: join these chunks' : 'um: it joins that chunk'}, the maximum is ${m}.` : `${x} starts its own chunk.`, A.arr('arr', a, { hl: { [i]: 'cur' } }), A.stack('maxima', S)); }); A.step(`${S.length} chunk${S.length === 1 ? '' : 's'}.`, A.text('Result', S.length, 'ok'));\n}\nA.scenario('Chunks are joined', '[1,4,2,3,6,5]', () => run([1, 4, 2, 3, 6, 5]));\nA.scenario('Equal numbers', '[2,1,3,4,4]', () => run([2, 1, 3, 4, 4]));"
+  }
+ ]
+}

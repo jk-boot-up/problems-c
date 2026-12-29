@@ -1,0 +1,31 @@
+{
+ "num": 889,
+ "slug": "construct-binary-tree-from-preorder-and-postorder-traversal",
+ "title": "Construct Binary Tree from Preorder and Postorder Traversal",
+ "diff": "Medium",
+ "topic": "Divide & Conquer",
+ "cls": "TreeFromPrePost",
+ "order": 1030,
+ "companies": 5,
+ "spec": "All values are different. Build a binary tree from its `preorder` and `postorder` traversal. If several trees are possible, any of them is accepted.\n\n**Example**\n```\n[1,2,4,5,3,6,7], [4,5,2,6,7,3,1] → [1,2,3,4,5,6,7]\n```\n\n**Constraints**\n* `1 <= n <= 30`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search each time",
+   "idea": "Find the left child in the postorder with a loop.",
+   "approach": "**Copies of the ranges.** The same rule with `Arrays.copyOfRange` and a linear search. This is easier to read, but each level copies its values.\n\n* Time: **O(n²)** — search and copies in every call, if the tree is a chain.\n* Space: **O(n²)** — the copied arrays of all open calls, if the tree is a chain.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(P, Q) {\n  let T = null; A.step('Cut both arrays into parts.', A.arr('preorder', P), A.arr('postorder', Q)); const f = (a, b, p, k) => { if (!a.length) return; const x = A.node(a[0]); if (p) p[k] = x; else T = x; const l = a.length > 1 ? b.indexOf(a[1]) + 1 : 0; A.step(a.length > 1 ? `Root ${a[0]}. Search ${a[1]}: found after ${l} step${l > 1 ? 's' : ''}.` : `${a[0]} is a leaf.`, A.arr('preorder part', a, { hl: { 0: 'cur', [a.length > 1 ? 1 : -1]: 'ok' } }), A.arr('postorder part', b, { hl: Object.fromEntries([...Array(l).keys()].map(i => [i, i === l - 1 ? 'ok' : 'sel'])) }), A.tree('tree', T, { hl: { [x.id]: 'cur' } })); f(a.slice(1, l + 1), b.slice(0, l), x, 'left'); f(a.slice(l + 1), b.slice(l, -1), x, 'right'); }; f(P, Q, null); A.step('All nodes are placed.', A.tree('Result', T));\n}\nA.scenario('Complete tree', '7 nodes', () => run([1, 2, 4, 5, 3, 6, 7], [4, 5, 2, 6, 7, 3, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Map of positions",
+   "idea": "The value after the root in the preorder is the root of the left subtree; its place in the postorder gives the size.",
+   "approach": "**Sizes from the postorder.** The first value of a range is the root. The next one is the root of the left subtree. In the postorder, the left subtree ends exactly at this value, which gives its size. If a node has only one child, both sides are possible; here it always becomes the left one. A table stores the position of each value.\n\n* Time: **O(n)** — constant work per node.\n* Space: **O(n)** — the table and the recursion.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(P, Q) {\n  let T = null; const n = P.length; A.step('Preorder begins with the root, postorder ends with it.', A.arr('preorder', P), A.arr('postorder', Q)); const f = (a, b, s, p, k) => { if (!s) return; const x = A.node(P[a]); if (p) p[k] = x; else T = x; const l = s > 1 ? Q.indexOf(P[a + 1]) - b + 1 : 0; A.step(s > 1 ? `${P[a]} is the root of ${s} nodes. The left child is ${P[a + 1]}, its subtree has ${l} node${l > 1 ? 's' : ''}.` : `${P[a]} is a leaf.`, A.arr('preorder', P, { range: [a, a + s - 1], hl: { [a]: 'cur', [s > 1 ? a + 1 : -1]: 'ok' } }), A.arr('postorder', Q, { range: [b, b + s - 1], hl: { [s > 1 ? b + l - 1 : -1]: 'ok' } }), A.tree('tree', T, { hl: { [x.id]: 'cur' } })); f(a + 1, b, l, x, 'left'); f(a + 1 + l, b + l, s - 1 - l, x, 'right'); }; f(0, 0, n, null); A.step('All nodes are placed.', A.tree('Result', T));\n}\nA.scenario('Complete tree', '7 nodes', () => run([1, 2, 4, 5, 3, 6, 7], [4, 5, 2, 6, 7, 3, 1]));\nA.scenario('A node with one child', '4 nodes', () => run([1, 2, 3, 4], [3, 2, 4, 1]));"
+  }
+ ]
+}

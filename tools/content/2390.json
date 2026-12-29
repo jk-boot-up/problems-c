@@ -1,0 +1,31 @@
+{
+ "num": 2390,
+ "slug": "removing-stars-from-a-string",
+ "title": "Removing Stars From a String",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "RemovingStars",
+ "order": 268,
+ "companies": 3,
+ "spec": "Each `*` in `s` removes itself and the closest non-star character to its left. Return the string after all stars are processed (the input\nalways allows this).\n\n**Example**\n```\n\"leet**cod*e\" → \"lecoe\",   \"erase*****\" → \"\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Stack via string buffer",
+   "idea": "Treat the result as a stack: letters push, each star pops the closest letter on its left.",
+   "approach": "**Stack.** Append letters to a string buffer; for a star, delete its last character.\n\n* Time: **O(n)** — O(1) per character.\n* Space: **O(n)** — the builder.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const st = [];\n  [...s].forEach((c, i) => { if (c === '*') { const g = st.pop(); A.step(`'*' removes '${g}'.`, A.chars('s', s, { hl: { [i]: 'bad' } }), A.stack('result', st)); } else { st.push(c); A.step(`Push '${c}'.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.stack('result', st)); } });\n  A.step(`Result: \"${st.join('')}\".`, A.text('Result', st.join(''), 'ok'));\n}\nA.scenario('Classic', 's = \"leet**cod*e\"', () => run('leet**cod*e'));"
+  },
+  {
+   "v": "v2",
+   "name": "Read from the end",
+   "idea": "Count the stars and skip as many letters.",
+   "approach": "**Backwards.** Seen from the right, a star comes before the letter it removes. So each letter knows immediately whether it stays, and no written letter has to be deleted.\n\n* Time: **O(n)** — one pass; reversing takes the same.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  let k = 0, o = ''; const H = {}; A.step('Begin at the end.', A.chars('s', s)); for (let i = s.length - 1; i >= 0; i--) { let m; if (s[i] === '*') { k++; H[i] = 'alt'; m = 'A star: one more letter must go'; } else if (k) { k--; H[i] = 'bad'; m = `${s[i]} is removed by a star`; } else { o = s[i] + o; H[i] = 'ok'; m = `${s[i]} stays`; } A.step(`${m}.`, A.chars('s', s, { hl: { ...H } }), A.chars('kept', o || ' '), A.vars({ stars: k })); } A.step(`\"${o}\".`, A.text('Result', `\"${o}\"`, 'ok'));\n}\nA.scenario('Stars inside', '\"leet**cod*e\"', () => run('leet**cod*e'));\nA.scenario('Everything goes', '\"erase*****\"', () => run('erase*****'));"
+  }
+ ]
+}

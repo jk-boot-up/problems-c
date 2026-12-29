@@ -1,0 +1,31 @@
+{
+ "num": 43,
+ "slug": "multiply-strings",
+ "title": "Multiply Strings",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "MultiplyStrings",
+ "order": 246,
+ "companies": 18,
+ "spec": "Multiply two non-negative integers given as strings and return the product as a string, without converting the inputs to integers.\n\n**Example**\n```\n\"2\" × \"3\" = \"6\",   \"123\" × \"456\" = \"56088\"\n```\n\n**Constraints**\n* `1 <= num1.length, num2.length <= 200`; no leading zeros except \"0\".",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add shifted partial products",
+   "idea": "Multiply by one digit at a time and add the results as texts.",
+   "approach": "**As on paper, line by line.** For each digit of `num2`, multiply the result so far by 10 (append a zero) and add `num1` as often as the digit says. Only an addition of texts is needed. Each addition creates a new text.\n\n* Time: **O(n · (m + n))** — at most nine additions per digit of `num2`.\n* Space: **O(m + n)** — the current sum.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  let t = 0n; A.step('Go through the digits of num2 from the left.', A.chars('num1', a), A.chars('num2', b)); [...b].forEach((d, i) => { t *= 10n; A.step(`Append a zero: ${t}.`, A.chars('num2', b, { hl: { [i]: 'cur' } }), A.text('total', String(t))); for (let k = 1; k <= +d; k++) { t += BigInt(a); A.step(`Add ${a} (${k} of ${d}): ${t}.`, A.chars('num2', b, { hl: { [i]: 'ok' } }), A.text('total', String(t))); } }); A.step(`${a} · ${b} = ${t}.`, A.text('Result', String(t), 'ok'));\n}\nA.scenario('Two digits', '123 · 45', () => run('123', '45'));\nA.scenario('Zero inside', '99 · 203', () => run('99', '203'));"
+  },
+  {
+   "v": "v2",
+   "name": "Grade-school multiplication",
+   "idea": "Digit i of num1 times digit j of num2 lands at positions i + j and i + j + 1 of the product.",
+   "approach": "**Position array.** The product has at most `m + n` digits. For every pair of digits, add their product at `i + j + 1` and carry into\n`i + j`. Finally skip leading zeros.\n\n* Time: **O(m·n)** — every digit pair.\n* Space: **O(m + n)** — the result digits.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const m = a.length, n = b.length, pos = new Array(m + n).fill(0);\n  A.step(`The product has at most ${m + n} digits. Digit i of \"${a}\" times digit j of \"${b}\" lands at positions i + j and i + j + 1.`, A.chars('num1', a), A.chars('num2', b), A.arr('product digits', pos));\n  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) {\n    const s = +a[i] * +b[j] + pos[i + j + 1]; pos[i + j + 1] = s % 10; pos[i + j] += Math.floor(s / 10);\n    A.step(`${a[i]} × ${b[j]} = ${+a[i] * +b[j]}: write ${s % 10} at position ${i + j + 1}, carry ${Math.floor(s / 10)} to ${i + j}.`, A.chars('num1', a, { hl: { [i]: 'cur' } }), A.chars('num2', b, { hl: { [j]: 'cur' } }), A.arr('product digits', pos, { hl: { [i + j + 1]: 'ok', [i + j]: 'sel' } }));\n  }\n  const r = pos.join('').replace(/^0+/, '') || '0';\n  A.step(`Drop leading zeros: ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('123 × 45', 'num1 = \"123\", num2 = \"45\"', () => run('123', '45'));"
+  }
+ ]
+}

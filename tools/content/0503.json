@@ -1,0 +1,31 @@
+{
+ "num": 503,
+ "slug": "next-greater-element-ii",
+ "title": "Next Greater Element II",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "NextGreaterElementII",
+ "order": 305,
+ "companies": 14,
+ "spec": "`nums` is **circular**. For each element, return the first greater value found by moving right (wrapping around), or `-1`.\n\n**Example**\n```\n[1,2,1] → [2,-1,2],   [1,2,3,4,3] → [2,3,4,-1,4]\n```\n\n**Constraints**\n* `1 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Walk around for each number",
+   "idea": "Go right from every index, around the end, until a larger number appears.",
+   "approach": "**Brute force.** The remainder `% n` continues at the front after the last index. After `n - 1` steps, every other number was seen.\n\n* Time: **O(n²)** — up to `n` steps per number.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  const n = a.length, R = a.map(() => ''); A.step('After the last number, the first one follows.', A.arr('nums', a)); a.forEach((x, i) => { let s = 1; const H = {}; while (s < n && a[(i + s) % n] <= x) { H[(i + s) % n] = 'sel'; s++; } const f = s < n, j = (i + s) % n; R[i] = f ? a[j] : -1; if (f) H[j] = 'ok'; A.step(f ? `${x} at ${i}: ${a[j]} at ${j} is larger${j < i ? ', found after the turn' : ''}.` : `${x} at ${i}: no number is larger.`, A.arr('nums', a, { hl: { ...H, [i]: 'cur' } }), A.arr('next greater', R, { hl: { [i]: f ? 'ok' : 'bad' } })); }); A.step('All numbers.', A.arr('Result', R));\n}\nA.scenario('Around the end', '[1,2,3,4,3]', () => run([1, 2, 3, 4, 3]));\nA.scenario('Falling numbers', '[5,3,2]', () => run([5, 3, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Monotonic stack over two passes",
+   "idea": "Scan the circular array twice with a stack of indices; the second pass resolves elements that wrap around.",
+   "approach": "**Virtual doubled array.** Iterate `i` from 0 to `2n - 1` using `nums[i % n]`; pop smaller indices from the stack and set their answer.\nOnly push indices during the first pass.\n\n* Time: **O(n)** — each index is pushed and popped once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, out = new Array(n).fill(-1), st = [];\n  for (let i = 0; i < 2 * n; i++) {\n    const x = a[i % n], res = [];\n    while (st.length && a[st[st.length - 1]] < x) { const j = st.pop(); out[j] = x; res.push(j); }\n    if (i < n) st.push(i);\n    A.step(`${i < n ? 'First' : 'Second (wrap-around)'} pass, value ${x}: ${res.length ? `answers index${res.length > 1 ? 'es' : ''} ${res.join(', ')}` : 'resolves nothing'}.`, A.arr('nums', a, { hl: { [i % n]: 'cur', ...Object.fromEntries(res.map(j => [j, 'ok'])) } }), A.stack('waiting indices', st), A.arr('answer', out));\n  }\n}\nA.scenario('Circular', 'nums = [1,2,3,4,3]', () => run([1, 2, 3, 4, 3]));"
+  }
+ ]
+}

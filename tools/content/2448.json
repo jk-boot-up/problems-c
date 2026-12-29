@@ -1,0 +1,40 @@
+{
+ "num": 2448,
+ "slug": "minimum-cost-to-make-array-equal",
+ "title": "Minimum Cost to Make Array Equal",
+ "diff": "Hard",
+ "topic": "Greedy",
+ "cls": "MinCostToEqualize",
+ "order": 693,
+ "companies": 7,
+ "spec": "Raising or lowering `nums[i]` by 1 costs `cost[i]`. Return the smallest total cost that makes all elements equal.\n\n**Example**\n```\nnums = [1,3,5,2], cost = [2,3,1,14] → 8   (all become 2)\nnums = [2,2,2,2,2], cost = [4,2,8,1,3] → 0\n```\n\n**Constraints**\n* `1 <= n <= 10^5`, values up to `10^6`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try every value as target",
+   "idea": "The best target is one of the values; compute the cost for each.",
+   "approach": "**Brute force.** Between two neighbouring values the cost changes linearly, so a minimum lies at one of the given values.\n\n* Time: **O(n²)** — `n` targets, `n` terms each.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, c) {\n  let b = Infinity; A.step('Try each value as the target.', A.arr('nums', a), A.arr('cost', c)); a.forEach((t, k) => { const p = a.map((x, i) => Math.abs(x - t) * c[i]), s = p.reduce((x, y) => x + y); b = Math.min(b, s); A.step(`Target ${t}: total ${s}.`, A.arr('nums', a, { hl: { [k]: 'cur' } }), A.arr('price', p), A.vars({ best: b })); }); A.step(`Smallest total: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('One heavy element', '[1,3,5,2]', () => run([1, 3, 5, 2], [2, 3, 1, 14]));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search on the slope",
+   "idea": "The cost falls and then rises; compare neighbouring targets to find the turning point.",
+   "approach": "**Convex function.** If the cost at `mid` is larger than at `mid + 1`, the minimum lies further right, otherwise at `mid` or to the left.\n\n* Time: **O(n log V)** — `V` is the range of values.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, c) {\n  const F = t => a.reduce((s, x, i) => s + Math.abs(x - t) * c[i], 0); let l = Math.min(...a), h = Math.max(...a); const L = l, X = [...Array(h - l + 1).keys()].map(i => L + i); A.step('Search the lowest point of the cost curve.', A.arr('nums', a), A.arr('cost', c)); while (l < h) { const m = (l + h) >> 1, p = F(m), q = F(m + 1); A.step(`Target ${m} costs ${p}, target ${m + 1} costs ${q}: go ${p > q ? 'right' : 'left'}.`, A.arr('targets', X, { noIdx: true, range: [l - L, h - L], hl: { [m - L]: 'cur', [m + 1 - L]: 'alt' } })); if (p > q) l = m + 1; else h = m; } A.step(`Only target ${l} is left.`, A.arr('targets', X, { noIdx: true, hl: { [l - L]: 'ok' } })); A.step(`Smallest total: ${F(l)}.`, A.text('Result', F(l), 'ok'));\n}\nA.scenario('Balanced costs', '[8,1,4,6,2]', () => run([8, 1, 4, 6, 2], [2, 3, 2, 3, 1]));"
+  },
+  {
+   "v": "v3",
+   "name": "Weighted median",
+   "idea": "The total cost is smallest at the median when each value counts as often as its cost.",
+   "approach": "**Weighted median.** Moving the target up by 1 costs the weights on its left and saves the weights on its right. It pays off while the left side weighs less than half. So sort by value and stop at the first one where the running weight reaches half of the total.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the order.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, c) {\n  const o = a.map((_, i) => i).sort((x, y) => a[x] - a[y]), v = o.map(i => a[i]), w = o.map(i => c[i]), W = w.reduce((x, y) => x + y); A.step('Sort the values together with their costs.', A.arr('nums', v), A.arr('cost', w)); let l = 0, t = 0; for (let i = 0; i < v.length; i++) { l += w[i]; const ok = 2 * l >= W; A.step(`Weight up to ${v[i]}: ${l} of ${W}. ${ok ? 'At least half: this is the target.' : 'Less than half: go on.'}`, A.arr('nums', v, { hl: { [i]: ok ? 'ok' : 'cur' } }), A.arr('cost', w, { range: [0, i] })); if (ok) { t = v[i]; break; } } const p = v.map((x, i) => Math.abs(x - t) * w[i]), s = p.reduce((x, y) => x + y); A.step(`Move everything to ${t}.`, A.arr('nums', v), A.arr('price', p)); A.step(`Total: ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('One heavy element', '[1,3,5,2]', () => run([1, 3, 5, 2], [2, 3, 1, 14]));\nA.scenario('Balanced costs', '[8,1,4,6,2]', () => run([8, 1, 4, 6, 2], [2, 3, 2, 3, 1]));"
+  }
+ ]
+}

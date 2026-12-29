@@ -1,0 +1,31 @@
+{
+ "num": 203,
+ "slug": "remove-linked-list-elements",
+ "title": "Remove Linked List Elements",
+ "diff": "Easy",
+ "topic": "Linked List",
+ "cls": "RemoveListElements",
+ "order": 627,
+ "companies": 8,
+ "spec": "Remove all nodes with the value `val` from a linked list and return the new head.\n\n**Example**\n```\n[1,2,6,3,4,5,6], val = 6 → [1,2,3,4,5]\n[7,7,7,7], val = 7       → []\n```\n\n**Constraints**\n* up to `10^4` nodes",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion",
+   "idea": "Clean the rest first, then decide about the head.",
+   "approach": "**One node per call.** The result for the list is the cleaned rest, with the head in front unless it has the value.\n\n* Time: **O(n)** — one call per node.\n* Space: **O(n)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, v) {\n  A.step('Go to the end, then decide on the way back.', A.list('list', a)); let r = []; for (let i = a.length - 1; i >= 0; i--) { const d = a[i] === v; if (!d) r = [a[i], ...r]; A.step(d ? `${a[i]} is removed.` : `${a[i]} goes in front of the rest.`, A.list('list', a, { hl: { [i]: d ? 'bad' : 'cur' } }), A.list('cleaned', r)); } A.step('The head is reached.', A.list('Result', r));\n}\nA.scenario('Inside and at the end', 'val = 6', () => run([1, 2, 6, 3, 6], 6));"
+  },
+  {
+   "v": "v2",
+   "name": "Dummy node",
+   "idea": "A dummy node in front makes removing the head the same as removing any other node.",
+   "approach": "**Look one node ahead.** Stay on the last node that is kept. If the next node has the value, link past it and check again; otherwise move forward. The dummy node before the head means there is always such a node.\n\n* Time: **O(n)** — every node once.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, v) {\n  const L = ['dummy', ...a]; let i = 0; A.step('Put a dummy node before the head.', A.list('list', L, { hl: { 0: 'cur' } })); while (i < L.length - 1) { if (L[i + 1] === v) { A.step(`The next node is ${v}: link past it.`, A.list('list', L, { hl: { [i]: 'cur', [i + 1]: 'bad' } })); L.splice(i + 1, 1); } else { i++; A.step(`Keep ${L[i]} and move on.`, A.list('list', L, { hl: { [i]: 'cur' } })); } } A.step('Return the list after the dummy.', A.list('Result', L.slice(1)));\n}\nA.scenario('Inside and at the end', 'val = 6', () => run([1, 2, 6, 3, 6], 6));\nA.scenario('At the head', 'val = 7', () => run([7, 7, 1, 7], 7));"
+  }
+ ]
+}

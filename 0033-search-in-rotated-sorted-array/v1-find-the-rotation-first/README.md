@@ -1,0 +1,60 @@
+# 33. Search in Rotated Sorted Array — v1: Find the rotation first
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/search-in-rotated-sorted-array/)
+
+## Problem
+
+A sorted array of **distinct** integers was rotated at an unknown pivot (e.g. `[0,1,2,4,5,6,7]` → `[4,5,6,7,0,1,2]`). Return the index
+of `target`, or `-1`, in O(log n).
+
+**Example**
+```
+nums = [4,5,6,7,0,1,2]:  target 0 → 4,  target 3 → -1
+```
+
+**Constraints**
+* `1 <= nums.length <= 5000`; values are distinct.
+
+## Approach: Find the rotation first
+
+> One binary search finds the smallest number, a second one searches the target.
+
+**Two simple searches.** If the middle is larger than the last number, the smallest one lies to the right, otherwise at the middle or to the left. With this start index, the array can be read as if it were sorted: position `i` means index `(start + i) % n`. Then an ordinary binary search is enough.
+
+* Time: **O(log n)** — two binary searches.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/search_rotated_array.h` | Interface, with who frees what |
+| `src/search_rotated_array.c` | Solution |
+| `tests/test_search_rotated_array.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-binary-search-on-the-sorted-half](../v2-binary-search-on-the-sorted-half/README.md): Binary search on the sorted half (`O(log n)` time, `O(1)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 151,
+ "slug": "reverse-words-in-a-string",
+ "title": "Reverse Words in a String",
+ "diff": "Medium",
+ "topic": "Array / String",
+ "cls": "ReverseWords",
+ "order": 20,
+ "companies": 23,
+ "spec": "Given a string `s`, reverse the order of its **words**. A word is a run of non-space characters. The result must have exactly\none space between words and no leading or trailing spaces, even if `s` has extra spaces.\n\n**Example 1**\n```\nInput:  s = \"the sky is blue\"\nOutput: \"blue is sky the\"\n```\n\n**Example 2**\n```\nInput:  s = \"  hello world  \"\nOutput: \"world hello\"\n```\n\n**Example 3**\n```\nInput:  s = \"a good   example\"\nOutput: \"example good a\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^4`; letters, digits and spaces; at least one word.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Split, reverse, join",
+   "idea": "Let the library split on runs of spaces, reverse the list, and join with single spaces.",
+   "approach": "**Library calls.** `s.trim().split(\"\\\\s+\")` gives the words; reverse the list; `String.join(\" \", words)`.\nShort and clear, though it allocates an intermediate array.\n\n* Time: **O(n)** — splitting, reversing and joining are linear.\n* Space: **O(n)** — the array of words.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const words = s.trim().split(/\\s+/);\n  A.step('Trim the ends and split on runs of spaces.', A.chars('s', [...s].map(c => (c === ' ' ? '␣' : c)).join('')), A.arr('words', words, { hl: words.map((_, i) => [i, 'sel']) }));\n  const r = words.slice().reverse();\n  A.step('Reverse the list of words.', A.arr('reversed', r, { hl: r.map((_, i) => [i, 'alt']) }));\n  A.step(`Join with single spaces: \"${r.join(' ')}\".`, A.text('Result', `\"${r.join(' ')}\"`, 'ok'));\n}\nA.scenario('Extra spaces', 's = \"  hello  world \"', () => run('  hello  world '));"
+  },
+  {
+   "v": "v2",
+   "name": "Manual right-to-left scan",
+   "idea": "Scan from the right, cut out each word, and append it; spaces collapse naturally.",
+   "approach": "**Right-to-left scan.** Walk `i` from the end. Skip spaces; mark `end`; move `i` left while it points at a non-space;\nthe word is `s[i+1 .. end]`. Append it to a string buffer, with a space before every word but the first.\n\n* Time: **O(n)** — every character is visited once and copied once.\n* Space: **O(n)** — the output builder.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const shown = [...s].map(c => (c === ' ' ? '␣' : c));\n  let i = s.length - 1, out = [];\n  A.step('Scan from the right. Each time we find a word, cut it out and append it to the result.', A.arr('s', shown, { ptr: [[i, 'i']] }), A.arr('result words', out));\n  while (i >= 0) {\n    while (i >= 0 && s[i] === ' ') i--;\n    if (i < 0) break;\n    const end = i;\n    while (i >= 0 && s[i] !== ' ') i--;\n    out.push(s.slice(i + 1, end + 1));\n    const hl = []; for (let t = i + 1; t <= end; t++) hl.push([t, 'ok']);\n    A.step(`Found the word \"${out[out.length - 1]}\" at indices ${i + 1} to ${end}. Append it.`, A.arr('s', shown, { hl, ptr: [[Math.max(i, 0), 'i']] }), A.arr('result words', out, { hl: { [out.length - 1]: 'ok' } }));\n  }\n  A.step(`Join the words with single spaces: \"${out.join(' ')}\".`, A.arr('result words', out), A.text('Result', `\"${out.join(' ')}\"`, 'ok'));\n}\nA.scenario('Plain sentence', 's = \"the sky is blue\"', () => run('the sky is blue'));\nA.scenario('Edge: extra spaces', 's = \"  hello  world \"', () => run('  hello  world '));"
+  }
+ ]
+}

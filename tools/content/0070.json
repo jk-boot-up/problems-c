@@ -1,0 +1,31 @@
+{
+ "num": 70,
+ "slug": "climbing-stairs",
+ "title": "Climbing Stairs",
+ "diff": "Easy",
+ "topic": "1D DP",
+ "cls": "ClimbingStairs",
+ "order": 136,
+ "companies": 30,
+ "spec": "You climb a staircase of `n` steps, taking 1 or 2 steps at a time. In how many distinct ways can you reach the top?\n\n**Example**\n```\nn = 2 → 2 (1+1, 2),   n = 3 → 3 (1+1+1, 1+2, 2+1)\n```\n\n**Constraints**\n* `1 <= n <= 45`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Memoized recursion",
+   "idea": "Recurse on n − 1 and n − 2, caching each answer so it is computed only once.",
+   "approach": "**Top-down with a memo array.** `ways(n) = ways(n-1) + ways(n-2)`, storing results in `memo[n]`.\n\n* Time: **O(n)** — each n is computed once.\n* Space: **O(n)** — the memo array and the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n) {\n  const memo = new Array(n + 1).fill(''), calls = [];\n  const ways = k => { if (k <= 1) return 1; if (memo[k] !== '') { A.step(`ways(${k}) is cached: ${memo[k]}.`, A.arr('memo', memo, { hl: { [k]: 'alt' } }), A.stack('calls', calls)); return memo[k]; } calls.push(`ways(${k})`); const r = ways(k - 1) + ways(k - 2); memo[k] = r; calls.pop(); A.step(`ways(${k}) = ${r}. Store it.`, A.arr('memo', memo, { hl: { [k]: 'ok' } }), A.stack('calls', calls)); return r; };\n  A.step(`Answer: ${ways(n)}.`, A.text('Result', memo[n], 'ok'));\n}\nA.scenario('n = 5', 'five steps', () => run(5));"
+  },
+  {
+   "v": "v2",
+   "name": "Two rolling variables",
+   "idea": "ways(n) = ways(n − 1) + ways(n − 2): the last move was either one step or two.",
+   "approach": "**Fibonacci recurrence.** `ways(1) = 1`, `ways(2) = 2`, and `ways(i) = ways(i-1) + ways(i-2)`. Only the last two values are needed.\n\n* Time: **O(n)** — one loop.\n* Space: **O(1)** — two variables.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  const ways = [1, 1];\n  A.step('There is 1 way to stand on step 0 and 1 way to reach step 1. Each later step is reached from one or two steps below.', A.arr('ways', ways));\n  for (let i = 2; i <= n; i++) { ways.push(ways[i - 1] + ways[i - 2]); A.step(`ways[${i}] = ways[${i - 1}] + ways[${i - 2}] = ${ways[i - 1]} + ${ways[i - 2]} = ${ways[i]}.`, A.arr('ways', ways, { hl: { [i]: 'ok', [i - 1]: 'sel', [i - 2]: 'sel' } })); }\n  A.step(`There are ${ways[n]} ways to climb ${n} steps. Only the last two values were ever needed.`, A.text('Result', ways[n], 'ok'));\n}\nA.scenario('n = 6', 'six steps', () => run(6));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 958,
+ "slug": "check-completeness-of-a-binary-tree",
+ "title": "Check Completeness of a Binary Tree",
+ "diff": "Medium",
+ "topic": "Binary Tree BFS",
+ "cls": "CompleteTree",
+ "order": 905,
+ "companies": 5,
+ "spec": "In a complete binary tree, every level except possibly the last is full, and the last one is filled from the left. Return whether the tree is complete.\n\n**Example**\n```\n[1,2,3,4,5,6]      → true\n[1,2,3,4,5,null,7] → false\n```\n\n**Constraints**\n* `1 <= number of nodes <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Number the places",
+   "idea": "Give each node its place number; in a complete tree, the largest equals the number of nodes.",
+   "approach": "**Numbers as in a heap.** The root is 1, the children of `i` are `2i` and `2i + 1`. A number above the node count shows that a place before it is empty. Stopping there also keeps the numbers small.\n\n* Time: **O(n)** — each node at most once.\n* Space: **O(h)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const R = A.mkTree(a), n = a.filter(x => x !== null).length, H = {}, P = []; A.step(`${n} nodes: the places 1 to ${n} must be used.`, A.tree('tree', R)); const f = (t, p) => { if (!t) return true; const o = p <= n; H[t.id] = o ? 'ok' : 'bad'; P.push(`${t.val}: ${p}`); A.step(`Node ${t.val} has place ${p}${o ? '' : `, above ${n}`}.`, A.tree('tree', R, { hl: H }), A.arr('node: place', P, { noIdx: true })); return o && f(t.left, 2 * p) && f(t.right, 2 * p + 1); }; const r = f(R, 1); A.step(r ? 'Complete.' : 'Some place before it is empty.', A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('Complete', '[1,2,3,4,5,6]', () => run([1, 2, 3, 4, 5, 6]));\nA.scenario('Gap before a node', '[1,2,3,4,5,null,7]', () => run([1, 2, 3, 4, 5, null, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "No node after a gap",
+   "idea": "Read the tree level by level, including empty places; after the first gap, nothing may follow.",
+   "approach": "**Breadth-first with nulls.** Put missing children into the queue as well. When the first `NULL` comes out, all remaining entries must be `NULL` too.\n\n* Time: **O(n)** — each node and each gap once.\n* Space: **O(n)** — the queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const R = A.mkTree(a), q = [R], H = {}; const V = h => [A.tree('tree', R, { hl: { ...H, ...h } }), A.arr('queue', q.map(n => (n ? n.val : '∅')), { noIdx: true, hl: { 0: 'cur' } })]; A.step('Read the tree level by level.', V({})); while (q[0]) { const n = q.shift(); q.push(n.left, n.right); H[n.id] = 'sel'; A.step(`Take ${n.val}, add its ${n.left && n.right ? 'children' : 'children or gaps'}.`, V({ [n.id]: 'cur' })); } const x = q.filter(Boolean); A.step(`The first gap: ${x.length ? `${x.map(n => n.val).join(', ')} still follow${x.length === 1 ? 's' : ''}` : 'only gaps follow'}.`, V(Object.fromEntries(x.map(n => [n.id, 'bad'])))); A.step(x.length ? 'Not complete.' : 'Complete.', A.text('Result', !x.length, x.length ? 'bad' : 'ok'));\n}\nA.scenario('Complete', '[1,2,3,4,5,6]', () => run([1, 2, 3, 4, 5, 6]));\nA.scenario('Gap before a node', '[1,2,3,4,5,null,7]', () => run([1, 2, 3, 4, 5, null, 7]));"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+# 112. Path Sum — v1: Stack with sums
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Binary Tree General &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/path-sum/)
+
+## Problem
+
+Return `true` if the tree has a **root-to-leaf** path whose values add up to `targetSum`. A leaf has no children.
+
+**Example 1**
+```
+Input:  root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22
+Output: true   (5 → 4 → 11 → 2)
+```
+
+**Example 2**
+```
+Input:  root = [1,2,3], targetSum = 5
+Output: false
+```
+
+**Constraints**
+* `0 <= n <= 5000`; `-1000 <= Node.val, targetSum <= 1000`
+
+## Approach: Stack with sums
+
+> Walk through the tree without recursion and store the sum for each node.
+
+**Iterative.** Each entry of the stack holds a node and the sum from the root to this node. The order does not matter, since only the leaves are tested. Very deep trees cannot overflow the call stack.
+
+* Time: **O(n)** — each node is pushed and popped once.
+* Space: **O(n)** — both stacks, about the height in practice.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/path_sum.h` | Interface, with who frees what |
+| `src/path_sum.c` | Solution |
+| `src/tree_node.h` | Binary tree node and helpers |
+| `tests/test_path_sum.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-recursive-dfs](../v2-recursive-dfs/README.md): Recursive DFS (`O(n)` time, `O(h)` space)

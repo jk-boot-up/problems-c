@@ -1,0 +1,31 @@
+{
+ "num": 227,
+ "slug": "basic-calculator-ii",
+ "title": "Basic Calculator II",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "BasicCalculatorII",
+ "order": 380,
+ "companies": 26,
+ "spec": "Evaluate an expression string containing non-negative integers, `+ - * /` and spaces. Integer division truncates toward zero. The\nexpression is always valid and every intermediate value fits in 32 bits. Do not use `eval`.\n\n**Example**\n```\n\"3+2*2\"      → 7\n\" 3/2 \"      → 1\n\" 3+5 / 2 \"  → 5\n```\n\n**Constraints**\n* `1 <= s.length <= 3 * 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Stack of terms",
+   "idea": "Push each term (negated for −, combined with the top for * and /) and sum the stack at the end.",
+   "approach": "**Stack.** Read a number, then apply the operator before it: push `num` for `+`, `-num` for `-`, and replace the top with `top * num` or\n`top / num` for `*` and `/`. The answer is the sum of the stack.\n\n* Time: **O(n)** — one pass plus the final sum.\n* Space: **O(n)** — up to one stacked term per number.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const st = []; let num = 0, op = '+';\n  A.step('Push each finished term. * and / combine with the term on top.', A.chars('expression', s), A.stack('terms', st));\n  for (let i = 0; i < s.length; i++) {\n    const c = s[i];\n    if (c >= '0' && c <= '9') num = num * 10 + +c;\n    if ((!(c >= '0' && c <= '9') && c !== ' ') || i === s.length - 1) {\n      if (op === '+') st.push(num); else if (op === '-') st.push(-num); else if (op === '*') st.push(st.pop() * num); else st.push(Math.trunc(st.pop() / num));\n      A.step(`Apply '${op}' to ${num}: the top term is now ${st[st.length - 1]}.`, A.chars('expression', s, { hl: { [i]: 'cur' } }), A.stack('terms', st));\n      op = c; num = 0;\n    }\n  }\n  const sum = st.reduce((a, b) => a + b, 0);\n  A.step(`Sum of the terms: ${st.join(' + ')} = ${sum}.`, A.text('Result', sum, 'ok'));\n}\nA.scenario('Precedence', '\"3+2*2\"', () => run('3+2*2'));"
+  },
+  {
+   "v": "v2",
+   "name": "Running sum with the last term",
+   "idea": "Keep a running sum plus the last term; * and / only change the last term.",
+   "approach": "**No stack needed.** `*` and `/` bind tighter, so they only ever change the most recent term. Keep `result` (all finished terms) and\n`last` (the term being built). When an operator ends a number: for `+`/`-`, fold `last` into `result` and start a new term `±num`; for\n`*`/`/`, update `last` in place. A sentinel `+` at the end flushes the final number.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let result = 0, last = 0, num = 0, op = '+';\n  A.step('Scan left to right. result holds finished terms; last is the term that * and / may still change.', A.chars('expression', s), A.vars({ result, last, op }));\n  for (let i = 0; i <= s.length; i++) {\n    const c = i < s.length ? s[i] : '+';\n    if (c === ' ') continue;\n    if (c >= '0' && c <= '9') { num = num * 10 + +c; continue; }\n    let say;\n    if (op === '+') { result += last; last = num; say = `'+${num}': fold the old term into result and start the term ${num}.`; }\n    else if (op === '-') { result += last; last = -num; say = `'-${num}': fold the old term into result and start the term −${num}.`; }\n    else if (op === '*') { last *= num; say = `'*${num}': multiply the current term → ${last}.`; }\n    else { last = Math.trunc(last / num); say = `'/${num}': divide the current term (toward zero) → ${last}.`; }\n    A.step(say, A.chars('expression', s, i < s.length ? { hl: { [i]: 'cur' } } : {}), A.vars({ result, last, 'next op': i < s.length ? c : 'end' }));\n    op = c; num = 0;\n  }\n  A.step(`End of input: ${result} + ${last} = ${result + last}.`, A.text('Result', result + last, 'ok'));\n}\nA.scenario('Precedence', '\"3+2*2\"', () => run('3+2*2'));\nA.scenario('Mixed', '\"14-3/2\"', () => run('14-3/2'));"
+  }
+ ]
+}

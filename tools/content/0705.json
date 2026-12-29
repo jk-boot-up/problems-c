@@ -1,0 +1,40 @@
+{
+ "num": 705,
+ "slug": "design-hashset",
+ "title": "Design HashSet",
+ "diff": "Easy",
+ "topic": "Design",
+ "cls": "DesignHashSet",
+ "order": 323,
+ "companies": 6,
+ "spec": "Design a hash set **without** any built-in hash table library: `add(key)`, `contains(key)`, `remove(key)` (removing a missing key does\nnothing).\n\n**Example**\n```\nadd(1); add(2); contains(1) → true; contains(3) → false; add(2); contains(2) → true; remove(2); contains(2) → false\n```\n\n**Constraints**\n* `0 <= key <= 10^6`; at most `10^4` calls.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Unsorted list",
+   "idea": "Keep all keys in one list and search it.",
+   "approach": "**Simplest structure.** Each operation goes through the list. The last key fills the gap of a removed one, so nothing has to move.\n\n* Time: **O(n)** — for each operation.\n* Space: **O(n)** — the keys.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(O) {\n  const K = []; A.step('The list is empty.', A.arr('keys', K)); for (const [o, k] of O) { const i = K.indexOf(k); if (o === 'add') { if (i < 0) K.push(k); A.step(i < 0 ? `add(${k}): not found, append it.` : `add(${k}): already there.`, A.arr('keys', K, { hl: { [i < 0 ? K.length - 1 : i]: i < 0 ? 'ok' : 'cur' } })); } else if (o === 'contains') A.step(`contains(${k}): ${i < 0 ? 'not found' : `found at ${i}`}.`, A.arr('keys', K, { hl: i < 0 ? {} : { [i]: 'ok' } }), A.text('Returned', i >= 0, i < 0 ? 'bad' : 'ok')); else if (i < 0) A.step(`remove(${k}): not found.`, A.arr('keys', K)); else { A.step(`remove(${k}): found at ${i}.`, A.arr('keys', K, { hl: { [i]: 'bad' } })); const l = K.pop(); if (i < K.length) K[i] = l; A.step(i < K.length ? `The last key ${l} fills the gap.` : 'It was the last key.', A.arr('keys', K, { hl: i < K.length ? { [i]: 'ok' } : {} })); } }\n}\nA.scenario('Add, check, remove', 'keys 1, 9, 17 and 2', () => run([['add', 1], ['add', 9], ['add', 17], ['add', 2], ['contains', 9], ['add', 17], ['remove', 9], ['contains', 9]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Separate chaining with resizing",
+   "idea": "Buckets of chained keys, indexed by a spread hash; double the bucket array when it gets crowded.",
+   "approach": "**Buckets + chaining.** A power-of-two array of singly linked lists. `index = (h ^ h >>> 16) & (capacity - 1)`. `add` prepends when the key is\nabsent and doubles the array once the number of keys exceeds 75% of the bucket count.\n\n* Time: **O(1)** — average per operation.\n* Space: **O(n)** — one node per key plus the buckets.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "A.scenario('Add, check, remove', 'add 1, 9, 17, 2 · contains 9 · remove 9', () => {\n  const s = new Set();\n  const view = (msg, hl) => A.step(msg, A.hashTable('buckets', s, { capacity: 8, hl }));\n  view('8 buckets. A key lands in bucket (hash ^ hash >>> 16) & 7; colliding keys are chained.');\n  for (const k of [1, 9, 17, 2]) { s.add(k); view(`add(${k}): bucket ${k & 7}.`, k); }\n  view('contains(9): walk bucket 1’s chain until 9 is found.', 9);\n  s.delete(9); view('remove(9): unlink its node from the chain.');\n});"
+  },
+  {
+   "v": "v3",
+   "name": "One bit per possible key",
+   "idea": "Use the key itself as the position in a bit field.",
+   "approach": "**Direct addressing.** The problem limits the keys to 0 … 1,000,000. One `long long` stores 64 keys, so about 125 KB are enough for all of them. No collisions, no resizing.\n\n* Time: **O(1)** — one access per operation.\n* Space: **O(R)** — one bit for each of the `R` possible keys, even if the set is empty.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(O) {\n  const B = Array(4).fill(0).map(() => Array(8).fill(0)); const V = (h) => A.grid('bits, here 8 per word', B, { hl: h || {} }); A.step('All bits are 0.', V()); for (const [o, k] of O) { const r = k >> 3, c = k % 8, w = B[r][c]; if (o === 'add') B[r][c] = 1; if (o === 'remove') B[r][c] = 0; A.step(`${o}(${k}): word ${r}, bit ${c}${o === 'contains' ? ` is ${w}, so ${!!w}` : ` becomes ${B[r][c]}`}.`, V({ [`${r},${c}`]: o === 'remove' ? 'bad' : o === 'add' ? 'ok' : 'cur' })); } A.step('Every operation needs one access.', V());\n}\nA.scenario('Add, check, remove', 'keys 1, 9 and 17', () => run([['add', 1], ['add', 9], ['add', 17], ['contains', 9], ['remove', 9], ['contains', 9], ['contains', 17]]));"
+  }
+ ]
+}

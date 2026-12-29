@@ -1,0 +1,31 @@
+{
+ "num": 2187,
+ "slug": "minimum-time-to-complete-trips",
+ "title": "Minimum Time to Complete Trips",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "MinimumTripTime",
+ "order": 902,
+ "companies": 5,
+ "spec": "Bus `i` needs `time[i]` per trip and drives without pause; all buses drive independently. Return the shortest time in which they complete at least `totalTrips` trips together.\n\n**Example**\n```\ntime = [1,2,3], totalTrips = 5 → 3\ntime = [2], totalTrips = 1     → 2\n```\n\n**Constraints**\n* `1 <= time.length <= 10^5`, `1 <= time[i], totalTrips <= 10^7`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Next finished trip from a heap",
+   "idea": "Take the trip that ends first, again and again.",
+   "approach": "**Simulation.** The heap holds the end of the current trip of each bus. The end of trip number `totalTrips` is the answer.\n\n* Time: **O(k log n)** — one heap operation for each of the `k` trips.\n* Space: **O(n)** — one entry per bus.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(T, k) {\n  const E = T.slice(); let n = 0; A.step('End of the current trip of each bus.', A.arr('time', T), A.arr('trip ends at', E)); for (let j = 1; j <= k; j++) { const i = E.indexOf(Math.min(...E)); n = E[i]; E[i] += T[i]; A.step(`Trip ${j}: bus ${i} finishes at ${n}; its next trip ends at ${E[i]}.`, A.arr('time', T, { hl: { [i]: 'cur' } }), A.arr('trip ends at', E, { hl: { [i]: 'ok' } }), A.vars({ time: n })); } A.step(`Shortest time: ${n}.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Seven trips', '4 buses', () => run([3, 4, 7, 9], 7));"
+  },
+  {
+   "v": "v2",
+   "name": "Search the time",
+   "idea": "In a given time, the number of trips is easy to count, and it never falls with more time.",
+   "approach": "**Binary search on the answer.** In time `t`, bus `i` makes `⌊t / time[i]⌋` trips. The fastest bus alone needs `min · totalTrips`, which is the upper bound; it also keeps the sum of trips small enough for a `long long`.\n\n* Time: **O(n log(min · total))** — up to 47 rounds over all buses.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(T, k) {\n  const f = Math.min(...T); let l = f, h = f * k; A.step(`The fastest bus alone needs ${f} × ${k} = ${h}.`, A.arr('time', T), A.vars({ low: l, high: h })); while (l < h) { const m = Math.floor((l + h) / 2), c = T.map(t => Math.floor(m / t)), s = c.reduce((a, b) => a + b), o = s >= k; A.step(`Time ${m}: ${s} trips. ${o ? 'Enough, try less.' : 'Too few.'}`, A.arr('time', T), A.arr('trips', c, { hl: Object.fromEntries(c.map((x, i) => [i, o ? 'ok' : 'bad'])) }), A.vars({ low: l, high: h })); if (o) h = m; else l = m + 1; } A.step(`Shortest time: ${l}.`, A.text('Result', l, 'ok'));\n}\nA.scenario('Three buses', '9 trips', () => run([5, 10, 10], 9));\nA.scenario('Seven trips', '4 buses', () => run([3, 4, 7, 9], 7));"
+  }
+ ]
+}

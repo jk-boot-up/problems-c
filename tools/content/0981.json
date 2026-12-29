@@ -1,0 +1,31 @@
+{
+ "num": 981,
+ "slug": "time-based-key-value-store",
+ "title": "Time Based Key-Value Store",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "TimeMap",
+ "order": 216,
+ "companies": 33,
+ "spec": "Implement `TimeMap`:\n* `set(key, value, timestamp)` stores a value; timestamps for set calls are strictly increasing;\n* `get(key, timestamp)` returns the value set for `key` at the largest `timestamp_prev <= timestamp`, or `\"\"` if none.\n\n**Example**\n```\nset(\"foo\",\"bar\",1); get(\"foo\",1) → \"bar\"; get(\"foo\",3) → \"bar\";\nset(\"foo\",\"bar2\",4); get(\"foo\",4) → \"bar2\"; get(\"foo\",5) → \"bar2\"\n```\n\n**Constraints**\n* `1 <= timestamp <= 10^7`; at most `2 * 10^5` calls.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Scan the entries of a key",
+   "idea": "Store all entries of a key in a list and go through it from the end.",
+   "approach": "**Linear search.** Timestamps arrive in ascending order, so the first entry from the end that is not too new is the answer. For keys with many entries, this can take long.\n\n* Time: **O(n)** — for `get`; `set` takes O(1).\n* Space: **O(n)** — all entries.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(E, Q) {\n  const L = []; const V = h => A.arr('entries of \"x\"', L.map(([t, v]) => `${t}: ${v}`), { hl: h }); A.step('One list per key.', V({})); for (const [t, v] of E) { L.push([t, v]); A.step(`set at ${t}: append ${v}.`, V({ [L.length - 1]: 'cur' })); } for (const q of Q) { let i = L.length - 1; for (; i >= 0 && L[i][0] > q; i--) A.step(`get at ${q}: ${L[i][0]} is too new.`, V({ [i]: 'bad' })); A.step(i >= 0 ? `get at ${q}: ${L[i][0]} fits, return ${L[i][1]}.` : `get at ${q}: nothing is old enough, return \"\".`, V({ [i]: 'ok' })); }\n}\nA.scenario('One key, many times', 'set at 1, 4, 7, 10 · get at 5 and 0', () => run([[1, 'a'], [4, 'b'], [7, 'c'], [10, 'd']], [5, 0]));"
+  },
+  {
+   "v": "v2",
+   "name": "Hash map of sorted lists",
+   "idea": "Keep each key's (timestamp, value) list in increasing time order; get binary-searches the latest timestamp ≤ t.",
+   "approach": "**`HashMap`.** Because timestamps only increase, appending keeps each list sorted. `get` binary-searches the last entry with\n`time <= timestamp`.\n\n* Time: **O(log n)** — per get (set is O(1) amortized).\n* Space: **O(n)** — every stored value.",
+   "tc": "log",
+   "sc": "n",
+   "trace": "A.scenario('One key, many times', 'set at 1, 4, 7, 10 · get at 5 and 0', () => {\n  const list = [[1, 'a'], [4, 'b'], [7, 'c'], [10, 'd']], m = new Map([['foo', list.map(([t, v]) => `${t}:${v}`)]]);\n  A.step('Each key maps to its (time, value) list. Times only increase, so every list stays sorted.', A.hashTable('key → list', m), A.arr('foo', list.map(([t, v]) => `${t}:${v}`)));\n  for (const q of [5, 0]) {\n    let lo = 0, hi = list.length - 1, f = -1;\n    while (lo <= hi) { const mid = (lo + hi) >> 1; const ok = list[mid][0] <= q; A.step(`get(foo, ${q}): time ${list[mid][0]} is ${ok ? `≤ ${q}, a candidate; look right for a later one` : `> ${q}; look left`}.`, A.arr('foo', list.map(([t, v]) => `${t}:${v}`), { range: [lo, hi], hl: { [mid]: ok ? 'sel' : 'bad' } })); if (ok) { f = mid; lo = mid + 1; } else hi = mid - 1; }\n    A.step(f < 0 ? `No time ≤ ${q}: return \"\".` : `The latest time ≤ ${q} is ${list[f][0]}: return \"${list[f][1]}\".`, A.arr('foo', list.map(([t, v]) => `${t}:${v}`), { hl: f >= 0 ? { [f]: 'ok' } : {} }), A.text(`get(foo, ${q})`, f < 0 ? '\"\"' : list[f][1], f < 0 ? 'bad' : 'ok'));\n  }\n});"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 3136,
+ "slug": "valid-word",
+ "title": "Valid Word",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "ValidWord",
+ "order": 608,
+ "companies": 8,
+ "spec": "A word is valid if it has at least 3 characters, contains only letters and digits, and has at least one vowel and at least one consonant (upper or lower case).\n\n**Example**\n```\n\"234Adas\" → true\n\"b3\"      → false\n\"a3$e\"    → false\n```\n\n**Constraints**\n* `1 <= word.length <= 20`, letters, digits, `@`, `#`, `$`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Regular expressions",
+   "idea": "Express every rule as a pattern.",
+   "approach": "**One pattern per rule.** The word must match `[a-zA-Z0-9]{3,}`, contain a vowel, and contain a letter that is no vowel.\n\n* Time: **O(n)** — the patterns are matched in a few linear passes.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(w) {\n  const R = [['at least three letters or digits', /^[a-z0-9]{3,}$/i], ['a vowel', /[aeiou]/i], ['a consonant', /[b-df-hj-np-tv-z]/i]]; A.step('Test three patterns.', A.chars('word', w)); let ok = true; R.forEach(([n, r]) => { const m = r.exec(w); ok = ok && !!m; A.step(`${m ? 'Found' : 'Missing'}: ${n}.`, A.chars('word', w, { hl: m ? Object.fromEntries([...m[0]].map((_, k) => [m.index + k, 'ok'])) : {} }), A.text('rule', n, m ? 'ok' : 'bad')); }); A.step(ok ? 'All rules hold: valid.' : 'Not valid.', A.text('Result', ok, ok ? 'ok' : 'bad'));\n}\nA.scenario('Valid', '\"234Adas\"', () => run('234Adas'));\nA.scenario('Only vowels', '\"aei\"', () => run('aei'));"
+  },
+  {
+   "v": "v2",
+   "name": "One pass with flags",
+   "idea": "Check each character once and remember whether a vowel and a consonant were seen.",
+   "approach": "**Flags.** Reject short words. For each character: a digit is fine, a letter sets one of the two flags, anything else makes the word invalid.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(w) {\n  let v = false, c = false; A.step(`\"${w}\" has ${w.length} characters: ${w.length < 3 ? 'too short' : 'long enough'}.`, A.chars('word', w)); if (w.length < 3) { A.step('No other rule needs to be checked.', A.chars('word', w)); A.step('At least three characters are required.', A.vars({ length: w.length })); A.step('Not valid.', A.text('Result', 'false', 'bad')); return; } for (let i = 0; i < w.length; i++) { const x = w[i]; let s = 'a digit', ok = true; if (/[aeiou]/i.test(x)) { v = true; s = 'a vowel'; } else if (/[a-z]/i.test(x)) { c = true; s = 'a consonant'; } else if (!/\\d/.test(x)) { s = 'not allowed'; ok = false; } A.step(`'${x}' is ${s}.`, A.chars('word', w, { hl: { [i]: ok ? 'ok' : 'bad' } }), A.vars({ vowel: v, consonant: c })); if (!ok) { A.step('Not valid.', A.text('Result', 'false', 'bad')); return; } } A.step(v && c ? 'Vowel and consonant found: valid.' : `No ${v ? 'consonant' : 'vowel'}: not valid.`, A.text('Result', v && c, v && c ? 'ok' : 'bad'));\n}\nA.scenario('Valid', '\"234Adas\"', () => run('234Adas'));\nA.scenario('Forbidden character', '\"a3$e\"', () => run('a3$e'));\nA.scenario('Too short', '\"b3\"', () => run('b3'));"
+  }
+ ]
+}

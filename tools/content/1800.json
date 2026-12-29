@@ -1,0 +1,31 @@
+{
+ "num": 1800,
+ "slug": "maximum-ascending-subarray-sum",
+ "title": "Maximum Ascending Subarray Sum",
+ "diff": "Easy",
+ "topic": "Array",
+ "cls": "MaximumAscendingSum",
+ "order": 847,
+ "companies": 6,
+ "spec": "Return the largest sum of a strictly ascending subarray of positive numbers.\n\n**Example**\n```\n[10,20,30,5,10,50]     → 65\n[10,20,30,40,50]       → 150\n[12,17,15,13,10,11,12] → 33\n```\n\n**Constraints**\n* `1 <= nums.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from each start",
+   "idea": "Add from each start until the numbers stop rising.",
+   "approach": "**Brute force.** The same runs are added up several times.\n\n* Time: **O(n²)** — if the whole array is ascending.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = 0; A.step('Extend from every start.', A.arr('nums', a)); a.forEach((x, i) => { let j = i + 1, s = x; while (j < a.length && a[j] > a[j - 1]) s += a[j++]; b = Math.max(b, s); A.step(`From ${i}: ${a.slice(i, j).join(' + ')}${j - i > 1 ? ` = ${s}` : ''}.`, A.arr('nums', a, { range: [i, j - 1], hl: { [i]: 'cur' } }), A.vars({ best: b })); }); A.step(`Largest sum: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two runs', '6 numbers', () => run([10, 20, 30, 5, 10, 50]));"
+  },
+  {
+   "v": "v2",
+   "name": "Restart when the values stop rising",
+   "idea": "Add while the numbers rise; otherwise begin a new sum.",
+   "approach": "**One pass.** All numbers are positive, so the longest possible run up to each index has the largest sum.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let s = 0, b = 0, f = 0; A.step('Add up while the numbers rise.', A.arr('nums', a)); a.forEach((x, i) => { const u = !i || x > a[i - 1]; if (u) s += x; else { s = x; f = i; } b = Math.max(b, s); A.step(u ? `${x}: the sum rises to ${s}.` : `${x} is not larger than ${a[i - 1]}: start again.`, A.arr('nums', a, { range: [f, i], hl: { [i]: u ? 'ok' : 'bad' } }), A.vars({ sum: s, best: b })); }); A.step(`Largest sum: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two runs', '6 numbers', () => run([10, 20, 30, 5, 10, 50]));\nA.scenario('Several restarts', '7 numbers', () => run([12, 17, 15, 13, 10, 11, 12]));"
+  }
+ ]
+}

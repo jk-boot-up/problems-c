@@ -1,0 +1,31 @@
+{
+ "num": 413,
+ "slug": "arithmetic-slices",
+ "title": "Arithmetic Slices",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "ArithmeticSlices",
+ "order": 419,
+ "companies": 6,
+ "spec": "An array is **arithmetic** if it has at least three elements and equal differences between neighbours. Return the number of arithmetic\ncontiguous subarrays of `nums`.\n\n**Example**\n```\n[1,2,3,4] → 3   ([1,2,3], [2,3,4], [1,2,3,4])\n[1]       → 0\n```\n\n**Constraints**\n* `1 <= nums.length <= 5000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from every start",
+   "idea": "Lengthen each slice as long as the difference stays the same.",
+   "approach": "**Brute force with early end.** Every extension beyond two numbers is one more slice. The first different step ends the search, since all longer slices contain it.\n\n* Time: **O(n²)** — for one long run.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let c = 0; A.step('Begin a slice at each place.', A.arr('nums', a)); for (let i = 0; i + 2 < a.length; i++) { const d = a[i + 1] - a[i]; for (let j = i + 2; j < a.length; j++) { const o = a[j] - a[j - 1] === d; if (o) c++; A.step(o ? `${a.slice(i, j + 1).join(', ')}: difference ${d}, a slice.` : `${a[j]} breaks the difference ${d}.`, A.arr('nums', a, { range: [i, j], hl: { [i]: 'sel', [j]: o ? 'ok' : 'bad' } }), A.vars({ count: c })); if (!o) break; } } A.step(`${c}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('One run', '[1,3,5,7,9]', () => run([1, 3, 5, 7, 9]));\nA.scenario('Two runs', '[1,2,3,8,9,10]', () => run([1, 2, 3, 8, 9, 10]));"
+  },
+  {
+   "v": "v2",
+   "name": "Run length DP",
+   "idea": "If the slice ending at i − 1 extends to i, every one of those slices grows by one, plus one new 3-element slice.",
+   "approach": "**Count slices ending here.** Let `cur` be the number of arithmetic slices ending at `i`. If `nums[i] - nums[i-1] == nums[i-1] - nums[i-2]`,\nthen `cur = previous cur + 1` (all earlier slices extend, plus the new three-element one); otherwise `cur = 0`. Sum `cur` over all `i`.\n\n* Time: **O(n)** — one comparison per number.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(nums) {\n  let total = 0, cur = 0;\n  A.step('cur = number of arithmetic slices that end at the current index.', A.arr('nums', nums), A.vars({ cur, total }));\n  for (let i = 2; i < nums.length; i++) {\n    const d1 = nums[i] - nums[i - 1], d0 = nums[i - 1] - nums[i - 2];\n    if (d1 === d0) { cur++; total += cur; A.step(`Differences ${d0} and ${d1} match: the ${cur - 1} slice${cur - 1 === 1 ? '' : 's'} ending at ${i - 1} extend, plus [${nums.slice(i - 2, i + 1)}]. cur = ${cur}.`, A.arr('nums', nums, { range: [i - cur - 1, i], hl: { [i]: 'ok' } }), A.vars({ cur, total })); }\n    else { cur = 0; A.step(`Differences ${d0} and ${d1} differ: the run breaks. cur = 0.`, A.arr('nums', nums, { hl: { [i]: 'bad' } }), A.vars({ cur, total })); }\n  }\n  A.step(`Total arithmetic slices: ${total}.`, A.text('Result', total, 'ok'));\n}\nA.scenario('One run', '[1,3,5,7,9]', () => run([1, 3, 5, 7, 9]));\nA.scenario('Two runs', '[1,2,3,8,9,10]', () => run([1, 2, 3, 8, 9, 10]));"
+  }
+ ]
+}

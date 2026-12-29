@@ -1,0 +1,31 @@
+{
+ "num": 82,
+ "slug": "remove-duplicates-from-sorted-list-ii",
+ "title": "Remove Duplicates from Sorted List II",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "RemoveDuplicatesListII",
+ "order": 63,
+ "companies": 8,
+ "spec": "Given the head of a **sorted** linked list, delete every node whose value appears more than once, leaving only values that were\ndistinct in the original list. Return the sorted result.\n\n**Example 1**\n```\nInput:  1 → 2 → 3 → 3 → 4 → 4 → 5\nOutput: 1 → 2 → 5\n```\n\n**Example 2**\n```\nInput:  1 → 1 → 1 → 2 → 3\nOutput: 2 → 3\n```\n\n**Constraints**\n* `0 <= n <= 300`; sorted ascending.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count first",
+   "idea": "Count each value, then build a list of those that occur once.",
+   "approach": "**Two passes with a map.** The first pass counts, the second keeps only nodes with count 1. The sorted order is not needed.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the counters.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L) {\n  const C = new Map(), O = []; A.step('First count the values.', A.list('list', L)); L.forEach((x, i) => { C.set(x, (C.get(x) || 0) + 1); A.step(`${x}: ${C.get(x)}.`, A.list('list', L, { hl: { [i]: 'cur' } }), A.hashTable('count', C, { hl: x })); }); L.forEach((x, i) => { const o = C.get(x) === 1; if (o) O.push(x); A.step(o ? `${x} occurs once: keep it.` : `${x} occurs ${C.get(x)} times: skip it.`, A.list('list', L, { hl: { [i]: o ? 'ok' : 'bad' } }), A.list('result', O)); }); A.step('Done.', A.list('Result', O));\n}\nA.scenario('Repeats in the middle', '1→2→3→3→4→4→5', () => run([1, 2, 3, 3, 4, 4, 5]));\nA.scenario('Repeats at the start', '1→1→1→2→3', () => run([1, 1, 1, 2, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Skip whole runs",
+   "idea": "When a value repeats, skip the whole run; otherwise keep the node.",
+   "approach": "**Dummy + prev.** `prev` is the last kept node. If `cur` starts a run (`cur.next.val == cur.val`), advance past the whole run and set\n`prev.next` to the node after it. Otherwise keep `cur`: `prev = cur`.\n\n* Time: **O(n)** — each node is visited once.\n* Space: **O(1)** — pointers only.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  const keep = []; const hl = [];\n  A.step('Walk the sorted list. A value that repeats is removed entirely, run and all.', A.list('list', a));\n  for (let i = 0; i < a.length;) {\n    if (i + 1 < a.length && a[i + 1] === a[i]) {\n      let j = i; while (j < a.length && a[j] === a[i]) { hl.push([j, 'bad']); j++; }\n      A.step(`${a[i]} repeats ${j - i} times. Skip the whole run; prev now links past it.`, A.list('list', a, { hl: hl.slice(), ptr: [[i, 'run start']] }), A.list('kept', keep));\n      i = j;\n    } else { keep.push(a[i]); hl.push([i, 'ok']); A.step(`${a[i]} appears once. Keep it.`, A.list('list', a, { hl: hl.slice(), ptr: [[i, 'cur']] }), A.list('kept', keep, { hl: { [keep.length - 1]: 'ok' } })); i++; }\n  }\n  A.step(`Result: ${keep.join(' → ') || '(empty)'}.`, A.list('kept', keep));\n}\nA.scenario('Runs in the middle', '1→2→3→3→4→4→5', () => run([1, 2, 3, 3, 4, 4, 5]));\nA.scenario('Run at the head', '1→1→1→2→3', () => run([1, 1, 1, 2, 3]));"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+# 120. Triangle — v1: Recursion
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/triangle/)
+
+## Problem
+
+Given a `triangle` of numbers, return the minimum path sum from top to bottom. From row `i`, index `j`, you may move to index `j` or
+`j + 1` of the next row.
+
+**Example**
+```
+   2
+  3 4
+ 6 5 7
+4 1 8 3
+Output: 11   (2 + 3 + 5 + 1)
+```
+
+**Constraints**
+* `1 <= triangle.length <= 200`
+
+**Follow-up:** O(n) extra space, n = number of rows.
+
+## Approach: Recursion
+
+> From each number, go to both neighbours in the next row.
+
+**Direct translation.** The smallest sum from a number is its value plus the better way below. Inner numbers belong to many ways and are computed again each time.
+
+* Time: **O(2ⁿ)** — `n` rows with two choices each.
+* Space: **O(n)** — recursion depth.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/triangle.h` | Interface, with who frees what |
+| `src/triangle.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_triangle.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-bottom-up-with-one-row](../v2-bottom-up-with-one-row/README.md): Bottom-up with one row (`O(n²)` time, `O(n)` space)

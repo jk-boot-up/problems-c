@@ -1,0 +1,31 @@
+{
+ "num": 84,
+ "slug": "largest-rectangle-in-histogram",
+ "title": "Largest Rectangle in Histogram",
+ "diff": "Hard",
+ "topic": "Stack",
+ "cls": "LargestRectangleHistogram",
+ "order": 171,
+ "companies": 25,
+ "spec": "Bars of width 1 have heights `heights[i]`. Return the area of the largest rectangle that fits inside the histogram.\n\n**Example**\n```\n[2,1,5,6,2,3] → 10   (heights 5 and 6, width 2)\n[2,4]         → 4\n```\n\n**Constraints**\n* `1 <= heights.length <= 10^5`; `0 <= heights[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from each bar",
+   "idea": "For every left end, go right and keep the lowest bar.",
+   "approach": "**Brute force.** A rectangle from `left` to `right` is as high as the lowest bar in between. For a fixed left end, the lowest bar is updated in one step.\n\n* Time: **O(n²)** — all pairs of ends.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = 0; A.step('Try every left end.', A.arr('heights', a)); for (let l = 0; l < a.length; l++) { let m = a[l]; for (let r = l; r < a.length; r++) { m = Math.min(m, a[r]); const v = m * (r - l + 1), n = v > b; b = Math.max(b, v); A.step(`${l} to ${r}: ${r - l + 1} wide, ${m} high, area ${v}${n ? ', a new maximum' : ''}.`, A.arr('heights', a, { range: [l, r], hl: { [r]: n ? 'ok' : 'cur' } }), A.vars({ lowest: m, best: b })); } } A.step(`Largest area ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two high bars', '[2,1,5,6,2,3]', () => run([2, 1, 5, 6, 2, 3]));\nA.scenario('Rising bars', '[2,4,6]', () => run([2, 4, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Monotonic stack",
+   "idea": "A monotonic stack of increasing bars; when a shorter bar arrives, each popped bar's widest rectangle is known.",
+   "approach": "**Increasing stack.** Push indices while heights increase. When `heights[i]` is lower than the top, pop the top bar: its rectangle can\nextend right up to `i - 1` and left past the new top, so `width = i - newTop - 1`. A final height-0 sentinel flushes the stack.\n\n* Time: **O(n)** — each bar is pushed and popped once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(h) {\n  const H = Math.max(...h), st = []; let best = 0, rect = null;\n  const pic = () => { const g = []; for (let y = H; y >= 1; y--) g.push(h.map(() => '')); return g; };\n  const ghl = () => { const o = []; for (let y = H; y >= 1; y--) h.forEach((v, x) => { if (v >= y) o.push([`${H - y},${x}`, rect && x >= rect[0] && x <= rect[1] && y <= rect[2] ? 'water' : st.includes(x) ? 'bar,cur' : 'bar']); }); return o; };\n  A.step('Keep a stack of bars in increasing height. A shorter bar ends the rectangles of the taller bars before it.', A.grid('histogram', pic(), { hl: ghl() }), A.stack('stack (indices)', st));\n  for (let i = 0; i <= h.length; i++) {\n    const cur = i === h.length ? 0 : h[i];\n    while (st.length && h[st[st.length - 1]] > cur) {\n      const top = st.pop(), left = st.length ? st[st.length - 1] : -1, area = h[top] * (i - left - 1);\n      rect = [left + 1, i - 1, h[top]];\n      if (area > best) best = area;\n      A.step(`${i === h.length ? 'End of input' : `Bar ${i} (${cur}) is shorter`}: pop bar ${top} (height ${h[top]}). It spans ${left + 1}..${i - 1}, area ${h[top]} × ${i - left - 1} = ${area}. Best: ${best}.`, A.grid('histogram', pic(), { hl: ghl() }), A.stack('stack (indices)', st), A.vars({ best }));\n    }\n    rect = null;\n    if (i < h.length) st.push(i);\n  }\n  A.step(`The largest rectangle has area ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 'heights = [2,1,5,6,2,3]', () => run([2, 1, 5, 6, 2, 3]));"
+  }
+ ]
+}

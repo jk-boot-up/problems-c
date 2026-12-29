@@ -1,0 +1,31 @@
+{
+ "num": 1614,
+ "slug": "maximum-nesting-depth-of-the-parentheses",
+ "title": "Maximum Nesting Depth of the Parentheses",
+ "diff": "Easy",
+ "topic": "String",
+ "cls": "MaxNestingDepth",
+ "order": 688,
+ "companies": 6,
+ "spec": "Return the largest number of nested parentheses in the valid expression `s`, which may also contain digits and `+ - * /`.\n\n**Example**\n```\n\"(1+(2*3)+((8)/4))+1\" → 3\n\"()(())((()()))\"      → 3\n```\n\n**Constraints**\n* `1 <= s.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Remove inner pairs in rounds",
+   "idea": "Keep only brackets and delete all \"()\" again and again; the number of rounds is the depth.",
+   "approach": "**Peeling.** Each round removes the innermost pairs. Deleting `()` once can make new pairs, but these belong to the next round.\n\n* Time: **O(n²)** — up to n/2 rounds over the string.\n* Space: **O(n)** — the string.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  A.step('Start with the expression.', A.chars('s', s)); s = s.replace(/[^()]/g, ''); A.step('Keep only the brackets.', A.chars('brackets', s)); let r = 0; while (s) { let o = ''; const hl = {}; for (let i = 0; i < s.length; i++) { if (s.startsWith('()', i)) { hl[i] = hl[i + 1] = 'bad'; i++; } else o += s[i]; } r++; A.step(`Round ${r}: remove the marked pairs.`, A.chars('brackets', s, { hl }), A.vars({ rounds: r })); s = o; } A.step(`Nothing is left after ${r} rounds.`, A.text('Result', r, 'ok'));\n}\nA.scenario('An expression', '\"(1+(2*3)+((8)/4))+1\"', () => run('(1+(2*3)+((8)/4))+1'));"
+  },
+  {
+   "v": "v2",
+   "name": "Count open brackets",
+   "idea": "The depth at each place is the number of open brackets; keep its maximum.",
+   "approach": "**Counter.** `(` raises the depth, `)` lowers it, everything else is ignored.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let d = 0, b = 0; A.step('Follow the depth.', A.chars('s', s)); [...s].forEach((c, i) => { if (c === '(') b = Math.max(b, ++d); else if (c === ')') d--; else return; A.step(c === '(' ? `( opens: depth ${d}.` : `) closes: depth ${d}.`, A.chars('s', s, { hl: { [i]: c === '(' ? 'ok' : 'cur' } }), A.vars({ depth: d, best: b })); }); A.step(`Largest depth: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('An expression', '\"(1+(2*3)+((8)/4))+1\"', () => run('(1+(2*3)+((8)/4))+1'));\nA.scenario('Brackets only', '\"()(())\"', () => run('()(())'));"
+  }
+ ]
+}

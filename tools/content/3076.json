@@ -1,0 +1,31 @@
+{
+ "num": 3076,
+ "slug": "shortest-uncommon-substring-in-an-array",
+ "title": "Shortest Uncommon Substring in an Array",
+ "diff": "Medium",
+ "topic": "Hash Map",
+ "cls": "UncommonSubstring",
+ "order": 1086,
+ "companies": 3,
+ "spec": "For each string of `arr`, return its shortest substring that occurs in no other string of the array. For equal lengths, take the lexicographically smallest one; if there is none, return `\"\"`.\n\n**Example**\n```\n[\"cab\",\"ad\",\"bad\",\"c\"] → [\"ab\",\"\",\"ba\",\"\"]\n[\"abc\",\"bcd\",\"abcd\"]   → [\"\",\"\",\"abcd\"]\n```\n\n**Constraints**\n* up to `100` strings with up to `20` letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search in all other words",
+   "idea": "Test each substring directly against every other word.",
+   "approach": "**Brute force.** Go through the lengths in ascending order and ask all other words with `contains`.\n\n* Time: **O(n² · L⁴)** — `L²` substrings per word, each searched in `n` words in up to `L²` steps.\n* Space: **O(L)** — one substring at a time.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(W) {\n  const R = W.map(() => '?'), q = r => r.map(x => (x === '' ? '\"\"' : x)); A.step('Search each substring in the other words.', A.arr('arr', W)); W.forEach((w, k) => { let b = ''; for (let l = 1; l <= w.length && !b; l++) for (let i = 0; i + l <= w.length; i++) { const p = w.slice(i, i + l), j = W.findIndex((o, x) => x !== k && o.includes(p)); if (j < 0 && (!b || p < b)) b = p; A.step(j < 0 ? `${p} is in no other word.` : `${p} is also in ${W[j]}.`, A.chars('word', w, { range: [i, i + l - 1] }), A.arr('arr', W, { hl: { [k]: 'cur', [j]: 'bad' } }), A.arr('answer', q(R))); } R[k] = b; }); A.step('All words are done.', A.arr('Result', q(R)));\n}\nA.scenario('Two words without an answer', '4 words', () => run(['cab', 'ad', 'bad', 'c']));"
+  },
+  {
+   "v": "v2",
+   "name": "Count the words per substring",
+   "idea": "A substring is uncommon if exactly one word contains it.",
+   "approach": "**Two passes.** First, count for every substring in how many different words it occurs; a set per word avoids counting it twice. Then go through the substrings of each word by length. If the count is 1, the substring belongs only to this word.\n\n* Time: **O(n · L³)** — each word has about `L²` substrings with up to `L` letters.\n* Space: **O(n · L³)** — the stored substrings.",
+   "tc": "n3",
+   "sc": "n3",
+   "trace": "function run(W) {\n  const C = {}, R = W.map(() => '?'), subs = w => { const s = new Set(); for (let i = 0; i < w.length; i++) for (let j = i + 1; j <= w.length; j++) s.add(w.slice(i, j)); return [...s]; }; A.step('First count the words for each substring.', A.arr('arr', W)); W.forEach((w, i) => { const S = subs(w); S.forEach(x => (C[x] = (C[x] || 0) + 1)); A.step(`${w}: ${S.join(', ')}.`, A.arr('arr', W, { hl: { [i]: 'cur' } }), A.map('words per substring', C)); }); W.forEach((w, i) => { let b = ''; for (let l = 1; l <= w.length && !b; l++) { const P = subs(w).filter(x => x.length === l); b = P.filter(x => C[x] === 1).sort()[0] || ''; A.step(`${w}, length ${l}: ${P.map(x => `${x} in ${C[x]}`).join(', ')}${b ? `. Take ${b}` : ''}.`, A.arr('arr', W, { hl: { [i]: b ? 'ok' : 'cur' } }), A.map('words per substring', C, { hl: b })); } R[i] = b; A.step(b ? `Answer for ${w}: ${b}.` : `Every substring of ${w} occurs elsewhere.`, A.arr('answer', R.map(x => (x === '' ? '\"\"' : x)), { hl: { [i]: b ? 'ok' : 'bad' } })); }); A.step('All words are done.', A.arr('Result', R.map(x => (x === '' ? '\"\"' : x))));\n}\nA.scenario('Two words without an answer', '4 words', () => run(['cab', 'ad', 'bad', 'c']));\nA.scenario('Two similar words', '2 words', () => run(['aa', 'ab']));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 581,
+ "slug": "shortest-unsorted-continuous-subarray",
+ "title": "Shortest Unsorted Continuous Subarray",
+ "diff": "Medium",
+ "topic": "Array",
+ "cls": "ShortestUnsortedSubarray",
+ "order": 436,
+ "companies": 9,
+ "spec": "Find the shortest contiguous subarray that, if sorted, makes the whole array sorted ascending. Return its length.\n\n**Example**\n```\n[2,6,4,8,10,9,15] → 5   (sort [6,4,8,10,9])\n[1,2,3,4]         → 0\n[1]               → 0\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare with a sorted copy",
+   "idea": "Sort a copy; the first and last positions that differ bound the subarray.",
+   "approach": "**Sort and diff.** Positions where the array already matches its sorted version can stay; the answer spans from the first mismatch to the\nlast.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the copy.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const s = nums.slice().sort((a, b) => a - b); let lo = 0, hi = nums.length - 1;\n  A.step('Sort a copy.', A.arr('nums', nums), A.arr('sorted', s));\n  while (lo <= hi && nums[lo] === s[lo]) lo++;\n  A.step(`First mismatch from the left: index ${lo}.`, A.arr('nums', nums, { hl: { [lo]: 'bad' } }), A.arr('sorted', s, { hl: { [lo]: 'bad' } }));\n  while (hi >= lo && nums[hi] === s[hi]) hi--;\n  A.step(`First mismatch from the right: index ${hi}.`, A.arr('nums', nums, { hl: { [lo]: 'bad', [hi]: 'bad' } }), A.arr('sorted', s, { hl: { [lo]: 'bad', [hi]: 'bad' } }));\n  A.step(`Length ${hi - lo + 1}.`, A.arr('nums', nums, { range: [lo, hi] }), A.text('Result', hi - lo + 1, 'ok'));\n}\nA.scenario('Example', '[2,6,4,8,10,9,15]', () => run([2, 6, 4, 8, 10, 9, 15]));"
+  },
+  {
+   "v": "v2",
+   "name": "Two passes with running max and min",
+   "idea": "The right end is the last element smaller than the maximum before it; the left end is the first element bigger than the minimum after it.",
+   "approach": "**Running extremes.** Left to right, track the maximum so far: any element smaller than it is out of place, so the last such index is the\nright end. Right to left, track the minimum so far: the last index (going left) bigger than it is the left end.\n\n* Time: **O(n)** — two passes.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(nums) {\n  const n = nums.length; let max = -Infinity, min = Infinity, end = -1, start = 0;\n  A.step('Pass 1, left to right: an element smaller than the max before it is out of place. The last one is the right end.', A.arr('nums', nums));\n  for (let i = 0; i < n; i++) { max = Math.max(max, nums[i]); if (nums[i] < max) end = i; }\n  A.step(end === -1 ? 'Nothing is smaller than an earlier value: already sorted.' : `Right end: index ${end} (${nums[end]} < max ${max} before it).`, A.arr('nums', nums, end >= 0 ? { hl: { [end]: 'bad' } } : {}), A.vars({ end }));\n  if (end === -1) { A.step('Length 0.', A.text('Result', 0, 'ok')); return; }\n  for (let i = n - 1; i >= 0; i--) { min = Math.min(min, nums[i]); if (nums[i] > min) start = i; }\n  A.step(`Pass 2, right to left: an element bigger than the min after it is out of place. Left end: index ${start}.`, A.arr('nums', nums, { hl: { [start]: 'bad', [end]: 'bad' } }), A.vars({ start, end }));\n  A.step(`Sorting nums[${start}..${end}] fixes everything: length ${end - start + 1}.`, A.arr('nums', nums, { range: [start, end] }), A.text('Result', end - start + 1, 'ok'));\n}\nA.scenario('Example', '[2,6,4,8,10,9,15]', () => run([2, 6, 4, 8, 10, 9, 15]));\nA.scenario('Duplicates', '[1,3,2,2,2]', () => run([1, 3, 2, 2, 2]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 669,
+ "slug": "trim-a-binary-search-tree",
+ "title": "Trim a Binary Search Tree",
+ "diff": "Medium",
+ "topic": "Binary Search Tree",
+ "cls": "TrimBST",
+ "order": 318,
+ "companies": 4,
+ "spec": "Remove every node whose value lies outside `[low, high]` from a BST, keeping the relative structure of the remaining nodes. Return the new root.\n\n**Example**\n```\nroot = [1,0,2], low = 1, high = 2           → [1,null,2]\nroot = [3,0,4,null,2,null,null,1], low = 1, high = 3 → [3,2,null,1]\n```\n\n**Constraints**\n* `1 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursive trimming",
+   "idea": "A node below low can only keep its right subtree; above high, only its left subtree.",
+   "approach": "**Recursion.** If `node.val < low`, its whole left subtree is too small: return `trim(node.right)`. If `node.val > high`, return\n`trim(node.left)`. Otherwise trim both children and keep the node.\n\n* Time: **O(n)** — each node once.\n* Space: **O(h)** — the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, lo, hi) {\n  let root = A.mkTree(arr); const orig = A.mkTree(arr), hl = {};\n  const mark = (n, c) => { if (!n) return; hl[n.id] = c; mark(n.left, c); mark(n.right, c); };\n  const trim = n => {\n    if (!n) return null;\n    if (n.val < lo) { hl[n.id] = 'bad'; mark(n.left, 'bad'); A.step(`${n.val} < ${lo}: drop it and its left subtree; continue in its right subtree.`, A.tree('original', orig, { hl })); return trim(n.right); }\n    if (n.val > hi) { hl[n.id] = 'bad'; mark(n.right, 'bad'); A.step(`${n.val} > ${hi}: drop it and its right subtree; continue in its left subtree.`, A.tree('original', orig, { hl })); return trim(n.left); }\n    hl[n.id] = 'ok'; A.step(`${n.val} is in [${lo}, ${hi}]: keep it.`, A.tree('original', orig, { hl }));\n    n.left = trim(n.left); n.right = trim(n.right); return n;\n  };\n  root = trim(root);\n  A.step('The trimmed tree.', A.tree('trimmed', root));\n}\nA.scenario('[1, 3]', 'root = [3,0,4,null,2,null,null,1]', () => run([3, 0, 4, null, 2, null, null, 1], 1, 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Two walks without recursion",
+   "idea": "Find the new root and cut off the wrong parts on both borders.",
+   "approach": "**Iterative.** First, move the root until it lies in the range. Then walk along the lower border: a left child that is too small is replaced by its right child. The upper border works in the same way with the sides swapped. All other nodes lie between the borders and stay.\n\n* Time: **O(h)** — two walks down; up to `n` for a chain.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(V, l, h) {\n  let R = A.mkTree(V); A.step(`Keep the values from ${l} to ${h}.`, A.tree('tree', R)); while (R && (R.val < l || R.val > h)) { const s = R.val < l; A.step(`The root ${R.val} is too ${s ? 'small: go to the right' : 'large: go to the left'}.`, A.tree('tree', R, { hl: { [R.id]: 'bad' } })); R = s ? R.right : R.left; } if (!R) { A.step('Nothing is left.', A.text('Result', 'null', 'bad')); return; } A.step(`The root ${R.val} stays.`, A.tree('tree', R, { hl: { [R.id]: 'ok' } })); for (const [k, o, t, w] of [['left', 'right', v => v < l, 'small'], ['right', 'left', v => v > h, 'large']]) for (let x = R; x; x = x[k]) { while (x[k] && t(x[k].val)) { A.step(`${x[k].val} is too ${w}: replace it by its ${o} child.`, A.tree('tree', R, { hl: { [x.id]: 'cur', [x[k].id]: 'bad' } })); x[k] = x[k][o]; } A.step(x[k] ? `The ${k} child of ${x.val} fits.` : `${x.val} has no ${k} child any more: this border is finished.`, A.tree('tree', R, { hl: { [x.id]: 'cur' } })); } A.step('Done.', A.tree('Result', R));\n}\nA.scenario('Keep 1 to 3', '[3,0,4,null,2,null,null,1]', () => run([3, 0, 4, null, 2, null, null, 1], 1, 3));\nA.scenario('New root', '[2,1,5,null,null,4,7], 3 to 6', () => run([2, 1, 5, null, null, 4, 7], 3, 6));"
+  }
+ ]
+}

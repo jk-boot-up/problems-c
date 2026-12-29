@@ -1,0 +1,61 @@
+# 886. Possible Bipartition — v1: Colour the graph with BFS
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Union Find &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/possible-bipartition/)
+
+## Problem
+
+Split people 1 to `n` into two groups so that no pair in `dislikes` is in the same group. Return whether this is possible.
+
+**Example**
+```
+n = 4, dislikes = [[1,2],[1,3],[2,4]] → true
+n = 3, dislikes = [[1,2],[1,3],[2,3]] → false
+```
+
+**Constraints**
+* `1 <= n <= 2000`, up to `10^4` pairs
+
+## Approach: Colour the graph with BFS
+
+> Give neighbours opposite colours; a conflict means it is impossible.
+
+**Two colours.** Start each uncoloured person with colour 1 and give all disliked people the opposite colour, layer by layer. If two connected people get the same colour, there is an odd cycle and no split.
+
+* Time: **O(n + e)** — every person and pair once.
+* Space: **O(n + e)** — adjacency lists and queue.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/possible_bipartition.h` | Interface, with who frees what |
+| `src/possible_bipartition.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_possible_bipartition.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-union-the-enemies-of-a-person](../v2-union-the-enemies-of-a-person/README.md): Union the enemies of a person (`O(n + e · α(n))` time, `O(n)` space)

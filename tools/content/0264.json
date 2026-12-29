@@ -1,0 +1,31 @@
+{
+ "num": 264,
+ "slug": "ugly-number-ii",
+ "title": "Ugly Number II",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "UglyNumberII",
+ "order": 387,
+ "companies": 8,
+ "spec": "Return the `n`-th ugly number (prime factors only 2, 3 and 5; the sequence starts `1, 2, 3, 4, 5, 6, 8, 9, 10, 12, …`).\n\n**Example**\n```\nn = 10 → 12\nn = 1  → 1\n```\n\n**Constraints**\n* `1 <= n <= 1690`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Min-heap with a seen set",
+   "idea": "Pop the smallest ugly number and push its ×2, ×3, ×5 multiples, skipping ones already queued.",
+   "approach": "**Heap.** Start the heap with 1. Pop `n` times; after each pop push `x·2`, `x·3`, `x·5` unless they are already in a `HashMap`. The\n`n`-th pop is the answer. Use `long long`, since multiples can pass `2^31`.\n\n* Time: **O(n log n)** — `3n` pushes into a heap of size `O(n)`.\n* Space: **O(n)** — the heap and the set.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(n) {\n  const heap = [1], seen = new Set([1]), out = [];\n  A.step('The heap starts with 1.', A.arr('heap (sorted view)', heap));\n  for (let k = 0; k < n; k++) {\n    const x = heap.shift(); out.push(x);\n    const added = [2, 3, 5].map(f => x * f).filter(v => !seen.has(v));\n    added.forEach(v => { seen.add(v); heap.push(v); }); heap.sort((a, b) => a - b);\n    A.step(`Pop ${x} (ugly #${k + 1}). Push ${added.length ? added.join(', ') : 'nothing new'}.`, A.arr('ugly so far', out, { hl: { [k]: 'ok' } }), A.arr('heap (sorted view)', heap));\n  }\n  A.step(`The ${n}th pop is ${out[n - 1]}.`, A.text('Result', out[n - 1], 'ok'));\n}\nA.scenario('Tenth', 'n = 10', () => run(10));"
+  },
+  {
+   "v": "v2",
+   "name": "Three pointers",
+   "idea": "Every ugly number is a smaller ugly number times 2, 3 or 5; merge those three sequences with three pointers.",
+   "approach": "**Merge three streams.** The sequence times 2, times 3 and times 5 are each sorted. Keep a pointer into the sequence for each factor. The\nnext ugly number is the smallest of the three candidates; advance **every** pointer that produced it, so duplicates such as `6 = 2·3 =\n3·2` appear once.\n\n* Time: **O(n)** — one step per number.\n* Space: **O(n)** — the sequence.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n) {\n  const u = [1]; let i2 = 0, i3 = 0, i5 = 0;\n  A.step('Start with 1. Each pointer marks the smallest number not yet multiplied by its factor.', A.arr('ugly', u, { ptr: { 0: '2,3,5' } }));\n  for (let k = 1; k < n; k++) {\n    const a = u[i2] * 2, b = u[i3] * 3, c = u[i5] * 5, next = Math.min(a, b, c);\n    u.push(next);\n    const moved = []; if (next === a) { i2++; moved.push('×2'); } if (next === b) { i3++; moved.push('×3'); } if (next === c) { i5++; moved.push('×5'); }\n    const ptr = {}; [[i2, '×2'], [i3, '×3'], [i5, '×5']].forEach(([i, l]) => (ptr[i] = ptr[i] ? ptr[i] + ' ' + l : l));\n    A.step(`Candidates ${a}, ${b}, ${c}. Take ${next}; advance ${moved.join(' and ')}.`, A.arr('ugly', u, { hl: { [k]: 'ok' }, ptr }), A.vars({ '×2': a, '×3': b, '×5': c }));\n  }\n  A.step(`The ${n}th ugly number is ${u[n - 1]}.`, A.text('Result', u[n - 1], 'ok'));\n}\nA.scenario('Tenth', 'n = 10', () => run(10));"
+  }
+ ]
+}

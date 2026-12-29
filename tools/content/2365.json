@@ -1,0 +1,31 @@
+{
+ "num": 2365,
+ "slug": "task-scheduler-ii",
+ "title": "Task Scheduler II",
+ "diff": "Medium",
+ "topic": "Hash Map",
+ "cls": "TaskSchedulerInOrder",
+ "order": 764,
+ "companies": 6,
+ "spec": "Complete the tasks in the given order, one per day. After a task, at least `space` days must pass before the next one of the same type. Return the smallest number of days.\n\n**Example**\n```\ntasks = [1,2,1,2,3,1], space = 3 → 9\ntasks = [5,8,8,5], space = 2     → 6\n```\n\n**Constraints**\n* `1 <= tasks.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Look back at recent tasks",
+   "idea": "Store the day of each task and search backwards for the same type.",
+   "approach": "**Short search.** Only the last `space` tasks can force a break, because older ones are far enough away in any case. Without a map, this search costs up to `space` steps.\n\n* Time: **O(n · space)** — a backwards search per task.\n* Space: **O(n)** — the days.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, s) {\n  const d = []; A.step(`For each task, look back at ${s} tasks at most.`, A.arr('tasks', a)); a.forEach((t, i) => { d[i] = i ? d[i - 1] + 1 : 1; let j = i - 1; while (j >= Math.max(0, i - s) && a[j] !== t) j--; const f = j >= Math.max(0, i - s); if (f) d[i] = Math.max(d[i], d[j] + s + 1); A.step(f ? `Task ${t} was last done on day ${d[j]}: day ${d[i]}.` : `No ${t} among the last ${Math.min(i, s)} tasks: day ${d[i]}.`, A.arr('tasks', a, { hl: { ...(f ? { [j]: 'alt' } : {}), [i]: 'cur' } }), A.arr('day', d, { hl: { [i]: 'ok' } })); }); A.step(`${d.at(-1)} days.`, A.text('Result', d.at(-1), 'ok'));\n}\nA.scenario('Waiting twice', 'space = 3', () => run([1, 2, 1, 2, 3, 1], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Remember the last day of each type",
+   "idea": "Jump directly to the first day on which the next task is allowed.",
+   "approach": "**No choice.** The order is fixed, so do each task as early as possible: on the next day, or on `last day of this type + space + 1` if that is later.\n\n* Time: **O(n)** — one map operation per task.\n* Space: **O(n)** — one entry per type.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, s) {\n  const l = {}, D = []; let d = 0; A.step(`At least ${s} days between equal tasks.`, A.arr('tasks', a)); a.forEach((t, i) => { const e = d + 1, m = l[t] === undefined ? 0 : l[t] + s + 1; d = Math.max(e, m); for (let k = e; k < d; k++) D.push('–'); D.push(t); l[t] = d; A.step(d > e ? `Task ${t}: allowed from day ${m}, so rest ${d - e} day${d - e > 1 ? 's' : ''}.` : `Task ${t} on day ${d}.`, A.arr('tasks', a, { hl: { [i]: 'cur' } }), A.arr('days', D, { hl: { [d - 1]: 'ok' } }), A.map('last day', l, { hl: t })); }); A.step(`${d} days.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Waiting twice', 'space = 3', () => run([1, 2, 1, 2, 3, 1], 3));\nA.scenario('Equal neighbours', 'space = 2', () => run([5, 8, 8, 5], 2));"
+  }
+ ]
+}

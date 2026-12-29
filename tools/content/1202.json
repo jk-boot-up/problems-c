@@ -1,0 +1,31 @@
+{
+ "num": 1202,
+ "slug": "smallest-string-with-swaps",
+ "title": "Smallest String With Swaps",
+ "diff": "Medium",
+ "topic": "Union Find",
+ "cls": "SmallestStringWithSwaps",
+ "order": 597,
+ "companies": 8,
+ "spec": "`pairs[i] = [a, b]` allows swapping the characters at positions `a` and `b`, any number of times. Return the smallest string (alphabetically) that can be reached.\n\n**Example**\n```\n\"dcab\", [[0,3],[1,2]]       → \"bacd\"\n\"dcab\", [[0,3],[1,2],[0,2]] → \"abcd\"\n\"cba\",  [[0,1],[1,2]]       → \"abc\"\n```\n\n**Constraints**\n* up to `10^5` characters and pairs",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DFS groups and sorting",
+   "idea": "Find each connected group with a graph search, then sort its positions and letters.",
+   "approach": "**Graph view.** Positions are nodes and pairs are edges. Collect a component, sort its indices and its letters, and match them in order.\n\n* Time: **O(n log n + p)** — sorting all groups.\n* Space: **O(n + p)** — neighbour lists.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s, P) {\n  const n = s.length, N = [...s].map((c, i) => ({ id: i, label: `${i}:${c}` })), seen = new Set(), out = new Array(n).fill('·'); A.step('Positions are nodes, allowed swaps are edges.', A.graph('swaps', N, P)); for (let i = 0; i < n; i++) { if (seen.has(i)) continue; const g = [i]; seen.add(i); for (let k = 0; k < g.length; k++) P.forEach(([a, b]) => { const y = a === g[k] ? b : b === g[k] ? a : -1; if (y >= 0 && !seen.has(y)) { seen.add(y); g.push(y); } }); A.step(`Component of ${i}: {${g}}.`, A.graph('swaps', N, P, { hl: Object.fromEntries(g.map(x => [x, 'cur'])) }), A.arr('result', out)); g.sort((a, b) => a - b); const L = g.map(j => s[j]).sort(); g.forEach((j, k) => (out[j] = L[k])); A.step(`Letters in order: ${L.join(', ')}.`, A.graph('swaps', N, P, { hl: Object.fromEntries(g.map(x => [x, 'ok'])) }), A.arr('result', out, { hl: Object.fromEntries(g.map(x => [x, 'ok'])) })); } A.step(`Result: \"${out.join('')}\".`, A.text('Result', out.join(''), 'ok'));\n}\nA.scenario('Two groups', '\"dcab\", pairs 0–3 and 1–2', () => run('dcab', [[0, 3], [1, 2]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Union positions, sort each group",
+   "idea": "Positions connected by swaps can hold their letters in any order, so sort them.",
+   "approach": "**Groups of positions.** Union the two positions of every pair. Inside a group every order is possible, so give the smallest letter to the first position. One min-heap of letters per group is enough: walk over the string and take the next letter from the group of each position.\n\n* Time: **O(n log n + p · α(n))** — heaps of letters and `p` unions.\n* Space: **O(n)** — parents and heaps.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s, P) {\n  const n = s.length, p = [...Array(n).keys()], f = x => { while (p[x] !== x) x = p[x]; return x; }, C = ['sel', 'alt', 'ok', 'cur']; const cl = () => { const r = [...new Set(p.map((_, i) => f(i)))]; return Object.fromEntries(p.map((_, i) => [i, C[r.indexOf(f(i)) % 4]])); }; A.step('Every position starts as its own group.', A.chars('s', s)); P.forEach(([a, b]) => { p[f(a)] = f(b); A.step(`Positions ${a} and ${b} can be swapped: join their groups.`, A.chars('s', s, { hl: cl() })); }); const out = new Array(n).fill('·'); for (const g of [...new Set(p.map((_, i) => f(i)))]) { const ix = p.map((_, i) => i).filter(i => f(i) === g), L = ix.map(i => s[i]).sort(); ix.forEach((i, k) => (out[i] = L[k])); A.step(`Group {${ix}} has the letters ${L.join(', ')}: fill them in in order.`, A.chars('s', s, { hl: Object.fromEntries(ix.map(i => [i, 'cur'])) }), A.arr('result', out, { hl: Object.fromEntries(ix.map(i => [i, 'ok'])) })); } A.step(`Result: \"${out.join('')}\".`, A.text('Result', out.join(''), 'ok'));\n}\nA.scenario('Two groups', '\"dcab\", pairs 0–3 and 1–2', () => run('dcab', [[0, 3], [1, 2]]));\nA.scenario('Everything connected', '\"dcab\", three pairs', () => run('dcab', [[0, 3], [1, 2], [0, 2]]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 736,
+ "slug": "parse-lisp-expression",
+ "title": "Parse Lisp Expression",
+ "diff": "Hard",
+ "topic": "Recursion",
+ "cls": "LispExpression",
+ "order": 914,
+ "companies": 4,
+ "spec": "Evaluate an expression: an integer; a variable (starts with a lowercase letter); `(add e1 e2)`; `(mult e1 e2)`; or `(let v1 e1 v2 e2 … e)`, which assigns the variables one after another and returns `e`. A variable has the value from the innermost scope.\n\n**Example**\n```\n\"(let x 2 (mult x (let x 3 y 4 (add x y))))\" → 14\n\"(let x 3 x 2 x)\"                            → 2\n\"(let x 1 y 2 x (add x y) (add x y))\"        → 5\n```\n\n**Constraints**\n* `1 <= expression.length <= 2000`; all results fit into an `int`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Cut into parts with a chain of scopes",
+   "idea": "Split each expression into its parts and evaluate them with a scope that knows its parent.",
+   "approach": "**Closer to the definition.** A scope is a map with a pointer to the outer scope; a lookup goes outwards until the name is found. Nothing has to be removed. But each nested expression is copied and split again on every level.\n\n* Time: **O(n · d)** — `d` is the nesting depth; O(n²) at worst.\n* Space: **O(n · d)** — the copied parts on the recursion stack.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  const sp = t => { const o = []; let d = 0, c = ''; for (const x of t) { if (x === ' ' && !d) { o.push(c); c = ''; continue; } if (x === '(') d++; if (x === ')') d--; c += x; } o.push(c); return o; }; const C = []; const V = (P, h) => [A.arr('parts', P, { noIdx: true, hl: h }), A.stack('scopes', C.map(m => Object.entries(m).map(([k, v]) => `${k} = ${v}`).join(', ') || 'empty'))]; A.step('Split the expression into its parts.', A.text('expression', s)); const f = e => { if (e[0] !== '(') { if (!/[a-z]/.test(e[0])) return +e; for (let i = C.length - 1; ; i--) if (e in C[i]) return C[i][e]; } const P = sp(e.slice(1, -1)); if (P[0] !== 'let') { const a = f(P[1]), b = f(P[2]), r = P[0] === 'add' ? a + b : a * b; A.step(`${P[0]}: ${a} and ${b} give ${r}.`, V(P, { 0: 'ok' })); return r; } C.push({}); A.step('A new scope for this let.', V(P, { 0: 'cur' })); for (let i = 1; i + 1 < P.length; i += 2) { const v = f(P[i + 1]); C.at(-1)[P[i]] = v; A.step(`${P[i]} = ${v} in this scope.`, V(P, { [i]: 'cur', [i + 1]: 'cur' })); } const r = f(P.at(-1)); A.step(`The last part gives ${r}.`, V(P, { [P.length - 1]: 'ok' })); C.pop(); return r; }; const r = f(s); A.step(`Value: ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Inner scope hides x', 'nested let', () => run('(let x 2 (mult x (let x 3 y 4 (add x y))))'));"
+  },
+  {
+   "v": "v2",
+   "name": "One stack of values per variable",
+   "idea": "Read the text once; a let pushes new values and removes them at its end.",
+   "approach": "**Recursive descent.** A cursor moves through the text; each kind of expression has its own rule. Every variable has a stack of values, the top is the current one. When a `let` ends, the values it pushed are popped, so the outer values are visible again. In a `let`, a name directly before `)` is the final expression, otherwise it is assigned.\n\n* Time: **O(n)** — each character is read a constant number of times.\n* Space: **O(n)** — recursion and value stacks.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const T = s.match(/[()]|[^\\s()]+/g), M = {}; let p = 0; const V = (i, j) => [A.arr('expression', T, { noIdx: true, range: [i, j], hl: { [p]: 'cur' } }), A.map('values (last one counts)', Object.fromEntries(Object.entries(M).filter(e => e[1].length).map(([k, v]) => [k, v.join(' ')])))]; A.step('Read the expression from left to right.', V(0, T.length - 1)); const L = t => /^[a-z]/.test(t); const f = () => { const b = p; if (T[p] !== '(') { const t = T[p++]; return L(t) ? M[t].at(-1) : +t; } p++; const o = T[p++]; let r; if (o === 'let') { A.step('A let opens a new scope.', V(b, p - 1)); const N = []; for (;;) { if (!L(T[p]) || T[p + 1] === ')') { r = f(); break; } const n = T[p++], v = f(); (M[n] ??= []).push(v); N.push(n); A.step(`Assign ${n} = ${v}.`, V(b, p - 1)); } N.forEach(n => M[n].pop()); A.step(`The let returns ${r} and removes ${[...new Set(N)].join(', ') || 'nothing'}.`, V(b, p)); } else { const x = f(), y = f(); r = o === 'add' ? x + y : x * y; A.step(`${x} ${o === 'add' ? '+' : '·'} ${y} = ${r}.`, V(b, p)); } p++; return r; }; const r = f(); A.step(`Value: ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Inner scope hides x', 'nested let', () => run('(let x 2 (mult x (let x 3 y 4 (add x y))))'));\nA.scenario('Assignment uses earlier values', 'single let', () => run('(let x 1 y 2 x (add x y) (add x y))'));"
+  }
+ ]
+}

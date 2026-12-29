@@ -1,0 +1,31 @@
+{
+ "num": 54,
+ "slug": "spiral-matrix",
+ "title": "Spiral Matrix",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "SpiralMatrix",
+ "order": 34,
+ "companies": 39,
+ "spec": "Given an `m × n` matrix, return all of its elements in **spiral order** (clockwise, starting at the top-left).\n\n**Example 1**\n```\nInput:  [[1,2,3],[4,5,6],[7,8,9]]\nOutput: [1,2,3,6,9,8,7,4,5]\n```\n\n**Example 2**\n```\nInput:  [[1,2,3,4],[5,6,7,8],[9,10,11,12]]\nOutput: [1,2,3,4,8,12,11,10,9,5,6,7]\n```\n\n**Constraints**\n* `1 <= m, n <= 10`, `-100 <= matrix[i][j] <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Walk and turn at obstacles",
+   "idea": "Go straight on until the border or a visited cell, then turn right.",
+   "approach": "**Simulation with marks.** The direction `(dr, dc)` becomes `(dc, -dr)` after a right turn. Before each step, look at the next cell; if it is outside or already visited, turn first.\n\n* Time: **O(m · n)** — one step per cell.\n* Space: **O(m · n)** — the marks.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(M) {\n  const m = M.length, n = M[0].length, S = {}, O = []; let r = 0, c = 0, d = [0, 1]; A.step('Begin in the upper left corner and go right.', A.grid('matrix', M)); for (let i = 0; i < m * n; i++) { O.push(M[r][c]); S[`${r},${c}`] = 'ok'; const a = r + d[0], b = c + d[1], t = M[a]?.[b] === undefined || S[`${a},${b}`]; A.step(`Visit ${M[r][c]}.${t && i < m * n - 1 ? ` The next cell is ${M[a]?.[b] === undefined ? 'outside' : 'visited'}: turn right.` : ''}`, A.grid('matrix', M, { hl: { ...S, [`${r},${c}`]: 'cur' } }), A.arr('out', O, { noIdx: true })); if (t) d = [d[1], -d[0]]; r += d[0]; c += d[1]; } A.step('All cells are visited.', A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Square', '3 × 3', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));\nA.scenario('Wide matrix', '3 × 4', () => run([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Shrinking boundaries",
+   "idea": "Peel the matrix layer by layer: walk the top row, right column, bottom row and left column, shrinking the bounds.",
+   "approach": "**Four boundaries.** Keep `top`, `bottom`, `left`, `right`. Walk the top row left→right (`top++`), the right column top→bottom\n(`right--`), then, if rows remain, the bottom row right→left (`bottom--`), and if columns remain, the left column bottom→top\n(`left++`). Repeat until the bounds cross.\n\n* Time: **O(m·n)** — every cell is visited once.\n* Space: **O(1)** — four bounds, apart from the output list.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(m) {\n  let top = 0, bottom = m.length - 1, left = 0, right = m[0].length - 1;\n  const out = [], seen = [];\n  const visit = (r, c, dir) => { out.push(m[r][c]); seen.push([`${r},${c}`, 'ok']); A.step(`Walk ${dir}: take ${m[r][c]}.`, A.grid('matrix', m, { hl: seen.slice(0, -1).concat([[`${r},${c}`, 'cur']]) }), A.arr('output', out, { hl: { [out.length - 1]: 'ok' } }), A.vars({ top, bottom, left, right })); };\n  A.step('Walk around the outer layer clockwise, then shrink the bounds and repeat.', A.grid('matrix', m), A.vars({ top, bottom, left, right }));\n  while (top <= bottom && left <= right) {\n    for (let c = left; c <= right; c++) visit(top, c, 'right along the top row');\n    top++;\n    for (let r = top; r <= bottom; r++) visit(r, right, 'down the right column');\n    right--;\n    if (top <= bottom) { for (let c = right; c >= left; c--) visit(bottom, c, 'left along the bottom row'); bottom--; }\n    if (left <= right) { for (let r = bottom; r >= top; r--) visit(r, left, 'up the left column'); left++; }\n  }\n  A.step('The bounds crossed, so every cell has been visited.', A.grid('matrix', m, { hl: seen }), A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('3 × 3', 'matrix = [[1,2,3],[4,5,6],[7,8,9]]', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));\nA.scenario('3 × 4', 'matrix = [[1..4],[5..8],[9..12]]', () => run([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]));"
+  }
+ ]
+}

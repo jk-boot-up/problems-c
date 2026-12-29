@@ -1,0 +1,31 @@
+{
+ "num": 1400,
+ "slug": "construct-k-palindrome-strings",
+ "title": "Construct K Palindrome Strings",
+ "diff": "Medium",
+ "topic": "Counting",
+ "cls": "KPalindromeStrings",
+ "order": 991,
+ "companies": 5,
+ "spec": "Return whether all characters of `s` can be used to build exactly `k` non-empty palindromes.\n\n**Example**\n```\n\"annabelle\", k = 2 → true    (\"anna\", \"elble\")\n\"leetcode\", k = 3  → false\n\"true\", k = 4      → true\n```\n\n**Constraints**\n* `1 <= s.length, k <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort the letters",
+   "idea": "After sorting, equal letters stand together and their counts can be read off.",
+   "approach": "**Runs.** Every run of odd length needs its own palindrome.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the sorted letters.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  const t = [...s].sort(); let o = 0; A.step('The letters.', A.chars('s', s)); A.step('Sort them.', A.chars('sorted', t)); for (let i = 0, j = 0; i < t.length; i = j) { while (t[j] === t[i]) j++; const d = (j - i) % 2; o += d; A.step(`${t[i]} occurs ${j - i} time${j - i > 1 ? 's' : ''}: ${d ? 'needs its own middle' : 'only pairs'}.`, A.chars('sorted', t, { range: [i, j - 1], hl: { [i]: d ? 'bad' : 'ok' } }), A.vars({ odd: o })); } const r = o <= k && k <= t.length; A.step(`Odd counts: ${o}. Palindromes: ${k}. Letters: ${t.length}.`, A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('Two palindromes', 'k = 2', () => run('annabelle', 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Count odd letters",
+   "idea": "Every palindrome can hold at most one letter with an odd count.",
+   "approach": "**Lower and upper limit.** Each letter with an odd count needs its own palindrome with this letter in the middle, so at least `odd` palindromes are necessary. At most `s.length()` are possible. Every number between works: single letters can be split off, and pairs can be added anywhere. A bitmask holds the parity of all letters.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — one integer.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, k) {\n  const O = new Set(); A.step('Switch the parity of a letter each time it occurs.', A.chars('s', s)); [...s].forEach((c, i) => { const o = !O.has(c); if (o) O.add(c); else O.delete(c); A.step(`${c} now occurs an ${o ? 'odd' : 'even'} number of times.`, A.chars('s', s, { hl: { [i]: o ? 'cur' : 'ok' } }), A.arr('odd letters', [...O], { noIdx: true })); }); const r = O.size <= k && k <= s.length; A.step(`Possible are ${Math.max(1, O.size)} to ${s.length} palindromes, asked for ${k}.`, A.vars({ odd: O.size, k, letters: s.length })); A.step(r ? 'It works.' : 'It does not work.', A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('Two palindromes', 'k = 2', () => run('annabelle', 2));\nA.scenario('Too many odd letters', 'k = 3', () => run('leetcode', 3));"
+  }
+ ]
+}

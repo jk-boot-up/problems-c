@@ -1,0 +1,62 @@
+# 2251. Number of Flowers in Full Bloom — v3: Started minus ended
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/number-of-flowers-in-full-bloom/)
+
+## Problem
+
+Flower `i` blooms from `start` to `end`, both inclusive. Person `j` arrives at time `people[j]`. Return for every person how many flowers are in bloom.
+
+**Example**
+```
+[[1,6],[3,7],[9,12],[4,13]], people = [2,3,7,11] → [1,2,2,2]
+[[1,10],[3,3]], people = [3,3,2]                 → [2,2,1]
+```
+
+**Constraints**
+* up to `5 * 10^4` flowers and people, times up to `10^9`
+
+## Approach: Started minus ended
+
+> At time t, the open flowers are those that have started, without those that have already ended.
+
+**Two independent counts.** Which start belongs to which end does not matter. Sort all starts and all ends. The number of starts `<= t` minus the number of ends `< t` is the answer; both come from binary search.
+
+* Time: **O((n + p) log n)** — sorting, then two searches per person.
+* Space: **O(n)** — two sorted arrays.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/flowers_in_full_bloom.h` | Interface, with who frees what |
+| `src/flowers_in_full_bloom.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_flowers_in_full_bloom.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-check-every-flower-for-every-person](../v1-check-every-flower-for-every-person/README.md): Check every flower for every person (`O(n · p)` time, `O(1)` space)
+* [v2-sorted-changes](../v2-sorted-changes/README.md): Sorted changes (`O((n + p) log n)` time, `O(n)` space)

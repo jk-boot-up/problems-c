@@ -1,0 +1,63 @@
+# 488. Zuma Game — v1: Depth-first over all insertions
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Backtracking &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/zuma-game/)
+
+## Problem
+
+Insert balls from `hand` anywhere into the row `board`. Groups of three or more equal neighbours vanish, and this can go on in a chain. Return the fewest balls needed to clear the board, or -1.
+
+**Example**
+```
+board = "WRRBBW", hand = "RB"      → -1
+board = "WWRRBBWW", hand = "WRBRW" → 2
+board = "G", hand = "GGGGG"        → 2
+```
+
+**Constraints**
+* up to `16` balls on the board and `5` in the hand
+
+## Approach: Depth-first over all insertions
+
+> Try every ball at every place and keep the best result.
+
+**No pruning rules.** The recursion returns the fewest further balls for a board and a hand; a map stores the results, since the same state is reached in many orders.
+
+* Time: **O((n + h)^h · n)** — all sequences of insertions, fewer with the memo.
+* Space: **O(number of states)** — the memo and recursion.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/zuma_game.h` | Interface, with who frees what |
+| `src/zuma_game.c` | Solution |
+| `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_zuma_game.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-breadth-first-search-with-pruning](../v2-breadth-first-search-with-pruning/README.md): Breadth-first search with pruning (`O((n + h)^h · n)` time, `O(number of states)` space)

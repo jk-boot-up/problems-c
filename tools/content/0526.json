@@ -1,0 +1,31 @@
+{
+ "num": 526,
+ "slug": "beautiful-arrangement",
+ "title": "Beautiful Arrangement",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "BeautifulArrangement",
+ "order": 757,
+ "companies": 6,
+ "spec": "Count the permutations of `1 … n` in which for every position `i` (from 1) either `perm[i]` is divisible by `i` or `i` is divisible by `perm[i]`.\n\n**Example**\n```\nn = 2 → 2\nn = 1 → 1\n```\n\n**Constraints**\n* `1 <= n <= 15`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Backtracking from the back",
+   "idea": "Fill the positions from the last one, where the fewest numbers fit.",
+   "approach": "**Swap in the array.** Position `i` tries every number still in the front part by swapping it there. High positions have few divisors and multiples, so wrong branches end early.\n\n* Time: **O(k)** — `k` is the number of partial arrangements visited, far below n!.\n* Space: **O(n)** — array and recursion.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(n) {\n  const a = [...Array(n).keys()].map(i => i + 1); let k = 0; A.step('Fill the positions from the last to the first.', A.arr('numbers (position 1 first)', a, { noIdx: true })); (function f(p) { if (p < 2) { k++; A.step(`Position 1 takes anything: arrangement ${a.join(', ')}.`, A.arr('numbers (position 1 first)', a, { noIdx: true, hl: Object.fromEntries(a.map((_, i) => [i, 'ok'])) }), A.vars({ count: k })); return; } for (let i = 1; i <= p; i++) { const x = a[i - 1], o = x % p === 0 || p % x === 0; if (!o) continue; [a[i - 1], a[p - 1]] = [a[p - 1], a[i - 1]]; A.step(`Position ${p} takes ${x}.`, A.arr('numbers (position 1 first)', a, { noIdx: true, hl: { ...Object.fromEntries(a.map((_, j) => [j, j >= p ? 'sel' : ''])), [p - 1]: 'cur' } }), A.vars({ count: k })); f(p - 1); [a[i - 1], a[p - 1]] = [a[p - 1], a[i - 1]]; } })(n); A.step(`${k} arrangements.`, A.text('Result', k, 'ok'));\n}\nA.scenario('Four numbers', 'n = 4', () => run(4));"
+  },
+  {
+   "v": "v2",
+   "name": "Bit mask DP",
+   "idea": "Which numbers are used tells how many positions are filled, so the set alone is the state.",
+   "approach": "**Sets as numbers.** `ways[set]` is the number of ways to fill the first `|set|` positions with exactly these numbers. The next position is `|set| + 1`; add every unused number that fits there. Going through the sets in increasing order handles all smaller sets first.\n\n* Time: **O(n · 2^n)** — each set with each number.\n* Space: **O(2^n)** — one value per set.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(n) {\n  const w = new Array(1 << n).fill(0), N = s => [...Array(n).keys()].filter(i => s >> i & 1).map(i => i + 1).join(',') || '∅'; w[0] = 1; const V = hl => A.map('ways by set of used numbers', Object.fromEntries(w.map((x, s) => [N(s), x]).filter(e => e[1])), { hl }); A.step('Nothing is placed: one way.', V('∅')); for (let s = 0; s < w.length - 1; s++) { if (!w[s]) continue; const p = [...Array(n).keys()].filter(i => s >> i & 1).length + 1, f = []; for (let x = 1; x <= n; x++) if (!(s >> x - 1 & 1) && (x % p === 0 || p % x === 0)) { w[s | 1 << x - 1] += w[s]; f.push(x); } A.step(`Used {${N(s)}}: position ${p} can take ${f.join(', ') || 'nothing'}.`, V(N(s))); } A.step(`All numbers are placed in ${w.at(-1)} ways.`, A.text('Result', w.at(-1), 'ok'));\n}\nA.scenario('Three numbers', 'n = 3', () => run(3));\nA.scenario('Four numbers', 'n = 4', () => run(4));"
+  }
+ ]
+}

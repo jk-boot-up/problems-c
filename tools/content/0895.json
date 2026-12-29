@@ -1,0 +1,31 @@
+{
+ "num": 895,
+ "slug": "maximum-frequency-stack",
+ "title": "Maximum Frequency Stack",
+ "diff": "Hard",
+ "topic": "Design",
+ "cls": "FreqStack",
+ "order": 588,
+ "companies": 10,
+ "spec": "Design a stack with `push(val)` and `pop()`, which removes and returns the most frequent value; among equally frequent ones, the one closest to the top.\n\n**Example**\n```\npush 5, 7, 5, 7, 4, 5; pop → 5, pop → 7, pop → 5, pop → 4\n```\n\n**Constraints**\n* up to `2 * 10^4` calls; `pop` is never called on an empty stack",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Heap of (frequency, time)",
+   "idea": "Order all copies by frequency, then by time of insertion.",
+   "approach": "**Priority queue.** Every push adds `(copy number, time, value)` to a max-heap. The largest entry is what must be popped.\n\n* Time: **O(log n)** — per call.\n* Space: **O(n)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(ops) {\n  const c = {}; let h = [], t = 0; const V = () => A.grid('heap in order: copy number, time, value', h.length ? h.map(x => x.slice()) : [['empty']], { hl: h.length ? { '0,2': 'cur' } : {} }); A.step('Entries are ordered by copy number, then by time.', V()); for (const x of ops) { if (x !== 'pop') { c[x] = (c[x] || 0) + 1; h.push([c[x], t++, x]); h.sort((a, b) => b[0] - a[0] || b[1] - a[1]); A.step(`push(${x}) as copy ${c[x]}.`, V()); } else { const v = h.shift()[2]; c[v]--; A.step(`pop(): ${v}.`, V(), A.text('Returned', v, 'ok')); } }\n}\nA.scenario('LeetCode example', '6 pushes, 4 pops', () => run([5, 7, 5, 7, 4, 5, 'pop', 'pop', 'pop', 'pop']));"
+  },
+  {
+   "v": "v2",
+   "name": "A stack for every frequency",
+   "idea": "The n-th copy of a value goes on stack n; pop from the highest stack that is not empty.",
+   "approach": "**Layers of copies.** Count each value. The first copy of a value goes on stack 1, the second on stack 2, and so on. Every value stays on all lower stacks too. The top of the highest stack is the most frequent and, among those, the latest value. When that stack becomes empty the\nhighest frequency drops by exactly one.\n\n* Time: **O(1)** — per call.\n* Space: **O(n)** — one entry per pushed value.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(ops) {\n  const c = {}, L = []; const V = h => [A.grid('stacks by frequency (top on the right)', L.length ? L.map((l, i) => [`×${i + 1}`, ...l]) : [['×1']], { hl: h ? { [h]: 'ok' } : {} }), A.map('count', c)]; A.step('One stack for each number of copies.', V()); for (const x of ops) { if (x !== 'pop') { c[x] = (c[x] || 0) + 1; (L[c[x] - 1] ||= []).push(x); A.step(`push(${x}): copy number ${c[x]} goes on stack ×${c[x]}.`, V(`${c[x] - 1},${L[c[x] - 1].length}`)); } else { const f = L.length, v = L.at(-1).pop(); if (!L.at(-1).length) L.pop(); c[v]--; A.step(`pop(): the highest stack, ×${f}, gives ${v}.`, V(), A.text('Returned', v, 'ok')); } }\n}\nA.scenario('LeetCode example', '6 pushes, 4 pops', () => run([5, 7, 5, 7, 4, 5, 'pop', 'pop', 'pop', 'pop']));\nA.scenario('Push after pop', 'two values', () => run([1, 1, 2, 'pop', 2, 'pop', 'pop']));"
+  }
+ ]
+}

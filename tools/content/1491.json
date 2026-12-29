@@ -1,0 +1,31 @@
+{
+ "num": 1491,
+ "slug": "average-salary-excluding-the-minimum-and-maximum-salary",
+ "title": "Average Salary Excluding the Minimum and Maximum Salary",
+ "diff": "Easy",
+ "topic": "Array",
+ "cls": "AverageSalary",
+ "order": 474,
+ "companies": 2,
+ "spec": "Given unique salaries, return the average excluding the minimum and the maximum salary.\n\n**Example**\n```\n[4000,3000,1000,2000] → 2500.0\n[1000,2000,3000]      → 2000.0\n```\n\n**Constraints**\n* `3 <= salary.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort first",
+   "idea": "After sorting, skip the first and the last salary.",
+   "approach": "**Sorting.** The smallest and the largest value stand at the ends. The complete order is more than needed.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(1)** — sorted in place; the sort needs O(log n) of stack.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a) {\n  A.step('The salaries.', A.arr('salary', a)); a = a.slice().sort((x, y) => x - y); const n = a.length, H = { 0: 'bad', [n - 1]: 'bad' }; A.step('Sort them. The two ends do not count.', A.arr('salary', a, { hl: H })); let s = 0; for (let i = 1; i < n - 1; i++) { s += a[i]; A.step(`Add ${a[i]}.`, A.arr('salary', a, { hl: { ...H, [i]: 'cur' } }), A.vars({ sum: s })); } A.step(`${s} / ${n - 2} = ${s / (n - 2)}.`, A.text('Result', s / (n - 2), 'ok'));\n}\nA.scenario('Four salaries', '[4000,3000,1000,2000]', () => run([4000, 3000, 1000, 2000]));\nA.scenario('Three salaries', '[1000,2000,3000]', () => run([1000, 2000, 3000]));"
+  },
+  {
+   "v": "v2",
+   "name": "Single pass",
+   "idea": "One pass for the sum, the minimum and the maximum.",
+   "approach": "**Sum, min, max.** Add everything, then subtract the smallest and largest and divide by `n - 2`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let sum = 0, min = Infinity, max = -Infinity;\n  A.step('One pass: keep the sum, the smallest and the largest salary.', A.arr('salary', s));\n  s.forEach((v, i) => { sum += v; min = Math.min(min, v); max = Math.max(max, v); A.step(`Add ${v}.`, A.arr('salary', s, { hl: { [i]: 'cur' } }), A.vars({ sum, min, max })); });\n  const avg = (sum - min - max) / (s.length - 2);\n  A.step(`(${sum} − ${min} − ${max}) / ${s.length - 2} = ${avg}.`, A.arr('salary', s, { hl: { [s.indexOf(min)]: 'bad', [s.indexOf(max)]: 'bad' } }), A.text('Result', avg, 'ok'));\n}\nA.scenario('Example', '[4000,3000,1000,2000]', () => run([4000, 3000, 1000, 2000]));"
+  }
+ ]
+}

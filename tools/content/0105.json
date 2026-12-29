@@ -1,0 +1,31 @@
+{
+ "num": 105,
+ "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+ "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+ "diff": "Medium",
+ "topic": "Binary Tree General",
+ "cls": "BuildTreePreIn",
+ "order": 71,
+ "companies": 9,
+ "spec": "Given the `preorder` and `inorder` traversals of a binary tree with **unique** values, build and return the tree.\n\n**Example 1**\n```\nInput:  preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]\nOutput: [3,9,20,null,null,15,7]\n```\n\n**Example 2**\n```\nInput:  preorder = [-1], inorder = [-1]\nOutput: [-1]\n```\n\n**Constraints**\n* `1 <= n <= 3000`; values are unique.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Linear search for the root",
+   "idea": "Same divide-and-conquer, but scan the inorder range to find each root.",
+   "approach": "**No map.** Find the root's inorder position by scanning `inorder[lo..hi]`.\n\n* Time: **O(n²)** — a skewed tree makes each scan linear.\n* Space: **O(h)** — the recursion stack.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(pre, ino) {\n  let next = 0, root = null, scans = 0;\n  function build(lo, hi, attach) {\n    if (lo > hi) return;\n    const v = pre[next++], n = A.node(v); if (!root) root = n; attach(n);\n    let m = lo; while (ino[m] !== v) { m++; scans++; }\n    scans++;\n    A.step(`Root ${v}: scan inorder ${lo}..${hi} to find it at ${m}.`, A.arr('inorder', ino, { range: [lo, hi], hl: { [m]: 'cur' } }), A.tree('tree', root, { hl: { [n.id]: 'cur' } }), A.vars({ comparisons: scans }));\n    build(lo, m - 1, c => (n.left = c)); build(m + 1, hi, c => (n.right = c));\n  }\n  build(0, ino.length - 1, () => {});\n  A.step(`Done after ${scans} comparisons. A skewed tree needs about n²/2.`, A.tree('tree', root));\n}\nA.scenario('Skewed tree', 'preorder = [1,2,3,4], inorder = [4,3,2,1]', () => run([1, 2, 3, 4], [4, 3, 2, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Hash map of inorder positions",
+   "idea": "Preorder's first value is the root; its position in inorder splits the left and right subtrees.",
+   "approach": "**Divide by the root.** The next unused preorder value is the root of the current inorder range `[lo, hi]`. Its inorder index `m`\nsplits the range: `[lo, m-1]` is the left subtree, `[m+1, hi]` the right. Build left first, because preorder lists the left subtree\nbefore the right. A `HashMap` from value to inorder index makes each split O(1).\n\n* Time: **O(n)** — one map lookup per node.\n* Space: **O(n)** — the map and the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(pre, ino) {\n  let next = 0; const idx = new Map(ino.map((v, i) => [v, i]));\n  let root = null;\n  A.step('Map each value to its inorder position. Preorder gives the roots in order; inorder tells what is left and right of each root.', A.arr('preorder', pre), A.arr('inorder', ino), A.hashTable('value → inorder index', idx));\n  function build(lo, hi, attach) {\n    if (lo > hi) return null;\n    const v = pre[next], n = A.node(v), m = idx.get(v);\n    if (!root) root = n; attach(n);\n    A.step(`preorder[${next}] = ${v} is the root of inorder range ${lo}..${hi}. It sits at inorder index ${m}: left subtree ${lo}..${m - 1}, right subtree ${m + 1}..${hi}.`, A.arr('preorder', pre, { hl: { [next]: 'cur' } }), A.arr('inorder', ino, { range: [lo, hi], hl: { [m]: 'cur' } }), A.tree('tree being built', root, { hl: { [n.id]: 'cur' } }));\n    next++;\n    build(lo, m - 1, c => (n.left = c));\n    build(m + 1, hi, c => (n.right = c));\n    return n;\n  }\n  build(0, ino.length - 1, () => {});\n  A.step('Every value has been placed.', A.tree('tree', root), A.text('Result', 'tree built', 'ok'));\n}\nA.scenario('Classic', 'preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]', () => run([3, 9, 20, 15, 7], [9, 3, 15, 20, 7]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1482,
+ "slug": "minimum-number-of-days-to-make-m-bouquets",
+ "title": "Minimum Number of Days to Make m Bouquets",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "DaysForBouquets",
+ "order": 572,
+ "companies": 9,
+ "spec": "Flower `i` blooms on day `bloomDay[i]`. A bouquet needs `k` neighbouring flowers. Return the first day on which `m` bouquets can be made, or -1 if that is impossible.\n\n**Example**\n```\n[1,10,3,10,2], m = 3, k = 1      → 3\n[1,10,3,10,2], m = 3, k = 2      → -1\n[7,7,7,7,12,7,7], m = 2, k = 3   → 12\n```\n\n**Constraints**\n* `1 <= n <= 10^5`, `1 <= bloomDay[i] <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try the bloom days in order",
+   "idea": "Only bloom days matter: sort them and test one after another.",
+   "approach": "**Linear search.** The number of bouquets changes only on a day when something blooms. Test these days from the earliest on.\n\n* Time: **O(n²)** — up to n days, each checked in O(n).\n* Space: **O(n)** — the sorted days.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(b, m, k) {\n  const D = [...new Set(b)].sort((x, y) => x - y); A.step(`Days on which something blooms: ${D.join(', ')}.`, A.arr('bloomDay', b));\n  for (const d of D) { let n = 0, r = 0; b.forEach(x => { r = x <= d ? r + 1 : 0; if (r === k) { n++; r = 0; } }); A.step(`Day ${d}: ${n} bouquet${n === 1 ? '' : 's'}.`, A.arr('bloomDay', b, { hl: Object.fromEntries(b.map((x, i) => [i, x <= d ? 'ok' : 'bad'])) })); if (n >= m) { A.step(`Day ${d} is the first that is enough.`, A.text('Result', d, 'ok')); return; } }\n}\nA.scenario('Single flowers', 'm = 3, k = 1', () => run([1, 10, 3, 10, 2], 3, 1));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search on the day",
+   "idea": "If some day is enough, every later day is too, so search for the first one.",
+   "approach": "**Check one day.** Count neighbouring open flowers; at `k` in a row make a bouquet and start again at 0; a closed flower also resets the count. Search the days between the smallest and largest bloom day. If `m · k > n` there are not enough flowers at all.\n\n* Time: **O(n log D)** — `D` is the largest bloom day.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(b, m, k) {\n  let lo = Math.min(...b), hi = Math.max(...b); A.step(`${m} bouquets of ${k} need ${m * k} flowers; there are ${b.length}.`, A.arr('bloomDay', b)); if (m * k > b.length) { A.step('Not enough flowers, no matter how long we wait.', A.arr('bloomDay', b, { hl: Object.fromEntries(b.map((_, i) => [i, 'bad'])) })); A.step('This is checked first, before any search.', A.vars({ needed: m * k, flowers: b.length })); A.step('Impossible.', A.text('Result', -1, 'bad')); return; }\n  while (lo < hi) { const d = (lo + hi) >> 1; let n = 0, r = []; const hl = {}; b.forEach((x, i) => { hl[i] = x <= d ? 'sel' : 'bad'; if (x <= d) r.push(i); else r = []; if (r.length === k) { r.forEach(j => (hl[j] = 'ok')); n++; r = []; } }); A.step(`Day ${d}: ${n} bouquet${n === 1 ? '' : 's'}. ${n >= m ? 'Enough: try earlier.' : 'Too few: wait longer.'}`, A.arr('bloomDay', b, { hl }), A.vars({ from: lo, to: hi, day: d })); if (n >= m) hi = d; else lo = d + 1; }\n  A.step(`First possible day: ${lo}.`, A.text('Result', lo, 'ok'));\n}\nA.scenario('Neighbours needed', 'm = 2, k = 3', () => run([7, 7, 7, 7, 12, 7, 7], 2, 3));\nA.scenario('Single flowers', 'm = 3, k = 1', () => run([1, 10, 3, 10, 2], 3, 1));\nA.scenario('Not enough flowers', 'm = 3, k = 2', () => run([1, 10, 3, 10, 2], 3, 2));"
+  }
+ ]
+}

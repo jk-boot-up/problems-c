@@ -1,0 +1,31 @@
+{
+ "num": 829,
+ "slug": "consecutive-numbers-sum",
+ "title": "Consecutive Numbers Sum",
+ "diff": "Hard",
+ "topic": "Math",
+ "cls": "ConsecutiveNumbersSum",
+ "order": 689,
+ "companies": 7,
+ "spec": "Return in how many ways `n` can be written as a sum of consecutive positive integers (a single number counts as well).\n\n**Example**\n```\n5  → 2   (5, 2 + 3)\n9  → 3   (9, 4 + 5, 2 + 3 + 4)\n15 → 4\n```\n\n**Constraints**\n* `1 <= n <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try every length",
+   "idea": "For each number of terms, check whether the first term is a whole number.",
+   "approach": "**Solve for the first term.** `k` terms starting at `a` give `k·a + k(k - 1)/2`. So `n - k(k - 1)/2` must be positive and divisible by `k`. The number of terms is at most about √(2n).\n\n* Time: **O(√n)** — all possible lengths.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  let w = 0; A.step(`Try every number of terms for ${n}.`, A.vars({ n })); for (let k = 1, r = n; r > 0; r -= k++) { const ok = r % k === 0; if (ok) w++; A.step(`${k} term${k > 1 ? 's' : ''}: ${n} − ${k * (k - 1) / 2} = ${r}, ${ok ? `divisible by ${k}: first term ${r / k}` : `not divisible by ${k}`}.`, A.arr('terms', ok ? [...Array(k).keys()].map(i => r / k + i) : [], { noIdx: true }), A.vars({ ways: w })); } A.step(`${w} ways.`, A.text('Result', w, 'ok'));\n}\nA.scenario('Two prime factors', 'n = 15', () => run(15));\nA.scenario('A power of two', 'n = 16', () => run(16));"
+  },
+  {
+   "v": "v2",
+   "name": "Count odd divisors",
+   "idea": "Each odd divisor of n belongs to exactly one way of writing n as a sum of consecutive numbers.",
+   "approach": "**Odd divisors.** A sum of `k` numbers with the first `a` is `k(2a + k - 1) / 2`. The factors `k` and `2a + k - 1` of `2n` have different parity, and every odd divisor of `n` leads to exactly one such pair. The number of odd divisors is the product of `exponent + 1` over the odd prime factors.\n\n* Time: **O(√n)** — trial division.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  const N = n; A.step(`Factor ${n} and count its odd divisors.`, A.vars({ n })); while (n % 2 === 0) n /= 2; A.step(n === N ? 'It is odd already.' : `Remove all factors 2: ${n} remains.`, A.vars({ n })); let w = 1; for (let p = 3; p * p <= n; p += 2) { let e = 0; while (n % p === 0) { n /= p; e++; } w *= e + 1; A.step(e ? `${p} divides it ${e} time${e > 1 ? 's' : ''}: times ${e + 1}.` : `${p} does not divide it.`, A.vars({ p, rest: n, ways: w })); } if (n > 1) { w *= 2; A.step(`The rest ${n} is a prime: times 2.`, A.vars({ ways: w })); } const L = []; for (let k = 1; k * (k + 1) / 2 <= N; k++) { const r = N - k * (k - 1) / 2; if (r % k === 0) L.push([...Array(k).keys()].map(i => r / k + i).join(' + ')); } A.step('These are the sums.', A.arr('sums', L, { noIdx: true })); A.step(`${w} ways.`, A.text('Result', w, 'ok'));\n}\nA.scenario('Two prime factors', 'n = 15', () => run(15));\nA.scenario('An even number', 'n = 90', () => run(90));"
+  }
+ ]
+}

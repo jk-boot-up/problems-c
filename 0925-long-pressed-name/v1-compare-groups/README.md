@@ -1,0 +1,60 @@
+# 925. Long Pressed Name — v1: Compare groups
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Two Pointers &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/long-pressed-name/)
+
+## Problem
+
+While typing `name`, some keys may have been pressed too long, so that a character appears several times. Return whether `typed` can be the result.
+
+**Example**
+```
+name = "alex", typed = "aaleex"   → true
+name = "saeed", typed = "ssaaedd" → false
+```
+
+**Constraints**
+* `1 <= name.length, typed.length <= 1000`
+
+## Approach: Compare groups
+
+> Write both texts as groups of equal characters and compare group by group.
+
+**Run lengths.** Both must have the same characters in the same order of groups, and each typed group must be at least as long.
+
+* Time: **O(n + m)** — building and comparing the groups.
+* Space: **O(n + m)** — the groups.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/long_pressed_name.h` | Interface, with who frees what |
+| `src/long_pressed_name.c` | Solution |
+| `tests/test_long_pressed_name.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-match-or-repeat](../v2-match-or-repeat/README.md): Match or repeat (`O(n + m)` time, `O(1)` space)

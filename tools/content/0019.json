@@ -1,0 +1,31 @@
+{
+ "num": 19,
+ "slug": "remove-nth-node-from-end-of-list",
+ "title": "Remove Nth Node From End of List",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "RemoveNthFromEnd",
+ "order": 62,
+ "companies": 17,
+ "spec": "Remove the `n`-th node from the **end** of the list and return its head.\n\n**Example 1**\n```\nInput:  head = 1 → 2 → 3 → 4 → 5, n = 2\nOutput: 1 → 2 → 3 → 5\n```\n\n**Example 2**\n```\nInput:  head = 1, n = 1\nOutput: (empty)\n```\n\n**Constraints**\n* `1 <= sz <= 30`; `1 <= n <= sz`\n\n**Follow-up:** one pass.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count length, then remove",
+   "idea": "First count the nodes, then walk to position length − n.",
+   "approach": "**Two passes.** Count the length `L`. The node to remove is at index `L - n`; walk `L - n` steps from a dummy and unlink the next node.\n\n* Time: **O(L)** — two passes.\n* Space: **O(1)** — a counter and a pointer.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals, n) {\n  const L = vals.length;\n  vals.forEach((_, i) => A.step(`Pass 1: count node ${i + 1}.`, A.list('list', vals, { ptr: [[i, 'p']], hl: { [i]: 'cur' } }), A.vars({ length: i + 1 })));\n  A.step(`Pass 2: the target is at index ${L} − ${n} = ${L - n}. Walk there and unlink it.`, A.list('list', vals, { hl: { [L - n]: 'bad' } }));\n  const out = vals.filter((_, i) => i !== L - n);\n  A.step(`Result: ${out.join(' → ') || '(empty)'}. Two passes instead of one.`, A.list('list', out));\n}\nA.scenario('Remove 2nd from end', '1→2→3→4→5, n = 2', () => run([1, 2, 3, 4, 5], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "One pass, gap of n",
+   "idea": "Send a lead pointer n steps ahead; when it falls off the end, the trailing pointer sits just before the target.",
+   "approach": "**Two pointers with a gap.** Start `fast` and `slow` at a dummy node. Move `fast` `n + 1` steps. Then move both until `fast` is\n`NULL`: `slow` is now just before the node to delete, so set `slow.next = slow.next.next`.\n\n* Time: **O(L)** — one pass over the list.\n* Space: **O(1)** — two pointers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals, n) {\n  const a = ['D', ...vals]; // index 0 is the dummy\n  let fast = 0, slow = 0;\n  A.step(`A dummy node D sits before the head. Move fast ${n + 1} steps ahead of slow.`, A.list('list', a, { ptr: [[0, 'slow,fast']], hl: { 0: 'dim' } }));\n  for (let i = 0; i <= n; i++) fast++;\n  A.step(`fast is now ${n + 1} nodes ahead${fast >= a.length ? ', already past the end' : ''}.`, A.list('list', a, { ptr: [[slow, 'slow'], ...(fast < a.length ? [[fast, 'fast']] : [])], hl: { 0: 'dim' } }));\n  while (fast < a.length) { fast++; slow++; A.step('Move both pointers one step; the gap stays the same.', A.list('list', a, { ptr: [[slow, 'slow'], ...(fast < a.length ? [[fast, 'fast']] : [])], hl: { 0: 'dim' } })); }\n  A.step(`fast fell off the end, so slow is right before the ${n}th node from the end: ${a[slow + 1]}. Unlink it.`, A.list('list', a, { ptr: [[slow, 'slow']], hl: { 0: 'dim', [slow + 1]: 'bad' } }));\n  a.splice(slow + 1, 1);\n  A.step(`Result: ${a.slice(1).join(' → ') || '(empty)'}.`, A.list('list', a.slice(1), { hl: a.slice(1).map((_, i) => [i, 'ok']) }));\n}\nA.scenario('Remove 2nd from end', '1→2→3→4→5, n = 2', () => run([1, 2, 3, 4, 5], 2));\nA.scenario('Edge: remove the head', '1→2, n = 2', () => run([1, 2], 2));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 2040,
+ "slug": "kth-smallest-product-of-two-sorted-arrays",
+ "title": "Kth Smallest Product of Two Sorted Arrays",
+ "diff": "Hard",
+ "topic": "Binary Search",
+ "cls": "KthProduct",
+ "order": 966,
+ "companies": 5,
+ "spec": "Both arrays are sorted and may contain negative numbers. Return the `k`-th smallest of all products `nums1[i] * nums2[j]` (`k` starts at 1).\n\n**Example**\n```\n[2,5], [3,4], k = 2                → 8\n[-4,-2,0,3], [2,4], k = 6          → 0\n[-2,-1,0,1,2], [-3,-1,2,4,5], k = 3 → -6\n```\n\n**Constraints**\n* up to `5 * 10^4` numbers each, values from `-10^5` to `10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort all products",
+   "idea": "Compute every product and sort.",
+   "approach": "**Brute force.** Simple and correct, but with two large arrays there are billions of products.\n\n* Time: **O(n · m · log(n · m))** — sorting all products.\n* Space: **O(n · m)** — all products.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(a, b, k) {\n  const P = []; A.step('Compute all products.', A.arr('nums1', a), A.arr('nums2', b)); a.forEach((x, i) => { b.forEach(y => P.push(x * y + 0)); A.step(`Products with ${x}.`, A.arr('nums1', a, { hl: { [i]: 'cur' } }), A.arr('products', P, { hl: Object.fromEntries(b.map((_, j) => [P.length - 1 - j, 'cur'])) })); }); P.sort((x, y) => x - y); A.step('Sort them.', A.arr('products', P)); A.step(`Number ${k} from the left is ${P[k - 1]}.`, A.arr('products', P, { hl: { [k - 1]: 'ok' } }), A.text('Result', P[k - 1], 'ok'));\n}\nA.scenario('With a zero', 'k = 6', () => run([-4, -2, 0, 3], [2, 4], 6));"
+  },
+  {
+   "v": "v2",
+   "name": "Search the value",
+   "idea": "Count how many products are at most v; the smallest v with at least k of them is the answer.",
+   "approach": "**Two nested searches.** The count of products `<= v` never falls when `v` rises, so bisect over `v`. For a fixed number `a`, the products with the sorted `nums2` are sorted too: rising for `a >= 0`, falling for `a < 0`. So a second binary search finds how many of them are at most `v`.\n\n* Time: **O(n · log m · log R)** — `R` is the range of the products, about `2 · 10^10`.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, b, k) {\n  const G = a.map(x => b.map(y => x * y + 0)), F = G.flat(); let l = Math.min(...F), h = Math.max(...F); A.step('All products, only shown here for orientation. Rows: nums1, columns: nums2.', A.arr('nums1', a), A.arr('nums2', b), A.grid('products', G)); A.step(`The answer is between ${l} and ${h}.`, A.vars({ lo: l, hi: h, k })); while (l < h) { const v = l + Math.floor((h - l) / 2), H = {}; let c = 0; G.forEach((r, i) => r.forEach((x, j) => { if (x <= v) { c++; H[`${i},${j}`] = 'ok'; } })); const o = c >= k; A.step(`${c} product${c === 1 ? ' is' : 's are'} at most ${v}: ${o ? `enough, the answer is ${v} or lower` : `too few, the answer is higher`}.`, A.grid('products', G, { hl: H }), A.vars({ v, lo: o ? l : v + 1, hi: o ? v : h, k })); if (o) h = v; else l = v + 1; } A.step(`Product number ${k} is ${l}.`, A.text('Result', l, 'ok'));\n}\nA.scenario('Positive numbers', 'k = 2', () => run([2, 5], [3, 4], 2));\nA.scenario('Negative numbers', 'k = 3', () => run([-2, -1, 0, 1, 2], [-3, -1, 2, 4, 5], 3));"
+  }
+ ]
+}

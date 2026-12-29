@@ -1,0 +1,31 @@
+{
+ "num": 740,
+ "slug": "delete-and-earn",
+ "title": "Delete and Earn",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "DeleteAndEarn",
+ "order": 538,
+ "companies": 12,
+ "spec": "Pick a number `x` from `nums` to earn `x` points; then all numbers equal to `x - 1` and `x + 1` are deleted. Repeat. Return the maximum points.\n\n**Example**\n```\n[3,4,2]        → 6\n[2,2,3,3,3,4]  → 9\n```\n\n**Constraints**\n* `1 <= nums.length <= 2 * 10^4`, `1 <= nums[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Take or skip each value recursively",
+   "idea": "Go through the distinct values; taking one skips the next if it is a neighbour.",
+   "approach": "**Two choices per value.** Sort the distinct values. From position `i`, either skip it, or take all its copies and jump over the following value if it is `+1`.\n\n* Time: **O(2^d)** — `d` distinct values without a cache.\n* Space: **O(d)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a) {\n  const m = {}; a.forEach(x => (m[x] = (m[x] || 0) + x)); const v = Object.keys(m).map(Number); let calls = 0; A.step('Distinct values and what all their copies are worth.', A.arr('values', v), A.arr('points', v.map(x => m[x])));\n  const f = i => { calls++; if (i >= v.length) return 0; const t = m[v[i]] + f(v[i + 1] === v[i] + 1 ? i + 2 : i + 1), s = f(i + 1); A.step(`From value ${v[i]}: take ${t}, skip ${s}.`, A.arr('values', v, { range: [i, v.length - 1], hl: { [i]: t >= s ? 'ok' : 'bad' } }), A.vars({ calls })); return Math.max(t, s); };\n  const r = f(0); A.step(`Maximum points: ${r}, after ${calls} calls.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Middle value wins', '[2,2,3,3,3,4]', () => run([2, 2, 3, 3, 3, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "House robber over values",
+   "idea": "Taking a value forbids its two neighbours, so sum equal numbers and solve it like House Robber.",
+   "approach": "**All copies or none.** Once `x` is taken, its neighbours are gone, so all copies of `x` can be taken too: worth `x · count(x)`. Neighbouring values exclude each other, like neighbouring houses. Keep the\nbest with and without the previous value.\n\n* Time: **O(n + M)** — `M` is the largest value.\n* Space: **O(M)** — points per value.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const M = Math.max(...a), p = new Array(M + 1).fill(0); a.forEach(x => (p[x] += x)); A.step('Add up the points of equal numbers.', A.arr('nums', a), A.arr('points per value', p)); let skip = 0, best = 0;\n  for (let v = 1; v <= M; v++) { const t = skip + p[v], o = best; best = Math.max(best, t); A.step(`Value ${v}: take it for ${skip} + ${p[v]} = ${t}, or keep ${o}. Best: ${best}.`, A.arr('points per value', p, { hl: { [v]: t > o ? 'ok' : 'bad', [v - 1]: 'sel' } }), A.vars({ take: t, skip: o, best })); skip = o; }\n  A.step(`Maximum points: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Middle value wins', '[2,2,3,3,3,4]', () => run([2, 2, 3, 3, 3, 4]));\nA.scenario('Outer values win', '[3,4,2]', () => run([3, 4, 2]));"
+  }
+ ]
+}

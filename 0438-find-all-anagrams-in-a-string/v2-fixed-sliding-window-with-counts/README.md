@@ -1,0 +1,62 @@
+# 438. Find All Anagrams in a String — v2: Fixed sliding window with counts
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sliding Window &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-all-anagrams-in-a-string/)
+
+## Problem
+
+Return the start indices of all substrings of `s` that are anagrams of `p`, in any order.
+
+**Example**
+```
+s = "cbaebabacd", p = "abc" → [0,6]
+s = "abab", p = "ab"        → [0,1,2]
+```
+
+**Constraints**
+* `1 <= s.length, p.length <= 3 * 10^4`; lowercase letters.
+
+## Approach: Fixed sliding window with counts
+
+> Slide a window of length |p| and keep letter counts; a window is an anagram when every count matches.
+
+**Counts + mismatch counter.** `need[c]` is `count_p(c) - count_window(c)`; `diff` is the number of letters with `need != 0`. Adding or
+removing a letter changes one count and updates `diff` in O(1). A window with `diff == 0` is an anagram.
+
+* Time: **O(n)** — each letter enters and leaves the window once.
+* Space: **O(1)** — 26 counters.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/find_all_anagrams.h` | Interface, with who frees what |
+| `src/find_all_anagrams.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_find_all_anagrams.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-sort-each-part](../v1-sort-each-part/README.md): Sort each part (`O(n · m log m)` time, `O(m)` space)

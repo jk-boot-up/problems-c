@@ -1,0 +1,31 @@
+{
+ "num": 375,
+ "slug": "guess-number-higher-or-lower-ii",
+ "title": "Guess Number Higher or Lower II",
+ "diff": "Medium",
+ "topic": "Multidimensional DP",
+ "cls": "GuessNumberTwo",
+ "order": 995,
+ "companies": 5,
+ "spec": "A number from `1` to `n` is to be guessed. Each wrong guess `x` costs `x`, and you learn whether the number is higher or lower. Return the amount of money that is enough in every case.\n\n**Example**\n```\nn = 10 → 16\nn = 1  → 0\nn = 2  → 1\n```\n\n**Constraints**\n* `1 <= n <= 200`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Plain recursion",
+   "idea": "Try each guess and solve both sides again every time.",
+   "approach": "**Definition as code.** Shows the rule directly; the same intervals are solved over and over.\n\n* Time: **O(3^n)** — without a memory, the number of calls triples with each additional number.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(n) {\n  let c = 0; A.step(`Guess a number from 1 to ${n}.`, A.arr('numbers', [...Array(n).keys()].map(i => i + 1), { noIdx: true })); const f = (l, h, d) => { if (l >= h) return 0; c++; let b = Infinity, y = 0; for (let x = l; x < h; x++) { const v = x + Math.max(f(l, x - 1, d + 1), f(x + 1, h, d + 1)); if (v < b) { b = v; y = x; } } A.step(`${l} to ${h}: best guess ${y}, worst case ${b}.`, A.arr('numbers', [...Array(n).keys()].map(i => i + 1), { noIdx: true, range: [l - 1, h - 1], hl: { [y - 1]: 'cur' } }), A.vars({ depth: d, 'solved intervals': c })); return b; }; const r = f(1, n, 0); A.step(`${r} is enough.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Four numbers', 'n = 4', () => run(4));"
+  },
+  {
+   "v": "v2",
+   "name": "Cheapest worst case per interval",
+   "idea": "For each interval, choose the guess whose worst case costs the least.",
+   "approach": "**Minimax interval DP.** With the numbers `lo … hi` left and the guess `x`, the worst case costs `x` plus the larger one of both remaining parts. Take the best `x`. The largest number of an interval never needs to be guessed, except when it is the only one, which is free.\n\n* Time: **O(n³)** — `n²` intervals with up to `n` guesses.\n* Space: **O(n²)** — the table.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(n) {\n  const C = [...Array(n + 2)].map(() => new Array(n + 2).fill(0)), S = () => C.slice(1, n + 1).map((r, i) => r.slice(1, n + 1).map((x, j) => (j < i ? '' : x))); A.step('Row: lowest, column: highest possible number (both start at 1). One number alone is free.', A.grid('cost', S())); for (let l = n - 1; l; l--) for (let h = l + 1; h <= n; h++) { let b = Infinity, y = 0; for (let x = l; x < h; x++) { const c = x + Math.max(C[l][x - 1], C[x + 1][h]); if (c < b) { b = c; y = x; } } C[l][h] = b; A.step(`${l} to ${h}: guess ${y}. Lower costs ${C[l][y - 1]}, higher ${C[y + 1][h]}, so ${y} + ${Math.max(C[l][y - 1], C[y + 1][h])} = ${b}.`, A.arr('numbers', [...Array(n).keys()].map(i => i + 1), { noIdx: true, range: [l - 1, h - 1], hl: { [y - 1]: 'cur' } }), A.grid('cost', S(), { hl: { [`${l - 1},${h - 1}`]: 'ok' } })); } A.step(`${C[1][n]} is enough.`, A.text('Result', C[1][n], 'ok'));\n}\nA.scenario('Six numbers', 'n = 6', () => run(6));\nA.scenario('Four numbers', 'n = 4', () => run(4));"
+  }
+ ]
+}

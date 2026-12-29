@@ -1,0 +1,31 @@
+{
+ "num": 148,
+ "slug": "sort-list",
+ "title": "Sort List",
+ "diff": "Medium",
+ "topic": "Divide & Conquer",
+ "cls": "SortList",
+ "order": 108,
+ "companies": 8,
+ "spec": "Sort a linked list in ascending order and return its head.\n\n**Example**\n```\nInput:  4 → 2 → 1 → 3\nOutput: 1 → 2 → 3 → 4\n```\n\n**Constraints**\n* `0 <= n <= 5 * 10^4`; `-10^5 <= Node.val <= 10^5`\n\n**Follow-up:** O(n log n) time and O(1) memory.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Top-down merge sort",
+   "idea": "Split at the middle with slow and fast pointers, sort both halves recursively, then merge them.",
+   "approach": "**Recursive merge sort.** Find the middle with slow/fast pointers, cut the list, sort each half, merge.\n\n* Time: **O(n log n)** — log n levels of linear merging.\n* Space: **O(log n)** — the recursion stack.",
+   "tc": "nlogn",
+   "sc": "log",
+   "trace": "function run(vals) {\n  const sort = (a, depth) => {\n    if (a.length <= 1) return a;\n    const mid = Math.ceil(a.length / 2), L = a.slice(0, mid), R = a.slice(mid);\n    A.step(`${'  '.repeat(depth)}Split [${a}] into [${L}] and [${R}].`, A.list('left half', L), A.list('right half', R), A.vars({ depth }));\n    const sl = sort(L, depth + 1), sr = sort(R, depth + 1), m = [];\n    let x = 0, y = 0; while (x < sl.length && y < sr.length) m.push(sl[x] <= sr[y] ? sl[x++] : sr[y++]); m.push(...sl.slice(x), ...sr.slice(y));\n    A.step(`Merge [${sl}] and [${sr}] into [${m}].`, A.list('merged', m, { hl: m.map((_, i) => [i, 'ok']) }), A.vars({ depth }));\n    return m;\n  };\n  sort(vals, 0);\n}\nA.scenario('Four values', '4→2→1→3', () => run([4, 2, 1, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Bottom-up merge sort (O(1) space)",
+   "idea": "Merge sort without recursion: merge runs of size 1, 2, 4, … across the whole list.",
+   "approach": "**Bottom-up merge sort.** For `size = 1, 2, 4, …` while `size < length`: walk the list, cut off two runs of `size` nodes, merge them, and\nattach the result to the tail of the rebuilt list. No recursion, so the extra memory is constant.\n\n* Time: **O(n log n)** — log n rounds, each a linear pass.\n* Space: **O(1)** — only a few pointers.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(vals) {\n  let a = vals.slice();\n  A.step('Bottom-up merge sort: merge runs of size 1, then 2, then 4, until one run covers the whole list.', A.list('list', a));\n  for (let size = 1; size < a.length; size *= 2) {\n    const out = [];\n    for (let i = 0; i < a.length; i += 2 * size) {\n      const L = a.slice(i, i + size), R = a.slice(i + size, i + 2 * size), m = [];\n      let x = 0, y = 0; while (x < L.length && y < R.length) m.push(L[x] <= R[y] ? L[x++] : R[y++]); m.push(...L.slice(x), ...R.slice(y));\n      out.push(...m);\n      A.step(`Size ${size}: merge [${L}] with [${R.length ? R : '∅'}] into [${m}].`, A.list('list', out.concat(a.slice(i + 2 * size)), { hl: [...Array(m.length).keys()].map(t => [i + t, 'ok']) }), A.vars({ runSize: size }));\n    }\n    a = out;\n  }\n  A.step('One sorted run remains. Only pointers were rearranged: no recursion and no extra list.', A.list('sorted', a, { hl: a.map((_, i) => [i, 'ok']) }));\n}\nA.scenario('Six values', '5→2→4→6→1→3', () => run([5, 2, 4, 6, 1, 3]));"
+  }
+ ]
+}

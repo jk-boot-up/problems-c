@@ -1,0 +1,31 @@
+{
+ "num": 636,
+ "slug": "exclusive-time-of-functions",
+ "title": "Exclusive Time of Functions",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "ExclusiveTime",
+ "order": 547,
+ "companies": 11,
+ "spec": "A single-threaded CPU runs `n` functions. A log line `\"id:start:t\"` means function `id` starts at the beginning of time `t`; `\"id:end:t\"` means it ends at the end of time `t`. Calls may nest and recurse. Return the exclusive time of each function,\nwithout the calls it makes.\n\n**Example**\n```\nn = 2, [\"0:start:0\",\"1:start:2\",\"1:end:5\",\"0:end:6\"] → [3,4]\nn = 1, [\"0:start:0\",\"0:start:2\",\"0:end:5\",\"0:start:6\",\"0:end:6\",\"0:end:7\"] → [8]\n```\n\n**Constraints**\n* `1 <= n <= 100`, `2 <= logs.length <= 500`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Subtract the time of the children",
+   "idea": "Give every call its full duration, and take that duration away from its caller.",
+   "approach": "**Full time minus inner calls.** Push `(id, start)`. At an end, the call lasted `t - start + 1`. Add this to its function and subtract it from the function now on top, which was only waiting.\n\n* Time: **O(m)** — `m` log lines.\n* Space: **O(m)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, L) {\n  const T = new Array(n).fill(0), st = []; A.step('Remember the start time of each open call.', A.arr('logs', L));\n  L.forEach((s, i) => { const [a, k, b] = s.split(':'), t = +b; let say; if (k === 'start') { st.push([a, t]); say = `Function ${a} starts at ${t}.`; } else { const d = t - st.pop()[1] + 1; T[a] += d; say = `Function ${a} lasted ${d}.`; if (st.length) { T[st.at(-1)[0]] -= d; say += ` Its caller, function ${st.at(-1)[0]}, was waiting: subtract ${d}.`; } } A.step(say, A.arr('logs', L, { hl: { [i]: 'cur' } }), A.stack('open calls', st.map(x => `${x[0]} from ${x[1]}`)), A.arr('time', T)); });\n  A.step(`Exclusive times: [${T}].`, A.arr('Result', T));\n}\nA.scenario('One nested call', 'two functions', () => run(2, ['0:start:0', '1:start:2', '1:end:5', '0:end:6']));"
+  },
+  {
+   "v": "v2",
+   "name": "Stack with the time of the last event",
+   "idea": "Between two log lines exactly one function runs: the one on top of the stack.",
+   "approach": "**Charge each gap to the top.** Keep the time from which the running function has not been charged yet. At a start, charge the function on top up to `t`, then push the new one. At an end, charge the top up to and\nincluding `t`, pop it, and continue from `t + 1`.\n\n* Time: **O(m)** — `m` log lines.\n* Space: **O(m)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, L) {\n  const T = new Array(n).fill(0), st = []; let f = 0; A.step('The function on top of the stack is running.', A.arr('logs', L), A.arr('exclusive time', T));\n  L.forEach((s, i) => { const [a, k, b] = s.split(':'), id = +a, t = +b; let say; if (k === 'start') { if (st.length) { T[st.at(-1)] += t - f; say = `Function ${st.at(-1)} ran for ${t - f} and is paused. Function ${id} starts.`; } else say = `Function ${id} starts.`; st.push(id); f = t; } else { const x = st.pop(); T[x] += t - f + 1; say = `Function ${x} ran from ${f} to ${t}, that is ${t - f + 1}, and ends.`; f = t + 1; } A.step(say, A.arr('logs', L, { hl: { [i]: 'cur' } }), A.stack('call stack', st), A.arr('exclusive time', T, { hl: { [id]: 'ok' } })); });\n  A.step(`Exclusive times: [${T}].`, A.arr('Result', T));\n}\nA.scenario('One nested call', 'two functions', () => run(2, ['0:start:0', '1:start:2', '1:end:5', '0:end:6']));\nA.scenario('Recursion', 'one function', () => run(1, ['0:start:0', '0:start:2', '0:end:5', '0:start:6', '0:end:6', '0:end:7']));"
+  }
+ ]
+}

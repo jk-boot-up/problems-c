@@ -1,0 +1,31 @@
+{
+ "num": 2385,
+ "slug": "amount-of-time-for-binary-tree-to-be-infected",
+ "title": "Amount of Time for Binary Tree to Be Infected",
+ "diff": "Medium",
+ "topic": "Binary Tree DFS",
+ "cls": "TreeInfectionTime",
+ "order": 562,
+ "companies": 10,
+ "spec": "In a binary tree with unique values an infection starts at the node `start`. Every minute it spreads to all neighbours (children and parent). Return the minutes until the whole tree is infected.\n\n**Example**\n```\n[1,5,3,null,4,10,6,9,2], start = 3 → 4\n[1], start = 1                     → 0\n```\n\n**Constraints**\n* up to `10^5` nodes",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Turn the tree into a graph and run BFS",
+   "idea": "Add the link to the parent, then spread minute by minute.",
+   "approach": "**Simulate.** A first walk builds neighbour lists that include parents. BFS from the start then infects one layer per minute.\n\n* Time: **O(n)** — two walks.\n* Space: **O(n)** — neighbour lists and queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, s) {\n  const root = A.mkTree(arr), nb = new Map(); let st; (function f(n, p) { if (!n) return; nb.set(n, []); if (p) { nb.get(n).push(p); nb.get(p).push(n); } if (n.val === s) st = n; f(n.left, n); f(n.right, n); })(root, null);\n  A.step('Every node can infect its children and its parent.', A.tree('tree', root)); const seen = new Set([st]); let L = [st], m = 0; const V = () => A.tree('tree', root, { hl: { ...Object.fromEntries([...seen].map(n => [n.id, 'bad'])), ...Object.fromEntries(L.map(n => [n.id, 'cur'])) } }); A.step(`Minute 0: node ${s} is infected.`, V(), A.vars({ minute: 0 }));\n  for (; ;) { const N = []; L.forEach(x => nb.get(x).forEach(y => { if (!seen.has(y)) { seen.add(y); N.push(y); } })); if (!N.length) break; L = N; m++; A.step(`Minute ${m}: ${N.map(n => n.val).join(', ')}.`, V(), A.vars({ minute: m })); }\n  A.step(`Everything is infected after ${m} minutes.`, A.text('Result', m, 'ok'));\n}\nA.scenario('Start in the middle', 'start = 3', () => run([1, 5, 3, null, 4, 10, 6, 9, 2], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "One DFS with depth and distance",
+   "idea": "Each node either knows how far below it the start lies, or how deep its clean subtree is; combine both on the way up.",
+   "approach": "**Depth or negative distance.** The function returns the depth of a subtree without the start, and a negative number `-(d + 1)` if the start is `d` edges below. At an ancestor of the start, the other subtree of depth `h` is fully infected after `d + 1 + h`\nminutes, with `d` measured from the child. At the start itself, the time is its own depth.\n\n* Time: **O(n)** — every node once.\n* Space: **O(h)** — recursion depth, the height of the tree.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, s) {\n  const root = A.mkTree(arr), hl = {}; let ans = 0; A.step(`The infection starts at ${s}. Collect depths and distances from the bottom up.`, A.tree('tree', root));\n  const f = n => { if (!n) return 0; const l = f(n.left), r = f(n.right); let o, say; if (n.val === s) { ans = Math.max(l, r); o = -1; say = `The start: everything below it takes ${ans} minutes.`; } else if (l >= 0 && r >= 0) { o = Math.max(l, r) + 1; say = `No infection below ${n.val}: depth ${o}.`; } else { const d = -Math.min(l, r), h = Math.max(l, r); ans = Math.max(ans, d + h); o = -(d + 1); say = `${n.val} is infected after ${d} minute${d > 1 ? 's' : ''}; its other side of depth ${h} is done at ${d + h}.`; } hl[n.id] = 'cur'; A.step(say, A.tree('tree', root, { hl }), A.vars({ minutes: ans })); hl[n.id] = o < 0 ? 'bad' : 'sel'; return o; };\n  f(root); A.step(`All infected after ${ans} minutes.`, A.text('Result', ans, 'ok'));\n}\nA.scenario('Start in the middle', 'start = 3', () => run([1, 5, 3, null, 4, 10, 6, 9, 2], 3));\nA.scenario('Start at a leaf', 'start = 9', () => run([1, 5, 3, null, 4, 10, 6, 9, 2], 9));"
+  }
+ ]
+}

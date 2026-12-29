@@ -1,0 +1,31 @@
+{
+ "num": 81,
+ "slug": "search-in-rotated-sorted-array-ii",
+ "title": "Search in Rotated Sorted Array II",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "SearchRotatedArrayII",
+ "order": 355,
+ "companies": 8,
+ "spec": "A sorted array, possibly with **duplicates**, was rotated. Return `true` if `target` is in it.\n\n**Example**\n```\nnums = [2,5,6,0,0,1,2]: target 0 → true, target 3 → false\n```\n\n**Constraints**\n* `1 <= nums.length <= 5000`\n\n**Follow-up:** duplicates can make the worst case linear — why?",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Linear search",
+   "idea": "Look at every number.",
+   "approach": "**One pass.** With many equal numbers, even the binary search needs linear time in the worst case, so this simple search is not worse there.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, t) {\n  A.step(`Search ${t}.`, A.arr('nums', a)); for (let i = 0; i < a.length; i++) { const o = a[i] === t; A.step(o ? `${t} found at ${i}.` : `${a[i]} is not ${t}.`, A.arr('nums', a, { hl: { [i]: o ? 'ok' : 'bad' } })); if (o) { A.step('Present.', A.text('Result', true, 'ok')); return; } } A.step('Absent.', A.text('Result', false, 'bad'));\n}\nA.scenario('Present', '[1,0,1,1,1], target 0', () => run([1, 0, 1, 1, 1], 0));\nA.scenario('Absent', '[2,5,6,0,0,1,2], target 3', () => run([2, 5, 6, 0, 0, 1, 2], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search with duplicate skipping",
+   "idea": "Like the distinct version, but when lo, mid and hi are equal the sorted half is unknown, so shrink both ends.",
+   "approach": "**Pick the sorted half when possible.** If `nums[lo] == nums[mid] == nums[hi]`, either half could hold the rotation, so just move `lo++`,\n`hi--`. Otherwise one half is sorted; check whether the target lies inside it, exactly as in the distinct version.\n\n* Time: **O(n)** — worst case with many duplicates; O(log n) when values are distinct.\n* Space: **O(1)** — indices.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, t) {\n  let lo = 0, hi = a.length - 1;\n  while (lo <= hi) {\n    const mid = (lo + hi) >> 1;\n    if (a[mid] === t) { A.step(`nums[${mid}] = ${t}. Found.`, A.arr('nums', a, { hl: { [mid]: 'ok' } }), A.text('Result', 'true', 'ok')); return; }\n    if (a[lo] === a[mid] && a[mid] === a[hi]) { A.step(`lo, mid and hi all hold ${a[mid]}: we cannot tell which half is sorted, so shrink both ends by one.`, A.arr('nums', a, { range: [lo, hi], hl: { [lo]: 'bad', [mid]: 'cur', [hi]: 'bad' } })); lo++; hi--; continue; }\n    const leftSorted = a[lo] <= a[mid], inside = leftSorted ? a[lo] <= t && t < a[mid] : a[mid] < t && t <= a[hi];\n    A.step(`The ${leftSorted ? 'left' : 'right'} half is sorted; ${t} is ${inside ? '' : 'not '}inside it, so go ${inside === leftSorted ? 'left' : 'right'}.`, A.arr('nums', a, { range: [lo, hi], hl: { [mid]: 'cur' } }));\n    if (inside === leftSorted) hi = mid - 1; else lo = mid + 1;\n  }\n  A.step('Not found.', A.text('Result', 'false', 'bad'));\n}\nA.scenario('Ambiguous duplicates', 'nums = [1,0,1,1,1], target = 0', () => run([1, 0, 1, 1, 1], 0));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 136,
+ "slug": "single-number",
+ "title": "Single Number",
+ "diff": "Easy",
+ "topic": "Bit Manipulation",
+ "cls": "SingleNumber",
+ "order": 127,
+ "companies": 17,
+ "spec": "Every element of a non-empty array appears **twice** except one. Find that one, in linear time and constant extra space.\n\n**Example**\n```\n[2,2,1] → 1,   [4,1,2,1,2] → 4,   [1] → 1\n```\n\n**Constraints**\n* `1 <= nums.length <= 3 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Hash set toggling",
+   "idea": "Add a value when first seen and remove it when seen again; one value remains.",
+   "approach": "**`HashMap`.** `add` returns false for the second copy, so remove it then. The set ends with the single value.\n\n* Time: **O(n)** — one pass of O(1) average set operations.\n* Space: **O(n)** — up to n/2 values in the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = new Set();\n  a.forEach((v, i) => { const had = s.has(v); if (had) s.delete(v); else s.add(v); A.step(had ? `${v} seen again: remove it.` : `${v} seen for the first time: add it.`, A.arr('nums', a, { hl: { [i]: had ? 'bad' : 'cur' } }), A.hashTable('set', s)); });\n  A.step(`One value remains: ${[...s][0]}. This used O(n) extra space.`, A.text('Result', [...s][0], 'ok'));\n}\nA.scenario('Five values', 'nums = [4,1,2,1,2]', () => run([4, 1, 2, 1, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "XOR everything",
+   "idea": "x ^ x = 0 and x ^ 0 = x, so XOR-ing everything cancels the pairs and leaves the single value.",
+   "approach": "**XOR.** XOR is commutative and associative, `x ^ x = 0` and `x ^ 0 = x`; XOR all values and the pairs vanish.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — one accumulator.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let x = 0;\n  const bits = v => (v >>> 0).toString(2).padStart(4, '0').slice(-4).split('');\n  A.step('XOR every value into an accumulator. Equal pairs cancel to 0.', A.arr('nums', a), A.arr('acc (bits)', bits(x), { noIdx: true }));\n  a.forEach((v, i) => { const before = x; x ^= v; A.step(`${before} XOR ${v} = ${x}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr(`${v} (bits)`, bits(v), { noIdx: true }), A.arr('acc (bits)', bits(x), { noIdx: true, hl: Object.fromEntries(bits(x).map((c, t) => [t, c === '1' ? 'sel' : ''])) })); });\n  A.step(`Every pair cancelled. ${x} is left over.`, A.text('Result', x, 'ok'));\n}\nA.scenario('Five values', 'nums = [4,1,2,1,2]', () => run([4, 1, 2, 1, 2]));"
+  }
+ ]
+}

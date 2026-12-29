@@ -1,0 +1,31 @@
+{
+ "num": 1967,
+ "slug": "number-of-strings-that-appear-as-substrings-in-word",
+ "title": "Number of Strings That Appear as Substrings in Word",
+ "diff": "Easy",
+ "topic": "String Matching",
+ "cls": "CountPatternsInWord",
+ "order": 839,
+ "companies": 6,
+ "spec": "Return how many of the strings in `patterns` occur as a substring of `word`; equal patterns count separately.\n\n**Example**\n```\n[\"a\",\"abc\",\"bc\",\"d\"], \"abc\"   → 3\n[\"a\",\"b\",\"c\"], \"aaaaabbbbb\"   → 2\n[\"a\",\"a\",\"a\"], \"ab\"           → 3\n```\n\n**Constraints**\n* up to `100` patterns, all strings up to `100` letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search each pattern",
+   "idea": "Call contains for every pattern.",
+   "approach": "**Library search.** For short strings, this is the best practical answer.\n\n* Time: **O(p · |word| · m)** — `p` patterns of length up to `m`, in the worst case.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(P, w) {\n  let n = 0; A.step('Search each pattern in the word.', A.arr('patterns', P, { noIdx: true }), A.chars('word', w)); P.forEach((p, i) => { const k = w.indexOf(p); if (k >= 0) n++; A.step(k < 0 ? `\"${p}\" does not occur.` : `\"${p}\" is found at index ${k}.`, A.arr('patterns', P, { noIdx: true, hl: { [i]: k < 0 ? 'bad' : 'ok' } }), A.chars('word', w, { hl: k < 0 ? {} : Object.fromEntries([...p].map((_, j) => [k + j, 'ok'])) }), A.vars({ count: n })); }); A.step(`${n} patterns occur.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Overlapping patterns', '\"ushers\"', () => run(['he', 'she', 'hers', 'his'], 'ushers'));"
+  },
+  {
+   "v": "v2",
+   "name": "Aho-Corasick automaton",
+   "idea": "Put all patterns into a trie with failure links and read the word only once.",
+   "approach": "**All patterns at once.** Each trie node stands for a prefix of some pattern. Its failure link leads to the longest proper suffix that is also in the trie; missing edges are replaced by the edge of the failure node. While reading the word, mark the reached nodes. A pattern occurs if its node or a node whose failure chain leads there was marked, so pass the marks along the links, deepest nodes first.\n\n* Time: **O(L + |word|)** — `L` is the total length of the patterns, times 26 for the edges.\n* Space: **O(L)** — the trie nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(P, w) {\n  const N = ['']; P.forEach(p => { for (let i = 1; i <= p.length; i++) if (!N.includes(p.slice(0, i))) N.push(p.slice(0, i)); }); N.sort((a, b) => a.length - b.length); const L = N.map(x => x || 'root'), F = N.map(x => { for (let i = 1; i <= x.length; i++) if (N.includes(x.slice(i))) return N.indexOf(x.slice(i)); return 0; }), K = N.map(x => F[N.indexOf(x)]); const V = h => [A.arr('trie nodes (prefixes)', L, { noIdx: true, hl: h }), A.arr('failure link to', N.map((x, i) => (i ? L[F[i]] : '–')), { noIdx: true })]; A.step('All prefixes of the patterns form the trie.', A.arr('patterns', P, { noIdx: true }), A.arr('trie nodes (prefixes)', L, { noIdx: true })); A.step('Failure link: the longest proper suffix that is a node as well.', V({})); let s = ''; const R = {}; [...w].forEach((c, i) => { let t = s + c; while (!N.includes(t)) t = t.slice(1); const f = t !== s + c; s = t; const k = N.indexOf(s); if (k) R[k] = 'sel'; A.step(`Read ${c}: ${f ? 'follow failure links to' : 'go to'} ${L[k]}.`, A.chars('word', w, { hl: { [i]: 'cur' } }), V({ ...R, [k]: 'cur' })); }); for (let i = N.length - 1; i > 0; i--) if (R[i] && F[i]) R[F[i]] = 'sel'; const o = P.map(p => !!R[N.indexOf(p)]); A.step('Pass the marks along the failure links.', V(R)); const n = o.filter(Boolean).length; A.step(`${n} patterns occur.`, A.arr('patterns', P, { noIdx: true, hl: Object.fromEntries(o.map((x, i) => [i, x ? 'ok' : 'bad'])) }), A.text('Result', n, 'ok'));\n}\nA.scenario('Overlapping patterns', '\"ushers\"', () => run(['he', 'she', 'hers', 'his'], 'ushers'));\nA.scenario('Three of four', '\"abc\"', () => run(['a', 'abc', 'bc', 'd'], 'abc'));"
+  }
+ ]
+}

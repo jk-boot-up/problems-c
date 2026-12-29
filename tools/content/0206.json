@@ -1,0 +1,31 @@
+{
+ "num": 206,
+ "slug": "reverse-linked-list",
+ "title": "Reverse Linked List",
+ "diff": "Easy",
+ "topic": "Linked List",
+ "cls": "ReverseLinkedList",
+ "order": 152,
+ "companies": 31,
+ "spec": "Reverse a singly linked list and return the new head.\n\n**Example**\n```\n1 → 2 → 3 → 4 → 5   becomes   5 → 4 → 3 → 2 → 1\n```\n\n**Constraints**\n* `0 <= n <= 5000`\n\n**Follow-up:** do it both iteratively and recursively.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursive",
+   "idea": "Reverse the rest of the list, then hook the current node onto its end.",
+   "approach": "**Recursion.** `reverse(head)`: reverse `head.next`, then `head.next.next = head` and `head.next = NULL`.\n\n* Time: **O(n)** — one call per node.\n* Space: **O(n)** — the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(vals) {\n  const calls = [];\n  const rec = i => { calls.push(`reverse(${vals[i]})`); A.step(`Call reverse starting at ${vals[i]}.`, A.stack('calls', calls)); if (i === vals.length - 1) { calls.pop(); A.step(`${vals[i]} is the last node: it is the new head.`, A.stack('calls', calls)); return [vals[i]]; } const r = rec(i + 1); r.push(vals[i]); calls.pop(); A.step(`Hook ${vals[i]} onto the end of the reversed rest.`, A.list('reversed so far', r, { hl: { [r.length - 1]: 'ok' } }), A.stack('calls', calls)); return r; };\n  rec(0);\n}\nA.scenario('Four nodes', '1→2→3→4', () => run([1, 2, 3, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Iterative pointer reversal",
+   "idea": "Walk the list once, turning each next pointer around to point at the previous node.",
+   "approach": "**Three pointers.** Keep `prev` (already reversed part) and `cur`. Save `cur.next`, point `cur.next` at `prev`, then move both forward.\n\n* Time: **O(n)** — each node once.\n* Space: **O(1)** — three pointers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals) {\n  const done = [], rest = vals.slice();\n  A.step('prev is the reversed part (empty at first); cur walks the rest. Each step turns one arrow around.', A.list('reversed (prev)', done), A.list('remaining (cur)', rest));\n  while (rest.length) {\n    const v = rest.shift(); done.unshift(v);\n    A.step(`Point ${v}'s next at ${done[1] ?? 'null'}; ${v} becomes the new head of the reversed part.`, A.list('reversed (prev)', done, { hl: { 0: 'ok' } }), A.list('remaining (cur)', rest, { hl: { 0: 'cur' } }));\n  }\n  A.step(`Reversed: ${done.join(' → ')}.`, A.text('Result', done.join(' → '), 'ok'));\n}\nA.scenario('Five nodes', '1→2→3→4→5', () => run([1, 2, 3, 4, 5]));"
+  }
+ ]
+}

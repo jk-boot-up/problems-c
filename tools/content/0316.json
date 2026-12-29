@@ -1,0 +1,31 @@
+{
+ "num": 316,
+ "slug": "remove-duplicate-letters",
+ "title": "Remove Duplicate Letters",
+ "diff": "Medium",
+ "topic": "Monotonic Stack",
+ "cls": "RemoveDuplicateLetters",
+ "order": 532,
+ "companies": 12,
+ "spec": "Remove duplicate letters from `s` so that every letter appears exactly once and the result is the smallest possible in alphabetical order.\n\n**Example**\n```\n\"bcabc\"    → \"abc\"\n\"cbacdcbc\" → \"acdb\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^4`, lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Pick the best first letter",
+   "idea": "Choose the smallest letter after which every other letter still occurs, then solve the rest.",
+   "approach": "**One letter at a time.** Scan until some letter is about to run out. The smallest letter seen so far can go first without losing anything. Remove it from the remaining text and repeat, at most 26\ntimes.\n\n* Time: **O(26 · n)** — one scan per output letter.\n* Space: **O(n)** — the shortened string.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let out = ''; A.step('Find the smallest letter that can safely go first.', A.chars('remaining', s));\n  while (s) { const c = {}; [...s].forEach(x => (c[x] = (c[x] || 0) + 1)); let b = 0, i = 0; for (; i < s.length; i++) { if (s[i] < s[b]) b = i; if (!--c[s[i]]) break; } out += s[b]; A.step(`'${s[i]}' has no later copy, so stop there. The smallest letter up to it is '${s[b]}'.`, A.chars('remaining', s, { range: [0, i], hl: { [b]: 'ok', ...(i !== b ? { [i]: 'bad' } : {}) } }), A.text('result', out)); s = s.slice(b + 1).replaceAll(s[b], ''); }\n  A.step(`Result: \"${out}\".`, A.text('Result', out, 'ok'));\n}\nA.scenario('A letter must stay', '\"cbacdcbc\"', () => run('cbacdcbc'));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy stack",
+   "idea": "Drop a larger letter from the end of the result if it comes again later.",
+   "approach": "**Rising stack with a safety check.** Build the result letter by letter. Skip letters already in it. Before adding a letter, pop the last one while it is larger *and* occurs again later,\nbecause it can be added back after the smaller letter.\n\n* Time: **O(n)** — each letter is pushed and popped at most once.\n* Space: **O(1)** — at most 26 letters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const last = {}, st = []; [...s].forEach((c, i) => (last[c] = i)); A.step('Note where each letter occurs last.', A.chars('s', s), A.map('last index', last));\n  [...s].forEach((c, i) => { if (st.includes(c)) { A.step(`'${c}' is already used: skip.`, A.chars('s', s, { hl: { [i]: 'bad' } }), A.stack('result', st)); return; } const p = []; while (st.length && st.at(-1) > c && last[st.at(-1)] > i) p.push(st.pop()); st.push(c); A.step(`${p.length ? `Drop ${p.map(x => `'${x}'`).join(', ')}: larger than '${c}' and coming again. ` : ''}Add '${c}'.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.stack('result', st)); });\n  A.step(`Result: \"${st.join('')}\".`, A.text('Result', st.join(''), 'ok'));\n}\nA.scenario('Small first', '\"bcabc\"', () => run('bcabc'));\nA.scenario('A letter must stay', '\"cbacdcbc\"', () => run('cbacdcbc'));"
+  }
+ ]
+}

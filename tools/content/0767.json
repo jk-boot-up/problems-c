@@ -1,0 +1,31 @@
+{
+ "num": 767,
+ "slug": "reorganize-string",
+ "title": "Reorganize String",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "ReorganizeString",
+ "order": 446,
+ "companies": 18,
+ "spec": "Rearrange `s` so that no two adjacent characters are equal. Return any valid arrangement, or `\"\"` if none exists.\n\n**Example**\n```\n\"aab\"  → \"aba\"\n\"aaab\" → \"\"\n```\n\n**Constraints**\n* `1 <= s.length <= 500`, lower-case letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Heap of letters",
+   "idea": "Always take the most frequent letter that differs from the last one.",
+   "approach": "**Greedy.** The letter with the most remaining copies is the most urgent. After it was used, it waits for one round and returns to the heap afterwards. If the heap is empty while copies are still waiting, no order exists.\n\n* Time: **O(n log 26)** — one heap operation per letter.\n* Space: **O(1)** — at most 26 letters, besides the result.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(s) {\n  const C = {}; for (const c of s) C[c] = (C[c] || 0) + 1; let H = Object.keys(C).sort(), w = null, o = ''; const V = () => [A.arr('heap', H.slice().sort((a, b) => C[b] - C[a] || (a < b ? -1 : 1)).map(c => `${c}: ${C[c]}`), { noIdx: true }), A.vars({ waiting: w ? `${w}: ${C[w]}` : 'nobody' }), A.chars('result', o || ' ')]; A.step('Count the letters and put them into a heap.', A.chars('s', s), V()); while (H.length) { H.sort((a, b) => C[b] - C[a] || (a < b ? -1 : 1)); const c = H.shift(); o += c; C[c]--; const back = w; if (w) H.push(w); w = C[c] ? c : null; A.step(`Take ${c}${back ? `, ${back} returns to the heap` : ''}${w ? `, ${c} waits` : ''}.`, V()); } if (w) { A.step(`Only ${w} is left, but it was just used.`, V()); A.step('Impossible.', A.text('Result', '\"\"', 'bad')); } else A.step('All letters are placed.', A.text('Result', o, 'ok'));\n}\nA.scenario('Possible', '\"aaabbc\"', () => run('aaabbc'));\nA.scenario('Impossible', '\"aaab\"', () => run('aaab'));"
+  },
+  {
+   "v": "v2",
+   "name": "Fill even slots, then odd",
+   "idea": "Place the most frequent letter on the even positions first, then fill the remaining slots in order.",
+   "approach": "**Even slots first.** If some letter appears more than `(n + 1) / 2` times it is impossible. Otherwise write the most frequent letter at\npositions `0, 2, 4, …`, then continue with every other letter, wrapping from the even positions to `1, 3, 5, …`. Equal letters are written\ntwo apart, and the only way a letter could meet itself after the wrap is ruled out because the most frequent letter went first.\n\n* Time: **O(n)** — counting and one write per letter; the alphabet has a fixed size.\n* Space: **O(n)** — the output (26 counters otherwise).",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length, cnt = {}; [...s].forEach(c => (cnt[c] = (cnt[c] || 0) + 1));\n  const order = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || (a < b ? -1 : 1)), top = order[0];\n  A.step(`Count letters. The most frequent is '${top}' × ${cnt[top]}; the limit is ⌈${n}/2⌉ = ${Math.ceil(n / 2)}.`, A.chars('s', s), A.map('counts', cnt));\n  if (cnt[top] > Math.ceil(n / 2)) { A.step(`'${top}' appears too often: two copies would have to touch.`, A.text('Result', '\"\"', 'bad')); return; }\n  const out = new Array(n).fill('·'); let pos = 0;\n  order.forEach(c => {\n    const placed = [];\n    for (let k = 0; k < cnt[c]; k++) { if (pos >= n) pos = 1; out[pos] = c; placed.push(pos); pos += 2; }\n    A.step(`Write '${c}' × ${cnt[c]} at positions ${placed.join(', ')} (every other slot${placed.some(p => p % 2) && placed.some(p => p % 2 === 0) ? ', wrapping to the odd slots' : ''}).`, A.arr('result', out, { hl: Object.fromEntries(placed.map(p => [p, 'ok'])) }));\n  });\n  A.step(`\"${out.join('')}\" has no two equal neighbours.`, A.text('Result', out.join(''), 'ok'));\n}\nA.scenario('Possible', '\"aaabbc\"', () => run('aaabbc'));\nA.scenario('Impossible', '\"aaab\"', () => run('aaab'));"
+  }
+ ]
+}

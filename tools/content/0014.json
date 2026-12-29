@@ -1,0 +1,31 @@
+{
+ "num": 14,
+ "slug": "longest-common-prefix",
+ "title": "Longest Common Prefix",
+ "diff": "Easy",
+ "topic": "Array / String",
+ "cls": "LongestCommonPrefix",
+ "order": 19,
+ "companies": 50,
+ "spec": "Return the longest common prefix shared by all strings in `strs`, or `\"\"` if there is none.\n\n**Example 1**\n```\nInput:  strs = [\"flower\",\"flow\",\"flight\"]\nOutput: \"fl\"\n```\n\n**Example 2**\n```\nInput:  strs = [\"dog\",\"racecar\",\"car\"]\nOutput: \"\"\n```\n\n**Constraints**\n* `1 <= strs.length <= 200`\n* `0 <= strs[i].length <= 200`, lowercase English letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare the two extremes",
+   "idea": "After sorting, the first and the last word differ the most.",
+   "approach": "**Sort the words.** In alphabetical order, all words with a common beginning stand together. If the first and the last word share a prefix, every word between them shares it too. So only these two are compared.\n\n* Time: **O(L · n log n)** — sorting `n` words of length up to `L`.\n* Space: **O(n)** — the sorted copy.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(W) {\n  const s = W.slice().sort(), a = s[0], b = s.at(-1); A.step('The words.', A.arr('strs', W)); A.step('Sort them: the first and the last word differ the most.', A.arr('sorted', s, { hl: { 0: 'cur', [s.length - 1]: 'cur' } })); let n = 0; for (;; n++) { const o = n < a.length && n < b.length && a[n] === b[n], h = Object.fromEntries([...Array(n).keys()].map(i => [i, 'ok'])); A.step(o ? `Both have ${a[n]} at ${n}.` : `Position ${n} is different or one word ends.`, A.chars('first', a, { hl: { ...h, [n]: o ? 'ok' : 'bad' } }), A.chars('last', b, { hl: { ...h, [n]: o ? 'ok' : 'bad' } })); if (!o) break; } A.step(`Common prefix of length ${n}.`, A.vars({ length: n })); A.step(n ? `${a.slice(0, n)}.` : 'Nothing in common.', A.text('Result', `\"${a.slice(0, n)}\"`, 'ok'));\n}\nA.scenario('Shared prefix', '[\"flower\",\"flow\",\"flight\"]', () => run(['flower', 'flow', 'flight']));\nA.scenario('No common prefix', '[\"dog\",\"racecar\",\"car\"]', () => run(['dog', 'racecar', 'car']));"
+  },
+  {
+   "v": "v2",
+   "name": "Vertical scan",
+   "idea": "Compare column by column: the prefix grows until some string ends or differs in that column.",
+   "approach": "**Vertical scan.** For column `c = 0, 1, …`, check that every string has a character at `c` equal to `strs[0].charAt(c)`.\nStop at the first mismatch or end of a string; the prefix is `strs[0].substring(0, c)`.\n\n* Time: **O(S)** — S is the total number of characters; each is compared at most once.\n* Space: **O(1)** — apart from the returned substring.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(strs) {\n  const w = Math.max(...strs.map(s => s.length));\n  const m = strs.map(s => [...s.padEnd(w, ' ')].map(c => (c === ' ' ? '' : c)));\n  const hl = (c, bad) => { const o = []; strs.forEach((s, r) => { for (let x = 0; x < c; x++) o.push([`${r},${x}`, 'ok']); if (c < w) o.push([`${r},${c}`, bad && bad.includes(r) ? 'bad' : 'cur']); }); return o; };\n  A.step('Line the strings up and compare them one column at a time.', A.grid('strings', m), A.vars({ prefix: '\"\"' }));\n  for (let c = 0; c < strs[0].length; c++) {\n    const ch = strs[0][c], bad = strs.map((s, r) => (c >= s.length || s[c] !== ch ? r : -1)).filter(r => r >= 0);\n    if (bad.length) {\n      A.step(`Column ${c}: ${c >= strs[bad[0]].length ? `\"${strs[bad[0]]}\" has already ended` : `\"${strs[bad[0]]}\" has '${strs[bad[0]][c]}' instead of '${ch}'`}. Stop here.`, A.grid('strings', m, { hl: hl(c, bad) }), A.vars({ prefix: `\"${strs[0].slice(0, c)}\"` }));\n      A.step(`The longest common prefix is \"${strs[0].slice(0, c)}\".`, A.grid('strings', m, { hl: hl(c, []).filter(([k]) => +k.split(',')[1] < c) }), A.text('Result', `\"${strs[0].slice(0, c)}\"`, 'ok'));\n      return;\n    }\n    A.step(`Column ${c}: every string has '${ch}'. The prefix grows to \"${strs[0].slice(0, c + 1)}\".`, A.grid('strings', m, { hl: hl(c) }), A.vars({ prefix: `\"${strs[0].slice(0, c + 1)}\"` }));\n  }\n  A.step(`The first string is used up, so it is the prefix: \"${strs[0]}\".`, A.grid('strings', m), A.text('Result', `\"${strs[0]}\"`, 'ok'));\n}\nA.scenario('Shared prefix', 'strs = [\"flower\",\"flow\",\"flight\"]', () => run(['flower', 'flow', 'flight']));\nA.scenario('Edge: no common prefix', 'strs = [\"dog\",\"racecar\",\"car\"]', () => run(['dog', 'racecar', 'car']));"
+  }
+ ]
+}

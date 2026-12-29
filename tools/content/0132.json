@@ -1,0 +1,31 @@
+{
+ "num": 132,
+ "slug": "palindrome-partitioning-ii",
+ "title": "Palindrome Partitioning II",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "PalindromePartitioningII",
+ "order": 365,
+ "companies": 7,
+ "spec": "Return the minimum number of cuts needed to partition `s` so that every piece is a palindrome.\n\n**Example**\n```\n\"aab\" → 1 (\"aa\" | \"b\"),   \"a\" → 0,   \"ab\" → 1\n```\n\n**Constraints**\n* `1 <= s.length <= 2000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion over the first part",
+   "idea": "Cut off every palindrome at the front and solve the rest.",
+   "approach": "**Direct translation.** The number of cuts is 1 plus the best result for the rest, or 0 if the whole rest is a palindrome. The same rests are solved many times.\n\n* Time: **O(n · 2ⁿ)** — all ways to cut, each with palindrome tests.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length, P = (i, j) => { while (i < j) if (s[i++] !== s[j--]) return false; return true; }; let c = 0; A.step('Cut off a palindrome at the front.', A.chars('s', s)); const f = (b, T) => { c++; if (P(b, n - 1)) { A.step(`${[...T, s.slice(b)].join(' | ')}: the rest is a palindrome, ${T.length} cut${T.length === 1 ? '' : 's'}.`, A.arr('parts', [...T, s.slice(b)], { hl: Object.fromEntries([...T, 0].map((_, i) => [i, 'ok'])) }), A.vars({ calls: c })); return 0; } let m = Infinity; for (let e = b; e < n - 1; e++) if (P(b, e)) { A.step(`Cut off ${s.slice(b, e + 1)} and solve ${s.slice(e + 1)}.`, A.arr('parts', [...T, s.slice(b, e + 1), s.slice(e + 1)], { hl: { [T.length]: 'cur' } }), A.vars({ calls: c })); m = Math.min(m, 1 + f(e + 1, [...T, s.slice(b, e + 1)])); } return m; }; const r = f(0, []); A.step(`${r} cut${r === 1 ? '' : 's'}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Two ways', '\"aab\"', () => run('aab'));\nA.scenario('Long end part', '\"abacdc\"', () => run('abacdc'));"
+  },
+  {
+   "v": "v2",
+   "name": "Centre expansion + cut DP",
+   "idea": "Expand around every centre; each palindrome s[l..r] offers cuts[r + 1] = cuts[l] + 1.",
+   "approach": "**DP on prefix lengths.** `cuts[i]` = minimum pieces for `s[0..i)` minus 1 (`cuts[0] = -1`). For each centre, expand outward; every palindrome\n`s[l..r]` gives `cuts[r+1] = min(cuts[r+1], cuts[l] + 1)`.\n\n* Time: **O(n²)** — every palindrome is enumerated once from its centre.\n* Space: **O(n)** — the cuts array.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length, cuts = [...Array(n + 1)].map((_, i) => i - 1);\n  A.step('cuts[i] is the fewest cuts for the first i letters. With no palindromes longer than one letter, it would be i − 1.', A.chars('s', s), A.arr('cuts', cuts));\n  for (let c = 0; c < n; c++) for (const odd of [true, false]) {\n    for (let l = c, r = odd ? c : c + 1; l >= 0 && r < n && s[l] === s[r]; l--, r++) {\n      if (cuts[l] + 1 < cuts[r + 1]) { cuts[r + 1] = cuts[l] + 1; A.step(`\"${s.slice(l, r + 1)}\" is a palindrome, so the first ${r + 1} letters need at most cuts[${l}] + 1 = ${cuts[r + 1]} cuts.`, A.chars('s', s, { range: [l, r] }), A.arr('cuts', cuts, { hl: { [r + 1]: 'ok', [l]: 'sel' } })); }\n    }\n  }\n  A.step(`Minimum cuts: ${cuts[n]}.`, A.text('Result', cuts[n], 'ok'));\n}\nA.scenario('abacdc', 's = \"abacdc\"', () => run('abacdc'));"
+  }
+ ]
+}

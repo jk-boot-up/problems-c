@@ -1,0 +1,31 @@
+{
+ "num": 97,
+ "slug": "interleaving-string",
+ "title": "Interleaving String",
+ "diff": "Medium",
+ "topic": "Multidimensional DP",
+ "cls": "InterleavingString",
+ "order": 145,
+ "companies": 8,
+ "spec": "Return `true` if `s3` is formed by **interleaving** `s1` and `s2`: splitting both into pieces and alternating them, keeping each\nstring's characters in order.\n\n**Example**\n```\ns1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbcbcac\" → true\ns1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbbaccc\" → false\ns1 = \"\",      s2 = \"\",      s3 = \"\"           → true\n```\n\n**Constraints**\n* `0 <= s1.length, s2.length <= 100`; `0 <= s3.length <= 200`\n\n**Follow-up:** O(s2.length) extra memory.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "2D DP table",
+   "idea": "The same recurrence, keeping the whole (m + 1) × (n + 1) table.",
+   "approach": "**Full grid.** Same transitions as the rolling version, but every cell is kept.\n\n* Time: **O(m·n)** — every cell once.\n* Space: **O(m·n)** — the table.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "const dpGrid = (label, dp, hl, rowHead, colHead) => {\n  const g = [[''].concat(colHead)].concat(dp.map((r, i) => [rowHead[i]].concat(r.map(v => (v === Infinity ? '∞' : v === null || v === undefined ? '' : v === true ? 'T' : v === false ? 'F' : v)))));\n  const o = []; Object.entries(hl || {}).forEach(([k, c]) => { const [i, j] = k.split(',').map(Number); o.push([`${i + 1},${j + 1}`, c]); });\n  for (let j = 0; j <= colHead.length; j++) o.push([`0,${j}`, 'dim']); for (let i = 1; i <= rowHead.length; i++) o.push([`${i},0`, 'dim']);\n  return A.grid(label, g, { hl: o });\n};\n\nfunction run(s1, s2, s3) {\n  const m = s1.length, n = s2.length, ok = [...Array(m + 1)].map(() => new Array(n + 1).fill(false)); ok[0][0] = true;\n  for (let i = 0; i <= m; i++) { for (let j = 0; j <= n; j++) { if (i && ok[i - 1][j] && s1[i - 1] === s3[i + j - 1]) ok[i][j] = true; if (j && ok[i][j - 1] && s2[j - 1] === s3[i + j - 1]) ok[i][j] = true; } A.step(`Row ${i} filled.`, dpGrid('ok', ok, Object.fromEntries(ok[i].map((v, j) => [`${i},${j}`, v ? 'ok' : 'dim'])), ['∅', ...s1], ['∅', ...s2])); }\n  A.step(`Answer: ${ok[m][n]}.`, A.text('Result', String(ok[m][n]), ok[m][n] ? 'ok' : 'bad'));\n}\nA.scenario('Interleaves', 's1 = \"aab\", s2 = \"db\", s3 = \"adabb\"', () => run('aab', 'db', 'adabb'));"
+  },
+  {
+   "v": "v2",
+   "name": "1D DP",
+   "idea": "ok[i][j]: the first i chars of s1 and j chars of s2 can form the first i + j chars of s3.",
+   "approach": "**Grid of prefixes.** `ok[i][j]` is true when `s3[0..i+j)` interleaves `s1[0..i)` and `s2[0..j)`: either `ok[i-1][j]` and\n`s1[i-1] == s3[i+j-1]`, or `ok[i][j-1]` and `s2[j-1] == s3[i+j-1]`. Keep one row of the grid.\n\n* Time: **O(m·n)** — every cell once.\n* Space: **O(n)** — one row (n = s2.length).",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "const dpGrid = (label, dp, hl, rowHead, colHead) => {\n  const g = [[''].concat(colHead)].concat(dp.map((r, i) => [rowHead[i]].concat(r.map(v => (v === Infinity ? '∞' : v === null || v === undefined ? '' : v === true ? 'T' : v === false ? 'F' : v)))));\n  const o = []; Object.entries(hl || {}).forEach(([k, c]) => { const [i, j] = k.split(',').map(Number); o.push([`${i + 1},${j + 1}`, c]); });\n  for (let j = 0; j <= colHead.length; j++) o.push([`0,${j}`, 'dim']); for (let i = 1; i <= rowHead.length; i++) o.push([`${i},0`, 'dim']);\n  return A.grid(label, g, { hl: o });\n};\n\nfunction run(s1, s2, s3) {\n  const m = s1.length, n = s2.length, ok = [...Array(m + 1)].map(() => new Array(n + 1).fill(null));\n  A.step(`Cell (i, j) asks: can the first ${'i'} letters of s1 and the first ${'j'} letters of s2 form the first i + j letters of s3 (\"${s3}\")?`, dpGrid('ok', ok, {}, ['∅', ...s1], ['∅', ...s2]));\n  for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) {\n    if (!i && !j) { ok[0][0] = true; continue; }\n    const a = i > 0 && ok[i - 1][j] && s1[i - 1] === s3[i + j - 1], b = j > 0 && ok[i][j - 1] && s2[j - 1] === s3[i + j - 1];\n    ok[i][j] = a || b;\n    if (ok[i][j] || (i + j) % 2 === 0) A.step(`(${i},${j}): s3[${i + j - 1}] = '${s3[i + j - 1]}'. ${a ? `It matches s1[${i - 1}] coming from above.` : b ? `It matches s2[${j - 1}] coming from the left.` : 'Neither direction works.'}`, dpGrid('ok', ok, { [`${i},${j}`]: ok[i][j] ? 'ok' : 'bad', ...(a ? { [`${i - 1},${j}`]: 'sel' } : {}), ...(b ? { [`${i},${j - 1}`]: 'sel' } : {}) }, ['∅', ...s1], ['∅', ...s2]));\n  }\n  A.step(`The bottom-right cell is ${ok[m][n]}.`, A.text('Result', String(ok[m][n]), ok[m][n] ? 'ok' : 'bad'));\n}\nA.scenario('Interleaves', 's1 = \"aab\", s2 = \"db\", s3 = \"adabb\"', () => run('aab', 'db', 'adabb'));\nA.scenario('Does not interleave', 's1 = \"ab\", s2 = \"cd\", s3 = \"adbc\"', () => run('ab', 'cd', 'adbc'));"
+  }
+ ]
+}

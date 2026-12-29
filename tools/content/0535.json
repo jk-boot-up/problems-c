@@ -1,0 +1,31 @@
+{
+ "num": 535,
+ "slug": "encode-and-decode-tinyurl",
+ "title": "Encode and Decode TinyURL",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "TinyUrlCodec",
+ "order": 600,
+ "companies": 8,
+ "spec": "Design `encode(longUrl)`, which returns a short URL, and `decode(shortUrl)`, which returns the original one. How the short code is made is up to you.\n\n**Example**\n```\nencode(\"https://leetcode.com/problems/design-tinyurl\") → \"http://tinyurl.com/…\"\ndecode(that)                                          → the original URL\n```\n\n**Constraints**\n* `1 <= url.length <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Random codes",
+   "idea": "Draw six random symbols and store them in a map; draw again if the code is taken.",
+   "approach": "**Codes that cannot be guessed.** With a counter, neighbouring codes are easy to guess. Random codes avoid that. A map from code to link decodes; repeated codes are extremely rare and simply drawn again.\n\n* Time: **O(L)** — expected, per call.\n* Space: **O(n · L)** — the map.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(list) {\n  const M = {}; A.step('Every link gets six random symbols.', A.map('code → link', M)); list.forEach(([u, tries]) => tries.forEach(c => { if (M[c]) A.step(`\"${c}\" is taken already: draw again.`, A.map('code → link', M, { hl: c })); else { M[c] = u; A.step(`Draw \"${c}\" for \"${u}\".`, A.map('code → link', M, { hl: c }), A.text('short URL', `tinyurl.com/${c}`, 'ok')); } })); const c = Object.keys(M)[0]; A.step(`decode \"${c}\": look it up.`, A.map('code → link', M, { hl: c }), A.text('Result', M[c], 'ok'));\n}\nA.scenario('One repeated draw', 'three links', () => run([['leetcode.com/problems', ['4e9iAk']], ['example.org/news', ['Zk02pq']], ['example.org/help', ['4e9iAk', 'mT7xQ1']]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Counter in base 62",
+   "idea": "Number the links and write the number with 62 symbols; the number leads straight back to the link.",
+   "approach": "**Numbers as names.** Store each new link in a list; its index is unique. Writing the index in base 62 (digits, lower and upper case letters) keeps it short: six symbols are enough for 56 billion links. Decoding turns the symbols back into the index.\n\n* Time: **O(L)** — reading or writing a URL of length `L`; the code itself has O(log n) symbols.\n* Space: **O(n · L)** — the stored links.",
+   "tc": "n",
+   "sc": "n2",
+   "trace": "function run(start, urls) {\n  const Y = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', L = {}; let id = start, c = ''; A.step(`${start} links are stored already.`, A.vars({ 'next number': id })); urls.forEach(u => { let x = id; const d = []; do { d.unshift(x % 62); x = Math.floor(x / 62); } while (x); c = d.map(k => Y[k]).join(''); L[id] = u; A.step(`encode: \"${u}\" gets number ${id}.`, A.map('number → link', L)); A.step(`${id} in base 62 has the digits ${d.join(', ')}, written as \"${c}\".`, A.text('short URL', `tinyurl.com/${c}`, 'ok')); id++; }); let v = 0; [...c].forEach(ch => { const o = v; v = v * 62 + Y.indexOf(ch); A.step(`decode: '${ch}' is digit ${Y.indexOf(ch)}: ${o} × 62 + ${Y.indexOf(ch)} = ${v}.`, A.vars({ number: v })); }); A.step(`Number ${v} leads to \"${L[v]}\".`, A.map('number → link', L, { hl: v }), A.text('Result', L[v], 'ok'));\n}\nA.scenario('Two links', 'after 124 stored links', () => run(124, ['leetcode.com/problems', 'example.org/news']));"
+  }
+ ]
+}

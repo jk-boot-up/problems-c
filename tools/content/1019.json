@@ -1,0 +1,31 @@
+{
+ "num": 1019,
+ "slug": "next-greater-node-in-linked-list",
+ "title": "Next Greater Node In Linked List",
+ "diff": "Medium",
+ "topic": "Monotonic Stack",
+ "cls": "NextLargerNodes",
+ "order": 926,
+ "companies": 5,
+ "spec": "For each node of a linked list, find the value of the first later node with a strictly larger value, or 0.\n\n**Example**\n```\n[2,1,5]     → [5,5,0]\n[2,7,4,3,5] → [7,0,5,5,0]\n```\n\n**Constraints**\n* up to `10^4` nodes",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search ahead from each node",
+   "idea": "For every node, follow the list until a larger value appears.",
+   "approach": "**Two pointers.** Only the list itself is used. The first pass measures the length for the result.\n\n* Time: **O(n²)** — a falling list is searched to the end each time.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(v) {\n  const R = v.map(() => 0); A.step('Search from each node.', A.list('list', v)); v.forEach((x, i) => { let j = i + 1; while (j < v.length && v[j] <= x) j++; if (j < v.length) R[i] = v[j]; const h = { [i]: 'cur' }; for (let k = i + 1; k < j; k++) h[k] = 'bad'; if (j < v.length) h[j] = 'ok'; A.step(j < v.length ? `After ${x}, the first larger value is ${v[j]}.` : `After ${x}, nothing larger follows.`, A.list('list', v, { hl: h }), A.arr('answer', R, { hl: { [i]: 'ok' } })); }); A.step('Done.', A.arr('Result', R));\n}\nA.scenario('Falling, then a peak', '[9,6,4,8,1]', () => run([9, 6, 4, 8, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Waiting nodes on a stack",
+   "idea": "Nodes without an answer wait on the stack; a larger value answers all smaller ones on top.",
+   "approach": "**Falling stack.** Copy the list into an array list for access by index. The waiting values on the stack fall from bottom to top. Each new value pops all smaller ones and becomes their answer, then it waits itself.\n\n* Time: **O(n)** — each index is pushed and popped at most once.\n* Space: **O(n)** — values and stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(v) {\n  const R = v.map(() => 0), S = []; A.step('Nobody waits yet.', A.list('list', v), A.arr('answer', R)); v.forEach((x, i) => { const P = []; while (S.length && v[S.at(-1)] < x) { const j = S.pop(); R[j] = x; P.push(j); } S.push(i); A.step(P.length ? `${x} is larger than ${P.map(j => v[j]).join(', ')}: answer them.` : `${x} answers nobody and waits.`, A.list('list', v, { hl: { ...Object.fromEntries(P.map(j => [j, 'ok'])), [i]: 'cur' } }), A.arr('answer', R, { hl: Object.fromEntries(P.map(j => [j, 'ok'])) }), A.stack('waiting', S.map(j => v[j]))); }); A.step('Whoever still waits gets 0.', A.arr('Result', R));\n}\nA.scenario('Several answers at once', '[2,7,4,3,5]', () => run([2, 7, 4, 3, 5]));\nA.scenario('Falling, then a peak', '[9,6,4,8,1]', () => run([9, 6, 4, 8, 1]));"
+  }
+ ]
+}

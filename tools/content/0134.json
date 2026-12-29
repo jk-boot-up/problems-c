@@ -1,0 +1,31 @@
+{
+ "num": 134,
+ "slug": "gas-station",
+ "title": "Gas Station",
+ "diff": "Medium",
+ "topic": "Array / String",
+ "cls": "GasStation",
+ "order": 13,
+ "companies": 25,
+ "spec": "There are `n` gas stations on a circular route. Station `i` gives `gas[i]` fuel, and driving from station `i` to `i + 1`\ncosts `cost[i]`. Starting with an empty tank, return the index of the station from which you can drive all the way around\nonce, or `-1` if impossible. If a solution exists it is unique.\n\n**Example 1**\n```\nInput:  gas = [1,2,3,4,5], cost = [3,4,5,1,2]\nOutput: 3\n```\n\n**Example 2**\n```\nInput:  gas = [2,3,4], cost = [3,4,3]\nOutput: -1\n```\n\n**Constraints**\n* `1 <= n <= 10^5`\n* `0 <= gas[i], cost[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Simulate every start",
+   "idea": "Try each station as the start and drive around until the tank runs dry.",
+   "approach": "**Brute force.** For every start `s`, drive `n` legs, adding `gas` and subtracting `cost`. If the tank never drops below zero,\n`s` works.\n\n* Time: **O(n²)** — n starts × up to n legs.\n* Space: **O(1)** — a tank counter.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(gas, cost) {\n  const n = gas.length, d = gas.map((g, i) => g - cost[i]);\n  A.step('Net fuel per station is gas minus cost. Try each station as the start.', A.arr('gas − cost', d));\n  for (let s = 0; s < n; s++) {\n    let tank = 0, legs = 0;\n    const hl = [];\n    while (legs < n) { const i = (s + legs) % n; tank += d[i]; if (tank < 0) { hl.push([i, 'bad']); break; } hl.push([i, 'ok']); legs++; }\n    A.step(legs === n ? `Starting at ${s}, the tank never runs dry. Answer: ${s}.` : `Starting at ${s}, the tank runs dry after ${legs + 1} leg${legs ? 's' : ''}.`, A.arr('gas − cost', d, { ptr: [[s, 'start']], hl }), A.vars({ start: s, tank }));\n    if (legs === n) { A.step(`Station ${s} works, but we may have re-driven many legs to find it: O(n²) in the worst case.`, A.text('Result', s, 'ok')); return; }\n  }\n  A.step('No start works.', A.text('Result', -1, 'bad'));\n}\nA.scenario('Start in the middle', 'gas = [1,2,3,4,5], cost = [3,4,5,1,2]', () => run([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy single pass",
+   "idea": "If total gas ≥ total cost a solution exists; whenever the tank goes negative, the start must be after this station.",
+   "approach": "**Greedy single pass.** Track `total = Σ(gas - cost)`; if it is negative, no start works. Also track the current `tank`\nfrom a candidate `start`. If `tank` drops below 0 at station `i`, no station between `start` and `i` can be the start\n(each would arrive at `i` with even less fuel), so set `start = i + 1` and reset the tank.\n\n* Time: **O(n)** — one pass around the stations.\n* Space: **O(1)** — three running numbers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(gas, cost) {\n  const n = gas.length, diff = gas.map((g, i) => g - cost[i]);\n  let total = 0, tank = 0, start = 0;\n  A.step('For each station, gas minus cost is the net fuel gained by leaving it. We look for a start where the tank never goes negative.', A.arr('gas', gas), A.arr('cost', cost), A.arr('gas − cost', diff), A.vars({ start, tank, total }));\n  for (let i = 0; i < n; i++) {\n    total += diff[i]; tank += diff[i];\n    const hl = diff.map((_, t) => [t, t < start ? 'dim' : t === i ? (tank < 0 ? 'bad' : 'cur') : t > start - 1 && t < i ? 'sel' : '']);\n    if (tank < 0) {\n      A.step(`At station ${i} the tank drops to ${tank}. No station from ${start} to ${i} can be the start, so try station ${i + 1} next with an empty tank.`, A.arr('gas − cost', diff, { ptr: [[start, 'start'], [i, 'i']], hl }), A.vars({ start: i + 1, tank: 0, total }));\n      start = i + 1; tank = 0;\n    } else A.step(`Station ${i} adds ${diff[i]}, so the tank holds ${tank}. Keep going.`, A.arr('gas − cost', diff, { ptr: [[start, 'start'], [i, 'i']], hl }), A.vars({ start, tank, total }));\n  }\n  if (total >= 0) A.step(`Total net fuel is ${total}, which is not negative, so a full loop is possible. It starts at station ${start}.`, A.arr('gas − cost', diff, { hl: { [start]: 'ok' }, ptr: [[start, 'start']] }), A.text('Result', start, 'ok'));\n  else A.step(`Total net fuel is ${total}. The route needs more fuel than all the stations provide, so the answer is -1.`, A.arr('gas − cost', diff), A.text('Result', -1, 'bad'));\n}\nA.scenario('Start in the middle', 'gas = [1,2,3,4,5], cost = [3,4,5,1,2]', () => run([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]));\nA.scenario('Edge: impossible', 'gas = [2,3,4], cost = [3,4,3]', () => run([2, 3, 4], [3, 4, 3]));"
+  }
+ ]
+}

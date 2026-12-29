@@ -1,0 +1,31 @@
+{
+ "num": 1347,
+ "slug": "minimum-number-of-steps-to-make-two-strings-anagram",
+ "title": "Minimum Number of Steps to Make Two Strings Anagram",
+ "diff": "Medium",
+ "topic": "Counting",
+ "cls": "MinStepsAnagram",
+ "order": 579,
+ "companies": 9,
+ "spec": "In one step you may replace any character of `t`. `s` and `t` have the same length. Return the minimum number of steps to make `t` an anagram of `s`.\n\n**Example**\n```\ns = \"bab\", t = \"aba\"            → 1\ns = \"leetcode\", t = \"practice\"  → 5\ns = \"anagram\", t = \"mangaar\"    → 0\n```\n\n**Constraints**\n* `1 <= s.length <= 5 * 10^4`, lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Cross out matching letters",
+   "idea": "For each letter of s, find and remove one copy in t; what is left must be replaced.",
+   "approach": "**Pair up.** Search every letter of `s` in what remains of `t` and delete it there. Letters without a partner need a step.\n\n* Time: **O(n²)** — a search and deletion per letter.\n* Space: **O(n)** — a copy of `t`.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, t) {\n  let l = t, n = 0; A.step('Pair each letter of s with one in t.', A.chars('s', s), A.chars('left in t', l)); [...s].forEach((c, i) => { const k = l.indexOf(c); if (k < 0) n++; A.step(k < 0 ? `'${c}' is not left in t: one replacement.` : `'${c}' found: cross it out.`, A.chars('s', s, { hl: { [i]: k < 0 ? 'bad' : 'ok' } }), A.chars('left in t', l || ' ', { hl: k < 0 ? {} : { [k]: 'ok' } }), A.vars({ steps: n })); if (k >= 0) l = l.slice(0, k) + l.slice(k + 1); }); A.step(`\"${l}\" is left over: ${n} steps.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Five replacements', 'leetcode and practice', () => run('leetcode', 'practice'));"
+  },
+  {
+   "v": "v2",
+   "name": "Count the surplus",
+   "idea": "Every letter that s has more often than t must be written once per missing copy.",
+   "approach": "**Difference of counts.** Count up for `s` and down for `t`. A positive value means so many copies are missing in `t`. Each step fixes exactly one missing letter by replacing one that is in surplus, so the sum of positive values is the answer.\n\n* Time: **O(n)** — two scans.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, t) {\n  const d = {}; A.step('Count letters of s up and letters of t down.', A.chars('s', s), A.chars('t', t)); [...s].forEach((c, i) => { d[c] = (d[c] || 0) + 1; d[t[i]] = (d[t[i]] || 0) - 1; A.step(`'${c}' from s: +1. '${t[i]}' from t: −1.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.chars('t', t, { hl: { [i]: 'alt' } }), A.map('difference', d)); });\n  const m = Object.entries(d).filter(e => e[1] > 0), r = m.reduce((a, e) => a + e[1], 0); A.step(r ? `Missing in t: ${m.map(e => `${e[1]} × '${e[0]}'`).join(', ')}.` : 'Nothing is missing.', A.map('difference', d)); A.step(`${r} step${r === 1 ? '' : 's'}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Five replacements', 'leetcode and practice', () => run('leetcode', 'practice'));\nA.scenario('One replacement', 'bab and aba', () => run('bab', 'aba'));"
+  }
+ ]
+}

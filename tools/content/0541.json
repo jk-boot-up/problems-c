@@ -1,0 +1,31 @@
+{
+ "num": 541,
+ "slug": "reverse-string-ii",
+ "title": "Reverse String II",
+ "diff": "Easy",
+ "topic": "Strings",
+ "cls": "ReverseStringTwo",
+ "order": 718,
+ "companies": 7,
+ "spec": "For every `2k` letters from the start, reverse the first `k`. At the end, if fewer than `k` letters are left, reverse them all.\n\n**Example**\n```\n\"abcdefg\", k = 2 → \"bacdfeg\"\n\"abcd\", k = 2    → \"bacd\"\n```\n\n**Constraints**\n* `1 <= s.length, k <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Build the result piece by piece",
+   "idea": "Append each piece of k letters, reversed for even pieces.",
+   "approach": "**Alternate.** Cut the string into pieces of `k` letters. The pieces with an even number are appended in reverse, the others unchanged.\n\n* Time: **O(n)** — each letter is appended once.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  let o = ''; A.step(`Cut into pieces of ${k} letters.`, A.chars('s', s)); for (let f = 0, p = 0; f < s.length; f += k, p++) { const t = s.slice(f, f + k), r = p % 2 ? t : [...t].reverse().join(''); o += r; A.step(`Piece \"${t}\": ${p % 2 ? 'append it unchanged' : `append it reversed, \"${r}\"`}.`, A.chars('s', s, { range: [f, Math.min(f + k, s.length) - 1] }), A.chars('result', o)); } A.step(`Result: \"${o}\".`, A.text('Result', o, 'ok'));\n}\nA.scenario('Two blocks', '\"abcdefg\", k = 2', () => run('abcdefg', 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Reverse in blocks",
+   "idea": "Jump forward by 2k and reverse the first k letters of each block.",
+   "approach": "**Two pointers per block.** A block starts at `from`; its reversed part ends at `from + k - 1` or at the end of the string, whichever comes first.\n\n* Time: **O(n)** — each letter moves at most once.\n* Space: **O(n)** — the character array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  const c = [...s]; A.step(`Blocks of ${2 * k} letters; reverse the first ${k} of each.`, A.chars('s', c)); for (let f = 0; f < c.length; f += 2 * k) { const e = Math.min(f + k, c.length); A.step(`Block from ${f}: reverse positions ${f} to ${e - 1}.`, A.chars('s', c, { range: [f, Math.min(f + 2 * k, c.length) - 1], hl: Object.fromEntries([...Array(e - f).keys()].map(i => [f + i, 'cur'])) })); for (let i = f, j = e - 1; i < j; i++, j--) { [c[i], c[j]] = [c[j], c[i]]; A.step(`Swap positions ${i} and ${j}.`, A.chars('s', c, { hl: { [i]: 'ok', [j]: 'ok' } })); } } A.step(`Result: \"${c.join('')}\".`, A.text('Result', c.join(''), 'ok'));\n}\nA.scenario('Two blocks', '\"abcdefg\", k = 2', () => run('abcdefg', 2));\nA.scenario('Short rest', '\"abcdefgh\", k = 3', () => run('abcdefgh', 3));"
+  }
+ ]
+}

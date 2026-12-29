@@ -1,0 +1,31 @@
+{
+ "num": 155,
+ "slug": "min-stack",
+ "title": "Min Stack",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "MinStack",
+ "order": 53,
+ "companies": 33,
+ "spec": "Design a stack that supports `push(val)`, `pop()`, `top()` and `getMin()` (the smallest element in the stack), each in **O(1)** time.\n`pop`, `top` and `getMin` are only called on a non-empty stack.\n\n**Example**\n```\npush(-2), push(0), push(-3)\ngetMin() → -3\npop()\ntop()    → 0\ngetMin() → -2\n```\n\n**Constraints**\n* `-2^31 <= val <= 2^31 - 1`; at most `3 * 10^4` calls.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search the minimum",
+   "idea": "An ordinary stack; getMin looks at all values.",
+   "approach": "**Nothing extra is stored.** `push`, `pop` and `top` are ordinary list operations. Only `getMin` is slow, because it goes through the whole stack.\n\n* Time: **O(n)** — for `getMin`; all other functions take O(1).\n* Space: **O(n)** — the values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(ops) {\n  const S = []; A.step('The stack is empty.', A.stack('stack', S)); for (const o of ops) { if (typeof o === 'number') { S.push(o); A.step(`push ${o}.`, A.stack('stack', S)); } else if (o === 'pop') { const x = S.pop(); A.step(`pop removes ${x}.`, A.stack('stack', S)); } else if (o === 'top') A.step(`top returns ${S.at(-1)}.`, A.stack('stack', S)); else { const m = Math.min(...S); A.step(`getMin compares ${S.length} value${S.length > 1 ? 's' : ''}: ${m}.`, A.arr('values', S, { hl: { [S.indexOf(m)]: 'ok' } }), A.stack('stack', S)); } }\n}\nA.scenario('Minimum changes back', 'push -2, 0, -3 · getMin · pop · top · getMin', () => run([-2, 0, -3, 'getMin', 'pop', 'top', 'getMin']));\nA.scenario('Equal minima', 'push 1, 1 · pop · getMin', () => run([4, 1, 1, 'pop', 'getMin']));"
+  },
+  {
+   "v": "v2",
+   "name": "Value-and-minimum pairs",
+   "idea": "Store, with every pushed value, the minimum of the stack at that moment.",
+   "approach": "**Pairs.** Each stack entry is `(value, minSoFar)` where `minSoFar = min(value, previous top's minSoFar)`. Popping restores the previous\nminimum automatically, because it is stored in the entry below.\n\n* Time: **O(1)** — every operation touches only the top.\n* Space: **O(n)** — two numbers per element.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "A.scenario('Example sequence', 'push -2, 0, -3 · getMin · pop · top · getMin', () => {\n  const st = [];\n  const view = () => A.stack('stack (value | min so far)', st.map(e => `${e[0]} | ${e[1]}`));\n  A.step('Each entry stores its value and the minimum of the stack up to that point.', view());\n  for (const v of [-2, 0, -3]) { const m = st.length ? Math.min(v, st[st.length - 1][1]) : v; st.push([v, m]); A.step(`push(${v}): the minimum so far is min(${v}, previous minimum) = ${m}.`, view()); }\n  A.step(`getMin(): read the top entry's minimum: ${st[st.length - 1][1]}. No searching needed.`, view(), A.text('getMin', st[st.length - 1][1], 'ok'));\n  const p = st.pop(); A.step(`pop(): remove ${p[0]}. The entry below still remembers its own minimum.`, view());\n  A.step(`top() = ${st[st.length - 1][0]}, getMin() = ${st[st.length - 1][1]}.`, view(), A.text('top / getMin', `${st[st.length - 1][0]} / ${st[st.length - 1][1]}`, 'ok'));\n});"
+  }
+ ]
+}

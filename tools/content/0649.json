@@ -1,0 +1,31 @@
+{
+ "num": 649,
+ "slug": "dota2-senate",
+ "title": "Dota2 Senate",
+ "diff": "Medium",
+ "topic": "Queue",
+ "cls": "Dota2Senate",
+ "order": 272,
+ "companies": 6,
+ "spec": "Senators from parties `R` and `D` act in order, round after round. Each active senator bans one opponent from all future rounds. When only\none party has active senators, it wins. Return `\"Radiant\"` or `\"Dire\"`.\n\n**Example**\n```\n\"RD\" → \"Radiant\",   \"RDD\" → \"Dire\"\n```\n\n**Constraints**\n* `1 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Strike out the next opponent",
+   "idea": "Go around the circle and remove the next active opponent each time.",
+   "approach": "**Direct simulation.** Each active senator bans the opponent who would act next, because this one is the most dangerous. If no opponent is found, the own party has won.\n\n* Time: **O(n²)** — a search around the circle for each ban.\n* Space: **O(n)** — the marks.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length, B = {}; A.step('R is Radiant, D is Dire.', A.chars('senate', s)); for (let i = 0; ; i = (i + 1) % n) { if (B[i]) continue; let j = (i + 1) % n; while (j !== i && (B[j] || s[j] === s[i])) j = (j + 1) % n; const w = s[i] === 'R' ? 'Radiant' : 'Dire'; if (j === i) { A.step(`${s[i]} at ${i} finds no opponent.`, A.chars('senate', s, { hl: { ...B, [i]: 'ok' } })); A.step(`${w} wins.`, A.text('Result', w, 'ok')); return; } B[j] = 'bad'; A.step(`${s[i]} at ${i} bans ${s[j]} at ${j}.`, A.chars('senate', s, { hl: { ...B, [i]: 'cur' } })); }\n}\nA.scenario('Dire wins', '\"RDD\"', () => run('RDD'));\nA.scenario('Longer senate', '\"DDRRR\"', () => run('DDRRR'));"
+  },
+  {
+   "v": "v2",
+   "name": "Two queues by turn order",
+   "idea": "Two queues of senator positions; the earlier senator bans the other and goes to the back of the line (index + n).",
+   "approach": "**Queues of turn indices.** Queue the positions of each party. Compare the fronts: the earlier one bans the other (who is dropped) and\nre-enters its queue at `index + n`, i.e. in the next round.\n\n* Time: **O(n)** — each ban removes one senator.\n* Space: **O(n)** — the queues.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length, r = [], d = [];\n  [...s].forEach((c, i) => (c === 'R' ? r : d).push(i));\n  A.step('Queue each party’s senators by turn. The earlier senator bans the other and returns for the next round.', A.chars('senate', s), A.arr('R turns', r), A.arr('D turns', d));\n  while (r.length && d.length) {\n    const a = r.shift(), b = d.shift();\n    if (a < b) { r.push(a + n); A.step(`R at turn ${a} acts before D at turn ${b}: D is banned. R returns at turn ${a + n}.`, A.arr('R turns', r, { hl: { [r.length - 1]: 'ok' } }), A.arr('D turns', d)); }\n    else { d.push(b + n); A.step(`D at turn ${b} acts before R at turn ${a}: R is banned. D returns at turn ${b + n}.`, A.arr('R turns', r), A.arr('D turns', d, { hl: { [d.length - 1]: 'ok' } })); }\n  }\n  A.step(`${r.length ? 'Radiant' : 'Dire'} wins.`, A.text('Result', r.length ? 'Radiant' : 'Dire', 'ok'));\n}\nA.scenario('Dire wins', 'senate = \"RDD\"', () => run('RDD'));\nA.scenario('Longer', 'senate = \"DDRRR\"', () => run('DDRRR'));"
+  }
+ ]
+}

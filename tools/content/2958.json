@@ -1,0 +1,31 @@
+{
+ "num": 2958,
+ "slug": "length-of-longest-subarray-with-at-most-k-frequency",
+ "title": "Length of Longest Subarray With at Most K Frequency",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "AtMostKFrequency",
+ "order": 1075,
+ "companies": 4,
+ "spec": "A subarray is good if no number occurs in it more than `k` times. Return the length of the longest good subarray.\n\n**Example**\n```\n[1,2,3,1,2,3,1,2], k = 2 → 6\n[1,2,1,2,1,2,1,2], k = 1 → 2\n[5,5,5,5,5,5,5], k = 4   → 4\n```\n\n**Constraints**\n* up to `10^5` numbers up to `10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from each start",
+   "idea": "Go to the right from every start until a number occurs too often.",
+   "approach": "**Brute force.** Begin with an empty map for each start.\n\n* Time: **O(n²)** — all starts with up to `n` steps.\n* Space: **O(n)** — the map.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  let b = 0; A.step(`Each number at most ${k} time${k > 1 ? 's' : ''}.`, A.arr('nums', a)); for (let i = 0; i < a.length; i++) { const C = {}; let j = i; while (j < a.length && (C[a[j]] = (C[a[j]] || 0) + 1) <= k) j++; b = Math.max(b, j - i); A.step(`Start ${i}: ${j - i} number${j - i === 1 ? '' : 's'}${j < a.length ? `, then ${a[j]} occurs too often` : ' to the end'}.`, A.arr('nums', a, { range: [i, j - 1], hl: { [i]: 'cur', [j]: 'bad' } }), A.map('count', C), A.vars({ best: b })); } A.step(`Longest good subarray: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Every number twice', 'k = 2', () => run([1, 2, 3, 1, 2, 3, 1, 2], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Shrink until the count fits",
+   "idea": "Only the number that was just added can occur too often.",
+   "approach": "**Window with counters.** Add the number at the right end. If its count is now `k + 1`, remove numbers at the left until one copy of it has left the window. Then the window is good again.\n\n* Time: **O(n)** — each number enters and leaves at most once.\n* Space: **O(n)** — the map.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const C = {}; let l = 0, b = 0; A.step(`Each number at most ${k} time${k > 1 ? 's' : ''}.`, A.arr('nums', a)); a.forEach((x, r) => { C[x] = (C[x] || 0) + 1; const s = l; while (C[x] > k) C[a[l++]]--; b = Math.max(b, r - l + 1); A.step(l > s ? `${x} occurs too often: move the left end to ${l}.` : `Add ${x}.`, A.arr('nums', a, { range: [l, r], hl: { ...Object.fromEntries([...Array(l - s).keys()].map(i => [s + i, 'bad'])), [r]: 'ok' } }), A.map('count', C, { hl: x }), A.vars({ length: r - l + 1, best: b })); }); A.step(`Longest good subarray: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Every number twice', 'k = 2', () => run([1, 2, 3, 1, 2, 3, 1, 2], 2));\nA.scenario('One frequent number', 'k = 1', () => run([4, 1, 4, 4, 2, 3, 4], 1));"
+  }
+ ]
+}

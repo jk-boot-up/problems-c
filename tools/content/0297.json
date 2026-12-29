@@ -1,0 +1,31 @@
+{
+ "num": 297,
+ "slug": "serialize-and-deserialize-binary-tree",
+ "title": "Serialize and Deserialize Binary Tree",
+ "diff": "Hard",
+ "topic": "Binary Tree General",
+ "cls": "Codec",
+ "order": 219,
+ "companies": 23,
+ "spec": "Design `serialize(TreeNode)` → `String` and `deserialize(String)` → `TreeNode` so that deserializing a serialized tree reproduces it\nexactly. Any format is allowed.\n\n**Example**\n```\n[1,2,3,null,null,4,5] → \"1,2,#,#,3,4,#,#,5,#,#\" → [1,2,3,null,null,4,5]\n```\n\n**Constraints**\n* `0 <= n <= 10^4`; `-1000 <= Node.val <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Explicit stack",
+   "idea": "The same text format, but without recursion.",
+   "approach": "**Write.** A stack holds the nodes still to be written, empty places included. The right child is pushed first, so the left one is written first.\n**Read.** The stack holds nodes whose right child is still missing. Each new token belongs to the top: first as its left child, after a `#` as its right child. A node whose right child has been set leaves the stack. Very deep trees cannot overflow the call stack.\n\n* Time: **O(n)** — each node is pushed and popped once.\n* Space: **O(n)** — text and stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), T = []; let S = [R]; const N = () => A.arr('stack, top first', S.slice().reverse().map(x => (x ? x.val : '#')), { noIdx: true }); A.step('Write: push the root.', A.tree('tree', R), N()); while (S.length) { const x = S.pop(); T.push(x ? String(x.val) : '#'); if (x) S.push(x.right, x.left); A.step(x ? `Write ${x.val} and push both children.` : 'An empty place: write #.', A.tree('tree', R, { hl: x ? { [x.id]: 'cur' } : {} }), N(), A.arr('text', T, { noIdx: true })); } const root = A.node(+T[0]); S = [root]; let l = true; A.step(`Read: ${T[0]} is the root.`, A.arr('text', T, { noIdx: true, hl: { 0: 'cur' } }), A.tree('new tree', root), N()); for (let i = 1; i < T.length; i++) { const x = T[i] === '#' ? null : A.node(+T[i]), p = S.at(-1), w = l ? 'left' : 'right'; if (l) p.left = x; else S.pop().right = x; if (x) S.push(x); l = !!x; A.step(`${T[i]} is the ${w} child of ${p.val}.`, A.arr('text', T, { noIdx: true, hl: { [i]: 'cur' } }), A.tree('new tree', root, { hl: x ? { [x.id]: 'ok' } : {} }), N()); } A.step('The tree is complete again.', A.tree('Result', root));\n}\nA.scenario('Five nodes', '[1,2,3,null,null,4,5]', () => run([1, 2, 3, null, null, 4, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Preorder with null markers",
+   "idea": "Write the tree in preorder with a marker for every NULL child; reading it back in the same order rebuilds it uniquely.",
+   "approach": "**Preorder + `#`.** Serialize: value, then left subtree, then right subtree, with `#` for NULL. Deserialize: read tokens in the same order;\n`#` returns null, otherwise create the node and build its left then right subtree. An explicit stack avoids deep recursion.\n\n* Time: **O(n)** — each node is written and read once.\n* Space: **O(n)** — the string and the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), tokens = [], hl = {};\n  (function ser(n) {\n    if (!n) { tokens.push('#'); A.step('Empty child: write #.', A.tree('tree', root, { hl }), A.arr('serialized', tokens, { hl: { [tokens.length - 1]: 'dim' } })); return; }\n    tokens.push(String(n.val)); hl[n.id] = 'ok';\n    A.step(`Write ${n.val}, then its left subtree, then its right subtree.`, A.tree('tree', root, { hl: { ...hl, [n.id]: 'cur' } }), A.arr('serialized', tokens, { hl: { [tokens.length - 1]: 'ok' } }));\n    ser(n.left); ser(n.right);\n  })(root);\n  let i = 0, rebuilt = null;\n  (function des(attach) {\n    const t = tokens[i++];\n    if (t === '#') return;\n    const n = A.node(+t); if (!rebuilt) rebuilt = n; attach(n);\n    A.step(`Read ${t}: create the node; the next tokens describe its left subtree, then its right.`, A.arr('serialized', tokens, { hl: { [i - 1]: 'cur' } }), A.tree('rebuilt', rebuilt, { hl: { [n.id]: 'cur' } }));\n    des(c => (n.left = c)); des(c => (n.right = c));\n  })(() => {});\n  A.step(`\"${tokens.join(',')}\" rebuilds exactly the same tree.`, A.tree('rebuilt', rebuilt), A.text('Result', tokens.join(','), 'ok'));\n}\nA.scenario('Five nodes', '[1,2,3,null,null,4,5]', () => run([1, 2, 3, null, null, 4, 5]));"
+  }
+ ]
+}

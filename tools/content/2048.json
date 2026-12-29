@@ -1,0 +1,31 @@
+{
+ "num": 2048,
+ "slug": "next-greater-numerically-balanced-number",
+ "title": "Next Greater Numerically Balanced Number",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "BalancedNumber",
+ "order": 924,
+ "companies": 5,
+ "spec": "A number is balanced if every digit `d` in it occurs exactly `d` times. Return the smallest balanced number greater than `n`.\n\n**Example**\n```\n1    → 22\n1000 → 1333\n3000 → 3133\n```\n\n**Constraints**\n* `0 <= n <= 10^6`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test number after number",
+   "idea": "Go up from n + 1 and count the digits.",
+   "approach": "**Brute force.** The largest gap up to one million is about 560 000 numbers (after 666666), which is still fast.\n\n* Time: **O(g · log n)** — `g` is the distance to the next balanced number.\n* Space: **O(log n)** — the counters and the number as digits.",
+   "tc": "n",
+   "sc": "logn",
+   "trace": "function run(n) {\n  A.step(`Go up from ${n + 1}.`, A.vars({ n })); for (let x = n + 1; ; x++) { const s = String(x), b = [...s].findIndex(c => [...s].filter(y => y === c).length !== +c); A.step(b < 0 ? `${x}: every digit occurs as often as its value.` : `${x}: the digit ${s[b]} occurs ${[...s].filter(y => y === s[b]).length} time${[...s].filter(y => y === s[b]).length === 1 ? '' : 's'}.`, A.chars('number', s, { hl: b < 0 ? Object.fromEntries([...s].map((_, i) => [i, 'ok'])) : { [b]: 'bad' } })); if (b < 0) { A.step(`Next balanced number: ${x}.`, A.text('Result', x, 'ok')); return; } } }\nA.scenario('Few steps', 'n = 3125', () => run(3125));\nA.scenario('Two digits', 'n = 10', () => run(10));"
+  },
+  {
+   "v": "v2",
+   "name": "Build only balanced numbers",
+   "idea": "Choose digits from left to right and give up when the missing copies do not fit any more.",
+   "approach": "**Search with pruning.** For each length, beginning with that of `n`, try the digits in rising order. Every digit used needs a certain number of further copies; if they exceed the free places, stop. The numbers arise in rising order, so the first one above `n` is the answer.\n\n* Time: **O(1)** — for up to 7 digits there are only a few hundred balanced numbers.\n* Space: **O(1)** — ten counters and at most 7 levels.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(n) {\n  const C = new Array(10).fill(0); A.step(`Look for a balanced number above ${n}.`, A.vars({ n })); const f = (s, l) => { let m = 0; for (let d = 1; d < 10; d++) { if (C[d] > d) return 0; if (C[d]) m += d - C[d]; } if (m > l) return 0; if (!l) { const o = +s > n; A.step(`${s} is balanced${o ? ` and above ${n}` : `, but not above ${n}`}.`, A.chars('number', s, { hl: Object.fromEntries([...s].map((_, i) => [i, o ? 'ok' : 'bad'])) })); return o ? +s : 0; } if (s) A.step(`Prefix ${s}: ${m} more cop${m === 1 ? 'y' : 'ies'} needed, ${l} place${l > 1 ? 's' : ''} free.`, A.chars('number', s + '_'.repeat(l), { hl: { [s.length - 1]: 'cur' } }), A.arr('count', C)); for (let d = 1; d < 10; d++) { C[d]++; const r = f(s + d, l - 1); C[d]--; if (r) return r; } return 0; }; for (let L = String(n).length; ; L++) { A.step(`Numbers with ${L} digit${L > 1 ? 's' : ''}.`, A.arr('count', C)); const r = f('', L); if (r) { A.step(`Next balanced number: ${r}.`, A.text('Result', r, 'ok')); return; } } }\nA.scenario('Four digits', 'n = 3000', () => run(3000));\nA.scenario('One digit more', 'n = 333', () => run(333));"
+  }
+ ]
+}

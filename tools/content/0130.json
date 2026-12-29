@@ -1,0 +1,31 @@
+{
+ "num": 130,
+ "slug": "surrounded-regions",
+ "title": "Surrounded Regions",
+ "diff": "Medium",
+ "topic": "Graph General",
+ "cls": "SurroundedRegions",
+ "order": 89,
+ "companies": 11,
+ "spec": "Given an `m × n` board of `'X'` and `'O'`, capture every region of `'O'` that is **completely surrounded** by `'X'` (connected\nhorizontally or vertically) by flipping it to `'X'`. Regions touching the border are not surrounded.\n\n**Example**\n```\nInput:          Output:\nX X X X         X X X X\nX O O X         X X X X\nX X O X         X X X X\nX O X X         X O X X\n```\n\n**Constraints**\n* `1 <= m, n <= 200`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test each region",
+   "idea": "Collect a region completely, and capture it if it never touched the border.",
+   "approach": "**One search per region.** A breadth-first search collects the cells of a region and notes whether one of them is on the border. The decision is possible only after the whole region is known. Marks avoid a second visit.\n\n* Time: **O(m · n)** — each cell is collected at most once.\n* Space: **O(m · n)** — marks and one region.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(B) {\n  const G = B.map(r => [...r]), m = G.length, n = G[0].length, S = {}; A.step('Collect each region of O.', A.grid('board', G)); for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) { if (G[r][c] !== 'O' || S[`${r},${c}`]) continue; const R = [[r, c]]; S[`${r},${c}`] = 1; let e = false; for (let i = 0; i < R.length; i++) { const [x, y] = R[i], b = !x || !y || x === m - 1 || y === n - 1; if (b) e = true; for (const [p, q] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) if (G[p]?.[q] === 'O' && !S[`${p},${q}`]) { S[`${p},${q}`] = 1; R.push([p, q]); } A.step(`Collect (${x}, ${y})${b ? ': it is on the border' : ''}.`, A.grid('board', G, { hl: { ...Object.fromEntries(R.map(k => [k.join(','), 'sel'])), [`${x},${y}`]: b ? 'alt' : 'cur' } }), A.vars({ 'touches the border': e })); } const H = Object.fromEntries(R.map(k => [k.join(','), e ? 'ok' : 'bad'])); if (!e) R.forEach(([x, y]) => (G[x][y] = 'X')); A.step(e ? 'The region touches the border and stays.' : 'The region is surrounded: capture it.', A.grid('board', G, { hl: H })); } A.step('All regions are decided.', A.grid('Result', G));\n}\nA.scenario('One region is captured', '4 × 4 board', () => run(['XXXX', 'XOOX', 'XXOX', 'XOXX']));\nA.scenario('Region with an exit', '4 × 5 board', () => run(['XXXXX', 'XOOXX', 'XXOOO', 'XOXXX']));"
+  },
+  {
+   "v": "v2",
+   "name": "Flood fill from the border",
+   "idea": "Only O regions touching the border survive; mark them from the border, then flip everything else.",
+   "approach": "**Think in reverse.** Flood fill from every border `'O'` and mark its region as safe (`'#'`). Then scan: remaining `'O'` cells are\nsurrounded, so flip them to `'X'`; turn `'#'` back into `'O'`.\n\n* Time: **O(m·n)** — each cell is visited a constant number of times.\n* Space: **O(m·n)** — the flood-fill stack in the worst case.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(rows) {\n  const b = rows.map(r => [...r]), m = b.length, n = b[0].length;\n  const view = (msg, extra = {}) => A.step(msg, A.grid('board', b, { hl: b.flatMap((r, i) => r.map((ch, j) => [`${i},${j}`, extra[`${i},${j}`] || (ch === '#' ? 'ok' : ch === 'O' ? 'sel' : 'dim')])) }));\n  view('O regions that touch the border can never be surrounded. Start from the border.');\n  const st = [];\n  for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) if ((r === 0 || c === 0 || r === m - 1 || c === n - 1) && b[r][c] === 'O') { b[r][c] = '#'; st.push([r, c]); }\n  view(`Mark the ${st.length} border O cell${st.length === 1 ? '' : 's'} as safe (#).`);\n  while (st.length) { const [x, y] = st.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, c = y + dy; if (a >= 0 && a < m && c >= 0 && c < n && b[a][c] === 'O') { b[a][c] = '#'; st.push([a, c]); view(`(${a},${c}) connects to a safe cell, so it is safe too.`, { [`${a},${c}`]: 'cur' }); } } }\n  const flipped = {};\n  b.forEach((r, i) => r.forEach((ch, j) => { if (ch === 'O') flipped[`${i},${j}`] = 'bad'; }));\n  view('Any O still unmarked is surrounded by X.', flipped);\n  b.forEach(r => r.forEach((ch, j) => (r[j] = ch === '#' ? 'O' : 'X')));\n  view('Flip surrounded O cells to X and restore the safe ones to O.');\n}\nA.scenario('Classic', '4 × 4 board', () => run(['XXXX', 'XOOX', 'XXOX', 'XOXX']));\nA.scenario('Region reaching the border', '5 × 5 board', () => run(['XXXXX', 'XOOXX', 'XXOXX', 'XXOOO', 'XOXXX']));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 171,
+ "slug": "excel-sheet-column-number",
+ "title": "Excel Sheet Column Number",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "ExcelColumnNumber",
+ "order": 372,
+ "companies": 7,
+ "spec": "Given a column title as shown in a spreadsheet, return its column number (`A → 1`, `Z → 26`, `AA → 27`, …).\n\n**Example**\n```\n\"A\"  → 1\n\"AB\" → 28\n\"ZY\" → 701\n```\n\n**Constraints**\n* `1 <= columnTitle.length <= 7`, upper-case letters, value at most `2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Place values from the right",
+   "idea": "Multiply each letter by its power of 26 and add everything.",
+   "approach": "**Like in the decimal system.** The last letter counts 1, the one before 26, then 26² and so on. The power is kept in a separate variable, which must be a `long long`, since it is multiplied once more after the last letter.\n\n* Time: **O(n)** — one step per letter.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let n = 0, p = 1; A.step('Begin with the last letter.', A.chars('columnTitle', s)); for (let i = s.length - 1; i >= 0; i--) { const v = s.charCodeAt(i) - 64; n += v * p; A.step(`${s[i]} = ${v}, place value ${p}: add ${v * p}.`, A.chars('columnTitle', s, { hl: { [i]: 'cur' } }), A.vars({ number: n, 'place value': p })); p *= 26; } A.step(`${n}.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Two letters', '\"AB\"', () => run('AB'));\nA.scenario('Four letters', '\"BEST\"', () => run('BEST'));"
+  },
+  {
+   "v": "v2",
+   "name": "Horner's rule in base 26",
+   "idea": "Read the title like a base-26 number whose digits are A = 1 … Z = 26.",
+   "approach": "**Horner's rule.** Scan left to right: `result = result * 26 + (letter - 'A' + 1)`.\n\n* Time: **O(n)** — one step per letter.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(t) {\n  A.step(`Read \"${t}\" as a base-26 number where A = 1 and Z = 26.`, A.chars('title', t), A.vars({ result: 0 }));\n  let r = 0;\n  for (let i = 0; i < t.length; i++) {\n    const d = t.charCodeAt(i) - 64, prev = r; r = r * 26 + d;\n    A.step(`'${t[i]}' = ${d}. result = ${prev} × 26 + ${d} = ${r}.`, A.chars('title', t, { hl: { [i]: 'cur' } }), A.vars({ result: r }));\n  }\n  A.step(`\"${t}\" is column ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Two letters', '\"AB\"', () => run('AB'));\nA.scenario('Three letters', '\"AAA\"', () => run('AAA'));"
+  }
+ ]
+}

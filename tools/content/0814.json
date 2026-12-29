@@ -1,0 +1,31 @@
+{
+ "num": 814,
+ "slug": "binary-tree-pruning",
+ "title": "Binary Tree Pruning",
+ "diff": "Medium",
+ "topic": "Binary Tree DFS",
+ "cls": "PruneTree",
+ "order": 934,
+ "companies": 5,
+ "spec": "Remove every subtree that contains no 1 and return the root (or `NULL`).\n\n**Example**\n```\n[1,null,0,0,1]      → [1,null,0,null,1]\n[1,0,1,0,0,0,1]     → [1,null,1,null,1]\n[1,1,0,1,1,0,1,0]   → [1,1,0,1,1,null,1]\n```\n\n**Constraints**\n* up to `200` nodes with values 0 and 1",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search for a 1 at each node",
+   "idea": "Ask for every node from the top whether its subtree contains a 1.",
+   "approach": "**Top down.** If the subtree has no 1, cut it off at once; otherwise go on with the children. The lower nodes are searched again for each node above.\n\n* Time: **O(n · h)** — O(n²) for a chain.\n* Space: **O(h)** — recursion depth.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const R = A.mkTree(a), L = n => (n ? [n, ...L(n.left), ...L(n.right)] : []); A.step('Ask from the top: is there a 1 below?', A.tree('tree', R)); const f = n => { if (!n) return null; const S = L(n), o = S.some(x => x.val); A.step(o ? 'This subtree contains a 1.' : 'No 1 here: cut the whole subtree off.', A.tree('tree', R, { hl: { ...Object.fromEntries(S.map(x => [x.id, o ? 'sel' : 'bad'])), ...(o ? { [n.id]: 'cur' } : {}) } })); if (!o) return null; n.left = f(n.left); n.right = f(n.right); return n; }; const r = f(R); A.step('Pruned.', r ? A.tree('Result', r) : A.text('Result', 'null', 'bad'));\n}\nA.scenario('Two subtrees vanish', '[1,0,1,0,0,0,1]', () => run([1, 0, 1, 0, 0, 0, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Prune from below",
+   "idea": "After both children are pruned, a node can go if it is a leaf with 0.",
+   "approach": "**Post-order.** A pruned child is either `NULL` or contains a 1. So the subtree of a node contains a 1 exactly if the node has the value 1 or still has a child.\n\n* Time: **O(n)** — each node once.\n* Space: **O(h)** — recursion depth; O(n) for a chain.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const R = A.mkTree(a); A.step('Begin with the leaves.', A.tree('tree', R)); let T = R; const f = n => { if (!n) return null; n.left = f(n.left); n.right = f(n.right); const x = !n.val && !n.left && !n.right; A.step(x ? 'This 0 has no children left: remove it.' : n.val ? 'A 1 stays.' : 'This 0 stays, because a 1 is below it.', A.tree('tree', T, { hl: { [n.id]: x ? 'bad' : 'ok' } })); return x ? null : n; }; T = R; const r = f(R); A.step(r ? 'Pruned.' : 'Nothing is left.', r ? A.tree('Result', r) : A.text('Result', 'null', 'bad'));\n}\nA.scenario('Two subtrees vanish', '[1,0,1,0,0,0,1]', () => run([1, 0, 1, 0, 0, 0, 1]));\nA.scenario('A zero stays', '[1,null,0,0,1]', () => run([1, null, 0, 0, 1]));"
+  }
+ ]
+}

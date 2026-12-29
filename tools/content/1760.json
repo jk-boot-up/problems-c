@@ -1,0 +1,31 @@
+{
+ "num": 1760,
+ "slug": "minimum-limit-of-balls-in-a-bag",
+ "title": "Minimum Limit of Balls in a Bag",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "MinimumBagLimit",
+ "order": 726,
+ "companies": 7,
+ "spec": "One operation divides a bag of balls into two non-empty bags. With at most `maxOperations`, return the smallest possible size of the largest bag.\n\n**Example**\n```\n[9], maxOperations = 2       → 3\n[2,4,8,2], maxOperations = 4 → 2\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`, values up to `10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Split the bag with the largest parts",
+   "idea": "Give each operation to the bag whose largest part is currently the biggest.",
+   "approach": "**Heap of bags.** Each original bag remembers into how many parts it is divided; its largest part is `⌈size / parts⌉`. Every operation adds one part to the bag at the top. Correct, but the number of operations can be huge.\n\n* Time: **O((n + k) log n)** — `k` operations.\n* Space: **O(n)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const b = a.map(x => [x, 1]), L = x => Math.ceil(x[0] / x[1]); const V = h => [A.arr('bags', a, { hl: h }), A.arr('parts', b.map(x => x[1])), A.arr('largest part', b.map(L), { hl: h })]; A.step('Every bag starts as one part.', V({})); for (let i = 1; i <= k; i++) { const m = b.map(L), j = m.indexOf(Math.max(...m)); b[j][1]++; A.step(`Operation ${i}: divide the bag of ${b[j][0]} into ${b[j][1]} parts, the largest is now ${L(b[j])}.`, V({ [j]: 'ok' })); } const r = Math.max(...b.map(L)); A.step(`Largest bag: ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Four bags', 'maxOperations = 4', () => run([2, 4, 8, 2], 4));"
+  },
+  {
+   "v": "v2",
+   "name": "Search the largest bag size",
+   "idea": "For a limit, the number of splits is easy to count; find the smallest limit that is affordable.",
+   "approach": "**Binary search on the answer.** To bring a bag of `x` balls to at most `limit`, it must become `⌈x / limit⌉` bags, which takes `(x - 1) / limit` operations. A larger limit needs no more operations, so the smallest feasible one can be searched.\n\n* Time: **O(n log V)** — `V` is the largest bag.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let l = 1, h = Math.max(...a); A.step(`Search the smallest limit that needs at most ${k} operations.`, A.arr('bags', a), A.vars({ low: l, high: h })); while (l < h) { const m = (l + h) >> 1, o = a.map(x => Math.floor((x - 1) / m)), s = o.reduce((x, y) => x + y), ok = s <= k; A.step(`Limit ${m}: ${s} operations. ${ok ? 'Affordable: try smaller.' : 'Too many: go larger.'}`, A.arr('bags', a, { hl: Object.fromEntries(o.map((x, i) => [i, x ? 'cur' : ''])) }), A.arr('splits', o), A.vars({ low: l, high: h })); if (ok) h = m; else l = m + 1; } A.step(`Smallest limit: ${l}.`, A.text('Result', l, 'ok'));\n}\nA.scenario('Four bags', 'maxOperations = 4', () => run([2, 4, 8, 2], 4));\nA.scenario('One bag', 'maxOperations = 2', () => run([9], 2));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 2962,
+ "slug": "count-subarrays-where-max-element-appears-at-least-k-times",
+ "title": "Count Subarrays Where Max Element Appears at Least K Times",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "MaximumAtLeastK",
+ "order": 943,
+ "companies": 5,
+ "spec": "Return the number of subarrays that contain the maximum of the whole array at least `k` times.\n\n**Example**\n```\n[1,3,2,3,3], k = 2 → 6\n[1,4,2,1], k = 3   → 0\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "List of the positions",
+   "idea": "Store where the maximum occurs and read the k-th last position.",
+   "approach": "**Direct access.** If the maximum occurred `c >= k` times up to index `i`, the start must not be after `positions[c - k]`. This gives `positions[c - k] + 1` valid starts.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the positions.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const M = Math.max(...a), P = []; let t = 0; A.step(`Collect the positions of ${M}.`, A.arr('nums', a), A.arr('positions', P)); a.forEach((x, i) => { if (x === M) P.push(i); const o = P.length >= k, p = P[P.length - k]; if (o) t += p + 1; A.step(`End ${i}: ${o ? `start at ${p} or earlier, ${p + 1} possibilit${p ? 'ies' : 'y'}` : 'not enough maxima yet'}.`, A.arr('nums', a, { hl: { [i]: 'cur', ...(o ? { [p]: 'ok' } : {}) } }), A.arr('positions', P, { hl: { [P.length - k]: 'ok' } }), A.vars({ total: t })); }); A.step(`${t} subarrays.`, A.text('Result', t, t ? 'ok' : 'bad'));\n}\nA.scenario('Two maxima needed', '[1,3,2,3,3]', () => run([1, 3, 2, 3, 3], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Count the valid starts",
+   "idea": "For each end, all starts before the k-th last maximum are valid.",
+   "approach": "**The left border marks the first invalid start.** Move `from` to the right as long as the window has `k` maxima. Afterwards, exactly the starts `0 … from - 1` give subarrays with at least `k` maxima that end here.\n\n* Time: **O(n)** — both pointers only move forward.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  const M = Math.max(...a); let c = 0, f = 0, t = 0; A.step(`The maximum is ${M}. It must occur ${k} time${k > 1 ? 's' : ''}.`, A.arr('nums', a, { hl: Object.fromEntries(a.map((x, i) => [i, x === M ? 'alt' : ''])) })); a.forEach((x, i) => { if (x === M) c++; while (c === k) if (a[f++] === M) c--; t += f; A.step(`End ${i}: ${f ? `the starts 0 to ${f - 1} are valid` : 'no start is valid'}.`, A.arr('nums', a, { hl: { ...Object.fromEntries([...Array(f).keys()].map(j => [j, 'ok'])), [i]: 'cur' } }), A.vars({ 'valid starts': f, total: t })); }); A.step(`${t} subarrays.`, A.text('Result', t, t ? 'ok' : 'bad'));\n}\nA.scenario('Two maxima needed', '[1,3,2,3,3]', () => run([1, 3, 2, 3, 3], 2));\nA.scenario('Longer example', '[4,1,4,4,2,4]', () => run([4, 1, 4, 4, 2, 4], 3));"
+  }
+ ]
+}

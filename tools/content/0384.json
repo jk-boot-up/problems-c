@@ -1,0 +1,31 @@
+{
+ "num": 384,
+ "slug": "shuffle-an-array",
+ "title": "Shuffle an Array",
+ "diff": "Medium",
+ "topic": "Randomized",
+ "cls": "ShuffleArray",
+ "order": 411,
+ "companies": 9,
+ "spec": "Implement `ShuffleArray`:\n\n* `ShuffleArray(int[] nums)`\n* `int[] reset()` — the original array.\n* `int[] shuffle()` — a random permutation; all `n!` permutations equally likely.\n\n**Example**\n```\nnums = [1,2,3]\nshuffle() → e.g. [3,1,2], reset() → [1,2,3], shuffle() → e.g. [1,3,2]\n```\n\n**Constraints**\n* `1 <= nums.length <= 50`, values unique",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Draw from a list",
+   "idea": "Take a random number out of the remaining ones each time.",
+   "approach": "**Drawing lots.** Each remaining number has the same chance, so all orders are equally likely. Removing from the middle of a list moves the numbers behind it.\n\n* Time: **O(n²)** — for `shuffle`, up to `n` moves per draw; `reset` takes O(n).\n* Space: **O(n)** — list and result.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, D) {\n  const R = a.slice(), O = []; A.step('All numbers are still in the list.', A.arr('rest', R)); D.forEach(d => { const x = R[d]; A.step(`Draw one of ${R.length}: index ${d}, the number ${x}.`, A.arr('rest', R, { hl: { [d]: 'cur' } }), A.arr('result', O)); R.splice(d, 1); O.push(x); A.step(`Remove ${x} from the list.`, A.arr('rest', R), A.arr('result', O, { hl: { [O.length - 1]: 'ok' } })); }); A.step('Every order had the same chance.', A.arr('Result', O));\n}\nA.scenario('Five numbers', 'drawn indices 3, 0, 2, 1, 0', () => run([1, 2, 3, 4, 5], [3, 0, 2, 1, 0]));"
+  },
+  {
+   "v": "v2",
+   "name": "Fisher–Yates shuffle",
+   "idea": "Fisher–Yates: fill positions from the end, each with a random pick from the not-yet-placed prefix.",
+   "approach": "**Fisher–Yates.** For `i` from `n - 1` down to 1, swap `a[i]` with `a[j]` for a uniform `j` in `0..i`. Every element is equally likely to\nland in position `i`, and the rest is shuffled the same way, giving `n · (n-1) · … · 1` equally likely outcomes.\n\n* Time: **O(n)** — per shuffle.\n* Space: **O(n)** — the original copy.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(nums) {\n  let seed = 11; const rand = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % k; };\n  const a = nums.slice(), done = {};\n  A.step('Fill positions from the right. Each one gets a random element from the part not placed yet.', A.arr('array', a));\n  for (let i = a.length - 1; i > 0; i--) {\n    const j = rand(i + 1);\n    A.step(`Position ${i}: pick j uniformly from 0..${i} → ${j}.`, A.arr('array', a, { hl: { ...done, [j]: 'cur', [i]: 'alt' }, range: [0, i] }));\n    [a[i], a[j]] = [a[j], a[i]]; done[i] = 'ok';\n    A.step(`Swap: ${a[i]} is now fixed at position ${i}.`, A.arr('array', a, { hl: done }));\n  }\n  done[0] = 'ok';\n  A.step(`Shuffled: [${a}]. Each of the ${nums.length}! orders had the same chance.`, A.arr('array', a, { hl: done }));\n}\nA.scenario('Five numbers', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));"
+  }
+ ]
+}

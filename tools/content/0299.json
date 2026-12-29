@@ -1,0 +1,31 @@
+{
+ "num": 299,
+ "slug": "bulls-and-cows",
+ "title": "Bulls and Cows",
+ "diff": "Medium",
+ "topic": "Hash Map",
+ "cls": "BullsAndCows",
+ "order": 393,
+ "companies": 6,
+ "spec": "Given a `secret` and a `guess` of the same length (digits only), return the hint `\"xAyB\"`: `x` **bulls** (right digit, right position)\nand `y` **cows** (digits in the guess that are in the secret but in the wrong position, each secret digit used at most once).\n\n**Example**\n```\nsecret = \"1807\", guess = \"7810\" → \"1A3B\"\nsecret = \"1123\", guess = \"0111\" → \"1A1B\"\n```\n\n**Constraints**\n* `1 <= length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Bulls first, then cows",
+   "idea": "Mark the bulls, then search a free partner for each other digit.",
+   "approach": "**Two passes with marks.** A digit of the secret can be used once only. Bulls must be found first, so that no cow takes their partner.\n\n* Time: **O(n²)** — a search per digit.\n* Space: **O(n)** — the marks.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, g) {\n  const U = {}; let b = 0, c = 0; A.step('Search the bulls first.', A.chars('secret', s), A.chars('guess', g)); [...s].forEach((x, i) => { if (x === g[i]) { U[i] = 'ok'; b++; } }); A.step(`${b} bull${b === 1 ? '' : 's'}.`, A.chars('secret', s, { hl: U }), A.chars('guess', g, { hl: U })); const B = { ...U }; [...g].forEach((x, i) => { if (B[i]) return; const j = [...s].findIndex((y, k) => !U[k] && y === x); if (j >= 0) c++; A.step(j < 0 ? `${x}: no free partner.` : `${x}: a cow, its partner is at ${j}.`, A.chars('secret', s, { hl: { ...U, ...(j < 0 ? {} : { [j]: 'cur' }) } }), A.chars('guess', g, { hl: { ...B, [i]: j < 0 ? 'bad' : 'cur' } }), A.vars({ bulls: b, cows: c })); if (j >= 0) U[j] = 'sel'; }); A.step(`${b}A${c}B.`, A.text('Result', `${b}A${c}B`, 'ok'));\n}\nA.scenario('One bull, three cows', '1807 and 7810', () => run('1807', '7810'));\nA.scenario('Repeated digits', '1123 and 0111', () => run('1123', '0111'));"
+  },
+  {
+   "v": "v2",
+   "name": "One pass with a signed tally",
+   "idea": "Count exact matches; for the rest, a signed digit tally tells you when a digit has a partner on the other side.",
+   "approach": "**Signed counts.** For each position that is not a bull, add 1 for the secret digit and subtract 1 for the guess digit. If the secret\ndigit's tally was negative, an earlier guess digit was waiting for it: a cow. If the guess digit's tally was positive, an earlier secret\ndigit was waiting: a cow.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — ten counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(secret, guess) {\n  const t = new Array(10).fill(0); let bulls = 0, cows = 0;\n  A.step('Walk both strings together. Exact matches are bulls; other digits go into a signed tally (+ for secret, − for guess).', A.chars('secret', secret), A.chars('guess', guess));\n  for (let i = 0; i < secret.length; i++) {\n    const s = +secret[i], g = +guess[i];\n    if (s === g) { bulls++; A.step(`Position ${i}: both ${s}. Bull.`, A.chars('secret', secret, { hl: { [i]: 'ok' } }), A.chars('guess', guess, { hl: { [i]: 'ok' } }), A.vars({ bulls, cows })); continue; }\n    const notes = [];\n    if (t[s]++ < 0) { cows++; notes.push(`a guess ${s} was waiting → cow`); }\n    if (t[g]-- > 0) { cows++; notes.push(`a secret ${g} was waiting → cow`); }\n    A.step(`Position ${i}: secret ${s}, guess ${g}. ${notes.length ? notes.join('; ') : 'No partner yet; remember both'}.`, A.chars('secret', secret, { hl: { [i]: 'cur' } }), A.chars('guess', guess, { hl: { [i]: 'cur' } }), A.arr('tally by digit', t), A.vars({ bulls, cows }));\n  }\n  A.step(`Hint: ${bulls}A${cows}B.`, A.text('Result', `${bulls}A${cows}B`, 'ok'));\n}\nA.scenario('Classic', '1807 vs 7810', () => run('1807', '7810'));\nA.scenario('Repeated digits', '1123 vs 0111', () => run('1123', '0111'));"
+  }
+ ]
+}

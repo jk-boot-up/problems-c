@@ -1,0 +1,31 @@
+{
+ "num": 99,
+ "slug": "recover-binary-search-tree",
+ "title": "Recover Binary Search Tree",
+ "diff": "Medium",
+ "topic": "Binary Search Tree",
+ "cls": "RecoverBST",
+ "order": 360,
+ "companies": 8,
+ "spec": "Exactly two nodes of a BST had their values swapped by mistake. Recover the tree **without changing its structure**.\n\n**Example**\n```\n[1,3,null,null,2] → [3,1,null,null,2]\n[3,1,4,null,null,2] → [2,1,4,null,null,3]\n```\n\n**Constraints**\n* `2 <= n <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort the values",
+   "idea": "Collect all nodes in order and write the sorted values back.",
+   "approach": "**Two lists.** An in-order walk of a correct search tree returns sorted values. So sort the collected values and assign them to the nodes in the same order. Only two nodes really change.\n\n* Time: **O(n log n)** — sorting; the walk takes O(n).\n* Space: **O(n)** — nodes and values.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), N = []; A.step('Two values are at the wrong place.', A.tree('tree', R)); const f = x => { if (!x) return; f(x.left); N.push(x); A.step(`Collect ${x.val}.`, A.tree('tree', R, { hl: { [x.id]: 'cur' } }), A.arr('values in order', N.map(n => n.val))); f(x.right); }; f(R); const S = N.map(n => n.val).sort((a, b) => a - b), D = N.map((_, i) => i).filter(i => N[i].val !== S[i]); A.step('Sort the values.', A.arr('values in order', N.map(n => n.val), { hl: Object.fromEntries(D.map(i => [i, 'bad'])) }), A.arr('sorted', S, { hl: Object.fromEntries(D.map(i => [i, 'ok'])) })); N.forEach((n, i) => (n.val = S[i])); A.step('Write them back.', A.tree('Result', R, { hl: Object.fromEntries(D.map(i => [N[i].id, 'ok'])) }));\n}\nA.scenario('Far apart', '[3,1,4,null,null,2]', () => run([3, 1, 4, null, null, 2]));\nA.scenario('Parent and grandchild', '[1,3,null,null,2]', () => run([1, 3, null, null, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "In-order scan for inversions",
+   "idea": "In-order order of a BST is sorted; the two swapped nodes show up as the first and last 'descents'.",
+   "approach": "**Find the inversions.** During an in-order traversal, a node smaller than its predecessor is a descent. The first swapped node is the\npredecessor of the first descent; the second is the current node of the last descent (adjacent swaps give a single descent). Swap their\nvalues back.\n\n* Time: **O(n)** — one traversal.\n* Space: **O(h)** — the traversal stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), seq = [], nodes = [];\n  (function ino(n) { if (!n) return; ino(n.left); seq.push(n.val); nodes.push(n); ino(n.right); })(root);\n  A.step('An in-order walk of a BST must be increasing. Look for the places where it goes down.', A.tree('tree', root), A.arr('in-order', seq));\n  let first = null, second = null;\n  for (let i = 1; i < seq.length; i++) if (seq[i] < seq[i - 1]) { if (first === null) first = i - 1; second = i; A.step(`${seq[i - 1]} > ${seq[i]}: a descent.`, A.arr('in-order', seq, { hl: { [i - 1]: 'bad', [i]: 'bad' } })); }\n  A.step(`The swapped values are ${seq[first]} and ${seq[second]}. Swap them back.`, A.tree('tree', root, { hl: { [nodes[first].id]: 'bad', [nodes[second].id]: 'bad' } }));\n  [nodes[first].val, nodes[second].val] = [nodes[second].val, nodes[first].val];\n  A.step('The tree is a valid BST again; only two values moved.', A.tree('tree', root, { hl: { [nodes[first].id]: 'ok', [nodes[second].id]: 'ok' } }));\n}\nA.scenario('Far apart', '[3,1,4,null,null,2]', () => run([3, 1, 4, null, null, 2]));"
+  }
+ ]
+}

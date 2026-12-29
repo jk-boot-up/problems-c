@@ -1,0 +1,40 @@
+{
+ "num": 792,
+ "slug": "number-of-matching-subsequences",
+ "title": "Number of Matching Subsequences",
+ "diff": "Medium",
+ "topic": "Strings",
+ "cls": "MatchingSubsequences",
+ "order": 737,
+ "companies": 7,
+ "spec": "Return how many of the `words` are subsequences of `s`.\n\n**Example**\n```\n\"abcde\", [\"a\",\"bb\",\"acd\",\"ace\"]                          → 3\n\"dsahjpjauf\", [\"ahjpjau\",\"ja\",\"ahbwzgqnuk\",\"tnmlanowax\"] → 2\n```\n\n**Constraints**\n* `s.length <= 5 * 10^4`, up to `5000` words with up to `50` letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Scan s for each word",
+   "idea": "Use two pointers for every word.",
+   "approach": "**One word at a time.** Walk through `s` and move on in the word whenever the letters match.\n\n* Time: **O(w · |s|)** — `w` words, one scan each.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s, W) {\n  let d = 0; A.step('Scan the text for each word.', A.chars('s', s)); for (const w of W) { let p = 0; const h = {}; for (let i = 0; i < s.length && p < w.length; i++) if (s[i] === w[p]) { h[i] = 'ok'; p++; } const o = p === w.length; if (o) d++; A.step(`\"${w}\": ${o ? 'all letters found in order' : `no '${w[p]}' after \"${w.slice(0, p)}\"`}.`, A.chars('s', s, { hl: h }), A.vars({ finished: d })); } A.step(`${d} words are subsequences.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Three of four', '\"abcde\"', () => run('abcde', ['a', 'bb', 'acd', 'ace']));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search in letter positions",
+   "idea": "Store the positions of each letter and jump to the next one after the current place.",
+   "approach": "**Position lists.** For each letter, the indices in `s` are sorted. For a word, find the first position of the next letter that is larger than the last used one.\n\n* Time: **O(|s| + L log |s|)** — a binary search per letter of the words.\n* Space: **O(|s|)** — the positions.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s, W) {\n  const P = {}; [...s].forEach((c, i) => (P[c] ||= []).push(i)); let d = 0; const M = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, v.join(', ')])); A.step('Store the positions of each letter.', A.chars('s', s), A.map('positions', M)); for (const w of W) { let l = -1; const u = []; for (const c of w) { const n = (P[c] || []).find(i => i > l); if (n === undefined) { l = Infinity; break; } l = n; u.push(n); } const o = l !== Infinity; if (o) d++; A.step(o ? `\"${w}\": positions ${u.join(' < ')}.` : `\"${w}\": no '${w[u.length]}' after position ${u.at(-1) ?? 'start'}.`, A.chars('s', s, { hl: Object.fromEntries(u.map(i => [i, o ? 'ok' : 'cur'])) }), A.map('positions', M), A.vars({ finished: d })); } A.step(`${d} words are subsequences.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Repeated letters', '\"aabcb\"', () => run('aabcb', ['ab', 'aab', 'cbb', 'bb']));"
+  },
+  {
+   "v": "v3",
+   "name": "Words waiting for a letter",
+   "idea": "Read s once; each word waits in the bucket of its next needed letter.",
+   "approach": "**Buckets.** Each word sits in the bucket of the letter it needs next. Reading a letter of `s` empties its bucket: every word there moves on to the bucket of its following letter, or is finished. No word looks at letters it does not need.\n\n* Time: **O(|s| + L)** — `L` is the total length of all words.\n* Space: **O(w)** — one entry per word.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, W) {\n  const p = W.map(() => 0); let d = 0; const B = () => { const b = {}; W.forEach((w, i) => { if (p[i] < w.length) (b[w[p[i]]] ||= []).push(`${w.slice(0, p[i])}·${w.slice(p[i])}`); }); return Object.fromEntries(Object.entries(b).sort().map(([k, v]) => [k, v.join(', ')])); }; A.step('Each word waits for its next letter; the dot shows how far it is.', A.chars('s', s), A.map('waiting for', B())); [...s].forEach((c, i) => { const m = W.map((_, k) => k).filter(k => p[k] < W[k].length && W[k][p[k]] === c), f = []; m.forEach(k => { if (++p[k] === W[k].length) { d++; f.push(W[k]); } }); A.step(m.length ? `Letter ${c}: ${m.map(k => `\"${W[k]}\"`).join(', ')} move${m.length > 1 ? '' : 's'} on.${f.length ? ` Finished: ${f.map(x => `\"${x}\"`).join(', ')}.` : ''}` : `Letter ${c}: nobody waits for it.`, A.chars('s', s, { hl: { [i]: f.length ? 'ok' : 'cur' } }), A.map('waiting for', B()), A.vars({ finished: d })); }); A.step(`${d} words are subsequences.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Three of four', '\"abcde\"', () => run('abcde', ['a', 'bb', 'acd', 'ace']));\nA.scenario('Repeated letters', '\"aabcb\"', () => run('aabcb', ['ab', 'aab', 'cbb', 'bb']));"
+  }
+ ]
+}

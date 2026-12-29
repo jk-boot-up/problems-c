@@ -1,0 +1,31 @@
+{
+ "num": 334,
+ "slug": "increasing-triplet-subsequence",
+ "title": "Increasing Triplet Subsequence",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "IncreasingTriplet",
+ "order": 255,
+ "companies": 6,
+ "spec": "Return `true` if there are indices `i < j < k` with `nums[i] < nums[j] < nums[k]`.\n\n**Example**\n```\n[1,2,3,4,5] → true,   [5,4,3,2,1] → false,   [2,1,5,0,4,6] → true\n```\n\n**Constraints**\n* `1 <= nums.length <= 5 * 10^5`\n\n**Follow-up:** O(n) time, O(1) space.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Smaller before and larger behind",
+   "idea": "Test each number as the middle of the triplet.",
+   "approach": "**Two helper arrays.** The middle number needs a smaller one before it and a larger one behind it. The smallest number on the left and the largest one on the right are enough to decide.\n\n* Time: **O(n)** — three passes.\n* Space: **O(n)** — two arrays.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, L = a.map((_, i) => Math.min(...a.slice(0, i + 1))), G = a.map((_, i) => Math.max(...a.slice(i))); A.step('Search a middle number.', A.arr('nums', a)); A.step('The smallest number up to each place.', A.arr('nums', a), A.arr('least', L)); A.step('The largest number from each place on.', A.arr('nums', a), A.arr('least', L), A.arr('greatest', G)); for (let i = 0; i < n; i++) { const p = L[i] < a[i], q = a[i] < G[i]; A.step(p && q ? `${L[i]} < ${a[i]} < ${G[i]}: a triplet.` : `${a[i]}: ${!p ? 'nothing smaller before it' : 'nothing larger behind it'}.`, A.arr('nums', a, { hl: { [i]: p && q ? 'ok' : 'cur' } }), A.arr('least', L, { hl: { [i]: p ? 'ok' : 'bad' } }), A.arr('greatest', G, { hl: { [i]: q ? 'ok' : 'bad' } })); if (p && q) { A.step('Found.', A.text('Result', true, 'ok')); return; } } A.step('No number fits.', A.text('Result', false, 'bad'));\n}\nA.scenario('Numbers far apart', '[2,1,5,0,4,6]', () => run([2, 1, 5, 0, 4, 6]));\nA.scenario('Decreasing', '[5,4,3,2,1]', () => run([5, 4, 3, 2, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Two smallest tails",
+   "idea": "Keep the smallest possible first and second values; any number above both completes a triplet.",
+   "approach": "**Greedy tails.** `first` is the smallest value seen; `second` the smallest value that has a smaller value before it. A number larger than\n`second` closes a triplet. Lowering `first` later is safe: `second` still has some smaller value before it.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — two numbers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let f = Infinity, s = Infinity; const fm = x => (x === Infinity ? '∞' : x);\n  A.step('first: smallest value so far. second: smallest value that has something smaller before it.', A.arr('nums', a), A.vars({ first: '∞', second: '∞' }));\n  for (let i = 0; i < a.length; i++) {\n    const x = a[i];\n    if (x <= f) { f = x; A.step(`${x} is a new smallest first value.`, A.arr('nums', a, { hl: { [i]: 'sel' } }), A.vars({ first: fm(f), second: fm(s) })); }\n    else if (x <= s) { s = x; A.step(`${x} is larger than first but a better (smaller) second value.`, A.arr('nums', a, { hl: { [i]: 'alt' } }), A.vars({ first: fm(f), second: fm(s) })); }\n    else { A.step(`${x} is larger than second (${s}), which is larger than a value before it: a triplet exists.`, A.arr('nums', a, { hl: { [i]: 'ok' } }), A.text('Result', 'true', 'ok')); return; }\n  }\n  A.step('No triplet.', A.text('Result', 'false', 'bad'));\n}\nA.scenario('Tricky order', 'nums = [2,1,5,0,4,6]', () => run([2, 1, 5, 0, 4, 6]));"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+# 101. Symmetric Tree — v1: Iterative queue of pairs
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Binary Tree General &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/symmetric-tree/)
+
+## Problem
+
+Return `true` if a binary tree is a mirror of itself (symmetric around its centre).
+
+**Example 1**
+```
+Input:  [1,2,2,3,4,4,3]
+Output: true
+```
+
+**Example 2**
+```
+Input:  [1,2,2,null,3,null,3]
+Output: false
+```
+
+**Constraints**
+* `1 <= n <= 1000`; `-100 <= Node.val <= 100`
+
+## Approach: Iterative queue of pairs
+
+> Push mirror pairs onto a queue and check them one by one.
+
+**Queue of pairs.** Start with `(root.left, root.right)`. Pop a pair; skip if both NULL; fail if one is NULL or the values differ;
+otherwise push `(a.left, b.right)` and `(a.right, b.left)`.
+
+* Time: **O(n)** — each node is enqueued once.
+* Space: **O(n)** — the queue array has room for all pairs; only about one level waits at the same time.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/symmetric_tree.h` | Interface, with who frees what |
+| `src/symmetric_tree.c` | Solution |
+| `src/tree_node.h` | Binary tree node and helpers |
+| `tests/test_symmetric_tree.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-recursive-mirror-check](../v2-recursive-mirror-check/README.md): Recursive mirror check (`O(n)` time, `O(h)` space)

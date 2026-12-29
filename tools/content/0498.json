@@ -1,0 +1,31 @@
+{
+ "num": 498,
+ "slug": "diagonal-traverse",
+ "title": "Diagonal Traverse",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "DiagonalTraverse",
+ "order": 542,
+ "companies": 11,
+ "spec": "Return all elements of an `m x n` matrix in diagonal order: start at the top-left, go up-right along the first diagonal, down-left along the next, and so on.\n\n**Example**\n```\n[[1,2,3],[4,5,6],[7,8,9]] → [1,2,4,7,5,3,6,8,9]\n[[1,2],[3,4]]             → [1,2,3,4]\n```\n\n**Constraints**\n* `1 <= m * n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Group cells by r + c",
+   "idea": "Read the matrix row by row into one list per diagonal, then reverse every second list.",
+   "approach": "**Buckets.** Row by row reading fills each bucket from top to bottom. That is right for the downward diagonals; the even ones are reversed.\n\n* Time: **O(m · n)** — each cell twice.\n* Space: **O(m · n)** — the buckets.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(g) {\n  const b = Array.from({ length: g.length + g[0].length - 1 }, () => []); const V = () => A.map('diagonal → cells', Object.fromEntries(b.map((x, i) => [i, x.slice()]))); A.step('One bucket per diagonal.', A.grid('mat', g), V());\n  g.forEach((row, r) => { row.forEach((x, c) => b[r + c].push(x)); A.step(`Row ${r}: put each cell in bucket row + column.`, A.grid('mat', g, { hl: Object.fromEntries(row.map((_, c) => [`${r},${c}`, 'cur'])) }), V()); });\n  b.forEach((x, i) => i % 2 || x.reverse()); A.step('Reverse the even buckets, which are read upwards.', V()); A.step('Join them.', A.arr('Result', b.flat()));\n}\nA.scenario('Square matrix', '3 × 3', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Walk diagonal by diagonal",
+   "idea": "All cells of a diagonal share r + c; even diagonals go up, odd ones go down.",
+   "approach": "**Compute each diagonal's start.** On diagonal `d = r + c`, going up starts at the lowest possible row `min(d, m - 1)`; going down starts at the highest possible row `max(0, d - n + 1)`. Walk until the border is crossed.\n\n* Time: **O(m · n)** — each cell once.\n* Space: **O(1)** — besides the output.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(g) {\n  const m = g.length, n = g[0].length, out = []; A.step('Cells with the same row + column form a diagonal.', A.grid('mat', g));\n  for (let d = 0; d < m + n - 1; d++) { const up = d % 2 === 0, hl = {}, got = []; for (let r = up ? Math.min(d, m - 1) : Math.max(0, d - n + 1); r >= 0 && r < m && d - r >= 0 && d - r < n; r += up ? -1 : 1) { hl[`${r},${d - r}`] = up ? 'cur' : 'alt'; got.push(g[r][d - r]); } out.push(...got); A.step(`Diagonal ${d} goes ${up ? 'up' : 'down'}: ${got.join(', ')}.`, A.grid('mat', g, { hl }), A.arr('output', out)); }\n  A.step('Every cell has been read once.', A.arr('Result', out));\n}\nA.scenario('Square matrix', '3 × 3', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));\nA.scenario('Wide matrix', '2 × 4', () => run([[1, 2, 3, 4], [5, 6, 7, 8]]));"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+# 2296. Design a Text Editor — v1: One string and an index
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Design &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/design-a-text-editor/)
+
+## Problem
+
+Design a text editor with a cursor: `addText(text)` inserts at the cursor; `deleteText(k)` deletes up to `k` characters to its left and returns how many; `cursorLeft(k)` and `cursorRight(k)` move the cursor by up to `k` and return the last `min(10, len)` characters
+to its left.
+
+**Example**
+```
+addText("leetcode"), deleteText(4) → 4, addText("practice")
+cursorRight(3) → "etpractice", cursorLeft(8) → "leet", deleteText(10) → 4
+cursorLeft(2) → "", cursorRight(6) → "practi"
+```
+
+**Constraints**
+* `1 <= text.length, k <= 40`, up to `2 * 10^4` calls
+
+## Approach: One string and an index
+
+> Keep the text in one buffer and the cursor as a number.
+
+**Edit in place.** Inserting and deleting at the cursor shift everything to its right. Moving the cursor is only a change of the number.
+
+* Time: **O(n)** — per insert or delete; cursor moves are O(1).
+* Space: **O(n)** — the text.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/text_editor.h` | Interface, with who frees what |
+| `src/text_editor.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_text_editor.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-two-stacks-around-the-cursor](../v2-two-stacks-around-the-cursor/README.md): Two stacks around the cursor (`O(k)` time, `O(n)` space)

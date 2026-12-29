@@ -1,0 +1,63 @@
+# 572. Subtree of Another Tree — v2: Search in the text of the tree
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Binary Tree General &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/subtree-of-another-tree/)
+
+## Problem
+
+Return `true` if `subRoot` appears in `root` as a **subtree**: some node of `root` together with all its descendants is identical to
+`subRoot`.
+
+**Example**
+```
+root = [3,4,5,1,2], subRoot = [4,1,2]                       → true
+root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2] → false
+```
+
+**Constraints**
+* `1 <= n <= 2000`; `1 <= m <= 1000`
+
+## Approach: Search in the text of the tree
+
+> Write both trees as texts and search one inside the other.
+
+**Serialization.** In preorder with markers for empty places, every subtree is a contiguous part of the text. A comma before each value prevents that `2` is found inside `12`. The library search `strstr` is fast in practice; with a linear method such as KMP, the worst case would be O(n + m).
+
+* Time: **O(n · m)** — worst case of the library search; the texts take O(n + m).
+* Space: **O(n + m)** — both texts.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/subtree_of_another_tree.h` | Interface, with who frees what |
+| `src/subtree_of_another_tree.c` | Solution |
+| `src/tree_node.h` | Binary tree node and helpers |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_subtree_of_another_tree.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-same-tree-check-at-every-node](../v1-same-tree-check-at-every-node/README.md): Same-tree check at every node (`O(n·m)` time, `O(h)` space)

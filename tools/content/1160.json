@@ -1,0 +1,31 @@
+{
+ "num": 1160,
+ "slug": "find-words-that-can-be-formed-by-characters",
+ "title": "Find Words That Can Be Formed by Characters",
+ "diff": "Easy",
+ "topic": "Counting",
+ "cls": "WordsFromCharacters",
+ "order": 672,
+ "companies": 7,
+ "spec": "A word is good if it can be written with the letters of `chars`, using each at most once per word. Return the sum of the lengths of all good words.\n\n**Example**\n```\n[\"cat\",\"bt\",\"hat\",\"tree\"], \"atach\"                → 6\n[\"hello\",\"world\",\"leetcode\"], \"welldonehoneyr\"    → 10\n```\n\n**Constraints**\n* up to `1000` words with up to `100` letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Cross out letters",
+   "idea": "Take the letters of each word out of a copy of chars, one after the other.",
+   "approach": "**Direct simulation.** For each letter, search it in the remaining supply and delete it. If it is not found, the word is not good.\n\n* Time: **O(n · m)** — a search in `chars` (length `m`) for each of `n` letters.\n* Space: **O(m)** — the copy.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(W, ch) {\n  let t = 0; A.step('Cross out the letters of each word.', A.chars('chars', ch)); W.forEach(w => { const u = {}; let bad = ''; for (const c of w) { let k = -1; for (let i = 0; i < ch.length; i++) if (ch[i] === c && !u[i]) { k = i; break; } if (k < 0) { bad = c; break; } u[k] = 'ok'; } if (!bad) t += w.length; A.step(bad ? `\"${w}\": no ${bad} is left.` : `\"${w}\" is good: add ${w.length}.`, A.chars('chars', ch, { hl: u }), A.vars({ total: t })); }); A.step(`Total length: ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Two good words', '\"atach\"', () => run(['cat', 'bt', 'hat', 'tree'], 'atach'));"
+  },
+  {
+   "v": "v2",
+   "name": "Compare letter counts",
+   "idea": "A word is good if no letter occurs more often in it than in chars.",
+   "approach": "**Counting.** Count the letters of `chars` once. For each word, count its letters and stop as soon as one count is larger than the supply.\n\n* Time: **O(n)** — `n` is the total number of letters.\n* Space: **O(1)** — 26 counters each.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(W, ch) {\n  const N = s => [...s].reduce((o, c) => ((o[c] = (o[c] || 0) + 1), o), {}), S = N(ch); let t = 0; A.step('Count the letters in the supply.', A.chars('chars', ch), A.map('supply', S)); W.forEach((w, i) => { const u = N(w), m = Object.keys(u).filter(c => u[c] > (S[c] || 0)); if (!m.length) t += w.length; A.step(m.length ? `\"${w}\": not enough ${m.join(', ')}.` : `\"${w}\" is good: add ${w.length}.`, A.arr('words', W, { noIdx: true, hl: { [i]: m.length ? 'bad' : 'ok' } }), A.map('needed', u), A.map('supply', S), A.vars({ total: t })); }); A.step(`Total length: ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Two good words', '\"atach\"', () => run(['cat', 'bt', 'hat', 'tree'], 'atach'));\nA.scenario('Longer words', '\"welldonehoneyr\"', () => run(['hello', 'world', 'leetcode'], 'welldonehoneyr'));"
+  }
+ ]
+}

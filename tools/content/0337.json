@@ -1,0 +1,31 @@
+{
+ "num": 337,
+ "slug": "house-robber-iii",
+ "title": "House Robber III",
+ "diff": "Medium",
+ "topic": "Binary Tree General",
+ "cls": "HouseRobberIII",
+ "order": 200,
+ "companies": 11,
+ "spec": "Houses form a binary tree; robbing two directly-linked houses (parent and child) triggers the alarm. Return the maximum amount you can rob.\n\n**Example**\n```\n[3,2,3,null,3,null,1] → 7   (3 + 3 + 1)\n[3,4,5,1,3,null,1]    → 9   (4 + 5)\n```\n\n**Constraints**\n* `1 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion with grandchildren",
+   "idea": "Rob a node and its grandchildren, or both children's subtrees.",
+   "approach": "**Direct translation.** If a house is robbed, its children are forbidden, so continue with the grandchildren. Otherwise, add the best results of both children. The grandchildren are solved twice each time: once directly and once through their parents.\n\n* Time: **O(2ʰ · n)** — in the worst case, the repeated calls double with each level.\n* Space: **O(h)** — recursion depth, up to `n` for a chain.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V); let c = 0; const g = x => { if (!x) return [0, []]; c++; let w = x.val, W = [x.id]; for (const k of [x.left, x.right]) if (k) for (const e of [k.left, k.right]) { const [v, I] = g(e); w += v; W.push(...I); } const [a, P] = g(x.left), [b, Q] = g(x.right); return w > a + b ? [w, W, w, a + b] : [a + b, [...P, ...Q], w, a + b]; }; A.step('Compare robbing a node with leaving it.', A.tree('tree', R)); const f = x => { if (!x) return; f(x.left); f(x.right); const [v, I, w, o] = g(x); A.step(`Node ${x.val}: with it ${w}, without it ${o}. Best ${v}.`, A.tree('tree', R, { hl: { [x.id]: 'cur', ...Object.fromEntries(I.map(i => [i, 'ok'])) } })); }; f(R); c = 0; const r = g(R); A.step(`The recursion from the root alone needs ${c} calls on nodes.`, A.vars({ calls: c })); A.step(`Largest sum ${r[0]}.`, A.tree('tree', R, { hl: Object.fromEntries(r[1].map(i => [i, 'ok'])) }), A.text('Result', r[0], 'ok'));\n}\nA.scenario('Leave the root', '[3,4,5,1,3,null,1]', () => run([3, 4, 5, 1, 3, null, 1]));\nA.scenario('Rob the root', '[3,2,3,null,3,null,1]', () => run([3, 2, 3, null, 3, null, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Post-order pair DP",
+   "idea": "Each node returns two numbers: the best total if it is robbed, and if it is not.",
+   "approach": "**Pair per node.** `rob(n)` returns `[take, skip]`: `take = n.val + left.skip + right.skip`, `skip = max(left) + max(right)`.\nThe answer is `max(rob(root))`.\n\n* Time: **O(n)** — each node once.\n* Space: **O(h)** — the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), hl = {};\n  (function dfs(n) {\n    if (!n) return [0, 0];\n    const l = dfs(n.left), r = dfs(n.right), take = n.val + l[1] + r[1], skip = Math.max(...l) + Math.max(...r);\n    hl[n.id] = take >= skip ? 'ok' : 'sel';\n    A.step(`${n.val}: rob it → ${n.val} + children skipped (${l[1]} + ${r[1]}) = ${take}; skip it → best of each child = ${skip}.`, A.tree('tree', root, { hl: { ...hl, [n.id]: 'cur' } }), A.vars({ node: n.val, take, skip }));\n    return [take, skip];\n  })(root);\n  A.step('Green nodes prefer being robbed; blue nodes prefer being skipped. The root takes the better of its two numbers.', A.tree('tree', root, { hl }));\n}\nA.scenario('Classic', '[3,4,5,1,3,null,1]', () => run([3, 4, 5, 1, 3, null, 1]));"
+  }
+ ]
+}

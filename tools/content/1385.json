@@ -1,0 +1,31 @@
+{
+ "num": 1385,
+ "slug": "find-the-distance-value-between-two-arrays",
+ "title": "Find the Distance Value Between Two Arrays",
+ "diff": "Easy",
+ "topic": "Binary Search",
+ "cls": "DistanceValue",
+ "order": 948,
+ "companies": 5,
+ "spec": "Return the number of elements `x` in `arr1` for which no element `y` in `arr2` satisfies `|x - y| <= d`.\n\n**Example**\n```\n[4,5,8], [10,9,1,8], d = 2         → 2\n[1,4,2,3], [-4,-3,6,10,20,30], d = 3 → 2\n```\n\n**Constraints**\n* up to `500` elements each",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all pairs",
+   "idea": "Look for a close element in the whole second array.",
+   "approach": "**Brute force.** Stop at the first element that is close enough.\n\n* Time: **O(n · m)** — all pairs.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, b, d) {\n  let c = 0; A.step(`Distances up to ${d} are too close.`, A.arr('arr1', a), A.arr('arr2', b)); a.forEach((x, i) => { const j = b.findIndex(y => Math.abs(x - y) <= d), o = j < 0; if (o) c++; A.step(o ? `${x}: every element is more than ${d} away.` : `${x}: ${b[j]} is only ${Math.abs(x - b[j])} away.`, A.arr('arr1', a, { hl: { [i]: o ? 'ok' : 'bad' } }), A.arr('distance', b.map(y => Math.abs(x - y)), { hl: { [j]: 'bad' } }), A.vars({ count: c })); }); A.step(`Distance value ${c}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('One is too close', 'd = 2', () => run([4, 5, 8], [10, 9, 1, 8], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Closest element by bisection",
+   "idea": "In the sorted second array, only the neighbours of the search position can be close enough.",
+   "approach": "**Lower bound.** Sort `arr2`. For `x`, find the first element that is at least `x - d`. If it does not exist or is above `x + d`, nothing lies in the interval.\n\n* Time: **O((n + m) log m)** — sorting and one search per element.\n* Space: **O(m)** — the sorted copy.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, b, d) {\n  const s = b.slice().sort((x, y) => x - y); let c = 0; A.step('Sort the second array.', A.arr('arr1', a), A.arr('arr2, sorted', s)); a.forEach((x, i) => { let l = 0, h = s.length; while (l < h) { const m = (l + h) >> 1; if (s[m] >= x - d) h = m; else l = m + 1; } const o = l === s.length || s[l] > x + d; if (o) c++; A.step(`${x}: the first element from ${x - d} on is ${l < s.length ? s[l] : 'missing'}${l < s.length ? (o ? `, above ${x + d}` : ', close enough') : ''}.`, A.arr('arr1', a, { hl: { [i]: o ? 'ok' : 'bad' } }), A.arr('arr2, sorted', s, { hl: { [l]: 'cur' } }), A.vars({ count: c })); }); A.step(`Distance value ${c}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Two elements count', 'd = 3', () => run([1, 4, 2, 3], [-4, -3, 6, 10, 20, 30], 3));\nA.scenario('One is too close', 'd = 2', () => run([4, 5, 8], [10, 9, 1, 8], 2));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1877,
+ "slug": "minimize-maximum-pair-sum-in-array",
+ "title": "Minimize Maximum Pair Sum in Array",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "MinimizeMaxPairSum",
+ "order": 710,
+ "companies": 7,
+ "spec": "Divide the elements of `nums` (even length) into pairs so that the largest pair sum is as small as possible, and return it.\n\n**Example**\n```\n[3,5,2,3]     → 7   ((3, 3), (5, 2))\n[3,5,4,2,4,6] → 8\n```\n\n**Constraints**\n* `2 <= n <= 10^5`, values up to `10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Counting sort",
+   "idea": "Count the values and match from both ends of the value range.",
+   "approach": "**Pairs of values.** Two pointers move over the counters. Match as many pairs of the current values as possible, then move the pointer whose counter is used up.\n\n* Time: **O(n + V)** — `V` is the largest value.\n* Space: **O(V)** — the counters.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const M = Math.max(...a), c = new Array(M + 1).fill(0); a.forEach(x => c[x]++); let w = 0, l = 0, h = M; A.step('Count each value.', A.arr('nums', a), A.arr('count', c)); while (l <= h) { if (!c[l]) { l++; continue; } if (!c[h]) { h--; continue; } const p = l === h ? c[l] / 2 : Math.min(c[l], c[h]); w = Math.max(w, l + h); A.step(`${p} pair${p > 1 ? 's' : ''} of ${l} and ${h}: sum ${l + h}.`, A.arr('count', c, { hl: { [l]: 'ok', [h]: 'ok' } }), A.vars({ largest: w })); if (l === h) c[l] = 0; else { c[l] -= p; c[h] -= p; } } A.step('All numbers are paired.', A.arr('count', c)); A.step(`Largest pair sum: ${w}.`, A.text('Result', w, 'ok'));\n}\nA.scenario('Six numbers', '[3,5,4,2,4,6]', () => run([3, 5, 4, 2, 4, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Smallest with largest",
+   "idea": "Sort and pair the ends; the largest number gets the smallest partner.",
+   "approach": "**Exchange argument.** If the largest number were paired with something other than the smallest, swapping partners would not make the maximum larger. So pair from both ends of the sorted array.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(1)** — besides sorting.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a) {\n  A.step('The numbers.', A.arr('nums', a)); a = a.slice().sort((x, y) => x - y); let w = 0; A.step('Sort them.', A.arr('nums', a)); const D = {}; for (let i = 0, j = a.length - 1; i < j; i++, j--) { w = Math.max(w, a[i] + a[j]); A.step(`Pair ${a[i]} with ${a[j]}: ${a[i] + a[j]}.`, A.arr('nums', a, { hl: { ...D, [i]: 'ok', [j]: 'ok' } }), A.vars({ largest: w })); D[i] = D[j] = 'sel'; } A.step(`Largest pair sum: ${w}.`, A.text('Result', w, 'ok'));\n}\nA.scenario('Six numbers', '[3,5,4,2,4,6]', () => run([3, 5, 4, 2, 4, 6]));\nA.scenario('One large number', '[1,9,2,3]', () => run([1, 9, 2, 3]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 93,
+ "slug": "restore-ip-addresses",
+ "title": "Restore IP Addresses",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "RestoreIPAddresses",
+ "order": 358,
+ "companies": 19,
+ "spec": "Return every valid IPv4 address that can be formed by inserting three dots into the digit string `s` (no reordering or removal). A valid part\nis 0–255 with no leading zeros.\n\n**Example**\n```\n\"25525511135\" → [\"255.255.11.135\",\"255.255.111.35\"]\n\"0000\"        → [\"0.0.0.0\"]\n\"101023\"      → [\"1.0.10.23\",\"1.0.102.3\",\"10.1.0.23\",\"10.10.2.3\",\"101.0.2.3\"]\n```\n\n**Constraints**\n* `1 <= s.length <= 20`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Three nested loops",
+   "idea": "Choose the length of each of the first three parts; the fourth takes the rest.",
+   "approach": "**Brute force.** Each part has one to three digits, so there are only 27 combinations of lengths. Build the four parts for each one and test all of them.\n\n* Time: **O(1)** — 27 combinations with at most 12 digits.\n* Space: **O(1)** — four short parts, besides the result.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(s) {\n  const O = [], n = s.length; A.step('Try all lengths for the first three parts.', A.chars('s', s)); let sk = 0; for (let a = 1; a <= 3; a++) for (let b = a + 1; b <= a + 3; b++) for (let c = b + 1; c <= b + 3 && c < n; c++) { const P = [s.slice(0, a), s.slice(a, b), s.slice(b, c), s.slice(c)]; if (P[3].length > 3) { sk++; continue; } const k = P.findIndex(p => (p.length > 1 && p[0] === '0') || +p > 255); if (k < 0) O.push(P.join('.')); A.step(k < 0 ? `${P.join('.')} is valid.` : `${P.join('.')}: ${P[k]} ${+P[k] > 255 ? 'is above 255' : 'has a leading zero'}.`, A.arr('parts', P, { hl: k < 0 ? { 0: 'ok', 1: 'ok', 2: 'ok', 3: 'ok' } : { [k]: 'bad' } }), A.arr('found', O, { noIdx: true })); } A.step(`${sk} more combination${sk === 1 ? '' : 's'} had too many digits for the last part.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Eleven digits', '25525511135', () => run('25525511135'));\nA.scenario('Zeros', '101023', () => run('101023'));"
+  },
+  {
+   "v": "v2",
+   "name": "Backtracking over four parts",
+   "idea": "Choose 1–3 digits for each of the four parts, rejecting parts above 255 or with leading zeros.",
+   "approach": "**Backtracking.** At part `p` from index `i`, try lengths 1–3; skip if not enough digits remain for the other parts, if the part has a\nleading zero, or if it exceeds 255. After four parts, accept if all digits were used.\n\n* Time: **O(1)** — at most 3⁴ = 81 combinations.\n* Space: **O(1)** — four parts of recursion.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(s) {\n  const out = [], parts = [];\n  (function bt(i) {\n    if (parts.length === 4) { if (i === s.length) { out.push(parts.join('.')); A.step(`All four parts used every digit: ${parts.join('.')}.`, A.arr('parts', parts, { hl: { 0: 'ok', 1: 'ok', 2: 'ok', 3: 'ok' } }), A.arr('addresses', out)); } return; }\n    for (let len = 1; len <= 3 && i + len <= s.length; len++) {\n      const p = s.slice(i, i + len);\n      if ((p.length > 1 && p[0] === '0') || +p > 255) { A.step(`\"${p}\" is not a valid part (${p[0] === '0' ? 'leading zero' : 'above 255'}).`, A.chars('s', s, { range: [i, i + len - 1], hl: { [i]: 'bad' } }), A.arr('parts', parts)); break; }\n      parts.push(p); bt(i + len); parts.pop();\n    }\n  })(0);\n  A.step(`${out.length} valid address${out.length === 1 ? '' : 'es'}.`, A.arr('addresses', out));\n}\nA.scenario('Classic', 's = \"25525511135\"', () => run('25525511135'));"
+  }
+ ]
+}

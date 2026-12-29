@@ -1,0 +1,64 @@
+# 652. Find Duplicate Subtrees — v2: Number each kind of subtree
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Tree &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-duplicate-subtrees/)
+
+## Problem
+
+Return one root for each kind of subtree that occurs at least twice (same structure and values).
+
+**Example**
+```
+[1,2,3,4,null,2,4,null,null,4] → [[2,4],[4]]
+[2,1,1]                        → [[1]]
+[2,2,2,3,null,3,null]          → [[2,3],[3]]
+```
+
+**Constraints**
+* up to `5000` nodes, `-200 <= val <= 200`
+
+## Approach: Number each kind of subtree
+
+> A subtree is described by its value and the numbers of its children, so keys stay short.
+
+**Identifiers.** Process the children first. The triple of left number, value and right number describes the subtree completely; a new triple gets the next free number, 0 means no child. Count each number and report the subtree when the count becomes 2.
+
+* Time: **O(n)** — one short key per node.
+* Space: **O(n)** — map, counts and recursion.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/duplicate_subtrees.h` | Interface, with who frees what |
+| `src/duplicate_subtrees.c` | Solution |
+| `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
+| `src/tree_node.h` | Binary tree node and helpers |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_duplicate_subtrees.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-serialize-every-subtree](../v1-serialize-every-subtree/README.md): Serialize every subtree (`O(n²)` time, `O(n²)` space)

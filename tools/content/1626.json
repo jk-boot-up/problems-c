@@ -1,0 +1,31 @@
+{
+ "num": 1626,
+ "slug": "best-team-with-no-conflicts",
+ "title": "Best Team With No Conflicts",
+ "diff": "Medium",
+ "topic": "Fenwick Tree",
+ "cls": "BestTeam",
+ "order": 952,
+ "companies": 4,
+ "spec": "A team must not contain a younger player with a strictly higher score than an older one; equal ages never conflict. Return the largest total score of a team.\n\n**Example**\n```\nscores = [1,3,5,10,15], ages = [1,2,3,4,5] → 34\nscores = [4,5,6,5], ages = [2,1,2,1]       → 16\nscores = [1,2,3,5], ages = [8,9,10,1]      → 6\n```\n\n**Constraints**\n* up to `1000` players, scores up to `10^6`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Look at all earlier players",
+   "idea": "Like the longest increasing subsequence, but with sums.",
+   "approach": "**Quadratic DP.** In the sorted order, `team[i]` is the score of player `i` plus the best `team[j]` of an earlier player with a score that is not higher.\n\n* Time: **O(n²)** — all earlier players for each one.\n* Space: **O(n)** — order and table.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(S, G) {\n  const P = S.map((s, i) => [G[i], s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), L = P.map(p => p.join(': ')), T = P.map(() => ''); let b = 0; A.step('Sort the players by age, then by score.', A.arr('age: score', L)); P.forEach(([g, s], i) => { let k = -1; for (let j = 0; j < i; j++) if (P[j][1] <= s && (k < 0 || T[j] > T[k])) k = j; T[i] = s + (k < 0 ? 0 : T[k]); b = Math.max(b, T[i]); A.step(k < 0 ? `Score ${s}: no earlier player fits.` : `Score ${s}: extend the team of player ${k}: ${T[k]} + ${s} = ${T[i]}.`, A.arr('age: score', L, { hl: { [i]: 'cur', [k]: 'ok' } }), A.arr('team', T, { hl: { [i]: 'cur', [k]: 'ok' } }), A.vars({ best: b })); }); A.step(`Best team: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Equal ages', '4 players', () => run([4, 5, 6, 5], [2, 1, 2, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefix maxima in a Fenwick tree",
+   "idea": "In the order of age, each player extends the best team whose highest score is not above their own.",
+   "approach": "**Sort by age, then by score.** A valid team is now a sequence with scores that never fall. The best team that ends with score `s` is `s` plus the best one that ends with a score of at most `s`. A Fenwick tree over the ranks of the scores gives this prefix maximum.\n\n* Time: **O(n log n)** — sorting, then one query and one update per player.\n* Space: **O(n)** — order, ranks and tree.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(S, G) {\n  const O = S.map((_, i) => i).sort((a, b) => G[a] - G[b] || S[a] - S[b]), V = [...new Set(S)].sort((a, b) => a - b), B = V.map(() => 0); let b = 0; A.step('Sort the players by age, then by score.', A.arr('age: score', O.map(i => `${G[i]}: ${S[i]}`), { noIdx: true })); A.step('For each score: the best team that ends with it.', A.arr('score', V, { noIdx: true }), A.arr('best team', B, { noIdx: true })); O.forEach((p, k) => { const r = V.indexOf(S[p]), m = Math.max(...B.slice(0, r + 1)), t = m + S[p]; B[r] = Math.max(B[r], t); b = Math.max(b, t); A.step(`Age ${G[p]}, score ${S[p]}: best team up to this score has ${m}, together ${t}.`, A.arr('age: score', O.map(i => `${G[i]}: ${S[i]}`), { noIdx: true, hl: { [k]: 'cur' } }), A.arr('score', V, { noIdx: true, range: [0, r] }), A.arr('best team', B, { noIdx: true, range: [0, r], hl: { [r]: 'ok' } }), A.vars({ best: b })); }); A.step(`Best team: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Equal ages', '4 players', () => run([4, 5, 6, 5], [2, 1, 2, 1]));\nA.scenario('Young star or old team', '5 players', () => run([1, 2, 3, 5, 4], [8, 9, 10, 1, 9]));"
+  }
+ ]
+}

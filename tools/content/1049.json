@@ -1,0 +1,31 @@
+{
+ "num": 1049,
+ "slug": "last-stone-weight-ii",
+ "title": "Last Stone Weight II",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "LastStoneWeight",
+ "order": 801,
+ "companies": 6,
+ "spec": "Smash two stones: equal ones vanish, otherwise a stone with the difference remains. Return the smallest possible weight of the last stone (0 if none is left).\n\n**Example**\n```\n[2,7,4,1,8,1]    → 1\n[31,26,33,21,40] → 5\n```\n\n**Constraints**\n* `1 <= stones.length <= 30`, `1 <= stones[i] <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all signs",
+   "idea": "Put each stone into the first or the second group.",
+   "approach": "**Recursion over the difference.** For each stone, add it to or subtract it from the difference so far. By symmetry, one can work with absolute values.\n\n* Time: **O(2^n)** — two choices per stone.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a) {\n  let b = Infinity; const S = []; A.step('Give every stone a plus or a minus.', A.arr('stones', a)); (function f(i, d) { if (i === a.length) { const w = d < b; b = Math.min(b, d); A.step(`${S.map((s, k) => `${s} ${a[k]}`).join(' ').replace(/^\\+ /, '')} gives ${d}${w ? ', best so far' : ''}.`, A.arr('stones', a, { hl: Object.fromEntries(S.map((s, k) => [k, s === '+' ? 'ok' : 'alt'])) }), A.vars({ best: b })); return; } S.push('+'); f(i + 1, d + a[i]); S.pop(); if (i) { S.push('−'); f(i + 1, Math.abs(d - a[i])); S.pop(); } })(0, 0); A.step(`Last stone: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('No perfect division', '[9,5,3,2]', () => run([9, 5, 3, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Subset sums up to half",
+   "idea": "Every order of smashing gives each stone a plus or a minus, so divide the stones into two groups as equal as possible.",
+   "approach": "**Partition problem.** The last weight is the difference of two groups of stones, and any division can be reached. Find the largest subset sum `s` that is at most half of the total; the answer is `total - 2s`. The table marks reachable sums and is updated from high to low, so that each stone is used once.\n\n* Time: **O(n · W)** — `W` is half of the total weight.\n* Space: **O(W)** — the reachable sums.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const t = a.reduce((x, y) => x + y), H = t >> 1, r = new Array(H + 1).fill(0); r[0] = 1; const V = h => A.arr('reachable sums', r.map((x, i) => (x ? i : '')), { hl: h }); A.step(`Total ${t}. Look for a group with a sum close to ${t / 2}.`, A.arr('stones', a), V({ 0: 'ok' })); a.forEach((s, k) => { const h = {}; for (let x = H; x >= s; x--) if (r[x - s] && !r[x]) { r[x] = 1; h[x] = 'ok'; } A.step(`Add stone ${s}: ${Object.keys(h).length} new sum${Object.keys(h).length === 1 ? '' : 's'}.`, A.arr('stones', a, { hl: { [k]: 'cur' } }), V(h)); }); let b = H; while (!r[b]) b--; A.step(`The best group weighs ${b}, the other one ${t - b}.`, V({ [b]: 'ok' })); A.step(`Last stone: ${t} − 2 × ${b} = ${t - 2 * b}.`, A.text('Result', t - 2 * b, 'ok'));\n}\nA.scenario('Six stones', '[2,7,4,1,8,1]', () => run([2, 7, 4, 1, 8, 1]));\nA.scenario('No perfect division', '[5,9,3,2]', () => run([5, 9, 3, 2]));"
+  }
+ ]
+}

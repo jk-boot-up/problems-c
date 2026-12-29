@@ -1,0 +1,31 @@
+{
+ "num": 382,
+ "slug": "linked-list-random-node",
+ "title": "Linked List Random Node",
+ "diff": "Medium",
+ "topic": "Randomized",
+ "cls": "LinkedListRandomNode",
+ "order": 410,
+ "companies": 2,
+ "spec": "Given a singly linked list, implement `getRandom()` returning the value of a node chosen uniformly at random. Each node must be equally\nlikely.\n\n* `LinkedListRandomNode(ListNode head)`\n* `int getRandom()`\n\n**Example**\n```\nlist [1,2,3]: getRandom() returns 1, 2 or 3, each with probability 1/3\n```\n\n**Constraints**\n* `1 <= n <= 10^4`; up to `10^4` calls\n* Follow-up: what if the list is huge and its length unknown? Use O(1) extra space.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Copy into an array",
+   "idea": "Store the values once; each call picks a random index.",
+   "approach": "**Array.** Copy the values into a list in the create function. `getRandom` returns a uniformly random index's value.\n\n* Time: **O(1)** — per call, after O(n) setup.\n* Space: **O(n)** — the copy.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(vals) {\n  A.step('Copy the list into an array once.', A.list('list', vals), A.arr('array', vals));\n  [3, 0, 4, 1].forEach(i => A.step(`getRandom(): random index ${i} → ${vals[i]}.`, A.arr('array', vals, { hl: { [i]: 'ok' } })));\n  A.step('Each call is O(1), but the copy costs O(n) memory.', A.vars({ stored: vals.length }));\n}\nA.scenario('Five nodes', '[10,20,30,40,50]', () => run([10, 20, 30, 40, 50]));"
+  },
+  {
+   "v": "v2",
+   "name": "Reservoir sampling",
+   "idea": "Reservoir sampling: keep the i-th node with probability 1/i and every node ends up equally likely.",
+   "approach": "**Reservoir of size one.** Walk the list. At the `i`-th node (1-based), replace the current pick with probability `1/i`. Node `i` is\npicked at step `i` with probability `1/i` and then survives every later step `j` with probability `(j-1)/j`; the product telescopes to\n`1/n`. No length, no copy.\n\n* Time: **O(n)** — per call.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals) {\n  let seed = 7; const rand = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % k; };\n  A.step('Walk the list once. Node i replaces the current pick with probability 1/i.', A.list('list', vals));\n  let pick = vals[0];\n  A.step(`Node 1 (${vals[0]}) is kept with probability 1/1.`, A.list('list', vals, { hl: { 0: 'ok' }, ptr: { 0: 'i=1' } }), A.vars({ pick }));\n  for (let i = 2; i <= vals.length; i++) {\n    const r = rand(i), take = r === 0; if (take) pick = vals[i - 1];\n    A.step(`Node ${i} (${vals[i - 1]}): replace with probability 1/${i}. Draw ${r} of 0..${i - 1} → ${take ? 'replace' : 'keep'}.`, A.list('list', vals, { hl: { [i - 1]: take ? 'ok' : 'cur', [vals.indexOf(pick)]: 'ok' }, ptr: { [i - 1]: `i=${i}` } }), A.vars({ pick, 'P(keep node i to the end)': `1/${i} × … = 1/${vals.length}` }));\n  }\n  A.step(`Returned ${pick}. Over many calls, every node comes out ${1}/${vals.length} of the time.`, A.text('Result', pick, 'ok'));\n}\nA.scenario('Five nodes', '[10,20,30,40,50]', () => run([10, 20, 30, 40, 50]));"
+  }
+ ]
+}

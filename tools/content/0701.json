@@ -1,0 +1,31 @@
+{
+ "num": 701,
+ "slug": "insert-into-a-binary-search-tree",
+ "title": "Insert into a Binary Search Tree",
+ "diff": "Medium",
+ "topic": "Binary Search Tree",
+ "cls": "InsertIntoBST",
+ "order": 223,
+ "companies": 7,
+ "spec": "Insert `val` (not already present) into a BST and return the root. Any valid BST is accepted.\n\n**Example**\n```\nroot = [4,2,7,1,3], val = 5 → [4,2,7,1,3,5]\n```\n\n**Constraints**\n* `0 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion",
+   "idea": "Insert into the correct subtree and hang the result back.",
+   "approach": "**Short form.** An empty place becomes the new node. Otherwise, the call replaces the child by the result of the insertion, which is the same node in most cases.\n\n* Time: **O(h)** — one way down; up to `n` for a chain.\n* Space: **O(h)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V, v) {\n  const R = A.mkTree(V), P = []; let x = R; A.step(`Insert ${v}.`, A.tree('tree', R)); for (;;) { const l = v < x.val; P.push(x); A.step(`${v} is ${l ? 'smaller' : 'larger'} than ${x.val}: call for the ${l ? 'left' : 'right'} child.`, A.tree('tree', R, { hl: { [x.id]: 'cur' } }), A.stack('open calls', P.map(p => p.val))); const c = l ? x.left : x.right; if (!c) { const n = A.node(v); if (l) x.left = n; else x.right = n; A.step(`An empty place: create the node ${v}.`, A.tree('tree', R, { hl: { [n.id]: 'ok' } }), A.stack('open calls', P.map(p => p.val))); break; } x = c; } while (P.length > 1) { const c = P.pop(); A.step(`Return ${c.val} to ${P.at(-1).val}.`, A.tree('tree', R, { hl: { [c.id]: 'sel', [P.at(-1).id]: 'cur' } }), A.stack('open calls', P.map(p => p.val))); } A.step('Done.', A.tree('Result', R));\n}\nA.scenario('Insert 5', '[4,2,7,1,3]', () => run([4, 2, 7, 1, 3], 5));\nA.scenario('Insert 0', '[4,2,7,1,3]', () => run([4, 2, 7, 1, 3], 0));"
+  },
+  {
+   "v": "v2",
+   "name": "Iterative descent",
+   "idea": "Walk down as if searching for the value; attach it where the search falls off the tree.",
+   "approach": "**Search, then attach.** Descend left or right; when the chosen child is null, place the new node there.\n\n* Time: **O(h)** — one root-to-leaf path.\n* Space: **O(1)** — iterative.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(arr, v) {\n  const root = A.mkTree(arr); let n = root; const path = {};\n  while (true) {\n    path[n.id] = 'sel';\n    const left = v < n.val, child = left ? n.left : n.right;\n    if (!child) { const node = A.node(v); if (left) n.left = node; else n.right = node; A.step(`${v} ${left ? '<' : '>'} ${n.val} and that side is empty: attach ${v} as the ${left ? 'left' : 'right'} child.`, A.tree('BST', root, { hl: { ...path, [node.id]: 'ok' } })); return; }\n    A.step(`${v} ${left ? '<' : '>'} ${n.val}: go ${left ? 'left' : 'right'}.`, A.tree('BST', root, { hl: { ...path, [n.id]: 'cur' } }));\n    n = child;\n  }\n}\nA.scenario('Insert 5', 'root = [4,2,7,1,3]', () => run([4, 2, 7, 1, 3], 5));"
+  }
+ ]
+}

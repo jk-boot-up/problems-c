@@ -1,0 +1,31 @@
+{
+ "num": 419,
+ "slug": "battleships-in-a-board",
+ "title": "Battleships in a Board",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "BattleshipsInBoard",
+ "order": 421,
+ "companies": 6,
+ "spec": "A board of `'X'` (ship) and `'.'` (water) holds straight horizontal or vertical ships, never touching each other. Count the ships in one\npass, using O(1) extra memory and without modifying the board.\n\n**Example**\n```\nX . . X\n. . . X    → 2\n. . . X\n```\n\n**Constraints**\n* `1 <= m, n <= 200`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sink each ship",
+   "idea": "Find a ship, count it and mark all of its cells.",
+   "approach": "**Flood fill.** This also works for ships of any shape. Here, it needs more than necessary: a copy of the marks and a visit of every ship cell from its neighbours.\n\n* Time: **O(m · n)** — each cell is marked at most once.\n* Space: **O(m · n)** — the marks.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(B) {\n  const G = B.map(r => [...r]), S = {}; let k = 0; A.step('Search ship cells that are not marked.', A.grid('board', G)); const f = (r, c, L) => { if (G[r]?.[c] !== 'X' || S[`${r},${c}`]) return; S[`${r},${c}`] = 'sel'; L.push(`${r},${c}`); f(r + 1, c, L); f(r - 1, c, L); f(r, c + 1, L); f(r, c - 1, L); }; G.forEach((q, r) => q.forEach((x, c) => { if (x !== 'X') return; if (S[`${r},${c}`]) { A.step(`(${r}, ${c}) is already marked.`, A.grid('board', G, { hl: { ...S, [`${r},${c}`]: 'cur' } }), A.vars({ ships: k })); return; } const L = []; f(r, c, L); k++; A.step(`New ship at (${r}, ${c}) with ${L.length} cell${L.length > 1 ? 's' : ''}.`, A.grid('board', G, { hl: { ...S, ...Object.fromEntries(L.map(p => [p, 'ok'])) } }), A.vars({ ships: k })); })); A.step(`${k}.`, A.text('Result', k, 'ok'));\n}\nA.scenario('Two ships', '3 × 4 board', () => run(['X..X', '...X', '...X']));\nA.scenario('Three ships', '3 × 4 board', () => run(['XX.X', '...X', 'X...']));"
+  },
+  {
+   "v": "v2",
+   "name": "Count ship heads",
+   "idea": "Count only the top-left cell of each ship: an X with no X above it and no X to its left.",
+   "approach": "**Heads only.** Every ship has exactly one cell with no ship cell directly above it or directly to its left: its top-left end. Count\nthose cells.\n\n* Time: **O(mn)** — each cell looks only at its upper and left neighbour.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(rows) {\n  const g = rows.map(r => [...r]), hl = {}; let count = 0;\n  A.step('Scan row by row. A ship is counted at its top-left cell only.', A.grid('board', g));\n  for (let r = 0; r < g.length; r++) for (let c = 0; c < g[0].length; c++) {\n    if (g[r][c] !== 'X') continue;\n    const up = r > 0 && g[r - 1][c] === 'X', left = c > 0 && g[r][c - 1] === 'X';\n    if (up || left) { hl[`${r},${c}`] = 'dim'; A.step(`(${r},${c}) continues the ship ${up ? 'above' : 'to the left'}. Not a new ship.`, A.grid('board', g, { hl }), A.vars({ ships: count })); }\n    else { count++; hl[`${r},${c}`] = 'ok'; A.step(`(${r},${c}) has no ship cell above or to its left: ship #${count} starts here.`, A.grid('board', g, { hl }), A.vars({ ships: count })); }\n  }\n  A.step(`${count} ships.`, A.text('Result', count, 'ok'));\n}\nA.scenario('Example', '3 × 4 board', () => run(['X..X', '...X', '...X']));"
+  }
+ ]
+}

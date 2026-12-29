@@ -1,0 +1,61 @@
+# 870. Advantage Shuffle — v1: Smallest winner from a sorted array
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Greedy &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/advantage-shuffle/)
+
+## Problem
+
+Rearrange `nums1` so that as many indices as possible have `nums1[i] > nums2[i]`. Return any best arrangement.
+
+**Example**
+```
+[2,7,11,15], [1,10,4,11]   → [2,11,7,15]
+[12,24,8,32], [13,25,32,11] → [24,32,8,12]
+```
+
+**Constraints**
+* `1 <= n <= 10^5`
+
+## Approach: Smallest winner from a sorted array
+
+> For each opponent, take the smallest of our numbers that is larger.
+
+**Sorted numbers.** A binary search finds the cheapest winner, and `memmove` closes the gap it leaves; if there is none, use the smallest number, which is the least useful for others. The opponents can be handled in any order.
+
+* Time: **O(n²)** — in the worst case: each search takes O(log n), but closing the gap can move up to `n` numbers.
+* Space: **O(n)** — the sorted copy.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/advantage_shuffle.h` | Interface, with who frees what |
+| `src/advantage_shuffle.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_advantage_shuffle.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-strongest-against-strongest](../v2-strongest-against-strongest/README.md): Strongest against strongest (`O(n log n)` time, `O(n)` space)

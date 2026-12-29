@@ -1,0 +1,31 @@
+{
+ "num": 507,
+ "slug": "perfect-number",
+ "title": "Perfect Number",
+ "diff": "Easy",
+ "topic": "Number Theory",
+ "cls": "PerfectNumber",
+ "order": 780,
+ "companies": 6,
+ "spec": "Return whether `num` equals the sum of its positive divisors without the number itself.\n\n**Example**\n```\n28 → true   (1 + 2 + 4 + 7 + 14)\n7  → false\n```\n\n**Constraints**\n* `1 <= num <= 10^8`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add up divisor pairs",
+   "idea": "Each divisor d up to the square root brings its partner num / d.",
+   "approach": "**Square root.** Start with 1. For every `d` from 2 with `d · d <= num` that divides the number, add `d` and `num / d`, but a square root only once.\n\n* Time: **O(√num)** — at most 10^4 steps.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  let s = 1; const D = [1]; A.step('1 divides every number.', A.arr('divisors', D, { noIdx: true }), A.vars({ sum: s })); for (let d = 2; d * d <= n; d++) { const o = n % d === 0; if (o) { s += d; D.push(d); if (d * d !== n) { s += n / d; D.push(n / d); } } A.step(o ? `${d} divides ${n}: add ${d}${d * d !== n ? ` and ${n / d}` : ''}.` : `${d} does not divide ${n}.`, A.arr('divisors', D, { noIdx: true }), A.vars({ sum: s })); } A.step(`The sum is ${s}: ${s === n ? 'perfect' : 'not perfect'}.`, A.text('Result', s === n, s === n ? 'ok' : 'bad'));\n}\nA.scenario('Perfect', '28', () => run(28));\nA.scenario('Sum too large', '36', () => run(36));"
+  },
+  {
+   "v": "v2",
+   "name": "Euclid's formula",
+   "idea": "Every even perfect number has the form 2^(p-1) · (2^p - 1) with a prime 2^p - 1.",
+   "approach": "**Known form.** Euclid and Euler proved that the even perfect numbers are exactly those of this form; no odd one exists below 10^1500. For the primes 2, 3, 5, 7 and 13, `2^p - 1` is prime, and larger exponents exceed the limit.\n\n* Time: **O(log num)** — one test per exponent.\n* Space: **O(1)**",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(n) {\n  A.step(`Is ${n} of the form 2^(p−1) · (2^p − 1)?`, A.arr('p', [2, 3, 5, 7, 13], { noIdx: true })); const P = [2, 3, 5, 7, 13]; for (let i = 0; i < 5; i++) { const p = P[i], v = 2 ** (p - 1) * (2 ** p - 1), o = v === n; A.step(`p = ${p}: ${2 ** (p - 1)} × ${2 ** p - 1} = ${v}${o ? ', a match' : ''}.`, A.arr('p', P, { noIdx: true, hl: { [i]: o ? 'ok' : 'bad' } })); if (o) { A.step(`${n} is perfect.`, A.text('Result', true, 'ok')); return; } } A.step(`${n} is not perfect.`, A.text('Result', false, 'bad'));\n}\nA.scenario('A large perfect number', '8128', () => run(8128));\nA.scenario('Not perfect', '100', () => run(100));"
+  }
+ ]
+}

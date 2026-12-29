@@ -1,0 +1,67 @@
+# 380. Insert Delete GetRandom O(1) — v1: Only a list
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Array / String &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/insert-delete-getrandom-o1/)
+
+## Problem
+
+Implement `RandomizedSet`:
+* `bool insert(int val)`: inserts `val` if absent. Returns `true` if it was inserted.
+* `bool remove(int val)`: removes `val` if present. Returns `true` if it was removed.
+* `int getRandom()`: returns a random element (the set is non-empty when called); each element must be equally likely.
+
+Every operation must run in **average O(1)** time.
+
+**Example**
+```
+insert(1) → true, remove(2) → false, insert(2) → true, getRandom() → 1 or 2,
+remove(1) → true, insert(2) → false, getRandom() → 2
+```
+
+**Constraints**
+* `-2^31 <= val <= 2^31 - 1`
+* At most `2 * 10^5` calls in total.
+
+## Approach: Only a list
+
+> Search the list before each insertion and removal.
+
+**Without an index.** `getRandom` is fast, because a list has direct access. But finding a value takes a complete search. The hash map of the next version removes exactly this weakness.
+
+* Time: **O(n)** — for `insert` and `remove`; `getRandom` takes O(1).
+* Space: **O(n)** — the list.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/randomized_set.h` | Interface, with who frees what |
+| `src/randomized_set.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_randomized_set.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-array-plus-hash-map](../v2-array-plus-hash-map/README.md): Array plus hash map (`O(1)` time, `O(n)` space)

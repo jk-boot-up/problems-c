@@ -1,0 +1,61 @@
+# 788. Rotated Digits — v1: Check every number
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Dynamic Programming &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/rotated-digits/)
+
+## Problem
+
+Rotating by 180° keeps 0, 1, 8, swaps 2 with 5 and 6 with 9, and makes 3, 4, 7 invalid. A number is good if all its digits stay valid and the number changes. Return how many numbers from 1 to `n` are good.
+
+**Example**
+```
+10 → 4   (2, 5, 6, 9)
+1  → 0
+2  → 1
+```
+
+**Constraints**
+* `1 <= n <= 10^4`
+
+## Approach: Check every number
+
+> Look at all digits of each number.
+
+**Brute force.** Reject a number with 3, 4 or 7; accept it if it has at least one of 2, 5, 6, 9.
+
+* Time: **O(n log n)** — up to five digits per number.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/rotated_digits.h` | Interface, with who frees what |
+| `src/rotated_digits.c` | Solution |
+| `tests/test_rotated_digits.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-reuse-the-result-without-the-last-digit](../v2-reuse-the-result-without-the-last-digit/README.md): Reuse the result without the last digit (`O(n)` time, `O(n)` space)

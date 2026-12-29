@@ -1,0 +1,59 @@
+# 561. Array Partition — v2: Count the values
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Greedy &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/array-partition/)
+
+## Problem
+
+Group `2n` integers into `n` pairs to maximize the sum of `min(a, b)` over all pairs. Return that sum.
+
+**Example**
+```
+[1,4,3,2] → 4 ((1,2), (3,4)),   [6,2,6,5,1,2] → 9
+```
+
+**Constraints**
+* `1 <= n <= 10^4`
+
+## Approach: Count the values
+
+> Counters for all possible values replace the sort.
+
+**Counting sort.** The numbers lie between -10,000 and 10,000. Go through the counters in order: every second number is the smaller one of its pair. `first` tells whether the next number begins a pair.
+
+* Time: **O(n + R)** — `R` is the number of possible values, 20,001.
+* Space: **O(R)** — the counters.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/array_partition.h` | Interface, with who frees what |
+| `src/array_partition.c` | Solution |
+| `tests/test_array_partition.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-sort-and-take-every-other](../v1-sort-and-take-every-other/README.md): Sort and take every other (`O(n log n)` time, `O(log n)` space)

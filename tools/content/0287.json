@@ -1,0 +1,31 @@
+{
+ "num": 287,
+ "slug": "find-the-duplicate-number",
+ "title": "Find the Duplicate Number",
+ "diff": "Medium",
+ "topic": "Two Pointers",
+ "cls": "FindDuplicate",
+ "order": 157,
+ "companies": 16,
+ "spec": "`nums` has `n + 1` integers, each in `[1, n]`. Exactly one value is repeated (possibly many times). Return it without modifying the\narray and using O(1) extra space.\n\n**Example**\n```\n[1,3,4,2,2] → 2,   [3,1,3,4,2] → 3,   [3,3,3,3,3] → 3\n```\n\n**Constraints**\n* `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Seen set",
+   "idea": "Remember every value; the first one seen twice is the duplicate.",
+   "approach": "**`HashMap`.** Simple, but uses O(n) memory, which the problem forbids.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = new Set();\n  for (let i = 0; i < a.length; i++) { if (s.has(a[i])) { A.step(`${a[i]} was seen before: duplicate.`, A.arr('nums', a, { hl: { [i]: 'bad' } }), A.hashTable('seen', s, { hl: a[i] }), A.text('Result', a[i], 'ok')); return; } s.add(a[i]); A.step(`Remember ${a[i]}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.hashTable('seen', s)); }\n}\nA.scenario('Classic', 'nums = [1,3,4,2,2]', () => run([1, 3, 4, 2, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Floyd cycle detection",
+   "idea": "Treat i → nums[i] as a linked list; the duplicate is where the cycle begins (Floyd).",
+   "approach": "**Cycle entrance.** Follow `x → nums[x]` from 0. Two indices point to the duplicate value, so the path forms a cycle whose entrance\nis the duplicate. Phase 1: slow (1 step) and fast (2 steps) meet inside the cycle. Phase 2: restart one pointer at 0 and move both one\nstep at a time; they meet at the entrance.\n\n* Time: **O(n)** — both phases are linear.\n* Space: **O(1)** — two indices.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  const nodes = a.map((_, i) => ({ id: i, label: i })), edges = a.map((v, i) => [i, v]);\n  let slow = a[0], fast = a[a[0]];\n  A.step('Draw an arrow from each index i to nums[i]. Two arrows point at the duplicate value, which creates a cycle.', A.graph('i → nums[i]', nodes, edges, { directed: true }), A.arr('nums', a));\n  while (slow !== fast) { slow = a[slow]; fast = a[a[fast]]; A.step(`Phase 1: slow → ${slow}, fast → ${fast}.`, A.graph('i → nums[i]', nodes, edges, { directed: true, hl: { [slow]: 'cur', [fast]: 'alt' } })); }\n  A.step(`They meet at ${slow}, inside the cycle. Phase 2: restart slow at 0; move both one step at a time.`, A.graph('i → nums[i]', nodes, edges, { directed: true, hl: { [slow]: 'sel' } }));\n  slow = 0;\n  while (slow !== fast) { slow = a[slow]; fast = a[fast]; A.step(`slow → ${slow}, fast → ${fast}.`, A.graph('i → nums[i]', nodes, edges, { directed: true, hl: { [slow]: 'cur', [fast]: 'alt' } })); }\n  A.step(`They meet at ${slow}, the entrance of the cycle: the duplicate.`, A.graph('i → nums[i]', nodes, edges, { directed: true, hl: { [slow]: 'ok' } }), A.text('Result', slow, 'ok'));\n}\nA.scenario('Classic', 'nums = [1,3,4,2,2]', () => run([1, 3, 4, 2, 2]));\nA.scenario('Another', 'nums = [3,1,3,4,2]', () => run([3, 1, 3, 4, 2]));"
+  }
+ ]
+}

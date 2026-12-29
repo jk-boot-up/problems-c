@@ -1,0 +1,31 @@
+{
+ "num": 560,
+ "slug": "subarray-sum-equals-k",
+ "title": "Subarray Sum Equals K",
+ "diff": "Medium",
+ "topic": "Arrays & Hashing",
+ "cls": "SubarraySumEqualsK",
+ "order": 212,
+ "companies": 40,
+ "spec": "Return the number of contiguous subarrays of `nums` whose sum equals `k`.\n\n**Example**\n```\nnums = [1,1,1], k = 2 → 2,   nums = [1,2,3], k = 3 → 2\n```\n\n**Constraints**\n* `1 <= nums.length <= 2 * 10^4`; `-1000 <= nums[i] <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend every start",
+   "idea": "Add numbers one by one from each start index.",
+   "approach": "**Brute force with a running sum.** For a fixed start, each step to the right adds only one number. Do not stop at a match, because negative numbers and zeros can produce further ones.\n\n* Time: **O(n²)** — all subarrays.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let c = 0; A.step(`Search the sum ${k}.`, A.arr('nums', a)); for (let i = 0; i < a.length; i++) { let s = 0; for (let j = i; j < a.length; j++) { s += a[j]; const o = s === k; if (o) c++; A.step(`${i} to ${j}: sum ${s}${o ? ', a match' : ''}.`, A.arr('nums', a, { range: [i, j], hl: { [j]: o ? 'ok' : 'cur' } }), A.vars({ sum: s, count: c })); } } A.step(`${c} subarrays.`, A.text('Result', c, 'ok'));\n}\nA.scenario('With negatives', 'k = 0', () => run([1, -1, 1, -1], 0));\nA.scenario('Positive numbers', 'k = 3', () => run([1, 2, 3], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefix sums + hash map",
+   "idea": "A subarray sums to k when two prefix sums differ by k; count earlier prefix sums in a hash map.",
+   "approach": "**Prefix-sum counting.** Let `sum` be the running total. A subarray ending here sums to `k` when an earlier prefix equals `sum - k`. Keep\nhow many times each prefix sum occurred in a `HashMap` (starting with `0 → 1`). Negative numbers make a sliding window impossible.\n\n* Time: **O(n)** — one pass with O(1) map operations.\n* Space: **O(n)** — the map.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const seen = new Map([[0, 1]]); let sum = 0, count = 0;\n  A.step(`Running total so far. A subarray ending here sums to ${k} exactly when an earlier running total equals (current − ${k}).`, A.arr('nums', a), A.hashTable('prefix sum → times seen', seen), A.vars({ sum, count }));\n  a.forEach((x, i) => {\n    sum += x; const hits = seen.get(sum - k) || 0; count += hits;\n    seen.set(sum, (seen.get(sum) || 0) + 1);\n    A.step(`Add ${x}: total ${sum}. Look up ${sum} − ${k} = ${sum - k}: seen ${hits} time${hits === 1 ? '' : 's'}, so ${hits} new subarray${hits === 1 ? '' : 's'}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.hashTable('prefix sum → times seen', seen, { hl: sum - k }), A.vars({ sum, count }));\n  });\n  A.step(`${count} subarrays sum to ${k}.`, A.text('Result', count, 'ok'));\n}\nA.scenario('With negatives', 'nums = [1,-1,1,-1], k = 0', () => run([1, -1, 1, -1], 0));\nA.scenario('Classic', 'nums = [1,2,3], k = 3', () => run([1, 2, 3], 3));"
+  }
+ ]
+}

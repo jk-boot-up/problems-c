@@ -1,0 +1,31 @@
+{
+ "num": 826,
+ "slug": "most-profit-assigning-work",
+ "title": "Most Profit Assigning Work",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "MostProfitAssignment",
+ "order": 880,
+ "companies": 5,
+ "spec": "Job `i` has `difficulty[i]` and `profit[i]`. A worker can do one job whose difficulty is at most their ability `worker[j]`; the same job can be done by several workers. Return the largest total profit.\n\n**Example**\n```\ndifficulty = [2,4,6,8,10], profit = [10,20,30,40,50], worker = [4,5,6,7] → 100\ndifficulty = [85,47,57], profit = [24,66,99], worker = [40,25,25]        → 0\n```\n\n**Constraints**\n* up to `10^4` jobs and workers, values up to `10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort jobs and workers",
+   "idea": "Go through the workers by rising ability and add the jobs they can do.",
+   "approach": "**Two pointers.** For a stronger worker, all jobs of the weaker ones stay possible. The job pointer only moves forward and keeps the best profit so far.\n\n* Time: **O(n log n + m log m)** — sorting.\n* Space: **O(n + m)** — sorted copies.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(D, P, W) {\n  const J = D.map((d, i) => [d, P[i]]).sort((a, b) => a[0] - b[0]), w = W.slice().sort((a, b) => a - b), L = J.map(j => j.join(' → ')); let k = 0, b = 0, t = 0; A.step('Sort the jobs (difficulty → profit) and the workers.', A.arr('jobs', L, { noIdx: true }), A.arr('worker', w)); w.forEach((x, i) => { const o = k; while (k < J.length && J[k][0] <= x) b = Math.max(b, J[k++][1]); t += b; A.step(`Ability ${x}: ${k - o ? `${k - o} more job${k - o > 1 ? 's' : ''}` : 'no more jobs'}, best profit ${b}.`, A.arr('jobs', L, { noIdx: true, hl: Object.fromEntries([...Array(k).keys()].map(j => [j, J[j][1] === b ? 'ok' : 'sel'])) }), A.arr('worker', w, { hl: { [i]: 'cur' } }), A.vars({ total: t })); }); A.step(`Total profit ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('An easy job pays best', '3 jobs, 3 workers', () => run([5, 3, 6], [10, 60, 20], [9, 4, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Best profit for each ability",
+   "idea": "A table tells for every ability the most profitable job that is not too difficult.",
+   "approach": "**Prefix maximum.** Workers do not compete for jobs, so each takes the best one they can do. `best[d]` first holds the highest profit of the jobs with difficulty exactly `d`; the running maximum turns it into \"at most `d`\".\n\n* Time: **O(n + m + V)** — `V` is the largest ability.\n* Space: **O(V)** — the table.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(D, P, W) {\n  const m = Math.max(...W), B = new Array(m + 1).fill(0); A.step('Jobs and workers.', A.arr('difficulty', D), A.arr('profit', P), A.arr('worker', W)); D.forEach((d, i) => { if (d <= m) B[d] = Math.max(B[d], P[i]); }); A.step(`Enter the profit of each job at its difficulty. Jobs above ${m} are too hard for everybody.`, A.arr('best', B, { hl: Object.fromEntries(D.map(d => [d, 'cur'])) })); for (let d = 1; d <= m; d++) B[d] = Math.max(B[d], B[d - 1]); A.step('Running maximum: an easier job may pay more.', A.arr('best', B)); let t = 0; W.forEach((w, i) => { t += B[w]; A.step(`Ability ${w}: profit ${B[w]}.`, A.arr('worker', W, { hl: { [i]: 'cur' } }), A.arr('best', B, { hl: { [w]: 'ok' } }), A.vars({ total: t })); }); A.step(`Total profit ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Harder jobs pay more', '5 jobs, 4 workers', () => run([2, 4, 6, 8, 10], [10, 20, 30, 40, 50], [4, 5, 6, 7]));\nA.scenario('An easy job pays best', '3 jobs, 3 workers', () => run([5, 3, 6], [10, 60, 20], [9, 4, 2]));"
+  }
+ ]
+}

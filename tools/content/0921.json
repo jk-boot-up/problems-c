@@ -1,0 +1,31 @@
+{
+ "num": 921,
+ "slug": "minimum-add-to-make-parentheses-valid",
+ "title": "Minimum Add to Make Parentheses Valid",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "MinAddParentheses",
+ "order": 664,
+ "companies": 7,
+ "spec": "Return the fewest parentheses that must be inserted to make `s` valid.\n\n**Example**\n```\n\"())\" → 1\n\"(((\" → 3\n```\n\n**Constraints**\n* `1 <= s.length <= 1000`, only `(` and `)`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Stack of unmatched brackets",
+   "idea": "Cancel matching pairs on a stack; what is left needs one partner each.",
+   "approach": "**Stack.** Push every bracket; if a `)` meets a `(` on top, remove the pair instead. The size of the stack at the end is the answer.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const t = []; A.step('Remove matching pairs with a stack.', A.chars('s', s), A.stack('stack', t)); [...s].forEach((c, i) => { const m = c === ')' && t.at(-1) === '('; if (m) t.pop(); else t.push(c); A.step(m ? 'This ) matches the ( on top: remove both.' : `Push ${c}.`, A.chars('s', s, { hl: { [i]: m ? 'ok' : 'cur' } }), A.stack('stack', t)); }); A.step(`${t.length} brackets have no partner.`, A.text('Result', t.length, 'ok'));\n}\nA.scenario('Both kinds missing', '\"()))((\"', () => run('()))(('));"
+  },
+  {
+   "v": "v2",
+   "name": "Balance counter",
+   "idea": "Count open brackets; a closing one without a partner needs a new opening one.",
+   "approach": "**Two needs.** `open` counts opening brackets still waiting. A `)` closes one of them; if there is none, one `(` must be added. At the end, each waiting bracket needs a `)`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let o = 0, a = 0; A.step('Count the open brackets.', A.chars('s', s)); [...s].forEach((c, i) => { let t; if (c === '(') { o++; t = 'One more is open.'; } else if (o) { o--; t = 'It closes an open one.'; } else { a++; t = 'Nothing is open: one ( must be added.'; } A.step(t, A.chars('s', s, { hl: { [i]: t[0] === 'N' ? 'bad' : 'cur' } }), A.vars({ open: o, added: a })); }); A.step(`${a} added + ${o} still open = ${a + o}.`, A.text('Result', a + o, 'ok'));\n}\nA.scenario('Both kinds missing', '\"()))((\"', () => run('()))(('));\nA.scenario('One closing too many', '\"())\"', () => run('())'));"
+  }
+ ]
+}

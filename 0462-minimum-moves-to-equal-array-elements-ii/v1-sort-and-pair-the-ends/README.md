@@ -1,0 +1,61 @@
+# 462. Minimum Moves to Equal Array Elements II — v1: Sort and pair the ends
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sorting &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/)
+
+## Problem
+
+One move adds or subtracts 1 from an element. Return the fewest moves that make all elements equal.
+
+**Example**
+```
+[1,2,3]    → 2
+[1,10,2,9] → 16
+```
+
+**Constraints**
+* `1 <= n <= 10^5`, `-10^9 <= nums[i] <= 10^9`
+
+## Approach: Sort and pair the ends
+
+> In sorted order, the smallest and the largest number have to meet somewhere between them.
+
+**No median needed.** Bringing the outer pair together costs their difference, wherever they meet in between. The same holds for the next pair, and all can meet in the middle.
+
+* Time: **O(n log n)** — sorting.
+* Space: **O(n)** — the sorted copy.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/equal_elements_by_steps.h` | Interface, with who frees what |
+| `src/equal_elements_by_steps.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_equal_elements_by_steps.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-quickselect-the-median](../v2-quickselect-the-median/README.md): Quickselect the median (`O(n)` time, `O(n)` space)

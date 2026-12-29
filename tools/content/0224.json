@@ -1,0 +1,31 @@
+{
+ "num": 224,
+ "slug": "basic-calculator",
+ "title": "Basic Calculator",
+ "diff": "Hard",
+ "topic": "Stack",
+ "cls": "BasicCalculator",
+ "order": 55,
+ "companies": 20,
+ "spec": "Evaluate a valid expression string `s` containing non-negative integers, `+`, `-`, parentheses and spaces. `-` may also be unary\n(e.g. `\"-(2 + 3)\"`). Do not use `eval`.\n\n**Example 1**\n```\nInput:  s = \"1 + 1\"\nOutput: 2\n```\n\n**Example 2**\n```\nInput:  s = \" 2-1 + 2 \"\nOutput: 3\n```\n\n**Example 3**\n```\nInput:  s = \"(1+(4+5+2)-3)+(6+8)\"\nOutput: 23\n```\n\n**Constraints**\n* `1 <= s.length <= 3 * 10^5`; the result and intermediate values fit in 32-bit integers.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion for brackets",
+   "idea": "Each bracket is an own small calculation with a call of its own.",
+   "approach": "**One function per level.** `sum` adds signed terms until a closing bracket or the end. A term is a number or a bracket, for which `sum` calls itself. The position is shared by all calls.\n\n* Time: **O(n)** — each character is read once.\n* Space: **O(n)** — recursion depth for nested brackets.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  let p = 0; const K = []; const V = (t, a) => [A.chars('s', s, { hl: Object.fromEntries([...Array(p - a).keys()].map(i => [a + i, 'cur'])) }), A.stack('waiting totals', K.slice()), A.vars({ total: t })]; const f = () => { let t = 0, g = 1; while (p < s.length) { const a = p, c = s[p++]; if (c === ' ') continue; if (c === ')') { A.step(`The bracket ends with ${t}.`, V(t, a)); break; } if (c === '+' || c === '-') { g = c === '+' ? 1 : -1; continue; } if (c === '(') { A.step('An opening bracket: start a new call.', V(t, a)); K.push(t); const x = f(); K.pop(); t += g * x; A.step(`${g > 0 ? 'Add' : 'Subtract'} the bracket ${x}: ${t}.`, V(t, a)); continue; } while (/\\d/.test(s[p] || '')) p++; const n = +s.slice(a, p); t += g * n; A.step(`${g > 0 ? 'Add' : 'Subtract'} ${n}: ${t}.`, V(t, a)); } return t; }; A.step('Begin outside of all brackets.', V(0, 0)); const r = f(); A.step(`${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Nested brackets', '(1+(4+5+2)-3)+(6+8)', () => run('(1+(4+5+2)-3)+(6+8)'));\nA.scenario('Minus before a bracket', '-(2 + 3)', () => run('-(2 + 3)'));"
+  },
+  {
+   "v": "v2",
+   "name": "Sign stack",
+   "idea": "Keep a running result and sign; on '(' push them and start fresh, on ')' fold the inner result back in.",
+   "approach": "**Result + sign, with a stack for parentheses.** Read numbers digit by digit; on `+`/`-` add `sign * number` to `result` and set the\nnext sign. On `(`, push the current `result` and `sign`, then reset both. On `)`, finish the inner number, then\n`result = pushedResult + pushedSign * result`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — the stack grows with parenthesis depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const st = []; let result = 0, num = 0, sign = 1;\n  const v = (i, c) => [A.chars('s', s.replace(/ /g, '·'), { hl: { [i]: c } }), A.vars({ result, number: num, sign: sign > 0 ? '+' : '−' }), A.stack('saved (result, sign)', st.map((x, k) => (k % 2 ? (x > 0 ? 'sign +' : 'sign −') : 'result ' + x)))];\n  A.step('Keep a running result and the sign for the next number. Parentheses save the outer state on a stack.', ...v(-1));\n  for (let i = 0; i < s.length; i++) {\n    const c = s[i];\n    if (c >= '0' && c <= '9') { num = num * 10 + +c; A.step(`Digit ${c}: the number being read is ${num}.`, ...v(i, 'cur')); }\n    else if (c === '+' || c === '-') { result += sign * num; num = 0; sign = c === '+' ? 1 : -1; A.step(`'${c}': add the finished number to the result, which is now ${result}. The next number gets sign ${c}.`, ...v(i, 'alt')); }\n    else if (c === '(') { st.push(result, sign); result = 0; sign = 1; A.step(\"'(': save the outer result and sign, then start fresh inside the parentheses.\", ...v(i, 'sel')); }\n    else if (c === ')') { result += sign * num; num = 0; const sg = st.pop(), prev = st.pop(); const inner = result; result = prev + sg * result; sign = 1; A.step(`')': the inner value is ${inner}. Combine with the saved state: ${prev} ${sg > 0 ? '+' : '−'} ${inner} = ${result}.`, ...v(i, 'ok')); }\n  }\n  result += sign * num;\n  A.step(`Add the last number. The result is ${result}.`, A.text('Result', result, 'ok'));\n}\nA.scenario('Nested parentheses', 's = \"(1+(4+5+2)-3)+(6+8)\"', () => run('(1+(4+5+2)-3)+(6+8)'));\nA.scenario('Unary minus', 's = \"-(2 + 3)\"', () => run('-(2 + 3)'));"
+  }
+ ]
+}

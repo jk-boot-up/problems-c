@@ -1,0 +1,61 @@
+# 712. Minimum ASCII Delete Sum for Two Strings — v1: Keep the most valuable common part
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Dynamic Programming &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/)
+
+## Problem
+
+Return the lowest total ASCII value of characters deleted from `s1` and `s2` to make the two strings equal.
+
+**Example**
+```
+"sea", "eat"      → 231   (delete 's' = 115 and 't' = 116)
+"delete", "leet"  → 403
+```
+
+**Constraints**
+* `1 <= length <= 1000`, lower-case letters
+
+## Approach: Keep the most valuable common part
+
+> Maximise what stays instead of minimising what goes.
+
+**Change the question.** The letters that stay form a common subsequence. It stays in both texts, so the cost is the sum of all letters minus twice the value of this subsequence. `keep[i][j]` is its best value for the first `i` and `j` letters.
+
+* Time: **O(m · n)** — one step per pair.
+* Space: **O(m · n)** — the table.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/minimum_delete_sum.h` | Interface, with who frees what |
+| `src/minimum_delete_sum.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_minimum_delete_sum.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-dp-over-suffixes](../v2-dp-over-suffixes/README.md): DP over suffixes (`O(mn)` time, `O(n)` space)

@@ -1,0 +1,61 @@
+# 29. Divide Two Integers — v1: Exponential subtraction
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Bit Manipulation &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/divide-two-integers/)
+
+## Problem
+
+Divide two integers **without** using multiplication, division or mod. The quotient truncates toward zero. If the result overflows 32 bits,
+return `2^31 - 1`.
+
+**Example**
+```
+10 / 3 = 3,   7 / -3 = -2,   -2147483648 / -1 = 2147483647
+```
+
+**Constraints**
+* `-2^31 <= dividend, divisor <= 2^31 - 1`; `divisor != 0`
+
+## Approach: Exponential subtraction
+
+> Subtract the largest doubled divisor (divisor·2^k) that still fits, adding 2^k to the quotient each time.
+
+**Doubling.** Work with negative numbers (they have the larger range). Repeatedly find the largest `divisor << k` that still fits in the
+remaining dividend, subtract it and add `1 << k` to the quotient. Handle the single overflow case `MIN / -1` first.
+
+* Time: **O(log² n)** — at most 31 outer rounds, each doubling up to 31 times.
+* Space: **O(1)** — a few ints.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/divide_two_integers.h` | Interface, with who frees what |
+| `src/divide_two_integers.c` | Solution |
+| `tests/test_divide_two_integers.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-long-division-in-base-2](../v2-long-division-in-base-2/README.md): Long division in base 2 (`O(log n)` time, `O(1)` space)

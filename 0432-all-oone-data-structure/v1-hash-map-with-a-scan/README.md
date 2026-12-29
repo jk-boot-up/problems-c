@@ -1,0 +1,62 @@
+# 432. All O`one Data Structure — v1: Hash map with a scan
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Design &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/all-oone-data-structure/)
+
+## Problem
+
+Keep a count per string with `inc(key)`, `dec(key)` (a key at 0 disappears), `getMaxKey()` and `getMinKey()` (any such key, or `""`), each in O(1) average time.
+
+**Example**
+```
+inc("hello"), inc("hello"), getMaxKey() → "hello", getMinKey() → "hello"
+inc("leet"), getMaxKey() → "hello", getMinKey() → "leet"
+```
+
+**Constraints**
+* up to `5 * 10^4` calls
+
+## Approach: Hash map with a scan
+
+> Keep only a map of counts and look at all keys to find the largest or smallest.
+
+**Count and search.** `inc` and `dec` change one number. The two getters scan every entry.
+
+* Time: **O(n)** — per getter; updates are O(1).
+* Space: **O(n)** — the map.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/all_one.h` | Interface, with who frees what |
+| `src/all_one.c` | Solution |
+| `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_all_one.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-linked-list-of-count-buckets](../v2-linked-list-of-count-buckets/README.md): Linked list of count buckets (`O(1)` time, `O(n)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 448,
+ "slug": "find-all-numbers-disappeared-in-an-array",
+ "title": "Find All Numbers Disappeared in an Array",
+ "diff": "Easy",
+ "topic": "Arrays & Hashing",
+ "cls": "FindDisappearedNumbers",
+ "order": 301,
+ "companies": 6,
+ "spec": "`nums` has `n` values in `[1, n]`. Return every number in `[1, n]` that does not appear.\n\n**Example**\n```\n[4,3,2,7,8,2,3,1] → [5,6],   [1,1] → [2]\n```\n\n**Constraints**\n* `1 <= n <= 10^5`\n\n**Follow-up:** no extra space (the output does not count).",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Mark the numbers in a table",
+   "idea": "Write down which numbers occur and collect the others.",
+   "approach": "**Presence table.** The numbers lie between 1 and `n`, so a bool array is enough.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the table.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, S = Array(n + 1).fill(''); S[0] = '–'; A.step(`The numbers lie between 1 and ${n}.`, A.arr('nums', a), A.arr('seen', S)); a.forEach((x, i) => { const w = S[x]; S[x] = '✓'; A.step(w ? `${x} is already marked.` : `Mark ${x}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('seen', S, { hl: { [x]: 'ok' } })); }); const M = S.map((_, i) => i).filter(i => !S[i]); A.step(`${M.length} place${M.length === 1 ? ' is' : 's are'} empty.`, A.arr('seen', S, { hl: Object.fromEntries(M.map(i => [i, 'bad'])) })); A.step('Done.', A.arr('Result', M, { noIdx: true }));\n}\nA.scenario('Two missing', '[4,3,2,7,8,2,3,1]', () => run([4, 3, 2, 7, 8, 2, 3, 1]));\nA.scenario('One missing', '[1,1]', () => run([1, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sign marking in place",
+   "idea": "Mark value v as seen by making nums[v−1] negative; indices left positive are the missing numbers.",
+   "approach": "**Signs as flags.** For each value `v = |nums[i]|`, make `nums[v-1]` negative. Afterwards, index `i` still positive means `i + 1` never\nappeared. (We work on a copy so the input is untouched.)\n\n* Time: **O(n)** — two passes.\n* Space: **O(1)** — apart from the copy and output.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(nums) {\n  const a = nums.slice();\n  A.step('Use the sign of each slot as a \"seen\" flag: value v marks slot v − 1 by making it negative.', A.arr('nums', a));\n  a.forEach((_, k) => { const v = Math.abs(a[k]), i = v - 1; const was = a[i] < 0; if (!was) a[i] = -a[i]; A.step(`Value ${v}: ${was ? `slot ${i} is already marked` : `mark slot ${i}`}.`, A.arr('nums', a, { hl: { [k]: 'cur', [i]: 'alt' } })); });\n  const out = a.map((v, i) => (v > 0 ? i + 1 : null)).filter(Boolean);\n  A.step(`Slots still positive belong to missing numbers: [${out}].`, A.arr('nums', a, { hl: Object.fromEntries(a.map((v, i) => [i, v > 0 ? 'ok' : 'dim'])) }), A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Two missing', 'nums = [4,3,2,7,8,2,3,1]', () => run([4, 3, 2, 7, 8, 2, 3, 1]));"
+  }
+ ]
+}

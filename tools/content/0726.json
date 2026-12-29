@@ -1,0 +1,31 @@
+{
+ "num": 726,
+ "slug": "number-of-atoms",
+ "title": "Number of Atoms",
+ "diff": "Hard",
+ "topic": "Stack",
+ "cls": "NumberOfAtoms",
+ "order": 746,
+ "companies": 6,
+ "spec": "Count the atoms in a chemical formula with element names (capital letter plus small letters), numbers and nested parentheses. Return the names in alphabetical order, each followed by its count if it is above 1.\n\n**Example**\n```\n\"H2O\"           → \"H2O\"\n\"Mg(OH)2\"       → \"H2MgO2\"\n\"K4(ON(SO3)2)2\" → \"K4N2O14S4\"\n```\n\n**Constraints**\n* `1 <= formula.length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursive descent",
+   "idea": "Parse a group with a recursive call that returns its counts.",
+   "approach": "**Grammar.** A formula is a sequence of units; a unit is an element or a group in brackets, followed by an optional number. The call for a group returns a map, whose counts are multiplied and merged into the outer map.\n\n* Time: **O(n²)** — with deep nesting, counts are merged once per level.\n* Space: **O(n)** — recursion and maps.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(f) {\n  let i = 0; const S = []; const V = (a, b) => [A.chars('formula', f, { range: [a, b - 1] }), S.map((m, k) => A.map(k ? `group at depth ${k}` : 'whole formula', m))]; const num = () => { let n = ''; while (/\\d/.test(f[i] || '')) n += f[i++]; return +n || 1; }; A.step('Read from left to right; each bracket starts a new map.', A.chars('formula', f)); const P = () => { const m = {}; S.push(m); while (i < f.length && f[i] !== ')') { const a = i; if (f[i] === '(') { i++; A.step('An opening bracket: start a new group.', V(a, i)); const x = P(); S.pop(); const z = i; i++; const t = num(); for (const k in x) m[k] = (m[k] || 0) + x[k] * t; A.step(`The group ends: multiply by ${t} and add to the outer map.`, V(z, i)); } else { i++; while (/[a-z]/.test(f[i] || '')) i++; const e = f.slice(a, i), t = num(); m[e] = (m[e] || 0) + t; A.step(`${t} × ${e}.`, V(a, i)); } } return m; }; const C = P(); const o = Object.keys(C).sort().map(k => k + (C[k] > 1 ? C[k] : '')).join(''); A.step('Write the elements in alphabetical order.', A.text('Result', o, 'ok'));\n}\nA.scenario('Nested groups', '\"K4(ON(SO3)2)2\"', () => run('K4(ON(SO3)2)2'));"
+  },
+  {
+   "v": "v2",
+   "name": "Read from right to left",
+   "idea": "Going backwards, the number comes before the element or bracket it belongs to.",
+   "approach": "**Multiplier stack.** Read from the right. Digits form the next number (1 if there are none). A `)` pushes the current multiplier times this number, a `(` removes it. An element name ends (backwards) with its capital letter; add number times multiplier to its count. A `TreeMap` keeps the names sorted.\n\n* Time: **O(n log n)** — one pass; map operations on the names.\n* Space: **O(n)** — stack and counts.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(f) {\n  const C = {}, M = [1]; let n = 0, p = 1, e = f.length; A.step('Read the formula from right to left.', A.chars('formula', f), A.stack('multipliers', M)); for (let i = f.length - 1; i >= 0; i--) { const c = f[i]; if (/[a-z]/.test(c)) continue; if (/\\d/.test(c)) { n += +c * p; p *= 10; e = i; A.step(`Number ${n}.`, A.chars('formula', f, { hl: { [i]: 'cur' } }), A.stack('multipliers', M), A.map('atoms', C)); continue; } const t = Math.max(1, n) * M.at(-1); let s; const h = {}; if (c === ')') { M.push(t); s = `A group begins (backwards): everything inside counts ${t} times.`; h[i] = 'alt'; } else if (c === '(') { M.pop(); s = 'The group ends: remove its multiplier.'; h[i] = 'alt'; } else { const a = f.slice(i, e); C[a] = (C[a] || 0) + t; s = `Element ${a}: add ${Math.max(1, n)} × ${M.at(-1)} = ${t}.`; for (let k = i; k < e; k++) h[k] = 'ok'; } A.step(s, A.chars('formula', f, { hl: h }), A.stack('multipliers', M), A.map('atoms', C)); n = 0; p = 1; e = i; } const o = Object.keys(C).sort().map(k => k + (C[k] > 1 ? C[k] : '')).join(''); A.step('Write the elements in alphabetical order.', A.text('Result', o, 'ok'));\n}\nA.scenario('One group', '\"Mg(OH)2\"', () => run('Mg(OH)2'));\nA.scenario('Nested groups', '\"K4(ON(SO3)2)2\"', () => run('K4(ON(SO3)2)2'));"
+  }
+ ]
+}

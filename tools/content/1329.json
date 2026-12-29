@@ -1,0 +1,31 @@
+{
+ "num": 1329,
+ "slug": "sort-the-matrix-diagonally",
+ "title": "Sort the Matrix Diagonally",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "DiagonalSort",
+ "order": 1049,
+ "companies": 4,
+ "spec": "Sort each diagonal of the matrix, from the upper left to the lower right, in ascending order. Return the matrix.\n\n**Example**\n```\n[[3,3,1,1],[2,2,1,2],[1,1,1,2]] → [[1,1,1,1],[1,2,2,2],[1,2,3,3]]\n```\n\n**Constraints**\n* up to `100 × 100` values from `1` to `100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Collect all diagonals",
+   "idea": "Put the values into one heap per diagonal and take them out in order.",
+   "approach": "**Heaps by difference.** `row - column` is the same for all cells of a diagonal and serves as the number of its heap. The second pass takes the smallest value from the heap for each cell. This does not depend on the range of the values.\n\n* Time: **O(m · n · log min(m, n))** — one insertion and one removal per cell.\n* Space: **O(m · n)** — the heaps.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(M) {\n  M = M.map(r => r.slice()); const n = M[0].length, H = {}; const V = () => A.map('heaps by row − column', Object.fromEntries(Object.entries(H).sort((a, b) => a[0] - b[0]).map(([k, v]) => [k, v.join(' ') || '–']))); M.forEach((r, i) => r.forEach((x, j) => (H[i - j] ??= []).push(x))); Object.values(H).forEach(h => h.sort((a, b) => a - b)); A.step('One heap per diagonal.', A.grid('mat', M), A.grid('row − column', M.map((r, i) => r.map((_, j) => i - j)))); A.step('All values are in the heaps.', V()); const D = {}; M.forEach((r, i) => r.forEach((_, j) => { const x = H[i - j].shift(); M[i][j] = x; A.step(`Heap ${i - j} gives ${x}.`, A.grid('mat', M, { hl: { ...D, [`${i},${j}`]: 'cur' } }), V()); D[`${i},${j}`] = 'ok'; })); A.step('All diagonals are sorted.', A.grid('Result', M));\n}\nA.scenario('Wide matrix', '3 × 4', () => run([[3, 3, 1, 1], [2, 2, 1, 2], [1, 1, 1, 2]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Counting sort per diagonal",
+   "idea": "All values are between 1 and 100, so each diagonal can be sorted by counting.",
+   "approach": "**One diagonal after the other.** Diagonals begin in the first row or the first column. Go down the diagonal and count the values, then go down again and write them in ascending order.\n\n* Time: **O(m · n)** — two passes per diagonal, plus 100 counters each.\n* Space: **O(1)** — 101 counters.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(M) {\n  M = M.map(r => r.slice()); const m = M.length, n = M[0].length, S = [...[...Array(n).keys()].map(c => [0, c]), ...[...Array(m - 1).keys()].map(r => [r + 1, 0])]; A.step('Diagonals begin in the first row or in the first column.', A.grid('mat', M, { hl: Object.fromEntries(S.map(s => [s.join(), 'alt'])) })); for (const [r, c] of S) { const l = Math.min(m - r, n - c), K = [...Array(l).keys()].map(i => `${r + i},${c + i}`), v = K.map((_, i) => M[r + i][c + i]), C = {}; v.forEach(x => (C[x] = (C[x] || 0) + 1)); if (l === 1) { A.step(`The diagonal from (${r}, ${c}) has one value.`, A.grid('mat', M, { hl: { [K[0]]: 'ok' } })); continue; } A.step(`Diagonal from (${r}, ${c}): count ${v.join(', ')}.`, A.grid('mat', M, { hl: Object.fromEntries(K.map(k => [k, 'cur'])) }), A.map('count', C)); v.sort((a, b) => a - b).forEach((x, i) => (M[r + i][c + i] = x)); A.step(`Write ${v.join(', ')}.`, A.grid('mat', M, { hl: Object.fromEntries(K.map(k => [k, 'ok'])) })); } A.step('All diagonals are sorted.', A.grid('Result', M));\n}\nA.scenario('Wide matrix', '3 × 4', () => run([[3, 3, 1, 1], [2, 2, 1, 2], [1, 1, 1, 2]]));\nA.scenario('Square matrix', '3 × 3', () => run([[9, 8, 7], [6, 5, 4], [3, 2, 1]]));"
+  }
+ ]
+}

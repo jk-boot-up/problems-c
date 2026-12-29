@@ -1,0 +1,62 @@
+# 594. Longest Harmonious Subsequence — v1: Try each number as the smaller one
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Arrays & Hashing &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/longest-harmonious-subsequence/)
+
+## Problem
+
+A **harmonious** array has a difference of exactly 1 between its maximum and minimum. Return the length of the longest harmonious
+subsequence of `nums`.
+
+**Example**
+```
+[1,3,2,2,5,2,3,7] → 5 ([3,2,2,2,3]),   [1,2,3,4] → 2,   [1,1,1,1] → 0
+```
+
+**Constraints**
+* `1 <= nums.length <= 2 * 10^4`
+
+## Approach: Try each number as the smaller one
+
+> For each value x, count how often x and x + 1 occur.
+
+**Brute force.** The subsequence may skip elements, so only the counts matter. It must contain both values.
+
+* Time: **O(n²)** — one pass per number.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/longest_harmonious_subsequence.h` | Interface, with who frees what |
+| `src/longest_harmonious_subsequence.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_longest_harmonious_subsequence.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sort-and-slide-a-window](../v2-sort-and-slide-a-window/README.md): Sort and slide a window (`O(n log n)` time, `O(1)` space)
+* [v3-count-pairs-of-adjacent-values](../v3-count-pairs-of-adjacent-values/README.md): Count pairs of adjacent values (`O(n)` time, `O(n)` space)

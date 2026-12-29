@@ -1,0 +1,31 @@
+{
+ "num": 679,
+ "slug": "24-game",
+ "title": "24 Game",
+ "diff": "Hard",
+ "topic": "Backtracking",
+ "cls": "TwentyFourGame",
+ "order": 705,
+ "companies": 7,
+ "spec": "Four cards show numbers from 1 to 9. Return whether `+ - * /` and parentheses can combine all four to 24. Division is exact (not integer division); signs cannot be used as a unary minus, and digits cannot be joined.\n\n**Example**\n```\n[4,1,8,7] → true   ((8 − 4) × (7 − 1))\n[1,2,1,2] → false\n```\n\n**Constraints**\n* exactly four cards",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sets of values for each subset",
+   "idea": "Compute all values that each subset of cards can produce.",
+   "approach": "**Combine subsets.** A set of cards is split into two parts in every way; each value of the first is combined with each value of the second. Fractions are stored as reduced pairs of whole numbers, so nothing is rounded.\n\n* Time: **O(1)** — 15 subsets with a limited number of values.\n* Space: **O(1)** — the sets of values.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(c) {\n  const f = x => (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(2)), V = []; A.step('Find all values for each set of cards, from small to large sets.', A.arr('cards', c)); const order = [...Array(16).keys()].slice(1); for (const s of order) { const m = new Map(); const add = v => { if (isFinite(v)) m.set(v.toFixed(6), v); }; const idx = [0, 1, 2, 3].filter(i => s >> i & 1); if (idx.length === 1) add(c[idx[0]]); for (let a = (s - 1) & s; a; a = (a - 1) & s) for (const x of V[a]) for (const y of V[s ^ a]) { add(x + y); add(Math.abs(x - y)); add(x * y); if (y) add(x / y); } V[s] = [...m.values()].sort((x, y) => x - y); if (idx.length > 1) A.step(`Cards ${idx.map(i => c[i]).join(', ')}: ${V[s].length} values${V[s].length > 14 ? ', the first are shown' : ''}.`, A.arr('cards', c, { hl: Object.fromEntries(idx.map(i => [i, 'cur'])) }), A.arr('values', V[s].slice(0, 14).map(f), { noIdx: true })); } const o = V[15].some(x => Math.abs(x - 24) < 1e-6); A.step(o ? '24 is among the values of all four cards.' : '24 is not among the values of all four cards.', A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Impossible', '[1,2,1,2]', () => run([1, 2, 1, 2]));\nA.scenario('Whole numbers', '[4,1,8,7]', () => run([4, 1, 8, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Combine two numbers at a time",
+   "idea": "Pick two numbers, replace them by one result, and go on until a single number is left.",
+   "approach": "**Every expression is a sequence of pairings.** Some operation is computed first, on two of the numbers; its result replaces them. Try all pairs and all operations (both orders for minus and divide). With four, three and two numbers there are only a few thousand sequences. Compare with 24 up to a tiny tolerance, as divisions are not exact in `double`.\n\n* Time: **O(1)** — at most 6 · 6 · 3 · 6 · 1 · 6 = 3888 sequences.\n* Space: **O(1)** — at most three nested lists.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(c) {\n  const f = x => (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(2)); let tried = 0; const fin = []; const S = (a, h) => { if (a.length === 1) { tried++; if (fin.length < 200) fin.push(a[0]); return Math.abs(a[0] - 24) < 1e-6 ? h : null; } for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { const r = a.filter((_, k) => k !== i && k !== j), x = a[i], y = a[j]; for (const [o, p, q, v] of [['+', x, y, x + y], ['−', x, y, x - y], ['−', y, x, y - x], ['×', x, y, x * y], ['÷', x, y, x / y], ['÷', y, x, y / x]]) { if (!isFinite(v)) continue; const z = S([...r, v], [...h, { a, i, j, t: `${f(p)} ${o} ${f(q)} = ${f(v)}` }]); if (z) return z; } } return null; }; A.step('Combine two numbers and put the result back.', A.arr('numbers', c, { noIdx: true })); A.step('A pair has six possible results: sum, two differences, product, and two quotients.', A.arr('numbers', c, { noIdx: true, hl: { 0: 'cur', 1: 'cur' } })); const r = S(c, []); if (!r) { const u = [...new Set(fin.map(f))].slice(0, 16); A.step(`All ${tried} sequences end with other numbers, for example these.`, A.arr('last numbers', u, { noIdx: true })); const b = fin.reduce((x, y) => (Math.abs(y - 24) < Math.abs(x - 24) ? y : x)); A.step(`Among the first ones, the closest is ${f(b)}.`, A.vars({ closest: f(b) })); A.step('24 is impossible.', A.text('Result', false, 'bad')); return; } r.forEach(s => A.step(`${s.t}.`, A.arr('numbers', s.a.map(f), { noIdx: true, hl: { [s.i]: 'ok', [s.j]: 'ok' } }))); A.step(`24 is reached, after ${tried} tested sequence${tried > 1 ? 's' : ''}.`, A.text('Result', true, 'ok'));\n}\nA.scenario('Whole numbers', '[4,1,8,7]', () => run([4, 1, 8, 7]));\nA.scenario('Needs a fraction', '[3,3,8,8]', () => run([3, 3, 8, 8]));\nA.scenario('Impossible', '[1,2,1,2]', () => run([1, 2, 1, 2]));"
+  }
+ ]
+}

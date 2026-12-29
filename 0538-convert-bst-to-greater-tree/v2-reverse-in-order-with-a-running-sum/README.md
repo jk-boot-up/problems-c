@@ -1,0 +1,63 @@
+# 538. Convert BST to Greater Tree — v2: Reverse in-order with a running sum
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search Tree &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/convert-bst-to-greater-tree/)
+
+## Problem
+
+Change every node's value in a BST to the sum of its original value and all values **greater** than it.
+
+**Example**
+```
+[4,1,6,0,2,5,7,null,null,null,3,null,null,null,8]
+  → [30,36,21,36,35,26,15,null,null,null,33,null,null,null,8]
+[0,null,1] → [1,null,1]
+```
+
+**Constraints**
+* `0 <= n <= 10^4`; values are unique
+
+## Approach: Reverse in-order with a running sum
+
+> Visit nodes from largest to smallest (reverse in-order) and keep a running sum.
+
+**Right, root, left.** A reverse in-order walk visits values in decreasing order. Keep `sum` of everything visited; add the current value
+to it and store `sum` in the node.
+
+* Time: **O(n)** — every node is visited once.
+* Space: **O(h)** — recursion depth.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/bst_to_greater_tree.h` | Interface, with who frees what |
+| `src/bst_to_greater_tree.c` | Solution |
+| `src/tree_node.h` | Binary tree node and helpers |
+| `tests/test_bst_to_greater_tree.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-collect-the-nodes-in-order](../v1-collect-the-nodes-in-order/README.md): Collect the nodes in order (`O(n)` time, `O(n)` space)

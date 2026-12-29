@@ -1,0 +1,68 @@
+# 86. Partition List — v2: Two chains
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Linked List &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/partition-list/)
+
+## Problem
+
+Given the head of a linked list and a value `x`, rearrange it so that all nodes **less than** `x` come before nodes greater than or
+equal to `x`. Keep the original relative order inside each part.
+
+**Example 1**
+```
+Input:  1 → 4 → 3 → 2 → 5 → 2, x = 3
+Output: 1 → 2 → 2 → 4 → 3 → 5
+```
+
+**Example 2**
+```
+Input:  2 → 1, x = 2
+Output: 1 → 2
+```
+
+**Constraints**
+* `0 <= n <= 200`; `-100 <= Node.val <= 100`; `-200 <= x <= 200`
+
+## Approach: Two chains
+
+> Build two chains, nodes below x and the rest, preserving order, then join them.
+
+**Two dummy heads.** Append each node to the `less` chain or the `rest` chain. Then terminate `rest` and link `less`'s tail to `rest`'s head.
+
+* Time: **O(n)** — one pass.
+* Space: **O(1)** — nodes are re-linked, not copied.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/partition_list.h` | Interface, with who frees what |
+| `src/partition_list.c` | Solution |
+| `src/list_node.h` | Linked list node and helpers |
+| `tests/test_partition_list.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-collect-the-values](../v1-collect-the-values/README.md): Collect the values (`O(n)` time, `O(n)` space)

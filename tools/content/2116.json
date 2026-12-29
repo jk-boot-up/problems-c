@@ -1,0 +1,31 @@
+{
+ "num": 2116,
+ "slug": "check-if-a-parentheses-string-can-be-valid",
+ "title": "Check if a Parentheses String Can Be Valid",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "ParenthesesCanBeValid",
+ "order": 815,
+ "companies": 6,
+ "spec": "`locked[i] = '1'` means that `s[i]` is fixed; the other brackets may be changed freely. Return whether `s` can become a valid parentheses string.\n\n**Example**\n```\ns = \"))()))\", locked = \"010100\" → true\ns = \"()()\", locked = \"0000\"     → true\ns = \")\", locked = \"0\"           → false\n```\n\n**Constraints**\n* `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Two stacks",
+   "idea": "Keep the positions of fixed opening and of free brackets and match them.",
+   "approach": "**Matching.** A fixed `)` is matched with a fixed `(` first, otherwise with a free position before it. At the end, each remaining fixed `(` needs a free position behind it. Free positions that are left pair up among themselves, because the length is even.\n\n* Time: **O(n)** — each position is pushed and popped once.\n* Space: **O(n)** — the stacks.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  const M = [...s].map((c, i) => (k[i] === '1' ? c : '?')), o = [], f = []; const V = h => [A.chars('fixed or free', M, { hl: h }), A.stack('fixed (', o), A.stack('free', f)]; A.step('Match the closing brackets with positions before them.', V({})); for (let i = 0; i < s.length; i++) { let t; if (M[i] === '?') { f.push(i); t = 'free: push its position'; } else if (M[i] === '(') { o.push(i); t = 'push its position'; } else if (o.length) t = `match with the ( at ${o.pop()}`; else if (f.length) t = `match with the free position ${f.pop()}`; else { A.step(`Position ${i}, ): nothing is left to match.`, V({ [i]: 'bad' })); A.step('Impossible.', A.text('Result', false, 'bad')); return; } A.step(`Position ${i}, ${M[i]}: ${t}.`, V({ [i]: 'cur' })); } while (o.length && f.length && o.at(-1) < f.at(-1)) { const a = o.pop(), b = f.pop(); A.step(`The ( at ${a} is closed by the free position ${b}.`, V({ [a]: 'ok', [b]: 'ok' })); } const r = !o.length; A.step(r ? 'Everything is matched; free positions form pairs.' : 'An opening bracket stays open.', A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('Possible', '\"))()))\"', () => run('))()))', '010100'));\nA.scenario('Bracket stays open', '\"()((\"', () => run('()((', '0111'));"
+  },
+  {
+   "v": "v2",
+   "name": "Range of possible balances",
+   "idea": "A free position can go up or down, so keep the smallest and largest possible number of open brackets.",
+   "approach": "**Two bounds.** The length must be even. For a fixed bracket, both bounds change by the same step; for a free one, the lower bound falls and the upper one rises. If the upper bound gets negative, there are too many closing brackets. A negative lower bound is raised by 2 instead of to 0, since all possible balances have the same parity. In the end, 0 must be possible.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, k) {\n  let l = 0, h = 0; const M = [...s].map((c, i) => (k[i] === '1' ? c : '?')); A.step('A question mark may become ( or ).', A.chars('s', s), A.chars('fixed or free', M)); if (s.length % 2) { A.step('The length is odd.', A.vars({ length: s.length })); A.step('Impossible.', A.text('Result', false, 'bad')); return; } for (let i = 0; i < s.length; i++) { const c = M[i]; l += c === '(' ? 1 : -1; h += c === ')' ? -1 : 1; if (h < 0) { A.step(`${c}: even the largest balance is negative.`, A.chars('fixed or free', M, { hl: { [i]: 'bad' } }), A.vars({ low: l, high: h })); A.step('Impossible.', A.text('Result', false, 'bad')); return; } const f = l < 0; if (f) l += 2; A.step(`${c === '?' ? 'Free: the balance can go down or up' : c === '(' ? 'Fixed (: both rise' : 'Fixed ): both fall'}. Between ${l} and ${h}${f ? ' (never below 0)' : ''}.`, A.chars('fixed or free', M, { hl: { [i]: 'cur' } }), A.vars({ low: l, high: h })); } const o = l === 0; A.step(o ? 'Balance 0 is possible at the end.' : `At least ${l} brackets stay open.`, A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Possible', '\"))()))\"', () => run('))()))', '010100'));\nA.scenario('Too many closing brackets', '\"())(()\"', () => run('())(()', '011011'));"
+  }
+ ]
+}

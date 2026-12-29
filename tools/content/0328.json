@@ -1,0 +1,31 @@
+{
+ "num": 328,
+ "slug": "odd-even-linked-list",
+ "title": "Odd Even Linked List",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "OddEvenLinkedList",
+ "order": 190,
+ "companies": 10,
+ "spec": "Group all nodes at **odd positions** (1st, 3rd, …) first, followed by nodes at even positions, keeping relative order within each group.\nUse O(1) extra space and O(n) time.\n\n**Example**\n```\n1 → 2 → 3 → 4 → 5        becomes 1 → 3 → 5 → 2 → 4\n2 → 1 → 3 → 5 → 6 → 4 → 7 becomes 2 → 3 → 6 → 7 → 1 → 5 → 4\n```\n\n**Constraints**\n* `0 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Collect in two passes",
+   "idea": "Put the nodes at odd positions into a list first, then those at even ones.",
+   "approach": "**New order in an array.** Store all nodes, take every second one from index 0, then every second one from index 1, and link them in this order.\n\n* Time: **O(n)** — three passes.\n* Space: **O(n)** — the list of nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L) {\n  const O = []; A.step('Store all nodes.', A.arr('nodes', L)); for (const s of [0, 1]) for (let i = s; i < L.length; i += 2) { O.push(L[i]); A.step(`${s ? 'Even' : 'Odd'} position ${i + 1}: append ${L[i]}.`, A.arr('nodes', L, { hl: { [i]: s ? 'alt' : 'cur' } }), A.list('new list', O, { hl: { [O.length - 1]: 'ok' } })); } A.step('The last node points to nothing.', A.list('Result', O));\n}\nA.scenario('Five nodes', '1→2→3→4→5', () => run([1, 2, 3, 4, 5]));\nA.scenario('Values in any order', '2→1→3→5', () => run([2, 1, 3, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Two interleaved chains",
+   "idea": "Build the odd-position chain and the even-position chain in one pass, then attach evens after odds.",
+   "approach": "**Leapfrog.** `odd` and `even` walk two steps at a time, each skipping over the other's nodes: `odd.next = even.next`,\n`even.next = odd.next`. Finally link the odd tail to the saved even head.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — pointers only.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals) {\n  const odd = [], even = [];\n  A.step('Walk the list once, sending positions 1, 3, 5, … to the odd chain and 2, 4, … to the even chain.', A.list('list', vals));\n  vals.forEach((v, i) => { (i % 2 ? even : odd).push(v); A.step(`Position ${i + 1} (${v}) joins the ${i % 2 ? 'even' : 'odd'} chain.`, A.list('list', vals, { hl: { [i]: i % 2 ? 'alt' : 'sel' } }), A.list('odd', odd), A.list('even', even)); });\n  const out = odd.concat(even);\n  A.step('Link the end of the odd chain to the head of the even chain.', A.list('result', out, { hl: out.map((_, i) => [i, i < odd.length ? 'sel' : 'alt']) }));\n}\nA.scenario('Five nodes', '1→2→3→4→5', () => run([1, 2, 3, 4, 5]));"
+  }
+ ]
+}

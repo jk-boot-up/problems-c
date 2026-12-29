@@ -1,0 +1,31 @@
+{
+ "num": 188,
+ "slug": "best-time-to-buy-and-sell-stock-iv",
+ "title": "Best Time to Buy and Sell Stock IV",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "BestTimeToBuyAndSellStockIV",
+ "order": 148,
+ "companies": 9,
+ "spec": "You may complete **at most `k`** transactions (buy then sell, never holding two shares). Return the maximum profit.\n\n**Example**\n```\nk = 2, prices = [2,4,1]         → 2\nk = 2, prices = [3,2,6,5,0,3]   → 7\n```\n\n**Constraints**\n* `1 <= k <= 100`; `1 <= prices.length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Table of trades and days",
+   "idea": "Store the best profit for every number of trades up to every day.",
+   "approach": "**Full DP table.** `best[t][day]` is either the value of the day before, or a sale today: `price` plus the best earlier state \"`t - 1` trades finished, then bought\". This best purchase is carried along the row, so each cell needs constant work.\n\n* Time: **O(n · k)** — one step per cell.\n* Space: **O(n · k)** — the table.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(k, P) {\n  const n = P.length, T = Math.min(k, n >> 1), B = [...Array(T + 1)].map((_, t) => new Array(n).fill(t ? '' : 0)); A.step(`At most ${T} trade${T === 1 ? '' : 's'} fit into ${n} days.`, A.arr('prices', P), A.grid('best profit (row = trades)', B)); for (let t = 1; t <= T; t++) { let b = -P[0]; B[t][0] = 0; for (let d = 1; d < n; d++) { const s = b + P[d], o = s > B[t][d - 1]; B[t][d] = Math.max(B[t][d - 1], s); A.step(`${t} trade${t > 1 ? 's' : ''}, day ${d}: selling gives ${b} + ${P[d]} = ${s}${o ? '' : `, keep ${B[t][d]}`}.`, A.arr('prices', P, { hl: { [d]: 'cur' } }), A.grid('best profit (row = trades)', B, { hl: { [`${t},${d}`]: o ? 'ok' : 'cur' } }), A.vars({ 'best purchase': b })); b = Math.max(b, B[t - 1][d] - P[d]); } } A.step(`Largest profit ${B[T][n - 1]}.`, A.text('Result', B[T][n - 1], 'ok'));\n}\nA.scenario('Two trades', '[3,2,6,5,0,3]', () => run(2, [3, 2, 6, 5, 0, 3]));\nA.scenario('One trade only', '[1,3,1,7], k = 1', () => run(1, [1, 3, 1, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "k-state machine",
+   "idea": "Generalize the two-trade state machine to k trades: buy[t] and sell[t] for t = 1..k.",
+   "approach": "**Arrays of states.** For each price and each `t = 1..k`: `buy[t] = max(buy[t], sell[t-1] - p)` and `sell[t] = max(sell[t], buy[t] + p)`.\nIf `k >= n/2`, the limit never binds, so simply add every positive daily rise (as in Stock II).\n\n* Time: **O(n·k)** — k state updates per day.\n* Space: **O(k)** — two arrays of size k + 1.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "const dpGrid = (label, dp, hl, rowHead, colHead) => {\n  const g = [[''].concat(colHead)].concat(dp.map((r, i) => [rowHead[i]].concat(r.map(v => (v === Infinity ? '∞' : v === null || v === undefined ? '' : v === true ? 'T' : v === false ? 'F' : v)))));\n  const o = []; Object.entries(hl || {}).forEach(([k, c]) => { const [i, j] = k.split(',').map(Number); o.push([`${i + 1},${j + 1}`, c]); });\n  for (let j = 0; j <= colHead.length; j++) o.push([`0,${j}`, 'dim']); for (let i = 1; i <= rowHead.length; i++) o.push([`${i},0`, 'dim']);\n  return A.grid(label, g, { hl: o });\n};\n\nfunction run(k, p) {\n  const buy = new Array(k + 1).fill(-Infinity), sell = new Array(k + 1).fill(0);\n  const f = v => (v === -Infinity ? '−∞' : v);\n  const table = () => dpGrid('states', [buy.slice(1).map(f), sell.slice(1)], {}, ['buy', 'sell'], [...Array(k)].map((_, t) => `t${t + 1}`));\n  A.step(`buy[t] is the best balance while holding during trade t; sell[t] is the best after completing t trades. k = ${k}.`, A.arr('prices', p), table());\n  p.forEach((x, i) => {\n    for (let t = 1; t <= k; t++) { buy[t] = Math.max(buy[t], sell[t - 1] - x); sell[t] = Math.max(sell[t], buy[t] + x); }\n    A.step(`Day ${i}, price ${x}: update every trade's buy and sell states.`, A.arr('prices', p, { hl: { [i]: 'cur' } }), table());\n  });\n  A.step(`The best profit with at most ${k} trades is ${sell[k]}.`, A.text('Result', sell[k], 'ok'));\n}\nA.scenario('k = 2', 'prices = [3,2,6,5,0,3]', () => run(2, [3, 2, 6, 5, 0, 3]));"
+  }
+ ]
+}

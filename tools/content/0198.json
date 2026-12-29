@@ -1,0 +1,31 @@
+{
+ "num": 198,
+ "slug": "house-robber",
+ "title": "House Robber",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "HouseRobber",
+ "order": 137,
+ "companies": 32,
+ "spec": "Houses along a street hold `nums[i]` money. You cannot rob two **adjacent** houses. Return the maximum amount you can rob.\n\n**Example**\n```\n[1,2,3,1] → 4 (1 + 3),   [2,7,9,3,1] → 12 (2 + 9 + 1)\n```\n\n**Constraints**\n* `1 <= nums.length <= 100`; `0 <= nums[i] <= 400`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DP table",
+   "idea": "Fill dp[i] = max(dp[i−1], dp[i−2] + nums[i]) in an array.",
+   "approach": "**Full table.** Same recurrence, but every `dp[i]` is stored.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — the dp array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const dp = [0, a[0]];\n  for (let i = 2; i <= a.length; i++) { dp.push(Math.max(dp[i - 1], dp[i - 2] + a[i - 1])); A.step(`dp[${i}] = max(${dp[i - 1]}, ${dp[i - 2]} + ${a[i - 1]}) = ${dp[i]}.`, A.arr('dp', dp, { hl: { [i]: 'ok' } })); }\n  A.step(`Answer: ${dp[a.length]}. The table needs O(n) space.`, A.text('Result', dp[a.length], 'ok'));\n}\nA.scenario('Five houses', 'nums = [2,7,9,3,1]', () => run([2, 7, 9, 3, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Two rolling variables",
+   "idea": "At each house: either rob it (plus the best up to two houses back) or skip it (keep the best up to the previous house).",
+   "approach": "**DP.** `best(i) = max(best(i-1), best(i-2) + nums[i])`. Keep only `prev2` and `prev1`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — two variables.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  const best = [];\n  A.step('best[i] is the most money from houses 0..i. At each house, either skip it or rob it plus best[i − 2].', A.arr('houses', a), A.arr('best', best));\n  a.forEach((x, i) => {\n    const skip = i ? best[i - 1] : 0, take = (i > 1 ? best[i - 2] : 0) + x;\n    best.push(Math.max(skip, take));\n    A.step(`House ${i} (${x}): skip it for ${skip}, or rob it for ${i > 1 ? best[i - 2] : 0} + ${x} = ${take}. Best: ${best[i]}.`, A.arr('houses', a, { hl: { [i]: take >= skip ? 'ok' : 'dim' } }), A.arr('best', best, { hl: { [i]: 'cur', ...(i ? { [i - 1]: 'sel' } : {}), ...(i > 1 ? { [i - 2]: 'alt' } : {}) } }));\n  });\n  A.step(`The maximum is ${best[best.length - 1]}.`, A.text('Result', best[best.length - 1], 'ok'));\n}\nA.scenario('Five houses', 'nums = [2,7,9,3,1]', () => run([2, 7, 9, 3, 1]));\nA.scenario('Skip two in a row', 'nums = [2,1,1,2]', () => run([2, 1, 1, 2]));"
+  }
+ ]
+}

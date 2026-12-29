@@ -1,0 +1,31 @@
+{
+ "num": 282,
+ "slug": "expression-add-operators",
+ "title": "Expression Add Operators",
+ "diff": "Hard",
+ "topic": "Backtracking",
+ "cls": "ExpressionAddOperators",
+ "order": 390,
+ "companies": 6,
+ "spec": "Given a digit string `num` and an integer `target`, insert `+`, `-` or `*` between digits (or nothing, to join digits into one number) and\nreturn every expression that evaluates to `target`. Numbers must not have leading zeros (`\"05\"` is not allowed, `\"0\"` is).\n\n**Example**\n```\nnum = \"123\", target = 6   → [\"1*2*3\",\"1+2+3\"]\nnum = \"232\", target = 8   → [\"2*3+2\",\"2+3*2\"]\nnum = \"105\", target = 5   → [\"1*0+5\",\"10-5\"]\nnum = \"3456237490\", target = 9191 → []\n```\n\n**Constraints**\n* `1 <= num.length <= 10`, `-2^31 <= target <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Build and evaluate all expressions",
+   "idea": "Create every expression first and compute its value afterwards.",
+   "approach": "**Brute force.** In each gap, there are four choices: nothing, `+`, `-` or `*`. The evaluation goes through the finished text and multiplies before adding. It repeats the work for equal beginnings.\n\n* Time: **O(4ⁿ · n)** — all expressions, each evaluated completely.\n* Space: **O(n)** — one expression, besides the result.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s, t) {\n  const O = []; let k = 0; A.step(`Fill the ${s.length - 1} gap${s.length === 2 ? '' : 's'} in all ways.`, A.chars('num', s)); const f = (i, x) => { if (i === s.length) { k++; const z = x.split(/[-+*]/).some(p => p.length > 1 && p[0] === '0'); const v = z ? null : Function(`return ${x}`)(); const o = v === t; if (o) O.push(x); A.step(z ? `${x}: a number begins with 0, not allowed.` : `${x} = ${v}${o ? ', a hit' : ''}.`, A.text('expression', x, o ? 'ok' : 'bad'), A.arr('found', O, { noIdx: true }), A.vars({ tested: k })); return; } for (const o of ['', '+', '-', '*']) f(i + 1, x + o + s[i]); }; f(1, s[0]); A.step(`${O.length} expression${O.length === 1 ? '' : 's'}.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two hits', '\"123\", target 6', () => run('123', 6));\nA.scenario('Zero inside', '\"105\", target 5', () => run('105', 5));"
+  },
+  {
+   "v": "v2",
+   "name": "Backtracking with the last operand",
+   "idea": "Backtrack over where numbers end and which operator joins them; remember the last term so * can undo it.",
+   "approach": "**Track the last term.** Choose the next number `cur = num[pos..i]`, then try each operator. For `+` and `-` the value changes by `±cur` and\nthe last term becomes `±cur`. For `*`, multiplication binds tighter, so undo the last term and apply it multiplied:\n`value - last + last * cur`, with the new last term `last * cur`. Stop extending a number that starts with `0`. Use `long long`.\n\n* Time: **O(4ⁿ · n)** — up to 4 choices between digits, and building each expression.\n* Space: **O(n)** — recursion depth and the expression buffer.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(num, target) {\n  const out = []; let tried = 0;\n  A.step(`Place +, −, × or nothing between the digits of \"${num}\" to reach ${target}. 'last' is the most recent term, so × can replace it.`, A.chars('digits', num), A.vars({ target }));\n  (function dfs(pos, value, last, expr) {\n    if (pos === num.length) {\n      tried++;\n      const ok = value === target; if (ok) out.push(expr);\n      if (ok || tried <= 6) A.step(`${expr} = ${value}${ok ? ` hits the target. Record it.` : ', not the target.'}`, A.text('Expression', expr, ok ? 'ok' : 'bad'), A.vars({ value, last }), A.arr('found', out, ok ? { hl: { [out.length - 1]: 'ok' } } : {}));\n      return;\n    }\n    for (let i = pos; i < num.length; i++) {\n      if (i > pos && num[pos] === '0') break;\n      const cur = +num.slice(pos, i + 1);\n      if (pos === 0) { dfs(i + 1, cur, cur, String(cur)); continue; }\n      dfs(i + 1, value + cur, cur, `${expr}+${cur}`);\n      dfs(i + 1, value - cur, -cur, `${expr}-${cur}`);\n      dfs(i + 1, value - last + last * cur, last * cur, `${expr}*${cur}`);\n    }\n  })(0, 0, 0, '');\n  A.step(`Checked ${tried} complete expressions; ${out.length} reach ${target}.`, A.arr('found', out, { hl: Object.fromEntries(out.map((_, i) => [i, 'ok'])) }));\n}\nA.scenario('Two answers', '\"123\", target 6', () => run('123', 6));\nA.scenario('Zero digit', '\"105\", target 5', () => run('105', 5));"
+  }
+ ]
+}

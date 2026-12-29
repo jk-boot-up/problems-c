@@ -1,0 +1,61 @@
+# 2956. Find Common Elements Between Two Arrays — v1: Search in the other array
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Arrays & Hashing &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-common-elements-between-two-arrays/)
+
+## Problem
+
+Return `[a, b]`: `a` is the number of indices in `nums1` whose value occurs in `nums2`, `b` the number of indices in `nums2` whose value occurs in `nums1`.
+
+**Example**
+```
+[2,3,2], [1,2]             → [2,1]
+[4,3,2,3,1], [2,2,5,2,3,6] → [3,4]
+[3,4,2,3], [1,5]           → [0,0]
+```
+
+**Constraints**
+* lengths and values from 1 to 100
+
+## Approach: Search in the other array
+
+> For each element, look through the other array.
+
+**Brute force.** One helper, called in both directions.
+
+* Time: **O(n · m)** — a search per element.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/common_elements.h` | Interface, with who frees what |
+| `src/common_elements.c` | Solution |
+| `tests/test_common_elements.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-mark-the-values](../v2-mark-the-values/README.md): Mark the values (`O(n + m)` time, `O(1)` space)

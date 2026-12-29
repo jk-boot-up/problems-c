@@ -1,0 +1,31 @@
+{
+ "num": 3499,
+ "slug": "maximize-active-section-with-trade-i",
+ "title": "Maximize Active Section with Trade I",
+ "diff": "Medium",
+ "topic": "Enumeration",
+ "cls": "ActiveSectionTrade",
+ "order": 1068,
+ "companies": 5,
+ "spec": "`1` is an active section. One trade first turns a block of ones that is surrounded by zeros into zeros, then a block of zeros that is surrounded by ones into ones. For the borders, imagine an additional `1` at both ends. Return the largest number of active sections after at most one trade.\n\n**Example**\n```\n\"01\"      → 1\n\"0100\"    → 4\n\"1000100\" → 7\n\"01010\"   → 4\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "List of all blocks",
+   "idea": "Store the lengths of the zero blocks, then test each neighbouring pair.",
+   "approach": "**Two steps.** Splitting at the ones gives the zero blocks; empty parts between neighbouring ones are ignored.\n\n* Time: **O(n)** — splitting and one pass.\n* Space: **O(n)** — the blocks.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const G = [...s.matchAll(/0+/g)].map(m => [m.index, m[0].length]), L = G.map(x => x[1]), o = [...s].filter(c => c === '1').length; let g = 0; A.step('The string.', A.chars('s', s)); A.step('Collect the lengths of all zero blocks.', A.chars('s', s, { hl: Object.fromEntries([...s].map((c, i) => [i, c === '0' ? 'alt' : ''])) }), A.arr('gaps', L), A.vars({ ones: o })); for (let i = 1; i < L.length; i++) { const x = L[i - 1] + L[i]; g = Math.max(g, x); A.step(`${L[i - 1]} + ${L[i]} = ${x}.`, A.chars('s', s, { range: [G[i - 1][0], G[i][0] + L[i] - 1] }), A.arr('gaps', L, { hl: { [i - 1]: 'cur', [i]: 'cur' } }), A.vars({ gain: g })); } if (L.length < 2) A.step('There is no neighbouring pair.', A.arr('gaps', L)); A.step(`Largest gain ${g}.`, A.vars({ ones: o, gain: g })); A.step(`${o} + ${g} = ${o + g}.`, A.text('Result', o + g, 'ok'));\n}\nA.scenario('Three gaps', '\"0100110001\"', () => run('0100110001'));\nA.scenario('Only one gap', '\"1001\"', () => run('1001'));"
+  },
+  {
+   "v": "v2",
+   "name": "Two neighbouring gaps",
+   "idea": "A trade fills two neighbouring blocks of zeros, and the ones between them come back.",
+   "approach": "**Effect of a trade.** Removing a block of ones joins the zero blocks on both sides. Filling this joined block gives back the ones and adds both zero blocks. So the gain is the sum of two neighbouring zero blocks; without two of them, no trade is possible.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let o = 0, b = 0, g = 0, B = -1, y = null; A.step('Go through the blocks of equal characters.', A.chars('s', s)); for (let i = 0, j = 0; i < s.length; i = j) { while (j < s.length && s[j] === s[i]) j++; const l = j - i; let t; if (s[i] === '1') { o += l; t = `${l} one${l > 1 ? 's' : ''}`; } else { t = `${l} zero${l > 1 ? 's' : ''}${b ? `; with the ${b} before: gain ${b + l}` : ', no block before'}`; if (b && b + l > g) { g = b + l; y = [B, j - 1]; } b = l; B = i; } A.step(`Block ${i} to ${j - 1}: ${t}.`, A.chars('s', s, { range: [i, j - 1], hl: Object.fromEntries([...Array(l).keys()].map(k => [i + k, s[i] === '1' ? 'ok' : 'alt'])) }), A.vars({ ones: o, gain: g })); } if (y) A.step('The best trade makes this part completely active.', A.chars('after the trade', [...s].map((c, i) => (i >= y[0] && i <= y[1] ? '1' : c)), { range: y, hl: Object.fromEntries([...Array(y[1] - y[0] + 1).keys()].map(i => [y[0] + i, 'ok'])) })); else A.step('There are no two blocks of zeros: no trade is possible.', A.chars('s', s)); A.step(`${o} + ${g} = ${o + g}.`, A.text('Result', o + g, 'ok'));\n}\nA.scenario('Three gaps', '\"0100110001\"', () => run('0100110001'));\nA.scenario('Only one gap', '\"1001\"', () => run('1001'));"
+  }
+ ]
+}

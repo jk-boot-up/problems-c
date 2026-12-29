@@ -1,0 +1,31 @@
+{
+ "num": 840,
+ "slug": "magic-squares-in-grid",
+ "title": "Magic Squares In Grid",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "MagicSquares",
+ "order": 1027,
+ "companies": 5,
+ "spec": "A 3 × 3 magic square contains the numbers 1 to 9 once each, and all rows, columns and both diagonals have the same sum. Return how many 3 × 3 parts of the grid are magic squares. The grid can also contain other numbers from 0 to 15.\n\n**Example**\n```\n[[4,3,8,4],[9,5,1,9],[2,7,6,2]] → 1\n[[8]]                           → 0\n```\n\n**Constraints**\n* up to `10 × 10` numbers",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Check the definition",
+   "idea": "Test the numbers and all eight sums for each part.",
+   "approach": "**Direct test.** A bitmask makes sure that 1 to 9 occur once each. Then all rows, columns and diagonals must have the sum 15, because the total is 45.\n\n* Time: **O(m · n)** — a constant number of steps for each part.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(G) {\n  let n = 0; const T = [0, 1, 2], L = [...T.map(i => [`row ${i}`, T.map(j => [i, j])]), ...T.map(i => [`column ${i}`, T.map(j => [j, i])]), ['diagonal', T.map(i => [i, i])], ['other diagonal', T.map(i => [i, 2 - i])]]; A.step('All eight sums must be 15.', A.grid('grid', G)); for (let r = 0; r + 2 < G.length; r++) for (let c = 0; c + 2 < G[0].length; c++) { const V = T.flatMap(i => T.map(j => G[r + i][c + j])), d = new Set(V).size === 9 && V.every(x => x > 0 && x < 10); A.step(`Part at row ${r}, column ${c}: ${d ? 'contains 1 to 9' : 'does not contain exactly 1 to 9'}.`, A.grid('grid', G, { hl: Object.fromEntries(T.flatMap(i => T.map(j => [`${r + i},${c + j}`, d ? 'ok' : 'bad']))) })); if (!d) continue; let o = true; for (const [t, P] of L) { const s = P.reduce((x, [i, j]) => x + G[r + i][c + j], 0); o &&= s === 15; A.step(`Sum of ${t}: ${s}.`, A.grid('grid', G, { hl: Object.fromEntries(P.map(([i, j]) => [`${r + i},${c + j}`, s === 15 ? 'ok' : 'bad'])) })); if (!o) break; } if (o) n++; } A.step(`${n} magic square${n === 1 ? '' : 's'}.`, A.text('Result', n, n ? 'ok' : 'bad'));\n}\nA.scenario('One of two parts', '3 × 4', () => run([[4, 3, 8, 4], [9, 5, 1, 9], [2, 7, 6, 2]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Known ring around the 5",
+   "idea": "All 3 × 3 magic squares are rotations or reflections of one, so the ring around the center is always the same cycle.",
+   "approach": "**Use the structure.** The center must be 5 and the corners are even. Read clockwise around the center, the numbers form the cycle `8 1 6 7 2 9 4 3`, or the same backwards. So take the ring as a text and search it in the doubled cycle, in both directions. An odd start would mean odd corners, so the ring begins with a corner that must be even.\n\n* Time: **O(m · n)** — a constant number of steps for each part.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(G) {\n  const C = '8167294381672943', B = [...C].reverse().join(''), K = [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2], [2, 1], [2, 0], [1, 0]]; let n = 0; A.step('The ring of every magic square is part of this doubled cycle.', A.grid('grid', G), A.chars('cycle', C)); for (let r = 0; r + 2 < G.length; r++) for (let c = 0; c + 2 < G[0].length; c++) { const h = k => Object.fromEntries([...K, [1, 1]].map(d => [`${r + d[0]},${c + d[1]}`, k])), m = G[r + 1][c + 1]; if (m !== 5) { A.step(`Center ${m} is not 5.`, A.grid('grid', G, { hl: { ...h('sel'), [`${r + 1},${c + 1}`]: 'bad' } })); continue; } const s = K.map(d => G[r + d[0]][c + d[1]]).join(''), f = C.includes(s), b = B.includes(s), o = s.length === 8 && G[r][c] % 2 === 0 && (f || b); if (o) n++; const i = f ? C.indexOf(s) : B.indexOf(s); A.step(`Center 5, ring ${s}: ${o ? `found ${f ? 'forwards' : 'backwards'}` : 'not in the cycle'}.`, A.grid('grid', G, { hl: h(o ? 'ok' : 'bad') }), A.chars(f || !o ? 'cycle' : 'cycle backwards', f || !o ? C : B, o ? { range: [i, i + 7] } : {}), A.vars({ count: n })); } A.step('All parts were tested.', A.vars({ count: n })); A.step(`${n} magic square${n === 1 ? '' : 's'}.`, A.text('Result', n, n ? 'ok' : 'bad'));\n}\nA.scenario('One of two parts', '3 × 4', () => run([[4, 3, 8, 4], [9, 5, 1, 9], [2, 7, 6, 2]]));\nA.scenario('Backwards', '4 × 4', () => run([[8, 1, 6, 3], [3, 5, 7, 2], [4, 9, 2, 5], [5, 5, 5, 1]]));"
+  }
+ ]
+}

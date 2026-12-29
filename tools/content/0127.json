@@ -1,0 +1,31 @@
+{
+ "num": 127,
+ "slug": "word-ladder",
+ "title": "Word Ladder",
+ "diff": "Hard",
+ "topic": "Graph BFS",
+ "cls": "WordLadder",
+ "order": 96,
+ "companies": 31,
+ "spec": "A **transformation sequence** from `beginWord` to `endWord` changes one letter at a time, and every word after the first must be in\n`wordList`. Return the number of words in the **shortest** such sequence, or `0` if none exists.\n\n**Example 1**\n```\nInput:  beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]\nOutput: 5   (hit → hot → dot → dog → cog)\n```\n\n**Example 2**\n```\nInput:  same, but without \"cog\"\nOutput: 0\n```\n\n**Constraints**\n* `1 <= beginWord.length <= 10`; `1 <= wordList.length <= 5000`; lowercase letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "One-directional BFS",
+   "idea": "BFS from the begin word, one level per transformation, until the end word appears.",
+   "approach": "**Plain BFS.** Level by level, generate every one-letter change of every word in the queue; keep those in the word set (removing\nthem to mark as visited).\n\n* Time: **O(N·L·26)** — each word is dequeued once.\n* Space: **O(N)** — the word set and the queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(begin, end, list) {\n  const all = [begin, ...list.filter(w => w !== begin)], nodes = all.map(w => ({ id: w, label: w }));\n  const d1 = (a, b) => [...a].filter((c, i) => c !== b[i]).length === 1;\n  const edges = []; all.forEach((a, i) => all.forEach((b, j) => i < j && d1(a, b) && edges.push([a, b])));\n  const words = new Set(list), seen = { [begin]: 'cur' }; let q = [begin];\n  for (let len = 1; q.length; len++) {\n    if (q.includes(end)) { A.step(`Reached ${end}: the ladder has ${len} words.`, A.graph('word graph', nodes, edges, { hl: { ...seen, [end]: 'ok' } }), A.text('Result', len, 'ok')); return; }\n    const nq = [];\n    for (const w of q) for (let i = 0; i < w.length; i++) for (let c = 97; c < 123; c++) { const cand = w.slice(0, i) + String.fromCharCode(c) + w.slice(i + 1); if (words.has(cand)) { words.delete(cand); nq.push(cand); seen[cand] = 'sel'; } }\n    A.step(`Level ${len + 1}: ${nq.join(', ') || 'nothing new'}.`, A.graph('word graph', nodes, edges, { hl: seen }));\n    q = nq;\n  }\n  A.step('Not reachable.', A.text('Result', 0, 'bad'));\n}\nA.scenario('hit → cog', 'wordList = [hot,dot,dog,lot,log,cog]', () => run('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']));"
+  },
+  {
+   "v": "v2",
+   "name": "Bidirectional BFS",
+   "idea": "Search outward from both ends at once; the frontiers meet in the middle after far fewer expansions.",
+   "approach": "**Bidirectional BFS.** Keep two frontier sets, from the start and from the end, in `HashMap`s. Always expand the **smaller**\nfrontier by trying every one-letter change; if a change lands in the other frontier, the ladders meet. Expanding the smaller side\nkeeps the number of generated words low.\n\n* Time: **O(N·L·26)** — each word is expanded at most once, trying 26 letters at each of L positions.\n* Space: **O(N)** — the word set and the frontiers.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(begin, end, list) {\n  const all = [begin, ...list.filter(w => w !== begin)], nodes = all.map(w => ({ id: w, label: w }));\n  const d1 = (a, b) => [...a].filter((c, i) => c !== b[i]).length === 1;\n  const edges = []; all.forEach((a, i) => all.forEach((b, j) => i < j && d1(a, b) && edges.push([a, b])));\n  const words = new Set(list); words.delete(begin); words.delete(end);\n  let front = new Set([begin]), back = new Set([end]); const fromStart = new Set([begin]), fromEnd = new Set([end]);\n  const hl = () => Object.fromEntries([...fromStart].map(w => [w, 'sel']).concat([...fromEnd].map(w => [w, 'alt'])));\n  A.step('Search from both ends at once: blue grows from the start, purple from the end.', A.graph('word graph', nodes, edges, { hl: hl() }));\n  for (let len = 2; front.size; len++) {\n    let swapped = false;\n    if (front.size > back.size) { [front, back] = [back, front]; swapped = true; }\n    const startSide = fromStart.has([...front][0]);\n    const next = new Set();\n    for (const w of front) for (let i = 0; i < w.length; i++) for (let c = 97; c < 123; c++) {\n      const cand = w.slice(0, i) + String.fromCharCode(c) + w.slice(i + 1);\n      if (back.has(cand)) { A.step(`${w} is one letter from ${cand}, which the other search already reached. The searches meet. The ladder has ${len} words.`, A.graph('word graph', nodes, edges, { hl: { ...hl(), [w]: 'ok', [cand]: 'ok' } }), A.text('Result', len, 'ok')); return; }\n      if (words.has(cand)) { words.delete(cand); next.add(cand); (startSide ? fromStart : fromEnd).add(cand); }\n    }\n    A.step(`Expand the smaller frontier, from the ${startSide ? 'start' : 'end'} side${swapped ? ' (swapped)' : ''}: it reaches ${[...next].join(', ') || 'nothing new'}.`, A.graph('word graph', nodes, edges, { hl: hl() }));\n    front = next;\n  }\n  A.step('The frontiers never met, so the answer is 0.', A.text('Result', 0, 'bad'));\n}\nA.scenario('hit → cog', 'wordList = [hot,dot,dog,lot,log,cog]', () => run('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1984,
+ "slug": "minimum-difference-between-highest-and-lowest-of-k-scores",
+ "title": "Minimum Difference Between Highest and Lowest of K Scores",
+ "diff": "Easy",
+ "topic": "Sliding Window",
+ "cls": "MinimumScoreDifference",
+ "order": 950,
+ "companies": 5,
+ "spec": "Choose `k` scores so that the difference between the highest and the lowest of them is as small as possible. Return this difference.\n\n**Example**\n```\n[90], k = 1      → 0\n[9,4,1,7], k = 2 → 2\n```\n\n**Constraints**\n* `1 <= k <= n <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all lowest and highest scores",
+   "idea": "For each pair of scores, count how many scores lie between them.",
+   "approach": "**Brute force without sorting.** A range from `low` to `high` is possible if at least `k` scores lie in it. The smallest possible range is the answer.\n\n* Time: **O(n³)** — all pairs, each with one counting pass.\n* Space: **O(1)**",
+   "tc": "n3",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let b = Infinity; A.step(`Search the smallest range with ${k} scores.`, A.arr('nums', a)); a.forEach((l, i) => a.forEach((h, j) => { if (h < l || h - l >= b) return; const I = a.flatMap((x, q) => (l <= x && x <= h ? [q] : [])), o = I.length >= k; if (o) b = h - l; A.step(`${l} to ${h}: ${I.length} score${I.length === 1 ? '' : 's'}${o ? `, difference ${h - l}` : ', too few'}.`, A.arr('nums', a, { hl: { ...Object.fromEntries(I.map(q => [q, o ? 'ok' : 'bad'])) } }), A.vars({ low: l, high: h, best: b === Infinity ? '–' : b })); })); A.step(`Smallest difference: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Pairs', 'k = 2', () => run([9, 4, 1, 7], 2));\nA.scenario('Groups of three', 'k = 3', () => run([9, 4, 1, 7], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Neighbours in sorted order",
+   "idea": "The best group of k scores stands together in the sorted array.",
+   "approach": "**Window of fixed size.** With the lowest and the highest score fixed, any scores between them can be used for free. So it suffices to look at `k` neighbours in sorted order: last minus first.\n\n* Time: **O(n log n)** — sorting; then one pass.\n* Space: **O(n)** — the sorted copy.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  A.step(`Choose ${k} scores.`, A.arr('nums', a)); const s = a.slice().sort((x, y) => x - y); let b = Infinity; A.step('Sort them.', A.arr('sorted', s)); for (let i = k - 1; i < s.length; i++) { const d = s[i] - s[i - k + 1]; b = Math.min(b, d); A.step(`${s[i]} − ${s[i - k + 1]} = ${d}.`, A.arr('sorted', s, { range: [i - k + 1, i], hl: { [i]: d === b ? 'ok' : 'cur', [i - k + 1]: d === b ? 'ok' : 'cur' } }), A.vars({ best: b })); } A.step(`Smallest difference: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Pairs', 'k = 2', () => run([9, 4, 1, 7], 2));\nA.scenario('Groups of three', 'k = 3', () => run([87, 60, 92, 75, 63, 90], 3));"
+  }
+ ]
+}

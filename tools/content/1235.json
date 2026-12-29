@@ -1,0 +1,31 @@
+{
+ "num": 1235,
+ "slug": "maximum-profit-in-job-scheduling",
+ "title": "Maximum Profit in Job Scheduling",
+ "diff": "Hard",
+ "topic": "Dynamic Programming",
+ "cls": "JobScheduling",
+ "order": 501,
+ "companies": 22,
+ "spec": "Job `i` runs from `startTime[i]` to `endTime[i]` and pays `profit[i]`. Choose jobs that do not overlap (one may start exactly when another\nends) and return the maximum total profit.\n\n**Example**\n```\nstart = [1,2,3,3],   end = [3,4,5,6],    profit = [50,10,40,70]       → 120\nstart = [1,2,3,4,6], end = [3,5,10,6,9], profit = [20,20,100,70,60]   → 150\nstart = [1,1,1],     end = [2,3,4],      profit = [5,6,4]             → 6\n```\n\n**Constraints**\n* `1 <= n <= 5 * 10^4`, `1 <= start < end <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DP scanning earlier jobs",
+   "idea": "Sort by start time and, for each job from the last backwards, scan forward for the next compatible job.",
+   "approach": "**Best from here on.** After sorting by start time, `best[i]` is the most profit from jobs `i..n-1`. For each job walk forward until one starts\nat or after its end, then compare taking it with skipping it.\n\n* Time: **O(n²)** — the forward walk can cross all later jobs.\n* Space: **O(n)** — order and table.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, e, p) {\n  const jobs = s.map((x, i) => [x, e[i], p[i]]).sort((a, b) => a[0] - b[0]), n = jobs.length, best = new Array(n + 1).fill(0), lab = jobs.map(j => `${j[0]}–${j[1]}: $${j[2]}`);\n  A.step('Sort by start time and work backwards. best[i] is the most profit from job i onwards.', A.arr('jobs', lab), A.arr('best', best));\n  for (let i = n - 1; i >= 0; i--) { let k = i + 1; while (k < n && jobs[k][0] < jobs[i][1]) k++; best[i] = Math.max(best[i + 1], jobs[i][2] + best[k]); A.step(`Job ${lab[i]}: walk forward to ${k < n ? `job ${lab[k]}` : 'the end'}. Take ${jobs[i][2]} + ${best[k]}, or skip for ${best[i + 1]}.`, A.arr('jobs', lab, { hl: { [i]: 'cur', [k]: 'sel' } }), A.arr('best', best, { hl: { [i]: 'ok', [k]: 'sel' } })); }\n  A.step(`Maximum profit: ${best[0]}.`, A.text('Result', best[0], 'ok'));\n}\nA.scenario('Two compatible jobs', 'profit [50,10,40,70]', () => run([1, 2, 3, 3], [3, 4, 5, 6], [50, 10, 40, 70]));"
+  },
+  {
+   "v": "v2",
+   "name": "DP with binary search",
+   "idea": "Sort jobs by end time; each job either is skipped or adds its profit to the best result ending no later than its start.",
+   "approach": "**Take it or leave it.** Sort by end time and let `dp[i]` be the best profit using the first `i` jobs. Skipping job `i` gives `dp[i - 1]`.\nTaking it gives its profit plus `dp[j]`, where `j` is how many jobs end at or before its start. The end times are sorted, so binary search\nfinds `j`.\n\n* Time: **O(n log n)** — sorting, then one binary search per job.\n* Space: **O(n)** — the order and the table.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s, e, p) {\n  const jobs = s.map((x, i) => [x, e[i], p[i]]).sort((a, b) => a[1] - b[1]), dp = [0], lab = jobs.map(j => `${j[0]}–${j[1]}: $${j[2]}`);\n  A.step('Sort the jobs by end time.', A.arr('jobs', lab), A.arr('dp', dp));\n  jobs.forEach((j, i) => {\n    let k = 0; while (k < i && jobs[k][1] <= j[0]) k++;\n    const take = dp[k] + j[2], skip = dp[i]; dp.push(Math.max(take, skip));\n    A.step(`Job ${lab[i]}. ${k} earlier job${k === 1 ? ' ends' : 's end'} by time ${j[0]}. Take: ${dp[k]} + ${j[2]} = ${take}. Skip: ${skip}. Keep ${dp[i + 1]}.`, A.arr('jobs', lab, { hl: { [i]: 'cur', ...(k ? { [k - 1]: 'sel' } : {}) } }), A.arr('dp', dp, { hl: { [k]: 'sel', [i + 1]: 'ok' } }));\n  });\n  A.step(`Maximum profit: ${dp.at(-1)}.`, A.text('Result', dp.at(-1), 'ok'));\n}\nA.scenario('Two compatible jobs', 'profit [50,10,40,70]', () => run([1, 2, 3, 3], [3, 4, 5, 6], [50, 10, 40, 70]));\nA.scenario('Five jobs', 'profit [20,20,100,70,60]', () => run([1, 2, 3, 4, 6], [3, 5, 10, 6, 9], [20, 20, 100, 70, 60]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 140,
+ "slug": "word-break-ii",
+ "title": "Word Break II",
+ "diff": "Hard",
+ "topic": "Backtracking",
+ "cls": "WordBreakII",
+ "order": 366,
+ "companies": 15,
+ "spec": "Return every way to split `s` into a space-separated sentence of dictionary words (words may be reused), in any order.\n\n**Example**\n```\ns = \"catsanddog\", wordDict = [\"cat\",\"cats\",\"and\",\"sand\",\"dog\"] → [\"cats and dog\",\"cat sand dog\"]\ns = \"catsandog\", same dict → []\n```\n\n**Constraints**\n* `1 <= s.length <= 20`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Backtracking without memory",
+   "idea": "Choose a fitting word, continue with the rest, and take it back.",
+   "approach": "**Direct search.** At each position, try all prefixes that are in the dictionary. A sentence is complete at the end of the text. Rests that cannot be split are examined again for each way that leads to them.\n\n* Time: **O(2ⁿ · n)** — up to two choices at every gap.\n* Space: **O(n + W)** — recursion depth and the dictionary with `W` letters.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s, D) {\n  const O = [], P = []; const V = (a, b, c) => [A.chars('s', s, { hl: Object.fromEntries([...Array(b - a).keys()].map(i => [a + i, c])) }), A.arr('sentence', P, { noIdx: true }), A.arr('found', O, { noIdx: true })]; A.step(`Words: ${D.join(', ')}.`, V(0, 0, '')); const f = a => { if (a === s.length) { O.push(P.join(' ')); A.step('The text is used up: a sentence.', V(0, s.length, 'ok')); return; } let any = false; for (let b = a + 1; b <= s.length; b++) { const w = s.slice(a, b); if (!D.includes(w)) continue; any = true; P.push(w); A.step(`At ${a}: take ${w}.`, V(a, b, 'cur')); f(b); P.pop(); } if (!any) A.step(`No word fits at ${a}: go back.`, V(a, s.length, 'bad')); }; f(0); A.step(`${O.length} sentence${O.length === 1 ? '' : 's'}.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Two sentences', 'catsanddog', () => run('catsanddog', ['cat', 'cats', 'and', 'sand', 'dog']));\nA.scenario('No sentence', 'catsandog', () => run('catsandog', ['cats', 'dog', 'sand', 'and', 'cat']));"
+  },
+  {
+   "v": "v2",
+   "name": "Memoized backtracking",
+   "idea": "Backtrack over dictionary-word prefixes, memoizing all sentences for each suffix.",
+   "approach": "**Memo on the start index.** `sentences(i)` lists all sentences for `s[i..]`: for each dictionary word that starts at `i`, prepend it to every\nsentence of the remainder. Cache results per index in a `HashMap`.\n\n* Time: **O(2ⁿ)** — the number of sentences itself can be exponential.\n* Space: **O(2ⁿ)** — the memoized sentences.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, dict) {\n  const words = new Set(dict), memo = new Map();\n  const sent = i => {\n    if (memo.has(i)) return memo.get(i);\n    const out = i === s.length ? [''] : [];\n    for (let j = i + 1; j <= s.length; j++) { const w = s.slice(i, j); if (!words.has(w)) continue; for (const rest of sent(j)) out.push(rest ? w + ' ' + rest : w); }\n    memo.set(i, out);\n    A.step(`Suffix \"${s.slice(i)}\" can be written as: ${out.length ? out.map(x => `\"${x}\"`).join(', ') : 'nothing'}.`, A.chars('s', s, { range: [i, s.length - 1] }), A.hashTable('memo (start → sentences)', new Map([...memo].map(([k, v]) => [k, v.length]))));\n    return out;\n  };\n  const r = sent(0);\n  A.step(`${r.length} sentence${r.length === 1 ? '' : 's'}.`, A.arr('sentences', r));\n}\nA.scenario('catsanddog', 'dict = [cat, cats, and, sand, dog]', () => run('catsanddog', ['cat', 'cats', 'and', 'sand', 'dog']));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 232,
+ "slug": "implement-queue-using-stacks",
+ "title": "Implement Queue using Stacks",
+ "diff": "Easy",
+ "topic": "Design",
+ "cls": "MyQueue",
+ "order": 248,
+ "companies": 11,
+ "spec": "Implement a FIFO queue (`push`, `pop`, `peek`, `empty`) using only two stacks (push to top, pop/peek from top, size, isEmpty).\n\n**Example**\n```\npush(1); push(2); peek() → 1; pop() → 1; empty() → false\n```\n\n**Constraints**\n* At most 100 calls; `pop`/`peek` are only called on a non-empty queue.\n\n**Follow-up:** amortized O(1) per operation.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Move at each push",
+   "idea": "Keep the front on top by moving everything twice for a new element.",
+   "approach": "**Expensive insertion.** To put the new element at the bottom, move all others to a second stack, push the new one, and move them back. Reading and removing are simple, but `push` always handles the whole queue.\n\n* Time: **O(n)** — for `push`; the other functions take O(1).\n* Space: **O(n)** — both stacks.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(O) {\n  const S = [], H = [], V = () => [A.stack('stack', S.slice()), A.stack('helper', H.slice())]; A.step('The front of the queue is always on top.', V()); for (const [o, x] of O) { if (o === 'push') { const n = S.length; while (S.length) H.push(S.pop()); if (n) A.step(`push ${x}: move ${n} element${n > 1 ? 's' : ''} to the helper.`, V()); S.push(x); A.step(`push ${x}: put it at the bottom.`, V()); while (H.length) S.push(H.pop()); if (n) A.step('Move the others back.', V()); } else if (o === 'pop') { const y = S.pop(); A.step(`pop: ${y}.`, V()); } else A.step(`peek: ${S.at(-1)}.`, V()); }\n}\nA.scenario('Push and pop', 'push 1, 2, 3 · peek · pop · push 4 · pop', () => run([['push', 1], ['push', 2], ['push', 3], ['peek'], ['pop'], ['push', 4], ['pop']]));"
+  },
+  {
+   "v": "v2",
+   "name": "Two stacks, lazy transfer",
+   "idea": "Push onto an inbox stack; pop from an outbox stack, refilling it (which reverses the order) only when it is empty.",
+   "approach": "**Inbox / outbox.** `push` goes onto `in`. `pop`/`peek` read from `out`; if `out` is empty, move everything from `in` to `out`, which reverses\nit so the oldest element is on top. Each element moves at most once.\n\n* Time: **O(1)** — amortized per operation.\n* Space: **O(n)** — the two stacks.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "A.scenario('Push and pop', 'push 1, 2, 3 · pop · push 4 · pop, pop, pop', () => {\n  const inS = [], outS = [];\n  const view = msg => A.step(msg, A.stack('in (push here)', inS), A.stack('out (pop here)', outS));\n  const pop = () => { if (!outS.length) { while (inS.length) outS.push(inS.pop()); view('out is empty: move everything from in to out. That reverses the order, so the oldest is on top.'); } const v = outS.pop(); view(`pop() → ${v}.`); };\n  for (const x of [1, 2, 3]) { inS.push(x); view(`push(${x}) onto in.`); }\n  pop(); inS.push(4); view('push(4) onto in. out still has older items, so no transfer is needed.');\n  pop(); pop(); pop();\n});"
+  }
+ ]
+}

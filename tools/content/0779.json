@@ -1,0 +1,31 @@
+{
+ "num": 779,
+ "slug": "k-th-symbol-in-grammar",
+ "title": "K-th Symbol in Grammar",
+ "diff": "Medium",
+ "topic": "Recursion",
+ "cls": "KthSymbolInGrammar",
+ "order": 447,
+ "companies": 7,
+ "spec": "Row 1 is `0`. Each next row replaces every `0` with `01` and every `1` with `10`. Return the `k`-th (1-indexed) symbol of row `n`.\n\n**Example**\n```\nrow 1: 0\nrow 2: 01\nrow 3: 0110\nrow 4: 01101001\nn = 2, k = 2 → 1;   n = 4, k = 5 → 1\n```\n\n**Constraints**\n* `1 <= n <= 30`, `1 <= k <= 2^(n-1)`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion on the parent",
+   "idea": "Look up the parent symbol in the row above; flip it if k is a right child.",
+   "approach": "**Recursion.** `kth(n, k)`: row 1 is 0. Otherwise the parent is `kth(n - 1, (k + 1) / 2)`; an odd `k` is a left child (same symbol), an\neven `k` a right child (flipped).\n\n* Time: **O(n)** — one call per row.\n* Space: **O(n)** — recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, k) {\n  const calls = [];\n  (function go(r, kk) { calls.push([r, kk]); if (r > 1) go(r - 1, Math.ceil(kk / 2)); })(n, k);\n  A.step(`kth(${n}, ${k}) asks for its parent in the row above, until row 1.`, A.stack('calls', calls.map(([r, kk]) => `kth(${r}, ${kk})`)));\n  let v = 0;\n  for (let i = calls.length - 1; i >= 0; i--) {\n    const [r, kk] = calls[i];\n    if (r === 1) { A.step('kth(1, 1) = 0.', A.vars({ value: 0 })); continue; }\n    v = kk % 2 ? v : 1 - v;\n    A.step(`kth(${r}, ${kk}): k is ${kk % 2 ? 'odd, a left child: copy' : 'even, a right child: flip'} → ${v}.`, A.stack('calls', calls.slice(0, i + 1).map(([a, b]) => `kth(${a}, ${b})`)), A.vars({ value: v }));\n  }\n  A.step(`Answer: ${v}.`, A.text('Result', v, 'ok'));\n}\nA.scenario('Row 4', 'n = 4, k = 5', () => run(4, 5));"
+  },
+  {
+   "v": "v2",
+   "name": "Parity of the bits of k − 1",
+   "idea": "Each step right in the binary expansion of k − 1 flips the symbol, so the answer is the parity of its 1-bits.",
+   "approach": "**Parent chain.** Symbol `k-1` (0-indexed) of a row comes from symbol `(k-1)/2` of the row above: a left child copies its parent, a\nright child flips it. Reading `k-1` in binary from the top, every 1-bit is a \"right child\" step and flips the symbol. So the answer is the\nparity of the number of 1-bits in `k-1`; `n` does not matter.\n\n* Time: **O(1)** — a bit count.\n* Space: **O(1)**.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(n, k) {\n  let row = '0'; const rows = [row]; for (let i = 1; i < n; i++) { row = [...row].map(c => (c === '0' ? '01' : '10')).join(''); rows.push(row); }\n  A.step(`Row 1 is 0; each 0 becomes 01 and each 1 becomes 10. Find symbol ${k} of row ${n}.`, ...rows.map((r, i) => A.chars(`row ${i + 1}`, r)));\n  let idx = k - 1; const path = [];\n  for (let r = n; r >= 1; r--) { path.unshift([r, idx]); idx = Math.floor(idx / 2); }\n  path.forEach(([r, i], p) => { if (p === 0) A.step(`Row 1, index 0: the root, 0.`, A.chars('row 1', rows[0], { hl: { 0: 'cur' } })); else A.step(`Row ${r}, index ${i}: a ${i % 2 ? 'right child, which flips' : 'left child, which copies'} its parent → ${rows[r - 1][i]}.`, A.chars(`row ${r}`, rows[r - 1], { hl: { [i]: i % 2 ? 'alt' : 'cur' } })); });\n  const bits = (k - 1).toString(2), ones = [...bits].filter(c => c === '1').length;\n  A.step(`k − 1 = ${k - 1} = ${bits} in binary has ${ones} one-bit${ones === 1 ? '' : 's'} (right turns), so the symbol is ${ones % 2}.`, A.text('Result', ones % 2, 'ok'));\n}\nA.scenario('Row 4', 'n = 4, k = 5', () => run(4, 5));\nA.scenario('Row 5', 'n = 5, k = 12', () => run(5, 12));"
+  }
+ ]
+}

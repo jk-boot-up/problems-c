@@ -1,0 +1,31 @@
+{
+ "num": 633,
+ "slug": "sum-of-square-numbers",
+ "title": "Sum of Square Numbers",
+ "diff": "Medium",
+ "topic": "Two Pointers",
+ "cls": "SumOfSquareNumbers",
+ "order": 811,
+ "companies": 6,
+ "spec": "Return whether there are integers `a` and `b` with `a² + b² = c`.\n\n**Example**\n```\n5 → true   (1 + 4)\n3 → false\n```\n\n**Constraints**\n* `0 <= c <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Check the prime factors",
+   "idea": "By Fermat's theorem, primes of the form 4k + 3 must occur an even number of times.",
+   "approach": "**Number theory.** A number is a sum of two squares exactly if in its factorization every prime `p ≡ 3 (mod 4)` has an even exponent. Divide out the factors up to the square root; the rest is 1 or a prime.\n\n* Time: **O(√c)** — trial division, often much shorter because `c` shrinks.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(c) {\n  const z = c, F = []; A.step(`Factorize ${c}.`, A.vars({ rest: c })); for (let p = 2; p * p <= c; p++) { let e = 0; while (c % p === 0) { c /= p; e++; } if (!e) { A.step(`${p} is not a factor.`, A.vars({ rest: c })); continue; } F.push(`${p}^${e}`); const b = p % 4 === 3 && e % 2; A.step(`Factor ${p} with exponent ${e}; ${p} leaves ${p % 4} when divided by 4${b ? ': an odd exponent is not allowed' : ''}.`, A.arr('factors', F, { noIdx: true, hl: { [F.length - 1]: b ? 'bad' : 'ok' } }), A.vars({ rest: c })); if (b) { A.step(`${z} is not a sum of two squares.`, A.text('Result', false, 'bad')); return; } } const o = c % 4 !== 3; A.step(`The rest ${c} leaves ${c % 4} when divided by 4: ${o ? 'fine' : 'not allowed'}.`, A.arr('factors', F, { noIdx: true })); A.step(`${z} is ${o ? '' : 'not '}a sum of two squares.`, A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Even exponent of 3', 'c = 90', () => run(90));\nA.scenario('Odd exponent of 7', 'c = 140', () => run(140));"
+  },
+  {
+   "v": "v2",
+   "name": "Close in from both sides",
+   "idea": "Compare the sum of squares with c and move the pointer that brings it closer.",
+   "approach": "**Two pointers.** Start with `a = 0` and `b = ⌊√c⌋`. If the sum is too small, only a larger `a` helps; if too large, only a smaller `b`. No possible pair is skipped. The sum needs `long long`.\n\n* Time: **O(√c)** — one of the pointers moves in each step.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(c) {\n  let a = 0, b = Math.floor(Math.sqrt(c)); const L = [...Array(b + 1).keys()]; A.step(`Numbers up to √${c}.`, A.arr('numbers', L), A.arr('squares', L.map(x => x * x))); while (a <= b) { const s = a * a + b * b; A.step(`${a}² + ${b}² = ${s}: ${s === c ? 'found' : s < c ? 'too small, raise a' : 'too large, lower b'}.`, A.arr('numbers', L, { hl: { [a]: s === c ? 'ok' : 'cur', [b]: s === c ? 'ok' : 'alt' } }), A.vars({ a, b, sum: s })); if (s === c) { A.step(`${c} is a sum of two squares.`, A.text('Result', true, 'ok')); return; } if (s < c) a++; else b--; } A.step('The pointers passed each other: no pair exists.', A.text('Result', false, 'bad'));\n}\nA.scenario('Found', 'c = 65', () => run(65));\nA.scenario('Not possible', 'c = 43', () => run(43));"
+  }
+ ]
+}

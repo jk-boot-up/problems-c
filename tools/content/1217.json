@@ -1,0 +1,31 @@
+{
+ "num": 1217,
+ "slug": "minimum-cost-to-move-chips-to-the-same-position",
+ "title": "Minimum Cost to Move Chips to The Same Position",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "MoveChips",
+ "order": 876,
+ "companies": 5,
+ "spec": "Moving a chip by 2 costs 0, moving it by 1 costs 1. Return the lowest cost to bring all chips to one position.\n\n**Example**\n```\n[1,2,3]        → 1\n[2,2,2,3,3]    → 2\n[1,1000000000] → 1\n```\n\n**Constraints**\n* `1 <= position.length <= 100`, positions up to `10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try each position as target",
+   "idea": "Compute the cost of moving all chips to the place of each chip.",
+   "approach": "**Direct from the rules.** An odd distance costs 1, an even one nothing. The target can always be the position of some chip.\n\n* Time: **O(n²)** — `n` targets, `n` chips each.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(p) {\n  let b = p.length; A.step('Every chip position is a possible target.', A.arr('position', p)); p.forEach((t, i) => { const c = p.map(x => Math.abs(x - t) % 2), s = c.reduce((x, y) => x + y); b = Math.min(b, s); A.step(`Target ${t}: cost ${s}.`, A.arr('position', p, { hl: { [i]: 'cur' } }), A.arr('cost per chip', c, { hl: Object.fromEntries(c.map((x, j) => [j, x ? 'bad' : 'ok'])) }), A.vars({ best: b })); }); A.step(`Lowest cost: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two odd chips', '[2,2,2,3,3]', () => run([2, 2, 2, 3, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Count odd and even",
+   "idea": "Moves by 2 are free, so only the parity of a position matters.",
+   "approach": "**Two piles.** All chips on even positions can gather for free, and so can the odd ones. Then the smaller pile moves by 1.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(p) {\n  let o = 0, e = 0; A.step('Moves by 2 are free.', A.arr('position', p)); p.forEach((x, i) => { x % 2 ? o++ : e++; A.step(`Position ${x} is ${x % 2 ? 'odd' : 'even'}.`, A.arr('position', p, { hl: { [i]: x % 2 ? 'alt' : 'ok' } }), A.vars({ odd: o, even: e })); }); A.step(`Gather both piles for free, then move the smaller one: ${Math.min(o, e)}.`, A.vars({ odd: o, even: e }), A.text('Result', Math.min(o, e), 'ok'));\n}\nA.scenario('Two odd chips', '[2,2,2,3,3]', () => run([2, 2, 2, 3, 3]));\nA.scenario('Far apart', '[1,7,10,1000]', () => run([1, 7, 10, 1000]));"
+  }
+ ]
+}

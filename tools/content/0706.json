@@ -1,0 +1,31 @@
+{
+ "num": 706,
+ "slug": "design-hashmap",
+ "title": "Design HashMap",
+ "diff": "Easy",
+ "topic": "Design",
+ "cls": "DesignHashMap",
+ "order": 247,
+ "companies": 11,
+ "spec": "Design a hash map **without** any built-in hash table library:\n* `put(key, value)`: insert or update;\n* `get(key)`: the value, or `-1` if the key is absent;\n* `remove(key)`.\n\n**Example**\n```\nput(1,1); put(2,2); get(1) → 1; get(3) → -1; put(2,1); get(2) → 1; remove(2); get(2) → -1\n```\n\n**Constraints**\n* `0 <= key, value <= 10^6`; at most `10^4` calls.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Array with all keys",
+   "idea": "The key is the index, and -1 means that it is absent.",
+   "approach": "**Direct addressing.** Keys go up to 10⁶, so one array with a place for each possible key is enough. There are no collisions and no hash function, but the array has its full size even for a single entry.\n\n* Time: **O(1)** — for every function.\n* Space: **O(R)** — `R` is the number of possible keys.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(O) {\n  const a = new Array(10).fill(-1), V = h => A.arr('values (first 10 of 1,000,001)', a, { hl: h }); A.step('Every key has its own place.', V({})); for (const [o, k, v] of O) { if (o === 'put') { const u = a[k] >= 0; a[k] = v; A.step(`put ${k}: ${u ? 'overwrite with' : 'write'} ${v}.`, V({ [k]: 'ok' })); } else if (o === 'get') A.step(`get ${k}: ${a[k] < 0 ? 'absent, return -1' : `return ${a[k]}`}.`, V({ [k]: a[k] < 0 ? 'bad' : 'cur' })); else { a[k] = -1; A.step(`remove ${k}: write -1.`, V({ [k]: 'bad' })); } }\n}\nA.scenario('Write, read, remove', 'keys 1 to 7', () => run([['put', 1, 10], ['put', 7, 70], ['get', 1], ['get', 3], ['put', 7, 77], ['get', 7], ['remove', 1], ['get', 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Separate chaining with resizing",
+   "idea": "An array of buckets indexed by a hash of the key; colliding keys share a bucket's linked list; grow when it gets crowded.",
+   "approach": "**Buckets + chaining.** Keys are spread with `h ^ (h >>> 16)` and masked to a power-of-two bucket count. Each bucket holds a singly linked\nlist of `(key, value)` nodes. When the number of entries exceeds 75% of the bucket count, double the array and re-insert every node, which\nkeeps chains short.\n\n* Time: **O(1)** — average per operation.\n* Space: **O(n)** — one node per key plus the bucket array.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "A.scenario('Collisions and growth', 'put 1, 9, 17, 2 · get 9 · remove 9 · then grow', () => {\n  const m = new Map();\n  const view = (msg, hl) => A.step(msg, A.hashTable('buckets', m, { capacity: 8, hl }));\n  view('An array of 8 buckets. A key goes to bucket (hash ^ hash >>> 16) & 7, which for small ints is key mod 8.');\n  for (const [k, v] of [[1, 10], [9, 90], [17, 170], [2, 20]]) { m.set(k, v); view(`put(${k}, ${v}): bucket ${k & 7}.${[1, 9, 17].includes(k) && k !== 1 ? ' That bucket already holds a key, so the new node is chained in front.' : ''}`, k); }\n  view('get(9): go to bucket 1 and walk its chain until key 9 is found: 90.', 9);\n  m.delete(9); view('remove(9): unlink its node from bucket 1’s chain.');\n  for (const k of [3, 4, 5, 6]) m.set(k, k * 10);\n  view('More than 75% of 8 buckets are used (7 entries > 6), so the array doubles to 16 buckets and every key is re-bucketed.');\n});"
+  }
+ ]
+}

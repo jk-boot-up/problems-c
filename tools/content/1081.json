@@ -1,0 +1,31 @@
+{
+ "num": 1081,
+ "slug": "smallest-subsequence-of-distinct-characters",
+ "title": "Smallest Subsequence of Distinct Characters",
+ "diff": "Medium",
+ "topic": "Monotonic Stack",
+ "cls": "SmallestDistinctSubsequence",
+ "order": 574,
+ "companies": 9,
+ "spec": "Return the smallest subsequence of `s` (alphabetically) that contains every distinct character of `s` exactly once.\n\n**Example**\n```\n\"bcabc\"    → \"abc\"\n\"cbacdcbc\" → \"acdb\"\n```\n\n**Constraints**\n* `1 <= s.length <= 1000`, lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all subsequences",
+   "idea": "Build every subsequence without repeated letters and keep the smallest complete one.",
+   "approach": "**Take or skip.** At each position, skip the letter, or take it if it is not used yet. At the end compare the complete results.\n\n* Time: **O(n · 2^n)** — two choices per position, and comparing results.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s) {\n  const need = new Set(s).size; let best = null; A.step(`Collect subsequences with all ${need} letters.`, A.chars('s', s));\n  (function f(i, t) { if (t.length === need) { const w = t.map(k => s[k]).join(''), b = best === null || w < best; if (b) best = w; A.step(`\"${w}\"${b ? ' is the smallest so far' : ''}.`, A.chars('s', s, { hl: Object.fromEntries(t.map(k => [k, b ? 'ok' : 'sel'])) }), A.vars({ best })); return; } if (i === s.length) return; if (!t.some(k => s[k] === s[i])) f(i + 1, [...t, i]); f(i + 1, t); })(0, []);\n  A.step(`Smallest: \"${best}\".`, A.text('Result', best, 'ok'));\n}\nA.scenario('Short word', '\"bcabc\"', () => run('bcabc'));"
+  },
+  {
+   "v": "v2",
+   "name": "Greedy stack",
+   "idea": "Keep the result rising; a larger letter may leave only if another copy of it is still to come.",
+   "approach": "**Count what is left.** Go through `s` with the number of copies still ahead for each letter. Skip letters already in the result. Before adding a letter, remove larger ones from the end of the result as long as they appear again later.\n\n* Time: **O(n)** — each letter is added and removed at most once per copy.\n* Space: **O(1)** — 26 counters and at most 26 letters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const c = {}; [...s].forEach(x => (c[x] = (c[x] || 0) + 1)); const st = []; A.step('Count the copies of each letter.', A.chars('s', s), A.map('still ahead', c));\n  [...s].forEach((x, i) => { c[x]--; if (st.includes(x)) { A.step(`'${x}' is in the result already.`, A.chars('s', s, { hl: { [i]: 'bad' } }), A.map('still ahead', c), A.stack('result', st)); return; } const p = []; while (st.length && st.at(-1) > x && c[st.at(-1)] > 0) p.push(st.pop()); const k = st.length && st.at(-1) > x; st.push(x); A.step(`${p.length ? `Remove ${p.join(', ')}: larger and still ahead. ` : k ? `'${st.at(-2)}' is larger but has no copy left, so it stays. ` : ''}Add '${x}'.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.map('still ahead', c), A.stack('result', st)); });\n  A.step(`Result: \"${st.join('')}\".`, A.text('Result', st.join(''), 'ok'));\n}\nA.scenario('LeetCode example', '\"cbacdcbc\"', () => run('cbacdcbc'));\nA.scenario('Word with few repeats', '\"leetcode\"', () => run('leetcode'));"
+  }
+ ]
+}

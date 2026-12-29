@@ -1,0 +1,31 @@
+{
+ "num": 907,
+ "slug": "sum-of-subarray-minimums",
+ "title": "Sum of Subarray Minimums",
+ "diff": "Medium",
+ "topic": "Monotonic Stack",
+ "cls": "SumSubarrayMins",
+ "order": 521,
+ "companies": 15,
+ "spec": "Return the sum of `min(b)` over every contiguous subarray `b` of `arr`, modulo `10^9 + 7`.\n\n**Example**\n```\n[3,1,2,4]        → 17   (3+1+2+4 + 1+1+2 + 1+1 + 1)\n[11,81,94,43,3]  → 444\n```\n\n**Constraints**\n* `1 <= arr.length, arr[i] <= 3 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Running minimum from every start",
+   "idea": "Extend each start to the right, keeping the minimum so far and adding it each time.",
+   "approach": "**Brute force.** For a fixed start, the minimum of the subarray ending at `j` is the smaller of the previous minimum and `arr[j]`.\n\n* Time: **O(n²)** — every subarray once.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let sum = 0; A.step('Extend every start to the right and track the minimum.', A.arr('arr', a));\n  for (let i = 0; i < a.length; i++) { let m = a[i]; for (let j = i; j < a.length; j++) { m = Math.min(m, a[j]); sum += m; A.step(`Subarray ${i}..${j}: minimum ${m}.`, A.arr('arr', a, { range: [i, j], hl: { [j]: 'cur' } }), A.vars({ min: m, sum })); } }\n  A.step(`Sum: ${sum}.`, A.text('Result', sum, 'ok'));\n}\nA.scenario('LeetCode example', '[3,1,2,4]', () => run([3, 1, 2, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Monotonic stack of contributions",
+   "idea": "Ask how many subarrays each element is the minimum of, instead of finding the minimum of each subarray.",
+   "approach": "**Contribution of each element.** `arr[i]` is the minimum of all subarrays that stay between the previous smaller element at `l` and the next smaller-or-equal element at\n`r`: `(i - l) * (r - i)` of them. A stack of rising values finds both borders: when an element is popped, the new element is its right border and\nthe one below it on the stack is its left border. Treating equal values as smaller on only one side avoids double counting.\n\n* Time: **O(n)** — each index is pushed and popped once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const st = []; let sum = 0; A.step('Keep a stack of rising values. Popping a value reveals both of its borders.', A.arr('arr', a), A.stack('stack (values)', []));\n  for (let r = 0; r <= a.length; r++) { while (st.length && (r === a.length || a[st.at(-1)] >= a[r])) { const i = st.pop(), l = st.length ? st.at(-1) : -1, c = (i - l) * (r - i); sum += a[i] * c; A.step(`${a[i]} is the minimum of ${i - l} × ${r - i} = ${c} subarrays: add ${a[i] * c}.`, A.arr('arr', a, { range: [l + 1, r - 1], hl: { [i]: 'ok', ...(r < a.length ? { [r]: 'bad' } : {}) } }), A.stack('stack (values)', st.map(x => a[x])), A.vars({ sum })); } if (r < a.length) { st.push(r); A.step(`Push ${a[r]}.`, A.arr('arr', a, { hl: { [r]: 'cur' } }), A.stack('stack (values)', st.map(x => a[x])), A.vars({ sum })); } }\n  A.step(`The sum of all minimums is ${sum}.`, A.text('Result', sum, 'ok'));\n}\nA.scenario('LeetCode example', '[3,1,2,4]', () => run([3, 1, 2, 4]));\nA.scenario('Equal values', '[2,2,2]', () => run([2, 2, 2]));"
+  }
+ ]
+}

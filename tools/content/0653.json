@@ -1,0 +1,31 @@
+{
+ "num": 653,
+ "slug": "two-sum-iv-input-is-a-bst",
+ "title": "Two Sum IV - Input is a BST",
+ "diff": "Easy",
+ "topic": "Binary Search Tree",
+ "cls": "TwoSumIV",
+ "order": 314,
+ "companies": 7,
+ "spec": "Return `true` if two different nodes of the BST have values summing to `k`.\n\n**Example**\n```\nroot = [5,3,6,2,4,null,7], k = 9 → true,   k = 28 → false\n```\n\n**Constraints**\n* `1 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search the partner in the tree",
+   "idea": "For each node, look up the missing number like in any search tree.",
+   "approach": "**Use the order.** The partner `k - val` is searched from the root. It must be another node, so a number cannot be its own partner.\n\n* Time: **O(n · h)** — one search per node; O(n log n) in a balanced tree, O(n²) for a chain.\n* Space: **O(h)** — recursion depth, up to `n`.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(V, k) {\n  const R = A.mkTree(V); A.step(`Search two numbers with the sum ${k}.`, A.tree('tree', R)); const f = x => { if (!x) return false; const w = k - x.val, P = []; let y = R; while (y && y.val !== w) { P.push(y); y = w < y.val ? y.left : y.right; } const o = y && y !== x; A.step(`${x.val} needs ${w}: ${o ? 'found' : y ? 'this is the node itself' : 'not there'}.`, A.tree('tree', R, { hl: { ...Object.fromEntries(P.map(p => [p.id, 'sel'])), ...(o ? { [y.id]: 'ok' } : {}), [x.id]: 'cur' } })); return o || f(x.left) || f(x.right); }; const r = !!f(R); A.step(r ? 'A pair exists.' : 'No pair exists.', A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('Pair exists', 'k = 9', () => run([5, 3, 6, 2, 4, null, 7], 9));\nA.scenario('No pair', 'k = 28', () => run([5, 3, 6, 2, 4, null, 7], 28));"
+  },
+  {
+   "v": "v2",
+   "name": "DFS with a seen set",
+   "idea": "Traverse the tree, checking whether k − value has already been seen.",
+   "approach": "**Hash set.** Visit every node; if `k - val` is in the `HashMap`, return true; otherwise add `val`.\n\n* Time: **O(n)** — each node once.\n* Space: **O(n)** — the set.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr, k) {\n  const root = A.mkTree(arr), seen = new Set(), st = [root], hl = {};\n  while (st.length) {\n    const n = st.pop();\n    if (seen.has(k - n.val)) { hl[n.id] = 'ok'; A.step(`${n.val} needs ${k - n.val}, which was already seen. Found a pair.`, A.tree('BST', root, { hl }), A.hashTable('seen', seen, { hl: k - n.val }), A.text('Result', 'true', 'ok')); return; }\n    seen.add(n.val); hl[n.id] = 'sel';\n    A.step(`${n.val} needs ${k - n.val}: not seen yet. Remember ${n.val}.`, A.tree('BST', root, { hl: { ...hl, [n.id]: 'cur' } }), A.hashTable('seen', seen, { hl: n.val }));\n    if (n.left) st.push(n.left); if (n.right) st.push(n.right);\n  }\n  A.step('No pair adds up to k.', A.text('Result', 'false', 'bad'));\n}\nA.scenario('k = 9', 'root = [5,3,6,2,4,null,7]', () => run([5, 3, 6, 2, 4, null, 7], 9));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1888,
+ "slug": "minimum-number-of-flips-to-make-the-binary-string-alternating",
+ "title": "Minimum Number of Flips to Make the Binary String Alternating",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "AlternatingRotation",
+ "order": 940,
+ "companies": 5,
+ "spec": "Two operations are allowed on the binary string `s`: move the first character to the end (free), or flip any character (cost 1). Return the lowest cost to make `s` alternating.\n\n**Example**\n```\n\"111000\" → 2\n\"010\"    → 0\n\"1110\"   → 1\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count for each rotation",
+   "idea": "Compare every rotation with the pattern from the start.",
+   "approach": "**Brute force.** `(r + i) mod n` reads the rotated string without building it.\n\n* Time: **O(n²)** — `n` rotations with `n` comparisons each.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s) {\n  const n = s.length, P = [...s].map((_, i) => i % 2); let b = n; A.step('Compare each rotation with 0101….', A.chars('s', s), A.chars('pattern', P)); for (let r = 0; r < n; r++) { const t = s.slice(r) + s.slice(0, r), w = [...t].filter((c, i) => +c !== i % 2).length; b = Math.min(b, w, n - w); A.step(`${t}: ${w} wrong, or ${n - w} for the opposite pattern.`, A.chars('rotation', t, { hl: Object.fromEntries([...t].map((c, i) => [i, +c !== i % 2 ? 'bad' : 'ok'])) }), A.chars('pattern', P), A.vars({ best: b })); } A.step(`${b} flip${b === 1 ? '' : 's'}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('A rotation solves it', '\"01001\"', () => run('01001'));"
+  },
+  {
+   "v": "v2",
+   "name": "Rotate the counter, not the string",
+   "idea": "Moving a character to the end changes the number of wrong places by at most one.",
+   "approach": "**Window over the doubled string.** Count the characters that differ from `0101…`. The other pattern `1010…` differs at all other places, so its cost is `n - wrong`. A rotation removes index `i` and adds the same character at index `i + n`. For even `n`, nothing changes; for odd `n`, the character now belongs to the other parity.\n\n* Time: **O(n)** — constant work per rotation.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const n = s.length, D = s + s, W = (i, p) => +D[i] !== (i + p) % 2; let b = n; A.step('Rotations of s are windows in s + s.', A.chars('s + s', D)); for (let r = 0; r < n; r++) { const h = {}; let w = 0; for (let i = r; i < r + n; i++) if (W(i, 0)) w++; const q = w <= n - w ? 0 : 1; for (let i = r; i < r + n; i++) h[i] = W(i, q) ? 'bad' : 'ok'; b = Math.min(b, w, n - w); A.step(`Rotation by ${r}: ${w} differ from 0101…, ${n - w} from 1010….`, A.chars('s + s', D, { range: [r, r + n - 1], hl: h }), A.vars({ best: b })); } A.step(`${b} flip${b === 1 ? '' : 's'}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('A rotation solves it', '\"01001\"', () => run('01001'));\nA.scenario('Even length', '\"111000\"', () => run('111000'));"
+  }
+ ]
+}

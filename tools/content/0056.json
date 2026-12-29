@@ -1,0 +1,31 @@
+{
+ "num": 56,
+ "slug": "merge-intervals",
+ "title": "Merge Intervals",
+ "diff": "Medium",
+ "topic": "Intervals",
+ "cls": "MergeIntervals",
+ "order": 48,
+ "companies": 98,
+ "spec": "Given an array of `intervals` where `intervals[i] = [start, end]`, merge all overlapping intervals and return the\nnon-overlapping intervals that cover exactly the same ranges.\n\n**Example 1**\n```\nInput:  [[1,3],[2,6],[8,10],[15,18]]\nOutput: [[1,6],[8,10],[15,18]]\n```\n\n**Example 2**\n```\nInput:  [[1,4],[4,5]]\nOutput: [[1,5]]   (touching intervals overlap)\n```\n\n**Constraints**\n* `1 <= intervals.length <= 10^4`; `0 <= start <= end <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Insert one after the other",
+   "idea": "Keep a sorted list of separate intervals and merge each new one into it.",
+   "approach": "**Insert interval, repeated.** For a new interval, copy all intervals that end before it, absorb all that overlap, and then copy the rest. The list stays sorted and without overlaps, so no sorting is needed in advance.\n\n* Time: **O(n²)** — each insertion goes through the whole list.\n* Space: **O(n)** — the list.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(I) {\n  let L = []; const F = x => x.map(([a, b]) => `${a}–${b}`); A.step('Begin with an empty list.', A.arr('intervals', F(I)), A.arr('merged', [], { noIdx: true })); I.forEach(([a, b], i) => { let s = a, e = b; const O = L.filter(x => x[1] >= a && x[0] <= b); L.forEach(x => { if (x[1] >= s && x[0] <= e) { s = Math.min(s, x[0]); e = Math.max(e, x[1]); } }); const N = [...L.filter(x => x[1] < s), [s, e], ...L.filter(x => x[0] > e)]; A.step(O.length ? `${a} to ${b} overlaps ${F(O).join(' and ')}: merge to ${s} to ${e}.` : `${a} to ${b} overlaps nothing: insert it at its place.`, A.arr('intervals', F(I), { hl: { [i]: 'cur' } }), A.arr('merged', F(N), { noIdx: true, hl: { [N.findIndex(x => x[0] === s)]: 'ok' } })); L = N; }); A.step(`${L.length} intervals remain.`, A.arr('Result', F(L), { noIdx: true }));\n}\nA.scenario('Two overlaps', '[[1,3],[2,6],[8,10],[15,18]]', () => run([[1, 3], [2, 6], [8, 10], [15, 18]]));\nA.scenario('Unsorted and nested', '[[2,3],[0,5],[1,4],[6,7]]', () => run([[2, 3], [0, 5], [1, 4], [6, 7]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort, then sweep",
+   "idea": "Sort by start; each interval either overlaps the last merged one (extend it) or starts a new one.",
+   "approach": "**Sort and sweep.** Sort by start. Keep the last merged interval; if the next start is `<=` its end, extend the end to the\nmaximum of both ends. Otherwise append the next interval as a new merged interval.\n\n* Time: **O(n log n)** — sorting; the sweep is linear.\n* Space: **O(n)** — the output (plus the sort's stack).",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(iv) {\n  const s = iv.map(x => x.slice()).sort((a, b) => a[0] - b[0]), out = [];\n  const lab = a => a.map(x => `[${x[0]},${x[1]}]`);\n  A.step('Sort the intervals by start.', A.arr('input', lab(iv)), A.arr('sorted', lab(s)));\n  s.forEach((c, i) => {\n    const last = out[out.length - 1];\n    if (last && c[0] <= last[1]) { const old = last[1]; last[1] = Math.max(last[1], c[1]); A.step(`[${c}] starts at ${c[0]}, which is at most the last end ${old}, so they overlap. Extend the end to ${last[1]}.`, A.arr('sorted', lab(s), { hl: { [i]: 'cur' } }), A.arr('merged', lab(out), { hl: { [out.length - 1]: 'sel' } })); }\n    else { out.push(c.slice()); A.step(last ? `[${c}] starts after ${last[1]}, so there is no overlap. Start a new interval.` : `Start with [${c}].`, A.arr('sorted', lab(s), { hl: { [i]: 'cur' } }), A.arr('merged', lab(out), { hl: { [out.length - 1]: 'ok' } })); }\n  });\n  A.step(`Merged: ${lab(out).join(' ')}.`, A.arr('merged', lab(out), { hl: out.map((_, i) => [i, 'ok']) }));\n}\nA.scenario('Classic', '[[1,3],[2,6],[8,10],[15,18]]', () => run([[1, 3], [2, 6], [8, 10], [15, 18]]));\nA.scenario('Unsorted and nested', '[[2,3],[0,5],[1,4],[6,7]]', () => run([[2, 3], [0, 5], [1, 4], [6, 7]]));"
+  }
+ ]
+}

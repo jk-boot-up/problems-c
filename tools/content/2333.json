@@ -1,0 +1,31 @@
+{
+ "num": 2333,
+ "slug": "minimum-sum-of-squared-difference",
+ "title": "Minimum Sum of Squared Difference",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "MinSumSquaredDifference",
+ "order": 744,
+ "companies": 6,
+ "spec": "Change elements of `nums1` by ±1 at most `k1` times and elements of `nums2` at most `k2` times. Return the smallest possible sum of `(nums1[i] - nums2[i])²`.\n\n**Example**\n```\n[1,2,3,4], [2,10,20,19], k1 = 0, k2 = 0 → 579\n[1,4,10,12], [5,8,6,9], k1 = 1, k2 = 1  → 43\n```\n\n**Constraints**\n* `n <= 10^5`, values up to `10^5`, `k1, k2 <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort and lower in levels",
+   "idea": "Sort the differences and lower the whole group at the top to the next value.",
+   "approach": "**Water level.** The `w` largest differences have the same height. Lowering all of them to the next value costs `w` times the gap. If the budget is not enough, they end at two neighbouring heights.\n\n* Time: **O(n log n)** — sorting; one step per element afterwards.\n* Space: **O(n)** — the differences.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, b, k) {\n  const d = a.map((x, i) => Math.abs(x - b[i])).sort((x, y) => x - y), n = d.length; A.step('Sort the differences.', A.arr('difference', d), A.vars({ steps: k })); let i = n - 1, h = d[i]; while (h > 0) { while (i > 0 && d[i - 1] >= h) i--; const w = n - i, x = i ? d[i - 1] : 0, c = w * (h - x), H = Object.fromEntries([...Array(w).keys()].map(j => [i + j, 'ok'])); if (c > k) { const q = Math.floor(k / w), l = k % w; for (let j = i; j < n; j++) d[j] = h - q - (j - i < l ? 1 : 0); A.step(`${k} step${k === 1 ? '' : 's'} for ${w} differences of ${h}: not enough for the level ${x}. ${l} end at ${h - q - 1}, ${w - l} at ${h - q}.`, A.arr('difference', d, { hl: H }), A.vars({ steps: 0 })); break; } k -= c; h = x; for (let j = i; j < n; j++) d[j] = h; A.step(`Lower ${w} difference${w > 1 ? 's' : ''} to ${x} for ${c} step${c === 1 ? '' : 's'}.`, A.arr('difference', d, { hl: H }), A.vars({ steps: k })); } const s = d.reduce((x, y) => x + y * y, 0); A.step(`Sum of squares: ${d.map(x => `${x}²`).join(' + ')}.`, A.arr('difference', d)); A.step(`Result ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Many steps', '9 steps', () => run([1, 2, 9, 4], [7, 3, 4, 9], 9));"
+  },
+  {
+   "v": "v2",
+   "name": "Lower the largest differences in buckets",
+   "idea": "Both budgets act on the differences; always lower the largest ones, a whole level at a time.",
+   "approach": "**Only differences count.** One step in either array changes one difference by 1, so there are `k1 + k2` steps. Lowering `d` to `d - 1` saves `2d - 1`: the largest first. Count how many differences have each size. From the top, move as many as the budget allows from size `d` to `d - 1`.\n\n* Time: **O(n + V)** — `V` is the largest difference.\n* Space: **O(V)** — the buckets.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b, k) {\n  const D = a.map((x, i) => Math.abs(x - b[i])), c = new Array(Math.max(...D) + 1).fill(0); D.forEach(d => c[d]++); A.step('Compute the differences.', A.arr('nums1', a), A.arr('nums2', b), A.arr('difference', D)); A.step(`Count them by size. ${k} step${k === 1 ? '' : 's'} may be used.`, A.arr('how many have each size', c)); let s = 0; for (let d = c.length - 1; d > 0; d--) { if (!c[d]) continue; const l = Math.min(k, c[d]); k -= l; c[d - 1] += l; c[d] -= l; s += c[d] * d * d; A.step(l ? `Lower ${l} difference${l > 1 ? 's' : ''} from ${d} to ${d - 1}.${c[d] ? ` ${c[d]} stay at ${d}.` : ''}` : `No steps are left: ${c[d]} × ${d}² = ${c[d] * d * d}.`, A.arr('how many have each size', c, { hl: { [d]: 'cur', ...(l ? { [d - 1]: 'ok' } : {}) } }), A.vars({ 'steps left': k, sum: s })); } A.step(`Sum of squares: ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Two steps', 'k1 = 1, k2 = 1', () => run([1, 4, 10, 12], [5, 8, 6, 9], 2));\nA.scenario('Many steps', '9 steps', () => run([1, 2, 9, 4], [7, 3, 4, 9], 9));"
+  }
+ ]
+}

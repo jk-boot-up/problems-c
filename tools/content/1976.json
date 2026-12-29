@@ -1,0 +1,31 @@
+{
+ "num": 1976,
+ "slug": "number-of-ways-to-arrive-at-destination",
+ "title": "Number of Ways to Arrive at Destination",
+ "diff": "Medium",
+ "topic": "Shortest Path",
+ "cls": "CountShortestPaths",
+ "order": 842,
+ "companies": 6,
+ "spec": "`roads[i] = [u, v, time]` are roads in both directions between `n` intersections. Return in how many ways one can travel from 0 to `n - 1` in the shortest possible time, modulo `10^9 + 7`.\n\n**Example**\n```\nn = 7, roads = [[0,6,7],[0,1,2],[1,2,3],[1,3,3],[6,3,3],[3,5,1],[6,5,1],[2,5,1],[0,4,5],[4,6,2]] → 4\nn = 2, roads = [[1,0,10]] → 1\n```\n\n**Constraints**\n* `1 <= n <= 200`, times up to `10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Floyd-Warshall with counters",
+   "idea": "Allow one intermediate node after another and combine the ways.",
+   "approach": "**All pairs.** For each intermediate node `k`, a pair `(i, j)` can use the ways from `i` to `k` times the ways from `k` to `j`. A shorter time replaces the counter, an equal one adds to it. Every shortest path is counted once, namely when its largest inner node is `k`.\n\n* Time: **O(n³)** — three nested loops; 8 million steps for 200 nodes.\n* Space: **O(n²)** — two tables.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(n, R, P) {\n  const T = [...Array(n)].map((_, i) => [...Array(n)].map((_, j) => (i === j ? 0 : Infinity))), W = T.map((r, i) => r.map((_, j) => +(i === j))); R.forEach(([a, b, t]) => { T[a][b] = T[b][a] = t; W[a][b] = W[b][a] = 1; }); const V = (k, h) => [A.graph('roads with times', P.map(([x, y], i) => ({ id: i, label: i, x, y })), R, { hl: { [k]: 'cur' } }), A.grid('time', T.map(r => r.map(x => (x === Infinity ? '' : x))), { hl: h }), A.grid('ways', W, { hl: h })]; A.step('Start with the direct roads.', V(-1, {})); for (let k = 0; k < n; k++) { const h = {}; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if (i === k || j === k || T[i][k] + T[k][j] === Infinity) continue; const t = T[i][k] + T[k][j], w = W[i][k] * W[k][j]; if (t < T[i][j]) { T[i][j] = t; W[i][j] = w; h[`${i},${j}`] = 'cur'; } else if (t === T[i][j] && i !== j) { W[i][j] += w; h[`${i},${j}`] = 'ok'; } } A.step(`Allow ways through ${k}: ${Object.keys(h).length} entries change.`, V(k, h)); } A.step(`${W[0][n - 1]} ways from 0 to ${n - 1}.`, A.text('Result', W[0][n - 1], 'ok'));\n}\nA.scenario('Two equal ways', '4 intersections', () => run(4, [[0, 1, 2], [0, 2, 3], [1, 3, 4], [2, 3, 3], [1, 2, 2]], [[40, 120], [190, 40], [190, 200], [340, 120]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Dijkstra with counters",
+   "idea": "When a node is reached equally fast in another way, add the number of ways.",
+   "approach": "**Count along the way.** Dijkstra finishes the nodes in the order of their distance. For each edge: a shorter time replaces both time and number of ways; an equal time adds the ways of the current node. All times are positive, so the counter of a node is final when it is taken from the heap.\n\n* Time: **O(e log e)** — heap operations for `e` roads.\n* Space: **O(n + e)** — adjacency lists and heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(n, R, P) {\n  const D = new Array(n).fill(Infinity), W = new Array(n).fill(0), F = {}, N = P.map(([x, y], i) => ({ id: i, label: i, x, y })), E = R.map(r => [r[0], r[1], r[2]]); D[0] = 0; W[0] = 1; const V = h => [A.graph('roads with times', N, E, { hl: { ...F, ...h } }), A.arr('shortest time', D.map(x => (x === Infinity ? '' : x))), A.arr('ways', W)]; A.step('Start at 0 with one way.', V({ 0: 'cur' })); for (;;) { let u = -1; for (let i = 0; i < n; i++) if (!F[i] && D[i] < Infinity && (u < 0 || D[i] < D[u])) u = i; if (u < 0) break; F[u] = 'sel'; const t = [], h = { [u]: 'cur' }; for (const [a, b, w] of R) { if (a !== u && b !== u) continue; const v = a === u ? b : a, x = D[u] + w; if (x < D[v]) { D[v] = x; W[v] = W[u]; t.push(`${v} in ${x} with ${W[u]} way${W[u] > 1 ? 's' : ''}`); h[v] = 'alt'; } else if (x === D[v]) { W[v] += W[u]; t.push(`${v} equally fast, add ${W[u]}`); h[v] = 'ok'; } } A.step(`Finish ${u} (time ${D[u]}): ${t.join('; ') || 'nothing improves'}.`, V(h)); } A.step(`${W[n - 1]} way${W[n - 1] === 1 ? '' : 's'} with time ${D[n - 1]}.`, A.text('Result', W[n - 1], 'ok'));\n}\nA.scenario('Seven intersections', '10 roads', () => run(7, [[0, 6, 7], [0, 1, 2], [1, 2, 3], [1, 3, 3], [6, 3, 3], [3, 5, 1], [6, 5, 1], [2, 5, 1], [0, 4, 5], [4, 6, 2]], [[30, 120], [120, 40], [210, 30], [230, 110], [120, 215], [320, 70], [320, 180]]));\nA.scenario('Two equal ways', '4 intersections', () => run(4, [[0, 1, 2], [0, 2, 3], [1, 3, 4], [2, 3, 3], [1, 2, 2]], [[40, 120], [190, 40], [190, 200], [340, 120]]));"
+  }
+ ]
+}

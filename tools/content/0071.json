@@ -1,0 +1,31 @@
+{
+ "num": 71,
+ "slug": "simplify-path",
+ "title": "Simplify Path",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "SimplifyPath",
+ "order": 52,
+ "companies": 19,
+ "spec": "Convert an absolute Unix-style `path` to its **canonical** form:\n* `.` means the current directory and `..` the parent directory (staying at `/` if already there);\n* multiple slashes count as one; other names, including `...`, are directory names;\n* the result starts with one `/`, separates directories with single slashes and has no trailing slash.\n\n**Example 1**\n```\nInput:  path = \"/home//foo/\"\nOutput: \"/home/foo\"\n```\n\n**Example 2**\n```\nInput:  path = \"/a/./b/../../c/\"\nOutput: \"/c\"\n```\n\n**Example 3**\n```\nInput:  path = \"/.../a/../b/c/../d/./\"\nOutput: \"/.../b/d\"\n```\n\n**Constraints**\n* `1 <= path.length <= 3000`; letters, digits, `.`, `/`, `_`; starts with `/`.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "From the right",
+   "idea": "Read the parts backwards and count how many must be skipped.",
+   "approach": "**Look at the end first.** A `..` removes the next real name to its left. So go from the last part to the first and count the open `..`. A name is dropped if the counter is above 0; otherwise it surely belongs to the result and is put in front.\n\n* Time: **O(n)** — one pass; the names are joined at the end.\n* Space: **O(n)** — the parts.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(p) {\n  const P = p.split('/').filter(x => x), N = []; let k = 0; const H = {}; A.step('Split at the slashes and begin at the end.', A.arr('parts', P)); for (let i = P.length - 1; i >= 0; i--) { const x = P[i]; let t; if (x === '.') { t = 'A single dot changes nothing.'; H[i] = 'sel'; } else if (x === '..') { k++; t = 'Two dots: skip one more name.'; H[i] = 'alt'; } else if (k) { k--; t = `${x} is removed by two dots further right.`; H[i] = 'bad'; } else { N.unshift(x); t = `${x} belongs to the path.`; H[i] = 'ok'; } A.step(t, A.arr('parts', P, { hl: { ...H } }), A.arr('names', N, { noIdx: true }), A.vars({ skip: k })); } A.step(`/${N.join('/')}.`, A.text('Result', `/${N.join('/')}`, 'ok'));\n}\nA.scenario('Up and down', '/a/./b/../../c/', () => run('/a/./b/../../c/'));\nA.scenario('Three dots are a name', '/.../a/../b//c/', () => run('/.../a/../b//c/'));"
+  },
+  {
+   "v": "v2",
+   "name": "Stack of directories",
+   "idea": "Split on '/', push real directory names, pop on '..', ignore '.' and empty parts.",
+   "approach": "**Stack.** Split on `/`. Skip empty parts and `.`; for `..` pop if possible; otherwise push the name. Join the stack from bottom\nto top with `/`.\n\n* Time: **O(n)** — splitting and joining are linear.\n* Space: **O(n)** — the parts and the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(path) {\n  const parts = path.split('/'), st = [];\n  A.step('Split the path on slashes and process each part.', A.text('path', path), A.arr('parts', parts.map(p => p || '∅')));\n  parts.forEach((p, i) => {\n    const show = A.arr('parts', parts.map(x => x || '∅'), { hl: { [i]: p === '..' ? 'bad' : p && p !== '.' ? 'ok' : 'dim' } });\n    if (!p || p === '.') A.step(p ? '\".\" means the current directory. Ignore it.' : 'An empty part comes from repeated or edge slashes. Ignore it.', show, A.stack('directories', st));\n    else if (p === '..') { const g = st.pop(); A.step(g ? `\"..\" goes up one level: pop \"${g}\".` : '\"..\" at the root stays at the root.', show, A.stack('directories', st)); }\n    else { st.push(p); A.step(`\"${p}\" is a directory name. Push it.`, show, A.stack('directories', st)); }\n  });\n  A.step(`Join the stack with slashes: \"/${st.join('/')}\".`, A.stack('directories', st), A.text('Result', '/' + st.join('/'), 'ok'));\n}\nA.scenario('Up and down', 'path = \"/a/./b/../../c/\"', () => run('/a/./b/../../c/'));\nA.scenario('Three dots is a name', 'path = \"/.../a/../b//c/\"', () => run('/.../a/../b//c/'));"
+  }
+ ]
+}

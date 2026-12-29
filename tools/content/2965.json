@@ -1,0 +1,31 @@
+{
+ "num": 2965,
+ "slug": "find-missing-and-repeated-values",
+ "title": "Find Missing and Repeated Values",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "MissingAndRepeated",
+ "order": 812,
+ "companies": 6,
+ "spec": "An `n × n` grid contains the numbers `1 … n²`, but `a` occurs twice and `b` is missing. Return `[a, b]`.\n\n**Example**\n```\n[[1,3],[2,2]]             → [2,4]\n[[9,1,7],[8,9,2],[3,4,6]] → [9,5]\n```\n\n**Constraints**\n* `2 <= n <= 50`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count the numbers",
+   "idea": "Mark each number; the one with count 2 is repeated, the one with 0 is missing.",
+   "approach": "**Counters.** One counter for each number from 1 to n².\n\n* Time: **O(n²)** — grid and counters.\n* Space: **O(n²)** — the counters.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(G) {\n  const n = G.length, c = new Array(n * n + 1).fill(0); c[0] = '–'; A.step('One counter for each number.', A.grid('grid', G), A.arr('count', c)); G.forEach((r, i) => { r.forEach(x => c[x]++); A.step(`Count row ${i}.`, A.grid('grid', G, { hl: Object.fromEntries(r.map((_, j) => [`${i},${j}`, 'cur'])) }), A.arr('count', c, { hl: Object.fromEntries(r.map(x => [x, c[x] > 1 ? 'bad' : 'ok'])) })); }); const a = c.indexOf(2), b = c.indexOf(0); A.step(`${a} has the count 2 and ${b} the count 0.`, A.arr('count', c, { hl: { [a]: 'ok', [b]: 'bad' } })); A.step('Done.', A.arr('Result', [a, b]));\n}\nA.scenario('Larger grid', '3 × 3', () => run([[9, 1, 7], [8, 9, 2], [3, 4, 6]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sum and sum of squares",
+   "idea": "Two equations give the two unknown numbers.",
+   "approach": "**Differences.** Compared with the expected sums, the sum differs by `d = a - b` and the sum of squares by `q = a² - b² = (a - b)(a + b)`. So `a + b = q / d`, and both numbers follow.\n\n* Time: **O(n²)** — one pass over the grid.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(G) {\n  let d = 0, q = 0, e = 1; A.step('Compare the numbers with 1, 2, 3, …', A.grid('grid', G)); G.forEach((r, i) => { const f = e; r.forEach(x => { d += x - e; q += x * x - e * e; e++; }); A.step(`Row ${i}: subtract ${f} to ${e - 1} and their squares.`, A.grid('grid', G, { hl: Object.fromEntries(r.map((_, j) => [`${i},${j}`, 'cur'])) }), A.vars({ 'difference of sums': d, 'difference of squares': q })); }); A.step(`a − b = ${d} and (a − b)(a + b) = ${q}, so a + b = ${q / d}.`, A.vars({ 'a − b': d, 'a + b': q / d })); const a = (q / d + d) / 2, b = (q / d - d) / 2; A.step(`a = ${a} occurs twice, b = ${b} is missing.`, A.grid('grid', G, { hl: Object.fromEntries(G.flatMap((r, i) => r.map((x, j) => [`${i},${j}`, x === a ? 'ok' : '']))) }), A.arr('Result', [a, b]));\n}\nA.scenario('Larger grid', '3 × 3', () => run([[9, 1, 7], [8, 9, 2], [3, 4, 6]]));\nA.scenario('Small grid', '2 × 2', () => run([[1, 3], [2, 2]]));"
+  }
+ ]
+}

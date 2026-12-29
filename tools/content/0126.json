@@ -1,0 +1,31 @@
+{
+ "num": 126,
+ "slug": "word-ladder-ii",
+ "title": "Word Ladder II",
+ "diff": "Hard",
+ "topic": "Graph BFS",
+ "cls": "WordLadderII",
+ "order": 518,
+ "companies": 15,
+ "spec": "Return **all** shortest transformation sequences from `beginWord` to `endWord`, changing one letter at a time, where every word after the first must be in `wordList`.\n\n**Example**\n```\nhit → cog, [hot,dot,dog,lot,log,cog] → [[hit,hot,dot,dog,cog],[hit,hot,lot,log,cog]]\nhit → cog, [hot,dot,dog,lot,log]     → []\n```\n\n**Constraints**\n* word length up to `5`, up to `500` distinct words",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "BFS over whole paths",
+   "idea": "Keep complete paths in the queue; the first level that reaches the end word holds all answers.",
+   "approach": "**Queue of paths.** Extend every path of the current level by each unused neighbour. Words are removed only after a level is finished, so several paths may share a\nword on the same level. Stop after the level in which `endWord` appears.\n\n* Time: **O(P · N · L)** — `P` partial paths may be exponential in the worst case.\n* Space: **O(P · N)** — all partial paths are stored.",
+   "tc": "n3",
+   "sc": "exp",
+   "trace": "const near = (a, b) => [...a].filter((c, i) => c !== b[i]).length === 1;\nfunction run(s, e, list) {\n  let un = list.filter(w => w !== s), L = [[s]], ans = []; A.step('Keep whole paths and extend all of them by one word per level.', A.arr('unused words', un, { noIdx: true }), A.grid('paths', L));\n  while (L.length && !ans.length) { const nx = []; for (const p of L) for (const w of un) if (near(p.at(-1), w)) nx.push([...p, w]); const used = new Set(nx.map(p => p.at(-1))); un = un.filter(w => !used.has(w)); ans = nx.filter(p => p.at(-1) === e); A.step(nx.length ? `${nx.length} path${nx.length === 1 ? '' : 's'} now. Remove ${[...used].join(', ')} from the unused words.` : 'No path can be extended.', A.arr('unused words', un, { noIdx: true }), A.grid('paths', nx.length ? nx : [['none']])); L = nx; }\n  A.step(`${ans.length} shortest sequence${ans.length === 1 ? '' : 's'} to \"${e}\".`, A.grid('Result', ans.length ? ans : [['none']]));\n}\nA.scenario('Two ladders', 'hit → cog', () => run('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']));"
+  },
+  {
+   "v": "v2",
+   "name": "BFS distances, then backtrack",
+   "idea": "BFS records how far each word is from the start; walk back from the end through words exactly one step closer.",
+   "approach": "**Layers first, paths second.** A BFS from `beginWord` stores the distance of every reachable word. Then a depth-first search starts at `endWord` and only steps to\nneighbours whose distance is exactly one less, so every completed path is a shortest one and no dead ends are explored.\n\n* Time: **O(N · L · 26 + P)** — `N` words of length `L`, plus the size `P` of the output.\n* Space: **O(N · L)** — distances and the current path.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "const near = (a, b) => [...a].filter((c, i) => c !== b[i]).length === 1;\nfunction run(s, e, list) {\n  const W = [...new Set([s, ...list])], nodes = W.map(w => ({ id: w })), ed = []; W.forEach((a, i) => W.slice(i + 1).forEach(b => near(a, b) && ed.push([a, b])));\n  A.step('Words that differ in one letter are neighbours.', A.graph('words', nodes, ed, { hl: { [s]: 'cur', [e]: 'alt' } }));\n  if (!list.includes(e)) { A.step(`\"${e}\" is not in the list.`, A.graph('words', nodes, ed)); A.step('No sequence is possible.', A.text('Result', '[]', 'bad')); return; }\n  const d = new Map([[s, 0]]); let L = [s];\n  while (L.length && !d.has(e)) { const nx = []; for (const w of L) for (const x of W) if (near(w, x) && !d.has(x)) { d.set(x, d.get(w) + 1); nx.push(x); } A.step(`Distance ${d.get(nx[0]) ?? '–'}: ${nx.join(', ') || 'nothing new'}.`, A.graph('words', nodes, ed, { hl: Object.fromEntries([...d.keys()].map(w => [w, nx.includes(w) ? 'cur' : 'sel'])) }), A.map('distance', d)); L = nx; }\n  const out = []; (function back(w, p) { if (!d.get(w)) { out.push(p); A.step(`Walking back to the start gives ${p.join(' → ')}.`, A.graph('words', nodes, ed, { hl: Object.fromEntries(p.map(x => [x, 'ok'])) }), A.arr('found', out.map(x => x.join(' ')), { noIdx: true })); return; } for (const x of W) if (near(w, x) && d.get(x) === d.get(w) - 1) back(x, [x, ...p]); })(e, [e]);\n  A.step(`${out.length} shortest sequence${out.length === 1 ? '' : 's'}.`, A.grid('Result', out));\n}\nA.scenario('Two ladders', 'hit → cog', () => run('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']));\nA.scenario('End word missing', 'hit → cog', () => run('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log']));"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+#include "add_two_integers.h"
+
+int sum(int num1, int num2) {
+    return num1 + num2;
+}

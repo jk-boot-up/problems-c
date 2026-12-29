@@ -1,0 +1,63 @@
+# 989. Add to Array-Form of Integer — v2: The number is the carry
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Array &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/add-to-array-form-of-integer/)
+
+## Problem
+
+`num` holds the digits of an integer from left to right. Return the digits of `num + k`.
+
+**Example**
+```
+[1,2,0,0], k = 34 → [1,2,3,4]
+[2,7,4], k = 181  → [4,5,5]
+[2,1,5], k = 806  → [1,0,2,1]
+```
+
+**Constraints**
+* up to `10^4` digits, `1 <= k <= 10^4`
+
+## Approach: The number is the carry
+
+> Add the whole number k at the last digit and carry the rest to the left.
+
+**One variable.** `k` itself is used as the carry: add the current digit to `k`, write `k % 10` and keep `k / 10`. The loop ends when both the digits and the carry are used up. The digits come out from right to left, so reverse the list at the end.
+
+* Time: **O(n + log k)** — one step per digit.
+* Space: **O(1)** — besides the result.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/add_to_array_form.h` | Interface, with who frees what |
+| `src/add_to_array_form.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_add_to_array_form.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-blocks-of-nine-digits](../v1-blocks-of-nine-digits/README.md): Blocks of nine digits (`O(n)` time, `O(n)` space)

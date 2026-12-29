@@ -1,0 +1,59 @@
+# 153. Find Minimum in Rotated Sorted Array — v1: Look for the break
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
+
+## Problem
+
+A sorted array of **unique** values was rotated between 1 and n times. Return its minimum element in O(log n).
+
+**Example**
+```
+[3,4,5,1,2] → 1,  [4,5,6,7,0,1,2] → 0,  [11,13,15,17] → 11
+```
+
+**Constraints**
+* `1 <= n <= 5000`; values are unique.
+
+## Approach: Look for the break
+
+> Go right until a number is smaller than the one before.
+
+**Linear search.** In a rotated sorted array, there is at most one falling place, and the minimum stands directly behind it. Without such a place, the first number is the minimum.
+
+* Time: **O(n)** — one pass.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/find_minimum_rotated.h` | Interface, with who frees what |
+| `src/find_minimum_rotated.c` | Solution |
+| `tests/test_find_minimum_rotated.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-binary-search-against-the-right-end](../v2-binary-search-against-the-right-end/README.md): Binary search against the right end (`O(log n)` time, `O(1)` space)

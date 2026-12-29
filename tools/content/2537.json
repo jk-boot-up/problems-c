@@ -1,0 +1,31 @@
+{
+ "num": 2537,
+ "slug": "count-the-number-of-good-subarrays",
+ "title": "Count the Number of Good Subarrays",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "GoodSubarraysWithPairs",
+ "order": 750,
+ "companies": 7,
+ "spec": "A subarray is good if it contains at least `k` pairs of equal elements at different indices. Return the number of good subarrays.\n\n**Example**\n```\n[1,1,1,1,1], k = 10    → 1\n[3,1,4,3,2,2,4], k = 2 → 4\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from every start",
+   "idea": "For each start, find the first end with enough pairs; all later ends count too.",
+   "approach": "**Brute force with a shortcut.** Extending never loses pairs, so after the first good end `j` there are `n - j` good subarrays for this start.\n\n* Time: **O(n²)** — a scan per start.\n* Space: **O(n)** — the counts.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  let g = 0; const n = a.length; A.step(`For each start, extend until there are ${k} pairs.`, A.arr('nums', a)); for (let i = 0; i < n; i++) { const c = {}; let p = 0, j = i; for (; j < n; j++) { p += c[a[j]] || 0; c[a[j]] = (c[a[j]] || 0) + 1; if (p >= k) break; } if (j < n) g += n - j; A.step(j < n ? `From ${i}: ${k} pairs at end ${j}, so ${n - j} good subarray${n - j > 1 ? 's' : ''}.` : `From ${i}: only ${p} pair${p === 1 ? '' : 's'} up to the end.`, A.arr('nums', a, { range: [i, Math.min(j, n - 1)], hl: j < n ? { [j]: 'ok' } : {} }), A.vars({ good: g })); } A.step(`${g} good subarrays.`, A.text('Result', g, 'ok'));\n}\nA.scenario('Three different values', 'k = 2', () => run([3, 1, 4, 3, 2, 2, 4], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Smallest window with k pairs",
+   "idea": "If a window has enough pairs, every longer one that starts further left has them too.",
+   "approach": "**Count by the right end.** A new element `x` forms `count(x)` new pairs. While the window has at least `k` pairs, remove elements on the left. After that, all starts before `from` belong to good subarrays: add `from`.\n\n* Time: **O(n)** — both ends move only forward.\n* Space: **O(n)** — the counts.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const c = {}; let p = 0, g = 0, f = 0; A.step(`Look for subarrays with at least ${k} pairs.`, A.arr('nums', a)); a.forEach((x, i) => { const n = c[x] || 0; c[x] = n + 1; p += n; const o = f, P = p; while (p >= k) { const y = a[f++]; c[y]--; p -= c[y]; } g += f; A.step(`Add ${x}: ${n} new pair${n === 1 ? '' : 's'}, ${P} in total. ${f > o ? `Remove ${f - o} on the left until fewer than ${k} remain. ` : ''}${f ? `${f} start${f > 1 ? 's' : ''} give${f > 1 ? '' : 's'} a good subarray.` : 'No good subarray ends here.'}`, A.arr('nums', a, { hl: { ...Object.fromEntries([...Array(f).keys()].map(j => [j, 'ok'])), [i]: 'cur' }, range: f <= i ? [f, i] : undefined }), A.map('count in the window', Object.fromEntries(Object.entries(c).filter(e => e[1]))), A.vars({ pairs: p, good: g })); }); A.step(`${g} good subarrays.`, A.text('Result', g, 'ok'));\n}\nA.scenario('Three different values', 'k = 2', () => run([3, 1, 4, 3, 2, 2, 4], 2));\nA.scenario('Equal numbers', 'k = 3', () => run([1, 1, 1, 1, 1], 3));"
+  }
+ ]
+}

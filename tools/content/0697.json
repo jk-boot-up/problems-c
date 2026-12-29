@@ -1,0 +1,31 @@
+{
+ "num": 697,
+ "slug": "degree-of-an-array",
+ "title": "Degree of an Array",
+ "diff": "Easy",
+ "topic": "Hashmap",
+ "cls": "DegreeOfArray",
+ "order": 540,
+ "companies": 12,
+ "spec": "The degree of an array is the highest number of times any value occurs. Return the length of the shortest contiguous subarray of `nums` with the same degree as `nums`.\n\n**Example**\n```\n[1,2,2,3,1]      → 2\n[1,2,2,3,1,4,2]  → 6\n```\n\n**Constraints**\n* `1 <= nums.length <= 50000`, `0 <= nums[i] < 50000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Measure every subarray",
+   "idea": "Count values from every start and stop when the degree of the whole array is reached.",
+   "approach": "**Brute force.** First find the degree. Then extend from each start, counting values, until some count equals the degree.\n\n* Time: **O(n²)** — every start and end.\n* Space: **O(n)** — the counts.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const all = {}; a.forEach(x => (all[x] = (all[x] || 0) + 1)); const d = Math.max(...Object.values(all)); let best = a.length; A.step(`The degree of the array is ${d}.`, A.arr('nums', a), A.map('count', all));\n  a.forEach((_, i) => { const c = {}; let j = i; for (; j < a.length; j++) if ((c[a[j]] = (c[a[j]] || 0) + 1) === d) break; const ok = j < a.length; if (ok) best = Math.min(best, j - i + 1); A.step(ok ? `From ${i}, degree ${d} is reached at ${j}: length ${j - i + 1}.` : `From ${i}, degree ${d} is never reached.`, A.arr('nums', a, { range: [i, Math.min(j, a.length - 1)], hl: { [i]: ok ? 'ok' : 'bad' } }), A.vars({ best })); });\n  A.step(`Shortest: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Two values tie', '[1,2,2,3,1]', () => run([1, 2, 2, 3, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "First index and count per value",
+   "idea": "The shortest subarray with the full degree runs from the first to the last copy of a most frequent value.",
+   "approach": "**First to last copy.** A subarray with the same degree must hold every copy of one of the most frequent values, so its shortest form starts at the first copy and ends at the last. Record the first index and count while\nscanning; whenever a value sets a new highest count, or ties it with a shorter span, update the answer.\n\n* Time: **O(n)** — one pass.\n* Space: **O(n)** — two maps.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const f = {}, c = {}; let d = 0, best = 0; A.step('Remember where each value first appears and how often it has been seen.', A.arr('nums', a));\n  a.forEach((x, i) => { f[x] ??= i; c[x] = (c[x] || 0) + 1; const l = i - f[x] + 1, w = c[x] > d || (c[x] === d && l < best); if (w) { d = c[x]; best = l; } A.step(`${x} seen ${c[x]} time${c[x] > 1 ? 's' : ''}, spanning ${l}. ${w ? 'New best.' : 'No improvement.'}`, A.arr('nums', a, { range: [f[x], i], hl: { [i]: w ? 'ok' : 'cur' } }), A.map('count', c), A.vars({ degree: d, best })); });\n  A.step(`Shortest subarray with degree ${d}: length ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Two values tie', '[1,2,2,3,1]', () => run([1, 2, 2, 3, 1]));\nA.scenario('One clear winner', '[1,2,2,3,1,4,2]', () => run([1, 2, 2, 3, 1, 4, 2]));"
+  }
+ ]
+}

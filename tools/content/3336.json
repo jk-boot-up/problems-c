@@ -1,0 +1,31 @@
+{
+ "num": 3336,
+ "slug": "find-the-number-of-subsequences-with-equal-gcd",
+ "title": "Find the Number of Subsequences With Equal GCD",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "EqualGcdSubsequences",
+ "order": 853,
+ "companies": 6,
+ "spec": "Count the pairs of non-empty subsequences of `nums` that have no index in common and the same greatest common divisor, modulo `10^9 + 7`. The order of the two matters.\n\n**Example**\n```\n[1,2,3,4]  → 10\n[10,20,30] → 2\n[1,1,1,1]  → 50\n```\n\n**Constraints**\n* `1 <= nums.length, nums[i] <= 200`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all assignments",
+   "idea": "Put each number into the first, the second or no subsequence.",
+   "approach": "**Recursion.** Carry both divisors along and compare them at the end. Every combination is visited separately.\n\n* Time: **O(3^n)** — three choices per number.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a) {\n  const G = (x, y) => (y ? G(y, x % y) : x), S = []; let t = 0; A.step('Assign each number: 1 for the first, 2 for the second, – for none.', A.arr('nums', a)); (function f(i, p, q) { if (i === a.length) { const o = p === q && p > 0; if (o) t++; A.step(`${o ? `Both divisors are ${p}` : !p || !q ? 'One subsequence is empty' : `Divisors ${p} and ${q}`}.`, A.arr('nums', a), A.arr('assignment', S, { noIdx: true, hl: Object.fromEntries(S.map((x, k) => [k, x === '–' ? '' : o ? 'ok' : x === 1 ? 'cur' : 'alt'])) }), A.vars({ pairs: t })); return; } S.push('–'); f(i + 1, p, q); S.pop(); S.push(1); f(i + 1, G(p, a[i]), q); S.pop(); S.push(2); f(i + 1, p, G(q, a[i])); S.pop(); })(0, 0, 0); A.step(`${t} pairs.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Multiples of ten', '[10,20,30]', () => run([10, 20, 30]));"
+  },
+  {
+   "v": "v2",
+   "name": "DP over both divisors",
+   "idea": "Each number goes to the first, the second or neither subsequence; only both greatest common divisors matter.",
+   "approach": "**State = two divisors.** `ways[a][b]` counts the assignments so far with the divisors `a` and `b`; 0 stands for an empty subsequence, since `gcd(0, x) = x`. For every number, each state goes on in three ways: skip, `gcd(a, x)`, or `gcd(b, x)`. At the end, add `ways[g][g]` for all `g > 0`. A precomputed gcd table saves time.\n\n* Time: **O(n · V²)** — `V` is the largest number.\n* Space: **O(V²)** — two tables.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(a) {\n  const G = (x, y) => (y ? G(y, x % y) : x); let W = { '0, 0': 1 }; const S = () => Object.fromEntries(Object.entries(W).sort((p, q) => p[0].localeCompare(q[0], 'en', { numeric: true }))); A.step('State: divisor of the first and of the second subsequence. 0 means empty.', A.arr('nums', a), A.map('ways', S())); a.forEach((x, i) => { const N = { ...W }; for (const [k, w] of Object.entries(W)) { const [p, q] = k.split(', ').map(Number); for (const t of [`${G(p, x)}, ${q}`, `${p}, ${G(q, x)}`]) N[t] = (N[t] || 0) + w; } W = N; A.step(`Number ${x}: skip it, or put it into the first or second one. ${Object.keys(W).length} states.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.map('ways', S())); }); const E = Object.entries(W).filter(([k]) => { const [p, q] = k.split(', '); return p === q && p !== '0'; }); let t = 0; E.forEach(([k, w]) => { t += w; A.step(`Equal divisors ${k.split(', ')[0]}: ${w} way${w === 1 ? '' : 's'}.`, A.map('ways', S(), { hl: k }), A.vars({ total: t })); }); if (!E.length) A.step('No state has equal divisors.', A.map('ways', S())); A.step(`${t} pairs.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Multiples of ten', '[10,20,30]', () => run([10, 20, 30]));\nA.scenario('One to four', '[1,2,3,4]', () => run([1, 2, 3, 4]));"
+  }
+ ]
+}

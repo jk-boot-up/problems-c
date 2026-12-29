@@ -1,0 +1,31 @@
+{
+ "num": 76,
+ "slug": "minimum-window-substring",
+ "title": "Minimum Window Substring",
+ "diff": "Hard",
+ "topic": "Sliding Window",
+ "cls": "MinimumWindowSubstring",
+ "order": 32,
+ "companies": 33,
+ "spec": "Given strings `s` and `t`, return the **shortest substring** of `s` that contains every character of `t` (including duplicates).\nReturn `\"\"` if there is none. The answer is unique when it exists.\n\n**Example 1**\n```\nInput:  s = \"ADOBECODEBANC\", t = \"ABC\"\nOutput: \"BANC\"\n```\n\n**Example 2**\n```\nInput:  s = \"a\", t = \"a\"\nOutput: \"a\"\n```\n\n**Example 3**\n```\nInput:  s = \"a\", t = \"aa\"\nOutput: \"\"\n```\n\n**Constraints**\n* `1 <= s.length, t.length <= 10^5`; upper- and lower-case letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from each start",
+   "idea": "For every start, go right until all letters are found.",
+   "approach": "**Brute force.** Count down the needed letters from each start index. As soon as nothing is missing, this is the shortest window for this start.\n\n* Time: **O(m²)** — up to `m` steps for each of the `m` starts, `m` is the length of `s`.\n* Space: **O(1)** — 128 counters.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s, t) {\n  let b = ''; A.step(`Search a window with ${[...t].join(', ')}.`, A.chars('s', s)); for (let i = 0; i < s.length; i++) { const N = [...t]; let j = i; for (; j < s.length; j++) { const k = N.indexOf(s[j]); if (k >= 0) N.splice(k, 1); if (!N.length) break; } const o = j < s.length; if (o && (!b || j - i + 1 < b.length)) b = s.slice(i, j + 1); A.step(o ? `From ${i}: complete at ${j}, length ${j - i + 1}.` : `From ${i}: ${N.join(', ')} missing at the end.`, A.chars('s', s, { range: [i, Math.min(j, s.length - 1)], hl: { [i]: 'cur', [j]: 'ok' } }), A.text('best', b || '(none)')); } A.step(b ? `Shortest window: ${b}.` : 'There is no window.', A.text('Result', `\"${b}\"`, b ? 'ok' : 'bad'));\n}\nA.scenario('Several windows', 's = \"ADOBECODEBANC\", t = \"ABC\"', () => run('ADOBECODEBANC', 'ABC'));\nA.scenario('Letter needed twice', 's = \"abca\", t = \"aa\"', () => run('abca', 'aa'));"
+  },
+  {
+   "v": "v2",
+   "name": "Sliding window with counts",
+   "idea": "Expand right until the window covers t, then shrink left as far as it stays covering; remember the smallest.",
+   "approach": "**Sliding window.** `need[c]` counts what `t` still needs; `missing` is how many characters are still missing.\nMove `right`: if `need[s[right]] > 0`, it fills a gap (`missing--`); decrement `need` either way. When `missing == 0`, shrink from\nthe left while `need[s[left]] < 0` (that character is in surplus), record the window, then give up `s[left]` to keep searching.\n\n* Time: **O(m + n)** — each pointer passes over s once, plus one pass over t.\n* Space: **O(1)** — a fixed 128-entry count array.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s, t) {\n  const need = new Map(); for (const c of t) need.set(c, (need.get(c) || 0) + 1);\n  let missing = t.length, left = 0, bs = 0, bl = Infinity;\n  const needView = () => new Map([...need].filter(([c]) => t.includes(c)));\n  A.step(`We need the characters of \"${t}\". Expand right until nothing is missing, then shrink left.`, A.chars('s', s), A.map('still needed', needView()), A.vars({ missing }));\n  for (let r = 0; r < s.length; r++) {\n    const c = s[r], useful = (need.get(c) || 0) > 0;\n    need.set(c, (need.get(c) || 0) - 1); if (useful) missing--;\n    A.step(useful ? `'${c}' fills a gap. ${missing} character${missing === 1 ? '' : 's'} still missing.` : `'${c}' is not needed right now.`, A.chars('s', s, { range: [left, r], hl: { [r]: useful ? 'ok' : 'cur' } }), A.map('still needed', needView()), A.vars({ missing, best: bl === Infinity ? '-' : s.substr(bs, bl) }));\n    while (missing === 0) {\n      if (r - left + 1 < bl) { bl = r - left + 1; bs = left; A.step(`The window \"${s.slice(left, r + 1)}\" covers t. It is the smallest so far.`, A.chars('s', s, { range: [left, r], hl: [...Array(r - left + 1).keys()].map(x => [left + x, 'sel']) }), A.vars({ missing, best: s.substr(bs, bl) })); }\n      const d = s[left]; need.set(d, need.get(d) + 1);\n      if (need.get(d) > 0) { missing++; A.step(`Removing '${d}' from the left breaks the cover. Go back to expanding.`, A.chars('s', s, { range: [left, r], hl: { [left]: 'bad' } }), A.map('still needed', needView()), A.vars({ missing })); }\n      left++;\n    }\n  }\n  const res = bl === Infinity ? '' : s.substr(bs, bl);\n  A.step(res ? `The minimum window is \"${res}\".` : 'No window covers t, so the answer is \"\".', A.chars('s', s, res ? { range: [bs, bs + bl - 1] } : {}), A.text('Result', `\"${res}\"`, res ? 'ok' : 'bad'));\n}\nA.scenario('Classic', 's = \"ADOBECODEBANC\", t = \"ABC\"', () => run('ADOBECODEBANC', 'ABC'));\nA.scenario('Edge: impossible', 's = \"ab\", t = \"aa\"', () => run('ab', 'aa'));"
+  }
+ ]
+}

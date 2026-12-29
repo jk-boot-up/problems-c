@@ -1,0 +1,31 @@
+{
+ "num": 321,
+ "slug": "create-maximum-number",
+ "title": "Create Maximum Number",
+ "diff": "Hard",
+ "topic": "Monotonic Stack",
+ "cls": "CreateMaximumNumber",
+ "order": 632,
+ "companies": 8,
+ "spec": "`nums1` and `nums2` hold the digits of two numbers. Create the largest number with `k` digits taken from both, keeping the order of digits within each array. Return its digits.\n\n**Example**\n```\n[3,4,6,5], [9,1,2,5,8,3], k = 5 → [9,8,6,5,3]\n[6,7], [6,0,4], k = 5           → [6,7,6,0,4]\n[3,9], [8,9], k = 3             → [9,8,9]\n```\n\n**Constraints**\n* `1 <= m, n <= 500`, `1 <= k <= m + n`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all selections",
+   "idea": "At every step, take any later digit from one of the arrays.",
+   "approach": "**Recursion.** The largest number is the best over all next digits, from either array, followed by the best continuation. Only the largest possible next digit can be right, but it may occur in several places, and all of them are tried.\n\n* Time: **O(2^(m + n))** — many equal digits lead to many branches.\n* Space: **O(k)** — recursion depth and the current digits.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a, b, k) {\n  let best = ''; A.step('The next digit must be the largest that leaves enough digits.', A.arr('nums1', a), A.arr('nums2', b)); (function f(i, j, o, ha, hb) { if (o.length === k) { const w = o > best; if (w) best = o; A.step(`Complete: ${o}${w ? ', the largest so far' : ''}.`, A.arr('nums1', a, { hl: ha }), A.arr('nums2', b, { hl: hb }), A.vars({ best })); return; } const sp = a.length - i + b.length - j - (k - o.length), c = []; for (let x = i; x < a.length && x - i <= sp; x++) c.push([a[x], 0, x]); for (let x = j; x < b.length && x - j <= sp; x++) c.push([b[x], 1, x]); const t = Math.max(...c.map(x => x[0])), g = c.filter(x => x[0] === t); A.step(`After \"${o}\": the largest possible digit is ${t}, in ${g.length} place${g.length > 1 ? 's' : ''}.`, A.arr('nums1', a, { hl: ha }), A.arr('nums2', b, { hl: hb }), A.vars({ digits: o || '–' })); g.forEach(([, s, x]) => (s ? f(i, x + 1, o + t, ha, { ...hb, [x]: 'ok' }) : f(x + 1, j, o + t, { ...ha, [x]: 'ok' }, hb))); })(0, 0, '', {}, {}); A.step(`Largest number: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Two nines', '[3,9] and [8,9], k = 3', () => run([3, 9], [8, 9], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Best subsequences, then merge",
+   "idea": "Decide how many digits come from each array, take the largest subsequence of each, and merge them.",
+   "approach": "**Three parts.** For every split `i + (k - i)`: the largest subsequence of a given length comes from a falling stack that may only drop as many digits as can be spared. When merging, always take from the array whose *remaining* digits are larger as a whole, because on ties the later digits decide. Keep the largest result.\n\n* Time: **O(k · (m + n + k²))** — for each split two stacks and a merge whose comparisons can take O(k) each.\n* Space: **O(m + n + k)** — the subsequences and the result.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, b, k) {\n  const L = (x, s) => { const st = []; let sp = x.length - s; for (const v of x) { while (st.length && sp > 0 && st.at(-1) < v) { st.pop(); sp--; } if (st.length < s) st.push(v); else sp--; } return st; }; const S = x => x.map(v => String.fromCharCode(65 + v)).join(''), M = (p, q) => { const o = []; p = p.slice(); q = q.slice(); while (p.length || q.length) o.push((S(p) > S(q) ? p : q).shift()); return o; }; let best = []; A.step(`Choose ${k} digits. Try each way to divide them between the arrays.`, A.arr('nums1', a), A.arr('nums2', b)); for (let i = Math.max(0, k - b.length); i <= Math.min(k, a.length); i++) { const p = L(a, i), q = L(b, k - i); A.step(`${i} from nums1 and ${k - i} from nums2: the largest subsequences.`, A.arr(`largest ${i} of nums1`, p), A.arr(`largest ${k - i} of nums2`, q)); const m = M(p, q), w = S(m) > S(best); if (w) best = m; A.step(`Merged: ${m.join('')}${w ? ', the largest so far' : ', not larger'}.`, A.arr('merged', m, { hl: w ? Object.fromEntries(m.map((_, z) => [z, 'ok'])) : {} }), A.arr('best', best)); } A.step(`Largest number: ${best.join('')}.`, A.arr('Result', best));\n}\nA.scenario('LeetCode example', 'k = 5', () => run([3, 4, 6, 5], [9, 1, 2, 5, 8, 3], 5));\nA.scenario('Ties while merging', '[6,7] and [6,0,4]', () => run([6, 7], [6, 0, 4], 5));"
+  }
+ ]
+}

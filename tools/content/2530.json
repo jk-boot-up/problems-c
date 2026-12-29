@@ -1,0 +1,31 @@
+{
+ "num": 2530,
+ "slug": "maximal-score-after-applying-k-operations",
+ "title": "Maximal Score After Applying K Operations",
+ "diff": "Medium",
+ "topic": "Heap",
+ "cls": "ScoreAfterOperations",
+ "order": 1067,
+ "companies": 3,
+ "spec": "One operation chooses a number `x`, adds it to the score and replaces it by `ceil(x / 3)`. Return the largest score after exactly `k` operations.\n\n**Example**\n```\n[10,10,10,10,10], k = 5 → 50\n[1,10,3,3,3], k = 3     → 17   (10 + 4 + 3)\n```\n\n**Constraints**\n* up to `10^5` numbers and operations, values up to `10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search the maximum",
+   "idea": "Look through the whole array for each operation.",
+   "approach": "**Without a heap.** The same greedy choice with a linear search; the array is changed.\n\n* Time: **O(n · k)** — one pass per operation.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  a = a.slice(); let s = 0; A.step('Search the largest number in each round.', A.arr('nums', a)); for (let i = 1; i <= k; i++) { const b = a.indexOf(Math.max(...a)), x = a[b]; s += x; a[b] = Math.floor((x + 2) / 3); A.step(`The largest is ${x} at index ${b}. Replace it by ${a[b]}.`, A.arr('nums', a, { hl: { [b]: 'ok' } }), A.vars({ operation: i, score: s })); } A.step(`Score ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('One large number', 'k = 3', () => run([1, 10, 3, 3, 3], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Always take the maximum",
+   "idea": "A max-heap returns the largest number and takes back a third of it.",
+   "approach": "**Greedy.** Taking the largest number now is never worse, since a smaller one stays available. `ceil(x / 3)` is `(x + 2) / 3` with whole numbers.\n\n* Time: **O(n + k log n)** — one removal and one insertion per operation.\n* Space: **O(n)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const H = a.slice().sort((x, y) => y - x); let s = 0; A.step('Put all numbers into a max-heap.', A.arr('heap', H, { noIdx: true })); for (let i = 1; i <= k; i++) { const x = H.shift(), y = Math.floor((x + 2) / 3); s += x; H.push(y); H.sort((p, q) => q - p); A.step(`Take ${x}, put back ${y}.`, A.arr('heap', H, { noIdx: true, hl: { [H.indexOf(y)]: 'ok' } }), A.vars({ operation: i, score: s })); } A.step(`Score ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('One large number', 'k = 3', () => run([1, 10, 3, 3, 3], 3));\nA.scenario('Several rounds', 'k = 6', () => run([30, 14, 9], 6));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 137,
+ "slug": "single-number-ii",
+ "title": "Single Number II",
+ "diff": "Medium",
+ "topic": "Bit Manipulation",
+ "cls": "SingleNumberII",
+ "order": 128,
+ "companies": 5,
+ "spec": "Every element appears **three times** except one, which appears exactly once. Find it in linear time and constant extra space.\n\n**Example**\n```\n[2,2,3,2] → 3,   [0,1,0,1,0,1,99] → 99\n```\n\n**Constraints**\n* `1 <= nums.length <= 3 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count each bit position",
+   "idea": "For each of the 32 bits, count how many numbers have it set; counts not divisible by 3 belong to the single number.",
+   "approach": "**Per-bit sums.** For `bit = 0..31`, sum `(x >> bit) & 1` over all numbers; if the sum mod 3 is 1, set that bit in the answer.\n\n* Time: **O(32·n)** — 32 passes, which is O(n).\n* Space: **O(1)** — counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let res = 0;\n  for (let bit = 0; bit < 4; bit++) {\n    const cnt = a.reduce((s, x) => s + ((x >> bit) & 1), 0);\n    if (cnt % 3) res |= 1 << bit;\n    A.step(`Bit ${bit}: set in ${cnt} numbers. ${cnt} mod 3 = ${cnt % 3}, so the answer ${cnt % 3 ? 'has' : 'does not have'} this bit.`, A.arr('nums', a, { hl: Object.fromEntries(a.map((x, i) => [i, (x >> bit) & 1 ? 'sel' : ''])) }), A.vars({ result: res }));\n  }\n  A.step(`Result: ${res} (higher bits work the same way).`, A.text('Result', res, 'ok'));\n}\nA.scenario('Four values', 'nums = [2,2,3,2]', () => run([2, 2, 3, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Ones/twos bit counters",
+   "idea": "Track, per bit, how many times it has been seen modulo 3 using two masks: ones and twos.",
+   "approach": "**A mod-3 counter for every bit.** `ones` holds bits seen 1 (mod 3) times, `twos` bits seen 2 times. For each `x`:\n`ones = (ones ^ x) & ~twos`, then `twos = (twos ^ x) & ~ones`. A bit seen three times is cleared from both, so `ones` ends as the answer.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — two ints.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let ones = 0, twos = 0;\n  const b = v => (v >>> 0).toString(2).padStart(4, '0').slice(-4).split('');\n  A.step('ones holds bits seen once (mod 3); twos holds bits seen twice. A third sighting clears a bit from both.', A.arr('nums', a), A.arr('ones', b(ones), { noIdx: true }), A.arr('twos', b(twos), { noIdx: true }));\n  a.forEach((x, i) => {\n    ones = (ones ^ x) & ~twos; twos = (twos ^ x) & ~ones;\n    A.step(`Add ${x}: ones = ${ones}, twos = ${twos}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr(`${x} (bits)`, b(x), { noIdx: true }), A.arr('ones', b(ones), { noIdx: true, hl: Object.fromEntries(b(ones).map((c, t) => [t, c === '1' ? 'ok' : ''])) }), A.arr('twos', b(twos), { noIdx: true, hl: Object.fromEntries(b(twos).map((c, t) => [t, c === '1' ? 'sel' : ''])) }));\n  });\n  A.step(`Bits seen three times have cancelled out. ones = ${ones} is the single number.`, A.text('Result', ones, 'ok'));\n}\nA.scenario('Four values', 'nums = [2,2,3,2]', () => run([2, 2, 3, 2]));"
+  }
+ ]
+}

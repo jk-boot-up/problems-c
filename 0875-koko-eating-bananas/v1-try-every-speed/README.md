@@ -1,0 +1,60 @@
+# 875. Koko Eating Bananas — v1: Try every speed
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/koko-eating-bananas/)
+
+## Problem
+
+Koko eats bananas from `piles` at `k` bananas per hour, finishing one pile before moving on (an hour with fewer than `k` left in a pile is
+still a full hour). Return the minimum `k` that lets her finish within `h` hours.
+
+**Example**
+```
+piles = [3,6,7,11], h = 8 → 4,   piles = [30,11,23,4,20], h = 5 → 30
+```
+
+**Constraints**
+* `piles.length <= h <= 10^9`; `1 <= piles[i] <= 10^9`
+
+## Approach: Try every speed
+
+> Begin with one banana per hour and go up until the time is enough.
+
+**Linear search.** The first sufficient speed is the answer. For large piles, this tests far too many speeds.
+
+* Time: **O(n · M)** — `M` is the answer, at most the largest pile.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/koko_eating_bananas.h` | Interface, with who frees what |
+| `src/koko_eating_bananas.c` | Solution |
+| `tests/test_koko_eating_bananas.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-binary-search-on-the-answer](../v2-binary-search-on-the-answer/README.md): Binary search on the answer (`O(n log M)` time, `O(1)` space)

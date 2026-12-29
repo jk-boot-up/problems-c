@@ -1,0 +1,31 @@
+{
+ "num": 805,
+ "slug": "split-array-with-same-average",
+ "title": "Split Array With Same Average",
+ "diff": "Hard",
+ "topic": "Dynamic Programming",
+ "cls": "SplitSameAverage",
+ "order": 906,
+ "companies": 5,
+ "spec": "Split `nums` into two non-empty arrays with the same average. Return whether this is possible.\n\n**Example**\n```\n[1,2,3,4,5,6,7,8] → true   ([1,4,5,8] and [2,3,6,7])\n[3,1]             → false\n```\n\n**Constraints**\n* `1 <= nums.length <= 30`, `0 <= nums[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Meet in the middle",
+   "idea": "Shift the numbers so that the average is 0, and combine the subset sums of both halves.",
+   "approach": "**Independent of the size of the numbers.** Replace `x` by `n · x - total`; now a part with sum 0 is wanted that is neither empty nor everything. List the sums of all subsets of the left half and look for the opposite of each sum of the right half. Taking all elements on both sides is excluded.\n\n* Time: **O(2^(n/2))** — about 2 · 32768 subsets for 30 numbers.\n* Space: **O(2^(n/2))** — the sums of the left half.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(a) {\n  const n = a.length, t = a.reduce((x, y) => x + y), b = a.map(x => n * x - t), h = n >> 1; A.step(`Replace each x by ${n} · x − ${t}. A part with the sum 0 is wanted.`, A.arr('nums', a), A.arr('shifted', b)); const S = v => [...Array(2 ** v.length).keys()].map(m => v.filter((_, i) => m >> i & 1)), sm = v => v.reduce((x, y) => x + y, 0); const L = S(b.slice(0, h)), R = S(b.slice(h)); A.step('Sums of all subsets of the left half.', A.arr('left half', b.slice(0, h)), A.arr('sums', L.map(sm))); A.step('Now take each subset of the right half.', A.arr('right half', b.slice(h))); for (const r of R) { const k = L.findIndex(l => sm(l) === -sm(r) && l.length + r.length > 0 && l.length + r.length < n); A.step(`Right sum ${sm(r)}: ${k < 0 ? 'nothing fits on the left' : `take ${L[k].length ? L[k].join(', ') : 'nothing'} on the left`}.`, A.arr('right part', r, { noIdx: true }), A.arr('left sums', L.map(sm), { hl: { [k]: 'ok' } })); if (k >= 0) { A.step('A part with the average of the whole array.', A.text('Result', true, 'ok')); return; } } A.step('No combination works.', A.text('Result', false, 'bad'));\n}\nA.scenario('Not possible', '[6,1,2,4]', () => run([6, 1, 2, 4]));\nA.scenario('Possible', '[7,1,2,9,6]', () => run([7, 1, 2, 9, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Subset sums with their sizes",
+   "idea": "For each sum, one bit mask tells with how many elements it can be reached.",
+   "approach": "**Same average as the whole.** Then `k` chosen elements must have the sum `total · k / n`. So it is a knapsack problem with sum and size. `sizes[s]` has bit `k` set if some `k` elements have the sum `s`. A new element `x` turns `sizes[s]` into `sizes[s + x]`, shifted by one place. In the end, check all sizes `k < n` for which the needed sum is a whole number.\n\n* Time: **O(n · total)** — all sums for each element.\n* Space: **O(total)** — one mask per sum.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const n = a.length, t = a.reduce((x, y) => x + y), M = [...Array(t + 1)].map(() => new Set()); M[0].add(0); const V = h => A.arr('possible sizes by sum', M.map(s => [...s].sort().join(' ')), { hl: h }); A.step(`Total ${t}, ${n} elements.`, A.arr('nums', a), V({ 0: 'cur' })); a.forEach((x, i) => { const h = {}; for (let s = t; s >= x; s--) for (const k of [...M[s - x]]) if (!M[s].has(k + 1)) { M[s].add(k + 1); h[s] = 'ok'; } A.step(`Element ${x}: from each reachable sum to one that is ${x} higher, one element more.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), V(h)); }); for (let k = 1; k < n; k++) { const q = t * k / n, w = Number.isInteger(q), o = w && M[q].has(k); A.step(w ? `${k} element${k > 1 ? 's need' : ' needs'} the sum ${q}: ${o ? 'possible' : 'not possible'}.` : `${k} element${k > 1 ? 's' : ''}: ${t} · ${k} / ${n} is not a whole number.`, V(w ? { [q]: o ? 'ok' : 'bad' } : {})); if (o) { A.step('Both parts have the same average.', A.text('Result', true, 'ok')); return; } } A.step('No size works.', A.text('Result', false, 'bad'));\n}\nA.scenario('Possible', '[5,3,1,2,4]', () => run([5, 3, 1, 2, 4]));\nA.scenario('Not possible', '[6,1,2,4]', () => run([6, 1, 2, 4]));"
+  }
+ ]
+}

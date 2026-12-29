@@ -1,0 +1,31 @@
+{
+ "num": 933,
+ "slug": "number-of-recent-calls",
+ "title": "Number of Recent Calls",
+ "diff": "Easy",
+ "topic": "Queue",
+ "cls": "RecentCounter",
+ "order": 271,
+ "companies": 8,
+ "spec": "Implement `RecentCounter` with `ping(t)`: record a request at time `t` (strictly increasing) and return how many requests happened in the\ninclusive range `[t - 3000, t]`.\n\n**Example**\n```\nping(1) → 1, ping(100) → 2, ping(3001) → 3, ping(3002) → 3\n```\n\n**Constraints**\n* `1 <= t <= 10^9`; at most `10^4` calls.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "List and binary search",
+   "idea": "Store all times and search the first one that still counts.",
+   "approach": "**Nothing is deleted.** The times arrive in ascending order, so the list is sorted. Search the first time that is at least `t - 3000`; all from there on count. The list grows with every call.\n\n* Time: **O(log n)** — one binary search per call.\n* Space: **O(n)** — all calls so far.",
+   "tc": "logn",
+   "sc": "n",
+   "trace": "function run(P) {\n  const T = []; A.step('A call counts for 3000 milliseconds.', A.arr('times', T)); for (const t of P) { T.push(t); const i = T.findIndex(x => x >= t - 3000); A.step(`ping ${t}: append it.`, A.arr('times', T, { hl: { [T.length - 1]: 'cur' } })); A.step(`The first time from ${t - 3000} on is at ${i}: ${T.length - i} call${T.length - i > 1 ? 's' : ''}.`, A.arr('times', T, { range: [i, T.length - 1], hl: { [i]: 'ok' } }), A.text('Returned', T.length - i, 'ok')); }\n}\nA.scenario('Four calls', '1, 100, 3001, 3002', () => run([1, 100, 3001, 3002]));\nA.scenario('Long pause', '10, 20, 9000', () => run([10, 20, 9000]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sliding queue",
+   "idea": "Keep pings in a queue and drop those older than t − 3000 from the front.",
+   "approach": "**Queue window.** Append `t`; pop from the front while the front is less than `t - 3000`; return the size.\n\n* Time: **O(1)** — amortized per ping (each time is added and removed once).\n* Space: **O(W)** — the pings within the last 3000 ms.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "A.scenario('Four pings', 'ping 1, 100, 3001, 3002', () => {\n  const q = [];\n  for (const t of [1, 100, 3001, 3002]) {\n    q.push(t); const dropped = []; while (q[0] < t - 3000) dropped.push(q.shift());\n    A.step(`ping(${t}): the window is [${t - 3000}, ${t}].${dropped.length ? ` Drop ${dropped.join(', ')}.` : ''} ${q.length} call${q.length > 1 ? 's' : ''} in range.`, A.arr('queue', q, { hl: { [q.length - 1]: 'ok' } }), A.text('ping returns', q.length, 'ok'));\n  }\n});"
+  }
+ ]
+}

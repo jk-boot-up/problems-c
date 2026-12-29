@@ -1,0 +1,31 @@
+{
+ "num": 678,
+ "slug": "valid-parenthesis-string",
+ "title": "Valid Parenthesis String",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "ValidParenthesisString",
+ "order": 240,
+ "companies": 17,
+ "spec": "`s` contains `(`, `)` and `*`, where `*` can be `(`, `)` or empty. Return `true` if some choice makes `s` a valid parentheses string.\n\n**Example**\n```\n\"()\" → true,   \"(*)\" → true,   \"(*))\" → true,   \")(\" → false\n```\n\n**Constraints**\n* `1 <= s.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "All possible balances",
+   "idea": "Store every number of open brackets that is possible after each character.",
+   "approach": "**Set of states.** An opening bracket raises each possible balance by 1, a closing one lowers it, and a star allows both or no change. Negative balances are dropped. At the end, 0 must be possible.\n\n* Time: **O(n²)** — up to `n` balances per character.\n* Space: **O(n)** — the possible balances.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  let P = new Set([0]); const V = i => [A.chars('s', s, { hl: { [i]: 'cur' } }), A.arr('possible balances', [...P].sort((a, b) => a - b), { noIdx: true })]; A.step('At the start, nothing is open.', V(-1)); [...s].forEach((c, i) => { const N = new Set(); for (const o of P) { if (c !== ')') N.add(o + 1); if (c !== '(' && o) N.add(o - 1); if (c === '*') N.add(o); } P = N; A.step(c === '(' ? 'Every balance grows by 1.' : c === ')' ? `Every balance shrinks by 1${P.size ? '' : ': nothing is left'}.` : 'A star: one more, one less, or unchanged.', V(i)); }); const o = P.has(0); A.step(o ? '0 is possible: valid.' : '0 is not possible: not valid.', V(-1), A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Valid', '(*))', () => run('(*))'));\nA.scenario('Not valid', '((*', () => run('((*'));"
+  },
+  {
+   "v": "v2",
+   "name": "Range of open counts",
+   "idea": "Track the range [lo, hi] of possible open-bracket counts; '*' widens the range.",
+   "approach": "**Interval of open counts.** `lo` is the fewest open brackets possible, `hi` the most. `(` raises both, `)` lowers both, `*` lowers `lo` and\nraises `hi`. If `hi < 0`, too many `)` appear: fail. Clamp `lo` at 0. At the end, valid iff `lo == 0`.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — two counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let lo = 0, hi = 0;\n  A.step('lo and hi bound how many brackets might still be open. A star can be \"(\", \")\" or nothing, so it widens the range.', A.chars('s', s), A.vars({ lo, hi }));\n  for (let i = 0; i < s.length; i++) {\n    const c = s[i];\n    if (c === '(') { lo++; hi++; } else if (c === ')') { lo--; hi--; } else { lo--; hi++; }\n    if (hi < 0) { A.step(`Too many ')' even if every star were '(': invalid.`, A.chars('s', s, { hl: { [i]: 'bad' } }), A.vars({ lo, hi }), A.text('Result', 'false', 'bad')); return; }\n    lo = Math.max(lo, 0);\n    A.step(`'${c}': open count is now between ${lo} and ${hi}.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.vars({ lo, hi }));\n  }\n  A.step(lo === 0 ? 'Zero open brackets is possible, so the string can be valid.' : `At least ${lo} brackets stay open: invalid.`, A.text('Result', String(lo === 0), lo === 0 ? 'ok' : 'bad'));\n}\nA.scenario('Valid', 's = \"(*))\"', () => run('(*))'));\nA.scenario('Invalid', 's = \"((*\"', () => run('((*'));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 89,
+ "slug": "gray-code",
+ "title": "Gray Code",
+ "diff": "Medium",
+ "topic": "Bit Manipulation",
+ "cls": "GrayCode",
+ "order": 357,
+ "companies": 6,
+ "spec": "Return any `n`-bit Gray code sequence: `2^n` integers starting at 0, each appearing once, where consecutive values (and the last and first)\ndiffer in exactly one bit.\n\n**Example**\n```\nn = 2 → [0,1,3,2],   n = 1 → [0,1]\n```\n\n**Constraints**\n* `1 <= n <= 16`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Mirror the list",
+   "idea": "Append the codes in reverse order with one more bit.",
+   "approach": "**Doubling.** The last code and its mirrored copy differ only in the new bit, and so do the first and the last of the whole list. Inside both halves, the neighbours differ in one bit as before.\n\n* Time: **O(2ⁿ)** — one step per code.\n* Space: **O(1)** — besides the result.",
+   "tc": "exp",
+   "sc": "1",
+   "trace": "function run(n) {\n  const C = [0], f = x => x.toString(2).padStart(n, '0'); A.step('Begin with 0.', A.arr('codes', C.map(f))); for (let b = 1; b < 1 << n; b <<= 1) { const m = C.length; for (let i = m - 1; i >= 0; i--) { C.push(C[i] | b); A.step(`Take ${f(C[i])} and set the new bit: ${f(C.at(-1))}.`, A.arr('codes', C.map(f), { hl: { [i]: 'sel', [C.length - 1]: 'ok' } })); } } A.step(`${C.length} codes.`, A.arr('Result', C));\n}\nA.scenario('Three bits', 'n = 3', () => run(3));\nA.scenario('Two bits', 'n = 2', () => run(2));"
+  },
+  {
+   "v": "v2",
+   "name": "Formula i ^ (i >> 1)",
+   "idea": "The i-th Gray code is i XOR (i >> 1); consecutive codes differ in exactly one bit.",
+   "approach": "**Binary-reflected Gray code.** `g(i) = i ^ (i >> 1)`. Going from `i` to `i + 1` flips a run of low bits; the XOR with the shifted value\ncancels all but one of those flips.\n\n* Time: **O(2ⁿ)** — one formula per code.\n* Space: **O(1)** — apart from the output.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(n) {\n  const rows = [];\n  for (let i = 0; i < 1 << n; i++) {\n    const g = i ^ (i >> 1), bits = g.toString(2).padStart(n, '0'), prev = rows.length ? rows[rows.length - 1] : null;\n    rows.push(bits.split(''));\n    const changed = prev ? prev.findIndex((c, t) => c !== bits[t]) : -1;\n    A.step(`i = ${i}: ${i} XOR ${i >> 1} = ${g} (${bits}).${prev ? ` Only bit ${n - 1 - changed} changed.` : ''}`, A.grid('Gray codes', rows, { hl: changed >= 0 ? { [`${rows.length - 1},${changed}`]: 'ok' } : {} }));\n  }\n}\nA.scenario('n = 3', 'eight codes', () => run(3));"
+  }
+ ]
+}

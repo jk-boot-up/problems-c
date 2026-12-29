@@ -1,0 +1,31 @@
+{
+ "num": 1052,
+ "slug": "grumpy-bookstore-owner",
+ "title": "Grumpy Bookstore Owner",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "GrumpyBookstoreOwner",
+ "order": 641,
+ "companies": 8,
+ "spec": "In minute `i`, `customers[i]` people visit. They are unsatisfied if `grumpy[i] == 1`. Once, the owner can stay calm for `minutes` consecutive minutes. Return the largest number of satisfied customers.\n\n**Example**\n```\ncustomers = [1,0,1,2,1,1,7,5], grumpy = [0,1,0,1,0,1,0,1], minutes = 3 → 16\ncustomers = [1], grumpy = [0], minutes = 1                             → 1\n```\n\n**Constraints**\n* `1 <= minutes <= n <= 2 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try every window",
+   "idea": "Count the satisfied customers for every start of the calm period.",
+   "approach": "**Brute force.** For each start, a customer counts if the minute is calm or lies in the window.\n\n* Time: **O(n²)** — `n` starts, `n` minutes each.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(c, g, m) {\n  let b = 0; A.step('Try every start of the calm period.', A.arr('customers', c), A.arr('grumpy', g)); for (let f = 0; f + m <= c.length; f++) { const ok = c.map((_, i) => !g[i] || (i >= f && i < f + m)), s = c.reduce((t, x, i) => t + (ok[i] ? x : 0), 0); b = Math.max(b, s); A.step(`Calm in minutes ${f} to ${f + m - 1}: ${s} satisfied.`, A.arr('customers', c, { range: [f, f + m - 1], hl: Object.fromEntries(ok.map((o, i) => [i, o ? 'ok' : 'bad'])) }), A.vars({ best: b })); } A.step(`Best: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Save the last minutes', '3 minutes', () => run([1, 0, 1, 2, 1, 1, 7, 5], [0, 1, 0, 1, 0, 1, 0, 1], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Slide over the lost customers",
+   "idea": "Customers in calm minutes are always satisfied; the window should win back as many of the others as possible.",
+   "approach": "**Separate the two groups.** Sum the customers of calm minutes. For grumpy minutes, slide a window of the given length and find the largest number of customers it can save.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(c, g, m) {\n  let calm = 0, s = 0, b = 0; const hl = () => Object.fromEntries(g.map((x, i) => [i, x ? 'bad' : 'ok'])); A.step('Green minutes are calm, red ones grumpy.', A.arr('customers', c, { hl: hl() })); c.forEach((x, i) => { if (g[i]) s += x; else calm += x; if (i >= m && g[i - m]) s -= c[i - m]; b = Math.max(b, s); A.step(`Minute ${i}: ${g[i] ? `${x} could be saved` : `${x} satisfied anyway`}. The window saves ${s}.`, A.arr('customers', c, { hl: hl(), range: [Math.max(0, i - m + 1), i] }), A.vars({ calm, window: s, best: b })); }); A.step(`${calm} + ${b} = ${calm + b}.`, A.text('Result', calm + b, 'ok'));\n}\nA.scenario('Save the last minutes', '3 minutes', () => run([1, 0, 1, 2, 1, 1, 7, 5], [0, 1, 0, 1, 0, 1, 0, 1], 3));\nA.scenario('Best window in the middle', '2 minutes', () => run([2, 6, 5, 1, 3], [0, 1, 1, 0, 1], 2));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 202,
+ "slug": "happy-number",
+ "title": "Happy Number",
+ "diff": "Easy",
+ "topic": "Hashmap",
+ "cls": "HappyNumber",
+ "order": 44,
+ "companies": 23,
+ "spec": "A number is **happy** if repeatedly replacing it with the sum of the squares of its digits eventually reaches `1`. Numbers that\nnever reach 1 loop forever in a cycle. Return `true` if `n` is happy.\n\n**Example 1**\n```\nInput:  n = 19\nOutput: true   (1²+9²=82 → 8²+2²=68 → 6²+8²=100 → 1²+0²+0²=1)\n```\n\n**Example 2**\n```\nInput:  n = 2\nOutput: false\n```\n\n**Constraints**\n* `1 <= n <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Seen set",
+   "idea": "Remember every value; seeing one again means we are in a cycle.",
+   "approach": "**Hash set.** Keep applying `next` until reaching 1 or a value already in the set.\n\n* Time: **O(log n)** — same number of steps as Floyd.\n* Space: **O(log n)** — the set holds the values visited before the cycle closes.",
+   "tc": "log",
+   "sc": "log",
+   "trace": "const nx = x => String(x).split('').reduce((s, d) => s + d * d, 0);\nfunction run(n) {\n  const seen = new Set();\n  while (n !== 1 && !seen.has(n)) { seen.add(n); const m = nx(n); A.step(`${n} → ${String(n).split('').map(d => d + '²').join(' + ')} = ${m}.`, A.hashTable('seen', seen), A.vars({ n: m })); n = m; }\n  A.step(n === 1 ? 'Reached 1: happy.' : `${n} was seen before, so we are in a cycle: not happy.`, A.hashTable('seen', seen), A.text('Result', String(n === 1), n === 1 ? 'ok' : 'bad'));\n}\nA.scenario('Happy', 'n = 19', () => run(19));\nA.scenario('Unhappy cycle', 'n = 2', () => run(2));"
+  },
+  {
+   "v": "v2",
+   "name": "Floyd cycle detection",
+   "idea": "The digit-square sequence either reaches 1 or falls into a cycle; detect the cycle with fast and slow pointers.",
+   "approach": "**Fast and slow pointers.** Treat `next(x)` = sum of squared digits as a linked list. `slow` moves one step, `fast` two. If they meet\nat 1 the number is happy; if they meet elsewhere, there is a cycle without 1.\n\n* Time: **O(log n)** — the values quickly drop below a few hundred, and each step costs O(number of digits).\n* Space: **O(1)** — two numbers.",
+   "tc": "log",
+   "sc": "1",
+   "trace": "const nx = x => String(x).split('').reduce((s, d) => s + d * d, 0);\nfunction run(n) {\n  let slow = n, fast = nx(n);\n  const seq = [n]; let x = n; for (let i = 0; i < 12 && x !== 1; i++) { x = nx(x); seq.push(x); }\n  A.step('Each number leads to the sum of the squares of its digits. Run a slow pointer, one step at a time, and a fast pointer, two steps at a time.', A.arr('sequence', seq), A.vars({ slow, fast }));\n  let k = 0;\n  while (fast !== 1 && slow !== fast && k++ < 20) {\n    slow = nx(slow); fast = nx(nx(fast));\n    A.step(`slow moves to ${slow}; fast moves to ${fast}.`, A.arr('sequence', seq, { hl: seq.map((v, i) => [i, v === fast ? 'alt' : v === slow ? 'cur' : '']) }), A.vars({ slow, fast }));\n  }\n  A.step(fast === 1 ? 'fast reached 1, so the number is happy.' : `slow and fast met at ${fast}, which is not 1. That is a cycle, so the number is not happy.`, A.text('Result', String(fast === 1), fast === 1 ? 'ok' : 'bad'));\n}\nA.scenario('Happy', 'n = 19', () => run(19));\nA.scenario('Unhappy cycle', 'n = 2', () => run(2));"
+  }
+ ]
+}

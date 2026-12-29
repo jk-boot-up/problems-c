@@ -1,0 +1,31 @@
+{
+ "num": 1572,
+ "slug": "matrix-diagonal-sum",
+ "title": "Matrix Diagonal Sum",
+ "diff": "Easy",
+ "topic": "Matrix",
+ "cls": "MatrixDiagonalSum",
+ "order": 480,
+ "companies": 6,
+ "spec": "Return the sum of a square matrix's primary diagonal and secondary diagonal, counting the shared centre element (odd `n`) only once.\n\n**Example**\n```\n[[1,2,3],[4,5,6],[7,8,9]] → 25   (1 + 5 + 9 + 3 + 7)\n[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]] → 8\n```\n\n**Constraints**\n* `1 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Look at all cells",
+   "idea": "Add a cell if it lies on one of the diagonals.",
+   "approach": "**Brute force.** On the main diagonal, row and column are equal; on the other one, their sum is `n - 1`. With \"or\", the centre is counted once only.\n\n* Time: **O(n²)** — all cells, although only `2n` matter.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(M) {\n  const n = M.length, H = {}; let s = 0; A.step('Test every cell.', A.grid('mat', M)); M.forEach((q, r) => q.forEach((x, c) => { const a = r === c, b = r + c === n - 1; if (a || b) { s += x; H[`${r},${c}`] = 'ok'; } A.step(a && b ? `${x} lies on both diagonals: add it once.` : a ? `${x} lies on the main diagonal.` : b ? `${x} lies on the other diagonal.` : `${x} lies on no diagonal.`, A.grid('mat', M, { hl: { ...H, [`${r},${c}`]: a || b ? 'cur' : 'bad' } }), A.vars({ sum: s })); })); A.step(`${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('Three rows', '3 × 3 matrix', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));\nA.scenario('Two rows', '2 × 2 matrix', () => run([[4, 1], [2, 5]]));"
+  },
+  {
+   "v": "v2",
+   "name": "One pass over rows",
+   "idea": "Add mat[i][i] and mat[i][n−1−i] for each row; the centre cell of an odd matrix is counted once.",
+   "approach": "**Both diagonals per row.** Row `i` contributes `mat[i][i]` and `mat[i][n-1-i]`; when those are the same cell (`i == n-1-i`), add it once.\n\n* Time: **O(n)** — two cells per row.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(m) {\n  const n = m.length, hl = {}; let sum = 0;\n  A.step('Each row has one cell on each diagonal.', A.grid('matrix', m));\n  for (let i = 0; i < n; i++) {\n    const j = n - 1 - i; sum += m[i][i]; hl[`${i},${i}`] = 'ok';\n    if (i !== j) { sum += m[i][j]; hl[`${i},${j}`] = 'alt'; }\n    A.step(i === j ? `Row ${i}: the centre ${m[i][i]} is on both diagonals; count it once.` : `Row ${i}: add ${m[i][i]} and ${m[i][j]}.`, A.grid('matrix', m, { hl }), A.vars({ sum }));\n  }\n  A.step(`Diagonal sum: ${sum}.`, A.text('Result', sum, 'ok'));\n}\nA.scenario('Odd size', '3 × 3', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));"
+  }
+ ]
+}

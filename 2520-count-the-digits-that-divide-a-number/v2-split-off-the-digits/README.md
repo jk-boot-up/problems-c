@@ -1,0 +1,61 @@
+# 2520. Count the Digits That Divide a Number — v2: Split off the digits
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-the-digits-that-divide-a-number/)
+
+## Problem
+
+Return how many digits of `num` divide `num`; repeated digits count each time. `num` contains no 0.
+
+**Example**
+```
+7    → 1
+121  → 2
+1248 → 4
+```
+
+**Constraints**
+* `1 <= num <= 10^9`
+
+## Approach: Split off the digits
+
+> Take the last digit with modulo 10 until nothing is left.
+
+**Modulo and division.** `rest % 10` is the last digit, `rest / 10` removes it. Test each digit against the original number.
+
+* Time: **O(log num)** — one step per digit.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/digits_that_divide.h` | Interface, with who frees what |
+| `src/digits_that_divide.c` | Solution |
+| `tests/test_digits_that_divide.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-count-each-digit-once](../v1-count-each-digit-once/README.md): Count each digit once (`O(log num)` time, `O(1)` space)

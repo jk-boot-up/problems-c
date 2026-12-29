@@ -1,0 +1,31 @@
+{
+ "num": 222,
+ "slug": "count-complete-tree-nodes",
+ "title": "Count Complete Tree Nodes",
+ "diff": "Easy",
+ "topic": "Binary Tree General",
+ "cls": "CountCompleteTreeNodes",
+ "order": 79,
+ "companies": 6,
+ "spec": "Count the nodes of a **complete** binary tree: every level is full except possibly the last, which is filled from the left.\n\n**Example 1**\n```\nInput:  [1,2,3,4,5,6]\nOutput: 6\n```\n\n**Example 2**\n```\nInput:  []\nOutput: 0\n```\n\n**Constraints**\n* `0 <= n <= 5 * 10^4`; the tree is complete.\n\n**Follow-up:** faster than O(n).",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count every node",
+   "idea": "Ignore completeness and count all nodes recursively.",
+   "approach": "**Plain traversal.** `count(n) = n == NULL ? 0 : 1 + count(left) + count(right)`.\n\n* Time: **O(n)** — every node is visited.\n* Space: **O(log n)** — the recursion depth of a complete tree.",
+   "tc": "n",
+   "sc": "log",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), hl = {}; let c = 0;\n  (function walk(n) { if (!n) return; c++; hl[n.id] = 'ok'; A.step(`Visit ${n.val}: ${c} so far.`, A.tree('tree', root, { hl })); walk(n.left); walk(n.right); })(root);\n  A.step(`${c} nodes, after visiting every one of them.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Partial last level', '[1,2,3,4,5,6]', () => run([1, 2, 3, 4, 5, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Perfect-subtree shortcut",
+   "idea": "If the leftmost and rightmost depths match, the subtree is perfect (2^h − 1 nodes); otherwise recurse.",
+   "approach": "**Compare edge heights.** Walk down the left edge and the right edge. If both heights are `h`, the subtree is perfect and has\n`2^h - 1` nodes. Otherwise count `1 + count(left) + count(right)`; one of the two halves is always perfect, so only one branch goes deep.\n\n* Time: **O(log² n)** — O(log n) levels of recursion, each measuring heights in O(log n).\n* Space: **O(log n)** — the recursion depth.",
+   "tc": "n2",
+   "sc": "log",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), hl = {};\n  A.step('In a complete tree, if the left edge and the right edge have the same height, that subtree is perfect.', A.tree('tree', root));\n  function count(n) {\n    if (!n) return 0;\n    let l = 0, r = 0; for (let x = n; x; x = x.left) l++; for (let x = n; x; x = x.right) r++;\n    if (l === r) {\n      const mark = x => { if (!x) return; hl[x.id] = 'ok'; mark(x.left); mark(x.right); }; mark(n);\n      A.step(`Subtree at ${n.val}: left and right heights are both ${l}, so it is perfect with 2^${l} − 1 = ${(1 << l) - 1} nodes. No need to visit them.`, A.tree('tree', root, { hl: { ...hl, [n.id]: 'cur' } }));\n      return (1 << l) - 1;\n    }\n    hl[n.id] = 'sel';\n    A.step(`Subtree at ${n.val}: left height ${l}, right height ${r}. Not perfect, so count 1 plus both children.`, A.tree('tree', root, { hl: { ...hl, [n.id]: 'cur' } }));\n    return 1 + count(n.left) + count(n.right);\n  }\n  const c = count(root);\n  A.step(`Total: ${c} nodes.`, A.tree('tree', root, { hl }), A.text('Result', c, 'ok'));\n}\nA.scenario('Partial last level', '[1,2,3,4,5,6]', () => run([1, 2, 3, 4, 5, 6]));\nA.scenario('Larger tree', '[1..12]', () => run([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]));"
+  }
+ ]
+}

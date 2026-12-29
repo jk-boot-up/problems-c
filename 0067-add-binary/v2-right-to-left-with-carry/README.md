@@ -1,0 +1,61 @@
+# 67. Add Binary — v2: Right-to-left with carry
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Bit Manipulation &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/add-binary/)
+
+## Problem
+
+Given two binary strings `a` and `b`, return their sum as a binary string.
+
+**Example**
+```
+a = "11",   b = "1"    → "100"
+a = "1010", b = "1011" → "10101"
+```
+
+**Constraints**
+* `1 <= a.length, b.length <= 10^4`; no leading zeros except "0" itself.
+
+## Approach: Right-to-left with carry
+
+> Add digit by digit from the right with a carry, exactly like on paper.
+
+**Schoolbook addition.** Walk both strings from the end; `sum = carry + bitA + bitB`; append `sum % 2`, carry `sum / 2`. Reverse at the end.
+
+* Time: **O(max(m, n))** — one step per digit.
+* Space: **O(max(m, n))** — the result builder.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/add_binary.h` | Interface, with who frees what |
+| `src/add_binary.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_add_binary.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-large-integers](../v1-large-integers/README.md): Large integers (`O(n²)` time, `O(n)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 1814,
+ "slug": "count-nice-pairs-in-an-array",
+ "title": "Count Nice Pairs in an Array",
+ "diff": "Medium",
+ "topic": "Hashmap",
+ "cls": "NicePairs",
+ "order": 1004,
+ "companies": 5,
+ "spec": "`rev(x)` reverses the digits of `x` (rev(120) = 21). Count the pairs `i < j` with `nums[i] + rev(nums[j]) == nums[j] + rev(nums[i])`, modulo `10^9 + 7`.\n\n**Example**\n```\n[42,11,1,97]     → 2\n[13,10,35,24,76] → 4\n```\n\n**Constraints**\n* `1 <= n <= 10^5`, numbers up to `10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test all pairs",
+   "idea": "Check the condition for each pair directly.",
+   "approach": "**Brute force.** The reversed numbers are computed once in advance.\n\n* Time: **O(n²)** — all pairs.\n* Space: **O(n)** — the reversed numbers.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const R = a.map(x => +[...String(x)].reverse().join('')); let p = 0; A.step('Reverse all numbers.', A.arr('nums', a), A.arr('reversed', R)); for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { const x = a[i] + R[j], y = a[j] + R[i], o = x === y; if (o) p++; A.step(`${a[i]} + ${R[j]} = ${x}, ${a[j]} + ${R[i]} = ${y}: ${o ? 'nice' : 'not nice'}.`, A.arr('nums', a, { hl: { [i]: o ? 'ok' : 'cur', [j]: o ? 'ok' : 'cur' } }), A.arr('reversed', R, { hl: { [i]: o ? 'ok' : 'cur', [j]: o ? 'ok' : 'cur' } }), A.vars({ pairs: p })); } A.step(`${p} nice pair${p === 1 ? '' : 's'}.`, A.text('Result', p, 'ok'));\n}\nA.scenario('Two pairs', '[42,11,1,97]', () => run([42, 11, 1, 97]));"
+  },
+  {
+   "v": "v2",
+   "name": "Separate both sides",
+   "idea": "Move everything that belongs to one index to one side: x − rev(x) must be equal.",
+   "approach": "**Rearranged condition.** It is the same as `nums[i] - rev(nums[i]) == nums[j] - rev(nums[j])`. So compute this difference for each number and count equal ones with a map: each number forms a pair with all earlier ones of the same difference.\n\n* Time: **O(n · d)** — `d` is the number of digits, at most ten.\n* Space: **O(n)** — the map.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  const M = {}, D = a.map(() => ''); let p = 0; A.step('Compute x − rev(x) for each number.', A.arr('nums', a)); a.forEach((x, i) => { const r = +[...String(x)].reverse().join(''), d = x - r, b = M[d] || 0; D[i] = d; p += b; M[d] = b + 1; A.step(`${x} − ${r} = ${d}: ${b} earlier number${b === 1 ? '' : 's'} with the same difference.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.arr('difference', D, { hl: Object.fromEntries(D.map((y, j) => [j, y === d ? 'ok' : ''])) }), A.map('count', M, { hl: d }), A.vars({ pairs: p })); }); A.step(`${p} nice pair${p === 1 ? '' : 's'}.`, A.text('Result', p, 'ok'));\n}\nA.scenario('Two pairs', '[42,11,1,97]', () => run([42, 11, 1, 97]));\nA.scenario('Four pairs', '[13,10,35,24,76]', () => run([13, 10, 35, 24, 76]));"
+  }
+ ]
+}

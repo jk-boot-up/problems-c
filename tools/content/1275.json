@@ -1,0 +1,31 @@
+{
+ "num": 1275,
+ "slug": "find-winner-on-a-tic-tac-toe-game",
+ "title": "Find Winner on a Tic Tac Toe Game",
+ "diff": "Easy",
+ "topic": "Matrix",
+ "cls": "TicTacToeWinner",
+ "order": 695,
+ "companies": 7,
+ "spec": "`moves` lists the moves of a tic-tac-toe game, starting with A. Return `\"A\"` or `\"B\"` if that player has won, `\"Draw\"` if the board is full, and `\"Pending\"` otherwise.\n\n**Example**\n```\n[[0,0],[2,0],[1,1],[2,1],[2,2]]       → \"A\"\n[[0,0],[1,1],[0,1],[0,2],[1,0],[2,0]] → \"B\"\n```\n\n**Constraints**\n* `1 <= moves.length <= 9`, moves are valid",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Play and check all lines",
+   "idea": "Fill the board, then test the eight lines.",
+   "approach": "**Finished board.** The moves are valid, so at most one player has a full line. Fill in all marks and compare the three cells of each line.\n\n* Time: **O(m)** — the moves and eight lines.\n* Space: **O(1)** — the board.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(M) {\n  const b = new Array(9).fill(''); M.forEach(([r, c], i) => (b[3 * r + c] = i % 2 ? 'O' : 'X')); const G = [0, 3, 6].map(i => b.slice(i, i + 3)); A.step('Fill in all moves.', A.grid('board', G)); for (const l of [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]) { const w = b[l[0]] && l.every(i => b[i] === b[l[0]]); A.step(w ? 'Three equal marks!' : 'This line is not complete.', A.grid('board', G, { hl: Object.fromEntries(l.map(i => [`${Math.floor(i / 3)},${i % 3}`, w ? 'ok' : 'cur'])) })); if (w) { const n = b[l[0]] === 'X' ? 'A' : 'B'; A.step(`${n} wins.`, A.text('Result', n, 'ok')); return; } } const s = M.length === 9 ? 'Draw' : 'Pending'; A.step(`No line is complete: ${s}.`, A.text('Result', s, 'ok'));\n}\nA.scenario('A wins on the diagonal', '5 moves', () => run([[0, 0], [2, 0], [1, 1], [2, 1], [2, 2]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Count marks per line",
+   "idea": "Add 1 for A and subtract 1 for B in each row, column and diagonal; 3 marks win.",
+   "approach": "**Eight counters.** Each move changes one row, one column and maybe the diagonals. As soon as one of them reaches 3 or -3, the player who moved has won.\n\n* Time: **O(m)** — `m` moves, constant work each.\n* Space: **O(1)** — eight counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(M) {\n  const G = [['', '', ''], ['', '', ''], ['', '', '']], R = [0, 0, 0], C = [0, 0, 0]; let d = 0, u = 0; const V = h => [A.grid('board', G, { hl: h }), A.arr('rows', R), A.arr('columns', C), A.vars({ 'diagonal ↘': d, 'diagonal ↗': u })]; A.step('A counts +1, B counts −1.', V({})); for (let i = 0; i < M.length; i++) { const [r, c] = M[i], p = i % 2 ? -1 : 1, n = i % 2 ? 'B' : 'A'; G[r][c] = i % 2 ? 'O' : 'X'; R[r] += p; C[c] += p; if (r === c) d += p; if (r + c === 2) u += p; const w = [R[r], C[c], d, u].includes(3 * p); A.step(`${n} plays (${r}, ${c}).${w ? ` A line reaches ${3 * p}!` : ''}`, V({ [`${r},${c}`]: w ? 'ok' : 'cur' })); if (w) { A.step(`${n} wins.`, A.text('Result', n, 'ok')); return; } } const s = M.length === 9 ? 'Draw' : 'Pending'; A.step(s === 'Draw' ? 'The board is full and nobody has won.' : 'The game can go on.', A.text('Result', s, 'ok'));\n}\nA.scenario('A wins on the diagonal', '5 moves', () => run([[0, 0], [2, 0], [1, 1], [2, 1], [2, 2]]));\nA.scenario('Nobody wins', '9 moves', () => run([[0, 0], [1, 1], [2, 0], [1, 0], [1, 2], [2, 1], [0, 1], [0, 2], [2, 2]]));"
+  }
+ ]
+}

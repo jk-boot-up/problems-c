@@ -1,0 +1,31 @@
+{
+ "num": 66,
+ "slug": "plus-one",
+ "title": "Plus One",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "PlusOne",
+ "order": 131,
+ "companies": 10,
+ "spec": "A large integer is given as an array of `digits` (most significant first, no leading zeros). Add one and return the resulting digits.\n\n**Example**\n```\n[1,2,3] → [1,2,4],   [4,3,2,1] → [4,3,2,2],   [9] → [1,0]\n```\n\n**Constraints**\n* `1 <= digits.length <= 100`; `0 <= digits[i] <= 9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Convert to a large integer",
+   "idea": "Read the digits as a number, add 1, and split it again.",
+   "approach": "**Library arithmetic.** The number can have 100 digits, so `long long` is not enough. The conversion between text and number costs more than the addition itself.\n\n* Time: **O(n²)** — conversion of a long number from and to decimal text.\n* Space: **O(n)** — text and number.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(D) {\n  let t = ''; A.step('Join the digits to a text.', A.arr('digits', D)); D.forEach((d, i) => { t += d; A.step(`Append ${d}.`, A.arr('digits', D, { hl: { [i]: 'cur' } }), A.text('text', t)); }); const s = String(BigInt(t) + 1n); A.step(`${t} + 1 = ${s}.`, A.text('sum', s)); A.step('Split into digits.', A.arr('Result', [...s].map(Number)));\n}\nA.scenario('Carry', '[1,2,9,9]', () => run([1, 2, 9, 9]));\nA.scenario('Only nines', '[9,9,9]', () => run([9, 9, 9]));"
+  },
+  {
+   "v": "v2",
+   "name": "Carry from the right",
+   "idea": "Add one from the right: 9s turn into 0s and carry; the first non-9 just increments.",
+   "approach": "**Right-to-left.** From the last digit: if it is below 9, increment and return. Otherwise set it to 0 and continue left. If every digit\nwas 9, the answer is `1` followed by zeros.\n\n* Time: **O(n)** — at most one pass.\n* Space: **O(1)** — in place, except when a new leading digit is needed.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(digits) {\n  const d = digits.slice();\n  A.step('Add one starting from the last digit.', A.arr('digits', d));\n  for (let i = d.length - 1; i >= 0; i--) {\n    if (d[i] < 9) { d[i]++; A.step(`${d[i] - 1} + 1 = ${d[i]}. No carry, so we are done.`, A.arr('digits', d, { hl: { [i]: 'ok' } }), A.text('Result', JSON.stringify(d), 'ok')); return; }\n    d[i] = 0; A.step('9 + 1 = 10: write 0 and carry 1 to the left.', A.arr('digits', d, { hl: { [i]: 'alt' } }));\n  }\n  const out = [1, ...d];\n  A.step('Every digit was 9, so a new leading 1 is needed.', A.arr('digits', out, { hl: { 0: 'ok' } }), A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Carry', 'digits = [1,2,9,9]', () => run([1, 2, 9, 9]));\nA.scenario('Edge: all nines', 'digits = [9,9,9]', () => run([9, 9, 9]));"
+  }
+ ]
+}

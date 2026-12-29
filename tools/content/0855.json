@@ -1,0 +1,31 @@
+{
+ "num": 855,
+ "slug": "exam-room",
+ "title": "Exam Room",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "ExamRoom",
+ "order": 626,
+ "companies": 7,
+ "spec": "A room has seats `0` to `n - 1` in a row. `seat()` puts a student on the seat with the largest distance to the closest person (lowest number on ties; seat 0 if the room is empty) and returns it. `leave(p)` frees seat `p`.\n\n**Example**\n```\nn = 10: seat() → 0, seat() → 9, seat() → 4, seat() → 2, leave(4), seat() → 5\n```\n\n**Constraints**\n* `1 <= n <= 10^9`, up to `10^4` calls",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Scan the sorted students",
+   "idea": "Keep the taken seats sorted and compare all gaps for each new student.",
+   "approach": "**Direct search.** Seat 0 has the distance of the first student, the last seat that of the last student, and between two neighbours the middle seat is best. Take the first largest.\n\n* Time: **O(s)** — per call, `s` students in the room.\n* Space: **O(s)** — the list of students.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, ops) {\n  const S = [], V = h => A.arr('seats', [...Array(n).keys()].map(i => (S.includes(i) ? '●' : '')), { hl: h || {} }); A.step('Compare all gaps for each new student.', V()); for (const o of ops) { if (o !== 'seat') { S.splice(S.indexOf(o), 1); A.step(`leave(${o}).`, V()); continue; } const c = []; if (!S.length) c.push([0, n]); else { c.push([0, S[0]]); S.slice(1).forEach((x, i) => { const d = (x - S[i]) >> 1; c.push([S[i] + d, d]); }); c.push([n - 1, n - 1 - S.at(-1)]); } const b = c.reduce((x, y) => (y[1] > x[1] ? y : x)); S.push(b[0]); S.sort((x, y) => x - y); A.step(`seat(): candidates ${c.filter(x => x[1]).map(x => `${x[0]} (distance ${x[1]})`).join(', ')}. Take ${b[0]}.`, V({ [b[0]]: 'ok' })); }\n}\nA.scenario('Ten seats', 'five students, one leaves', () => run(10, ['seat', 'seat', 'seat', 'seat', 4, 'seat']));"
+  },
+  {
+   "v": "v2",
+   "name": "Gaps in a sorted set",
+   "idea": "Keep all free gaps ordered by the distance they offer, so that the best seat is always the first entry.",
+   "approach": "**Order the gaps.** A gap `(a, b)` lies between two students, with -1 and `n` as imaginary borders. Its best distance is `(b - a) / 2`, or the full width at a border. A `TreeSet` sorts gaps by distance, then by position. `seat` splits the first gap; `leave` joins the two gaps around the seat, which are found through a sorted set of students.\n\n* Time: **O(log s)** — per call, `s` students in the room.\n* Space: **O(s)** — students and gaps.",
+   "tc": "log",
+   "sc": "n",
+   "trace": "function run(n, ops) {\n  const S = []; const G = () => { const p = [-1, ...S, n]; return p.slice(1).map((b, i) => { const a = p[i]; return { a, b, d: a < 0 && b === n ? n : a < 0 ? b : b === n ? n - 1 - a : (b - a) >> 1 }; }).filter(g => g.b - g.a > 1).sort((x, y) => y.d - x.d || x.a - y.a); }; const V = h => [A.arr('seats', [...Array(n).keys()].map(i => (S.includes(i) ? '●' : '')), { hl: h === undefined ? {} : { [h]: 'ok' } }), A.arr('gaps: seats, distance', G().map(g => `${g.a + 1}–${g.b - 1}: ${g.d}`), { noIdx: true, hl: { 0: 'cur' } })]; A.step('One free gap: the whole row.', V()); for (const o of ops) { if (o === 'seat') { const g = G()[0], p = g.a < 0 ? 0 : g.b === n ? n - 1 : (g.a + g.b) >> 1; S.push(p); S.sort((x, y) => x - y); A.step(`seat(): the best gap was ${g.a + 1}–${g.b - 1}. Take seat ${p}.`, V(p)); } else { S.splice(S.indexOf(o), 1); A.step(`leave(${o}): the gaps on both sides become one.`, V()); } }\n}\nA.scenario('Ten seats', 'five students, one leaves', () => run(10, ['seat', 'seat', 'seat', 'seat', 4, 'seat']));\nA.scenario('Nearly full', 'four seats', () => run(4, ['seat', 'seat', 'seat', 'seat', 1, 'seat']));"
+  }
+ ]
+}

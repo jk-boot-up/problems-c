@@ -1,0 +1,61 @@
+# 686. Repeated String Match — v1: Repeat and search
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** String Matching &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/repeated-string-match/)
+
+## Problem
+
+Return how often `a` must be repeated so that `b` is a substring of the result, or -1.
+
+**Example**
+```
+a = "abcd", b = "cdabcdab" → 3
+a = "a", b = "aa"          → 2
+```
+
+**Constraints**
+* up to `10^4` letters each
+
+## Approach: Repeat and search
+
+> Repeat a until it is long enough, search, and try once more with one additional copy.
+
+**Two attempts.** At least `⌈m / n⌉` copies are needed for the length. If `b` begins in the middle of `a`, one more may be needed, but never two.
+
+* Time: **O((n + m) · m)** — `strstr` in the worst case.
+* Space: **O(n + m)** — the repeated string.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/repeated_string_match.h` | Interface, with who frees what |
+| `src/repeated_string_match.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_repeated_string_match.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-kmp-on-a-circular-text](../v2-kmp-on-a-circular-text/README.md): KMP on a circular text (`O(n + m)` time, `O(m)` space)

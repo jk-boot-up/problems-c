@@ -1,0 +1,31 @@
+{
+ "num": 3108,
+ "slug": "minimum-cost-walk-in-weighted-graph",
+ "title": "Minimum Cost Walk in Weighted Graph",
+ "diff": "Hard",
+ "topic": "Union Find",
+ "cls": "MinimumCostWalk",
+ "order": 779,
+ "companies": 6,
+ "spec": "The cost of a walk is the bitwise AND of all its edge weights; edges and nodes may be repeated. For each query `[s, t]`, return the lowest cost of a walk from `s` to `t`, or -1 if none exists.\n\n**Example**\n```\nn = 5, edges = [[0,1,7],[1,3,7],[1,2,1]], query = [[0,3],[3,4]] → [1,-1]\nn = 3, edges = [[0,2,7],[0,1,15],[1,2,6],[1,2,1]], query = [[1,2]] → [0]\n```\n\n**Constraints**\n* up to `10^5` nodes, edges and queries; `s != t`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search each component",
+   "idea": "Label the components with a breadth-first search and compute the AND on the way.",
+   "approach": "**Adjacency lists.** Each search visits one component, looks at all its edges, and stores their AND under the component's number. Queries compare the labels.\n\n* Time: **O(n + e + q)** — every edge is looked at twice.\n* Space: **O(n + e)** — the adjacency lists.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, E, Q) {\n  const N = [...Array(n).keys()].map(i => ({ id: i, label: i, x: Math.round(190 + 140 * Math.sin(2 * Math.PI * i / n)), y: Math.round(140 - 105 * Math.cos(2 * Math.PI * i / n)) })), L = new Array(n).fill(''), C = []; const V = h => A.graph('graph with weights', N, E.map(e => [e[0], e[1], e[2]]), { hl: h }); A.step('Search the graph group by group.', V({}), A.arr('group of each node', L)); for (let s = 0; s < n; s++) { if (L[s] !== '') continue; const g = C.length; let a = -1; L[s] = g; const q = [s]; while (q.length) { const x = q.shift(), w = E.filter(e => e[0] === x || e[1] === x); w.forEach(e => { a &= e[2]; const y = e[0] === x ? e[1] : e[0]; if (L[y] === '') { L[y] = g; q.push(y); } }); A.step(w.length ? `Node ${x}: edges with weights ${w.map(e => e[2]).join(', ')}, AND so far ${a}.` : `Node ${x} has no edges.`, V({ ...Object.fromEntries(L.map((l, i) => [i, l === g ? 'sel' : ''])), [x]: 'cur' }), A.arr('group of each node', L)); } C.push(a); } const o = Q.map(([s, t]) => { const r = L[s] === L[t] ? C[L[s]] : -1; A.step(r < 0 ? `${s} and ${t} are in different groups.` : `${s} and ${t} are both in group ${L[s]}: cost ${r}.`, V({ [s]: r < 0 ? 'bad' : 'ok', [t]: r < 0 ? 'bad' : 'ok' }), A.arr('group of each node', L)); return r; }); A.step('All queries are answered.', A.arr('Result', o));\n}\nA.scenario('Detour lowers the cost', '5 nodes', () => run(5, [[0, 1, 7], [1, 3, 7], [1, 2, 1]], [[0, 3], [3, 4]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Union with the AND of all weights",
+   "idea": "Edges may be repeated, so a walk can use every edge of its component; more ANDs never increase the cost.",
+   "approach": "**One value per component.** Visiting all edges of the component gives the AND of all its weights, and no walk can be below that. Union-find stores this value at the root: joining combines both values and the new weight; an edge within a component only adds its weight.\n\n* Time: **O(n + e + q)** — practically; nearly constant time per operation.\n* Space: **O(n)** — parents and values.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, E, Q) {\n  const N = [...Array(n).keys()].map(i => ({ id: i, label: i, x: Math.round(190 + 140 * Math.sin(2 * Math.PI * i / n)), y: Math.round(140 - 105 * Math.cos(2 * Math.PI * i / n)) })), p = [...Array(n).keys()], c = p.map(() => -1), f = x => (p[x] === x ? x : f(p[x])), G = E.map(e => [e[0], e[1], e[2]]); const V = h => A.graph('graph with weights', N, G, { hl: h }), C = () => A.map('AND of each group', Object.fromEntries(p.map((_, i) => i).filter(i => f(i) === i && p.some((_, j) => j !== i && f(j) === i)).map(i => [p.map((_, j) => j).filter(j => f(j) === i).join(', '), `${c[i]} (${c[i].toString(2)})`]))); A.step('A walk may use all edges of its group, as often as needed.', V({})); for (const [a, b, w] of E) { const x = f(a), y = f(b); p[x] = y; c[y] &= c[x] & w; A.step(`Edge ${a}–${b} with weight ${w} (${w.toString(2)}): the group now has the value ${c[y]}.`, V({ [a]: 'cur', [b]: 'cur' }), C()); } const o = Q.map(([s, t]) => { const r = f(s) === f(t) ? c[f(s)] : -1; A.step(r < 0 ? `${s} and ${t} are not connected.` : `${s} and ${t} are in one group: cost ${r}.`, V({ [s]: r < 0 ? 'bad' : 'ok', [t]: r < 0 ? 'bad' : 'ok' }), C()); return r; }); A.step('All queries are answered.', A.arr('Result', o));\n}\nA.scenario('Detour lowers the cost', '5 nodes', () => run(5, [[0, 1, 7], [1, 3, 7], [1, 2, 1]], [[0, 3], [3, 4]]));\nA.scenario('Two groups', '4 nodes', () => run(4, [[0, 1, 6], [2, 3, 12], [3, 2, 5]], [[0, 1], [2, 3], [1, 2]]));"
+  }
+ ]
+}

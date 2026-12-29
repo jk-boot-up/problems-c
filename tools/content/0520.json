@@ -1,0 +1,31 @@
+{
+ "num": 520,
+ "slug": "detect-capital",
+ "title": "Detect Capital",
+ "diff": "Easy",
+ "topic": "String",
+ "cls": "DetectCapital",
+ "order": 997,
+ "companies": 5,
+ "spec": "The use of capitals is right if all letters are capitals (`USA`), none is (`leetcode`), or only the first one (`Google`). Return whether `word` is written correctly.\n\n**Example**\n```\n\"USA\"  → true\n\"FlaG\" → false\n```\n\n**Constraints**\n* `1 <= word.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare with the second letter",
+   "idea": "All letters after the first one must have the same case.",
+   "approach": "**Stop early.** If the first letter is small, the rest must be small too. Otherwise, all others must have the same case as the second letter. The first contradiction ends the search.\n\n* Time: **O(n)** — at most one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(w) {\n  const U = c => c < 'a', u = U(w[1]); A.step('The second letter sets the case for the rest.', A.chars('word', w, { hl: { 1: 'cur' } })); A.step(`${w[1]} is ${u ? 'a capital' : 'small'}, so the rest must be ${u ? 'capitals' : 'small'}.`, A.chars('word', w, { hl: { 1: 'ok' } }), A.vars({ capitals: u })); const b = u && !U(w[0]); A.step(b ? `${w[0]} is small before a capital: wrong.` : `The first letter ${w[0]} is allowed.`, A.chars('word', w, { hl: { 0: b ? 'bad' : 'ok', 1: 'ok' } })); let o = !b; for (let i = 2; o && i < w.length; i++) { o = U(w[i]) === u; A.step(`${w[i]}: ${o ? 'the same case' : 'the other case'}.`, A.chars('word', w, { hl: { 1: 'ok', [i]: o ? 'ok' : 'bad' } })); } A.step(o ? 'Right.' : 'Wrong.', A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Only the first letter', '\"Google\"', () => run('Google'));\nA.scenario('Capital at the end', '\"FlaG\"', () => run('FlaG'));"
+  },
+  {
+   "v": "v2",
+   "name": "Count the capitals",
+   "idea": "The number of capitals and the first letter are enough to decide.",
+   "approach": "**Three allowed cases.** Count the capitals: all, zero, or exactly one that stands at the beginning.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(w) {\n  let n = 0; const h = {}; A.step('Count the capitals.', A.chars('word', w)); [...w].forEach((c, i) => { const u = c < 'a'; if (u) { n++; h[i] = 'ok'; } A.step(`${c} is a ${u ? 'capital' : 'small letter'}.`, A.chars('word', w, { hl: { ...h, ...(u ? {} : { [i]: 'cur' }) } }), A.vars({ capitals: n })); }); const f = w[0] < 'a', o = !n || n === w.length || (n === 1 && f); A.step(!n ? 'No capitals: right.' : n === w.length ? 'Only capitals: right.' : o ? 'Only the first letter is a capital: right.' : 'None of the three cases.', A.text('Result', o, o ? 'ok' : 'bad'));\n}\nA.scenario('Only the first letter', '\"Google\"', () => run('Google'));\nA.scenario('Capital at the end', '\"FlaG\"', () => run('FlaG'));\nA.scenario('All capitals', '\"USA\"', () => run('USA'));"
+  }
+ ]
+}

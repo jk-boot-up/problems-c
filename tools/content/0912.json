@@ -1,0 +1,31 @@
+{
+ "num": 912,
+ "slug": "sort-an-array",
+ "title": "Sort an Array",
+ "diff": "Medium",
+ "topic": "Sorting",
+ "cls": "SortAnArray",
+ "order": 337,
+ "companies": 9,
+ "spec": "Sort `nums` in ascending order **without** built-in sort functions, in O(n log n) time and with as little extra space as possible.\n\n**Example**\n```\n[5,2,3,1] → [1,2,3,5],   [5,1,1,2,0,0] → [0,0,1,1,2,5]\n```\n\n**Constraints**\n* `1 <= nums.length <= 5 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Heap sort (in place)",
+   "idea": "Build a max-heap in the array, then repeatedly swap the maximum to the end and repair the heap.",
+   "approach": "**Heap sort.** Heapify bottom-up; then for `end = n-1 .. 1`, swap `a[0]` with `a[end]` and sift the new root down within `[0, end)`.\n\n* Time: **O(n log n)** — n sift-downs of O(log n).\n* Space: **O(1)** — in place.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(nums) {\n  const a = nums.slice(), n = a.length;\n  const sift = (i, m) => { while (true) { let b = i; const l = 2 * i + 1, r = l + 1; if (l < m && a[l] > a[b]) b = l; if (r < m && a[r] > a[b]) b = r; if (b === i) return; [a[i], a[b]] = [a[b], a[i]]; i = b; } };\n  for (let i = (n >> 1) - 1; i >= 0; i--) sift(i, n);\n  A.step('Turn the array into a max-heap: every parent is at least its children.', A.arr('heap', a, { hl: { 0: 'alt' } }));\n  for (let end = n - 1; end > 0; end--) { [a[0], a[end]] = [a[end], a[0]]; sift(0, end); A.step(`Move the maximum to position ${end} and repair the heap.`, A.arr('nums', a, { hl: Object.fromEntries(a.map((_, i) => [i, i >= end ? 'ok' : i === 0 ? 'alt' : ''])) })); }\n}\nA.scenario('Six numbers', 'nums = [5,1,1,2,0,0]', () => run([5, 1, 1, 2, 0, 0]));"
+  },
+  {
+   "v": "v2",
+   "name": "Merge sort",
+   "idea": "Merge sort: split in half, sort both halves, merge them; always O(n log n).",
+   "approach": "**Top-down merge sort** with one shared buffer: sort `[lo, mid]` and `[mid+1, hi]`, then merge them through the buffer.\n\n* Time: **O(n log n)** — log n levels of linear merges.\n* Space: **O(n)** — the buffer.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const a = nums.slice();\n  const sort = (lo, hi) => {\n    if (lo >= hi) return;\n    const mid = (lo + hi) >> 1; sort(lo, mid); sort(mid + 1, hi);\n    const L = a.slice(lo, mid + 1), R = a.slice(mid + 1, hi + 1), m = []; let i = 0, j = 0;\n    while (i < L.length && j < R.length) m.push(L[i] <= R[j] ? L[i++] : R[j++]); m.push(...L.slice(i), ...R.slice(j));\n    m.forEach((v, t) => (a[lo + t] = v));\n    A.step(`Merge [${L}] and [${R}] into [${m}].`, A.arr('nums', a, { range: [lo, hi], hl: Object.fromEntries(m.map((_, t) => [lo + t, 'ok'])) }));\n  };\n  A.step('Split the array in halves until single elements remain, then merge back up.', A.arr('nums', a));\n  sort(0, a.length - 1);\n}\nA.scenario('Six numbers', 'nums = [5,1,1,2,0,0]', () => run([5, 1, 1, 2, 0, 0]));"
+  }
+ ]
+}

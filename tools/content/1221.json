@@ -1,0 +1,31 @@
+{
+ "num": 1221,
+ "slug": "split-a-string-in-balanced-strings",
+ "title": "Split a String in Balanced Strings",
+ "diff": "Easy",
+ "topic": "Greedy",
+ "cls": "BalancedSplit",
+ "order": 1000,
+ "companies": 5,
+ "spec": "The balanced string `s` has equally many `L` and `R`. Split it into as many balanced parts as possible and return their number.\n\n**Example**\n```\n\"RLRRLLRLRL\" → 4   (RL, RRLL, RL, RL)\n\"RLRRRLLRLL\" → 2   (RL, RRRLLRLL)\n\"LLLLRRRR\"   → 1\n```\n\n**Constraints**\n* `2 <= s.length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Stack of open letters",
+   "idea": "Cancel each letter with an opposite one; an empty stack closes a part.",
+   "approach": "**Like matching brackets.** If the top of the stack is the other letter, both disappear. Otherwise, push the letter. The stack only ever holds equal letters, so its size is the balance.\n\n* Time: **O(n)** — each letter is pushed or cancels another one.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const S = []; let p = 0; A.step('Opposite letters cancel each other.', A.chars('s', s), A.stack('open', S)); [...s].forEach((c, i) => { const q = !S.length || S.at(-1) === c; if (q) S.push(c); else S.pop(); if (!S.length) p++; A.step(q ? `Push ${c}.` : `${c} cancels the top.${S.length ? '' : ' The stack is empty: a part ends.'}`, A.chars('s', s, { hl: { [i]: S.length ? 'cur' : 'ok' } }), A.stack('open', S), A.vars({ parts: p })); }); A.step(`${p} part${p > 1 ? 's' : ''}.`, A.text('Result', p, 'ok'));\n}\nA.scenario('Two parts', '\"RLRRRLLRLL\"', () => run('RLRRRLLRLL'));"
+  },
+  {
+   "v": "v2",
+   "name": "Cut at every zero",
+   "idea": "Whenever as many L as R were read, a part can be closed.",
+   "approach": "**Cut as early as possible.** Count `L` as +1 and `R` as -1. Each time the balance is 0, a balanced part ends. Cutting there is never bad: the rest is balanced too.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let b = 0, p = 0, f = 0; const h = {}; A.step('L counts +1, R counts −1.', A.chars('s', s)); [...s].forEach((c, i) => { b += c === 'L' ? 1 : -1; const z = b === 0, g = f; if (z) { p++; for (let j = f; j <= i; j++) h[j] = p % 2 ? 'ok' : 'alt'; f = i + 1; } A.step(z ? `${c}: balance 0, \"${s.slice(g, i + 1)}\" is a part.` : `${c}: balance ${b}.`, A.chars('s', s, { hl: { ...h, ...(z ? {} : { [i]: 'cur' }) } }), A.vars({ balance: b, parts: p })); }); A.step(`${p} part${p > 1 ? 's' : ''}.`, A.text('Result', p, 'ok'));\n}\nA.scenario('Four parts', '\"RLRRLLRLRL\"', () => run('RLRRLLRLRL'));\nA.scenario('Cannot be split', '\"LLLRRR\"', () => run('LLLRRR'));"
+  }
+ ]
+}

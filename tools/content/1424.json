@@ -1,0 +1,31 @@
+{
+ "num": 1424,
+ "slug": "diagonal-traverse-ii",
+ "title": "Diagonal Traverse II",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "DiagonalTraverseII",
+ "order": 469,
+ "companies": 4,
+ "spec": "Given a jagged 2-D list `nums` (rows may have different lengths), return all elements in diagonal order: anti-diagonals `i + j = 0, 1, 2,\n…`, each read from bottom-left to top-right.\n\n**Example**\n```\n[[1,2,3],[4,5,6],[7,8,9]] → [1,4,2,7,5,3,8,6,9]\n[[1,2,3,4,5],[6,7],[8],[9,10,11],[12,13,14,15,16]] → [1,6,2,8,7,3,9,4,12,10,5,13,11,14,15,16]\n```\n\n**Constraints**\n* Up to `10^5` elements in total",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Buckets by i + j",
+   "idea": "Cells on one anti-diagonal share i + j; bucket them, visiting rows bottom-up so each bucket is already in output order.",
+   "approach": "**Group by diagonal.** Element `(i, j)` belongs to diagonal `i + j`. Walk the rows from the **last** to the first and append each element to\nits diagonal's bucket: within a bucket the larger `i` comes first, which is the bottom-left-to-top-right order. Concatenate the buckets.\nOnly existing cells are touched, which matters for very jagged input.\n\n* Time: **O(N)** — `N` elements.\n* Space: **O(N)** — the buckets.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(rows) {\n  const w = Math.max(...rows.map(r => r.length)), grid = rows.map(r => [...r, ...new Array(w - r.length).fill('')]), buckets = [];\n  A.step('Cells on the same anti-diagonal share the same i + j.', A.grid('nums', grid));\n  for (let i = rows.length - 1; i >= 0; i--) {\n    rows[i].forEach((v, j) => { while (buckets.length <= i + j) buckets.push([]); buckets[i + j].push(v); });\n    A.step(`Row ${i} (walking bottom-up): each value joins bucket i + j. Lower rows go first, so each bucket reads bottom-left to top-right.`, A.grid('nums', grid, { hl: Object.fromEntries(rows[i].map((_, j) => [`${i},${j}`, 'cur'])) }), A.arr('buckets', buckets.map(b => b.join(',') || '·')));\n  }\n  const out = buckets.flat();\n  A.step(`Concatenate the buckets: [${out}].`, A.arr('result', out));\n}\nA.scenario('Square', '3 × 3', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));\nA.scenario('Jagged', 'rows of different lengths', () => run([[1, 2, 3, 4, 5], [6, 7], [8], [9, 10, 11], [12, 13, 14, 15, 16]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Breadth-first search",
+   "idea": "Walk from the first cell down and to the right.",
+   "approach": "**Without buckets.** From a cell in the first column, the cell below is added first; from every cell, its right neighbour follows. So the queue delivers the diagonals one after the other, each from bottom left to top right. No cell is added twice.\n\n* Time: **O(N)** — for `N` numbers in total.\n* Space: **O(d)** — the queue holds about one diagonal; up to `N`.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(M) {\n  const w = Math.max(...M.map(r => r.length)), G = M.map(r => [...r, ...Array(w - r.length).fill('')]), Q = [[0, 0]], O = [], D = {}; A.step('Begin at the top left.', A.grid('nums', G, { hl: { '0,0': 'cur' } })); while (Q.length) { const [r, c] = Q.shift(), N = []; O.push(M[r][c]); if (!c && r + 1 < M.length) N.push([r + 1, 0]); if (c + 1 < M[r].length) N.push([r, c + 1]); Q.push(...N); A.step(`Write ${M[r][c]}${N.length ? `, add ${N.map(([x, y]) => M[x][y]).join(' and ')}` : ''}.`, A.grid('nums', G, { hl: { ...D, ...Object.fromEntries(Q.map(p => [p.join(','), 'sel'])), [`${r},${c}`]: 'cur' } }), A.arr('queue', Q.map(([x, y]) => M[x][y]), { noIdx: true }), A.arr('output', O, { noIdx: true })); D[`${r},${c}`] = 'ok'; } A.step('Done.', A.arr('Result', O));\n}\nA.scenario('Square', '3 × 3', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]]));\nA.scenario('Different lengths', 'three rows', () => run([[1, 2, 3, 4], [5], [6, 7, 8]]));"
+  }
+ ]
+}

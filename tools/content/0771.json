@@ -1,0 +1,31 @@
+{
+ "num": 771,
+ "slug": "jewels-and-stones",
+ "title": "Jewels and Stones",
+ "diff": "Easy",
+ "topic": "Arrays & Hashing",
+ "cls": "JewelsAndStones",
+ "order": 329,
+ "companies": 5,
+ "spec": "`jewels` lists the letter types that are jewels; `stones` lists your stones. Return how many of your stones are jewels (case-sensitive).\n\n**Example**\n```\njewels = \"aA\", stones = \"aAAbbbb\" → 3,   jewels = \"z\", stones = \"ZZ\" → 0\n```\n\n**Constraints**\n* `1 <= jewels.length, stones.length <= 50`; letters only.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search each stone among the jewels",
+   "idea": "Go through the jewels for every stone.",
+   "approach": "**Brute force.** This is fast enough, because there are at most 52 different jewels.\n\n* Time: **O(j · s)** — up to `j` comparisons for each of the `s` stones.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(j, s) {\n  let c = 0; A.step('Test each stone.', A.chars('jewels', j), A.chars('stones', s)); [...s].forEach((x, i) => { const k = j.indexOf(x); if (k >= 0) c++; A.step(k >= 0 ? `${x} is a jewel.` : `${x} is no jewel.`, A.chars('jewels', j, { hl: k >= 0 ? { [k]: 'ok' } : {} }), A.chars('stones', s, { hl: { [i]: k >= 0 ? 'ok' : 'bad' } }), A.vars({ count: c })); }); A.step(`${c}.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Three jewels', '\"aA\" and \"aAAbbbb\"', () => run('aA', 'aAAbbbb'));\nA.scenario('Small and capital letter', '\"z\" and \"ZZ\"', () => run('z', 'ZZ'));"
+  },
+  {
+   "v": "v2",
+   "name": "Lookup table",
+   "idea": "Mark the jewel letters in a lookup table, then count stones that are marked.",
+   "approach": "**Boolean table.** `isJewel[128]` marks each jewel letter; count stones with a mark.\n\n* Time: **O(j + s)** — two passes.\n* Space: **O(1)** — 128 flags.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(j, s) {\n  let count = 0;\n  A.step(`Jewel types: ${[...j].join(', ')}.`, A.chars('jewels', j));\n  [...s].forEach((c, i) => { const hit = j.includes(c); if (hit) count++; A.step(`'${c}' ${hit ? 'is a jewel' : 'is not a jewel'}. Count ${count}.`, A.chars('stones', s, { hl: { [i]: hit ? 'ok' : 'dim' } })); });\n  A.step(`${count} jewels.`, A.text('Result', count, 'ok'));\n}\nA.scenario('Classic', 'jewels = \"aA\", stones = \"aAAbbbb\"', () => run('aA', 'aAAbbbb'));"
+  }
+ ]
+}

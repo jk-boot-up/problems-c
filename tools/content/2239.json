@@ -1,0 +1,31 @@
+{
+ "num": 2239,
+ "slug": "find-closest-number-to-zero",
+ "title": "Find Closest Number to Zero",
+ "diff": "Easy",
+ "topic": "Array",
+ "cls": "ClosestToZero",
+ "order": 773,
+ "companies": 6,
+ "spec": "Return the number closest to 0; if two are equally close, return the larger one.\n\n**Example**\n```\n[-4,-2,1,4,8] → 1\n[2,-1,1]      → 1\n```\n\n**Constraints**\n* `1 <= n <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort by distance",
+   "idea": "Put the numbers in the wanted order and take the first.",
+   "approach": "**Comparator.** Sort by absolute value, then by the number in falling order. More work than necessary, but the rule is written down directly.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — the boxed numbers.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a) {\n  const s = a.slice(); A.step('Sort by insertion: closer numbers first, larger ones first in a tie.', A.arr('nums', a)); const c = (x, y) => Math.abs(x) - Math.abs(y) || y - x; for (let i = 1; i < s.length; i++) { let j = i; const x = s[i]; while (j && c(x, s[j - 1]) < 0) { s[j] = s[j - 1]; j--; } s[j] = x; A.step(`Insert ${x} at place ${j}.`, A.arr('sorted part', s, { range: [0, i], hl: { [j]: 'cur' } })); } A.step(`The first one is ${s[0]}.`, A.arr('sorted', s, { hl: { 0: 'ok' } })); A.step(`Closest: ${s[0]}.`, A.text('Result', s[0], 'ok'));\n}\nA.scenario('Several signs', '[4,-4,8,-2,1]', () => run([4, -4, 8, -2, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "One pass with two criteria",
+   "idea": "Compare the absolute values, and for a tie the numbers themselves.",
+   "approach": "**Keep the best.** A number replaces the best one if its absolute value is smaller, or equal and the number is larger.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = a[0]; A.step(`Start with ${b}.`, A.arr('nums', a, { hl: { 0: 'ok' } }), A.vars({ best: b })); a.forEach((x, i) => { if (!i) return; const p = Math.abs(x), q = Math.abs(b), w = p < q || (p === q && x > b), t = p === q ? `equally close${w ? ', but larger' : ', not larger'}` : p < q ? 'closer' : 'further away'; const o = b; if (w) b = x; A.step(`${x} is ${t} compared with ${o}.`, A.arr('nums', a, { hl: { [i]: w ? 'ok' : 'bad' } }), A.vars({ best: b })); }); A.step(`Closest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Several signs', '[-4,-2,1,4,8]', () => run([-4, -2, 1, 4, 8]));\nA.scenario('A tie', '[2,-1,1]', () => run([2, -1, 1]));"
+  }
+ ]
+}

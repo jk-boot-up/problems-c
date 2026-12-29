@@ -1,0 +1,31 @@
+{
+ "num": 1463,
+ "slug": "cherry-pickup-ii",
+ "title": "Cherry Pickup II",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "CherryPickupTwo",
+ "order": 946,
+ "companies": 5,
+ "spec": "Two robots start in the upper left and upper right corner and go down one row per step, each to one of the three cells below. Each cell is collected once, also if both stand on it. Return the largest number of cherries.\n\n**Example**\n```\n[[3,1,1],[2,5,1],[1,5,5],[2,1,1]] → 24\n```\n\n**Constraints**\n* up to `70 × 70` cells with up to `100` cherries",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion with memory",
+   "idea": "Ask how much can still be collected from here down.",
+   "approach": "**Top down.** The state is row and both columns; its result is stored at the first computation. Only reachable states are visited, but all rows stay in memory.\n\n* Time: **O(rows · cols²)** — each state once with nine moves.\n* Space: **O(rows · cols²)** — the memory.",
+   "tc": "n3",
+   "sc": "n3",
+   "trace": "function run(G) {\n  const n = G[0].length, M = {}; let c = 0; A.step('What can be collected from the start on?', A.grid('cherries', G, { hl: { '0,0': 'ok', [`0,${n - 1}`]: 'alt' } })); const f = (r, a, b) => { if (r === G.length) return 0; if (a < 0 || b < 0 || a >= n || b >= n) return -1; const k = `${r}: ${a}, ${b}`; if (k in M) { c++; return M[k]; } let m = 0; for (let p = a - 1; p <= a + 1; p++) for (let q = b - 1; q <= b + 1; q++) m = Math.max(m, f(r + 1, p, q)); M[k] = m + G[r][a] + (a === b ? 0 : G[r][b]); if (r < G.length - 1) A.step(`Row ${r}, columns ${a} and ${b}: ${G[r][a] + (a === b ? 0 : G[r][b])} here and ${m} below.`, A.grid('cherries', G, { hl: { [`${r},${a}`]: 'ok', [`${r},${b}`]: a === b ? 'ok' : 'alt' } }), A.vars({ 'stored states': Object.keys(M).length, 'found in memory': c })); return M[k]; }; const r = f(0, 0, n - 1); A.step(`${r} cherries.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Four rows', '4 × 3', () => run([[3, 1, 1], [2, 5, 1], [1, 5, 5], [2, 1, 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Row by row for both robots",
+   "idea": "Both robots are always in the same row, so the state is just their two columns.",
+   "approach": "**Move together.** `best[a][b]` is the largest number of cherries if the robots are in the columns `a` and `b` of the current row. It comes from the nine combinations of columns in the row above. If `a == b`, the cell counts once. Two tables are enough. The robots never need to cross, so only `a <= b` is computed.\n\n* Time: **O(rows · cols²)** — nine predecessors per state.\n* Space: **O(cols²)** — two tables.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(G) {\n  const n = G[0].length; let B = [...Array(n)].map(() => new Array(n).fill(-1)); B[0][n - 1] = G[0][0] + G[0][n - 1]; const P = [], S = b => b.map(r => r.map(x => (x < 0 ? '' : x))); A.step('Both robots start in the first row.', A.grid('cherries', G, { hl: { '0,0': 'ok', [`0,${n - 1}`]: 'alt' } }), A.grid('best by both columns', S(B))); for (let r = 1; r < G.length; r++) { const N = B.map(q => q.map(() => -1)), W = N.map(q => q.slice()); for (let a = 0; a < n; a++) for (let b = a; b < n; b++) { for (let p = Math.max(0, a - 1); p <= Math.min(n - 1, a + 1); p++) for (let q = Math.max(0, b - 1); q <= Math.min(n - 1, b + 1); q++) if (B[p][q] > N[a][b]) { N[a][b] = B[p][q]; W[a][b] = [p, q]; } if (N[a][b] >= 0) N[a][b] += a === b ? G[r][a] : G[r][a] + G[r][b]; } P.push(W); B = N; const h = {}; const m = Math.max(...B.flat()); B.forEach((q, i) => q.forEach((x, j) => { if (x === m) h[`${i},${j}`] = 'ok'; })); A.step(`Row ${r}: at most ${m} so far.`, A.grid('cherries', G, { hl: Object.fromEntries(G[r].map((_, c) => [`${r},${c}`, 'cur'])) }), A.grid('best by both columns', S(B), { hl: h })); } const m = Math.max(...B.flat()); let a = B.findIndex(q => q.includes(m)), b = B[a].indexOf(m); const h = {}; for (let r = G.length - 1; r >= 0; r--) { h[`${r},${a}`] = 'ok'; h[`${r},${b}`] = a === b ? 'cur' : 'alt'; if (r) [a, b] = P[r - 1][a][b]; } A.step('The ways of both robots.', A.grid('cherries', G, { hl: h })); A.step(`${m} cherries.`, A.text('Result', m, 'ok'));\n}\nA.scenario('Four rows', '4 × 3', () => run([[3, 1, 1], [2, 5, 1], [1, 5, 5], [2, 1, 1]]));\nA.scenario('Wider field', '4 × 5', () => run([[1, 0, 0, 0, 2], [0, 7, 0, 1, 0], [3, 0, 4, 9, 0], [0, 2, 8, 0, 5]]));"
+  }
+ ]
+}

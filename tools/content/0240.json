@@ -1,0 +1,31 @@
+{
+ "num": 240,
+ "slug": "search-a-2d-matrix-ii",
+ "title": "Search a 2D Matrix II",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "Search2DMatrixII",
+ "order": 193,
+ "companies": 14,
+ "spec": "Each row of the `m × n` matrix is sorted left to right and each column top to bottom. Return `true` if `target` is in the matrix.\n\n**Example**\n```\n[[1,4,7,11,15],[2,5,8,12,19],[3,6,9,16,22],[10,13,14,17,24],[18,21,23,26,30]]\ntarget 5 → true,  target 20 → false\n```\n\n**Constraints**\n* `1 <= m, n <= 300`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Binary search in each row",
+   "idea": "Every row is sorted, so search each one on its own.",
+   "approach": "**Row by row.** A row can be skipped if its first number is too large; then all following rows are too large as well. The sorted columns are used only for this end condition.\n\n* Time: **O(m · log n)** — one binary search per row.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(M, t) {\n  A.step(`Search ${t} in each row.`, A.grid('matrix', M)); for (let r = 0; r < M.length; r++) { if (M[r][0] > t) { A.step(`Row ${r} begins with ${M[r][0]}: this and all later rows are too large.`, A.grid('matrix', M, { hl: { [`${r},0`]: 'bad' } })); break; } let l = 0, h = M[r].length - 1; while (l <= h) { const m = (l + h) >> 1, v = M[r][m], H = {}; for (let c = l; c <= h; c++) H[`${r},${c}`] = 'sel'; H[`${r},${m}`] = v === t ? 'ok' : 'cur'; A.step(`Row ${r}, column ${m}: ${v} ${v === t ? 'is the target' : v < t ? 'is too small, go right' : 'is too large, go left'}.`, A.grid('matrix', M, { hl: H })); if (v === t) { A.step('Present.', A.text('Result', true, 'ok')); return; } if (v < t) l = m + 1; else h = m - 1; } } A.step('No row contains it.', A.text('Result', false, 'bad'));\n}\nconst M = [[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]];\nA.scenario('Present', 'target = 14', () => run(M, 14));\nA.scenario('Absent', 'target = 0', () => run(M, 0));"
+  },
+  {
+   "v": "v2",
+   "name": "Staircase from the top-right",
+   "idea": "Start at the top-right corner: moving left decreases, moving down increases, so each step discards a row or a column.",
+   "approach": "**Staircase search.** At `(r, c)` starting from the top-right: if the value is larger than the target, the whole column below is larger\ntoo, so `c--`; if smaller, the whole row to the left is smaller, so `r++`.\n\n* Time: **O(m + n)** — each step removes a row or a column.\n* Space: **O(1)** — two indices.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(m, t) {\n  let r = 0, c = m[0].length - 1; const gone = {};\n  A.step(`Start at the top-right corner. Look for ${t}.`, A.grid('matrix', m, { hl: { [`${r},${c}`]: 'cur' } }));\n  while (r < m.length && c >= 0) {\n    const v = m[r][c];\n    if (v === t) { A.step(`Found ${t} at (${r},${c}).`, A.grid('matrix', m, { hl: { ...gone, [`${r},${c}`]: 'ok' } }), A.text('Result', 'true', 'ok')); return; }\n    if (v > t) { for (let x = r; x < m.length; x++) gone[`${x},${c}`] = 'dim'; A.step(`${v} > ${t}: everything below in this column is even larger. Discard the column and move left.`, A.grid('matrix', m, { hl: { ...gone, [`${r},${c}`]: 'bad' } })); c--; }\n    else { for (let y = 0; y <= c; y++) gone[`${r},${y}`] = 'dim'; A.step(`${v} < ${t}: everything to the left in this row is even smaller. Discard the row and move down.`, A.grid('matrix', m, { hl: { ...gone, [`${r},${c}`]: 'bad' } })); r++; }\n  }\n  A.step(`Fell off the matrix: ${t} is not present.`, A.text('Result', 'false', 'bad'));\n}\nconst M = [[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]];\nA.scenario('Present', 'target = 14', () => run(M, 14));\nA.scenario('Absent', 'target = 20', () => run(M, 20));"
+  }
+ ]
+}

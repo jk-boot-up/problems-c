@@ -1,0 +1,31 @@
+{
+ "num": 2462,
+ "slug": "total-cost-to-hire-k-workers",
+ "title": "Total Cost to Hire K Workers",
+ "diff": "Medium",
+ "topic": "Heap",
+ "cls": "TotalCostToHire",
+ "order": 286,
+ "companies": 3,
+ "spec": "Hire exactly `k` workers in `k` sessions. In each session, choose the cheapest worker among the first `candidates` and the last `candidates`\nremaining workers (ties go to the smaller index). Return the total cost.\n\n**Example**\n```\ncosts = [17,12,10,2,7,2,11,20,8], k = 3, candidates = 4 → 11\ncosts = [1,2,4,1], k = 3, candidates = 3               → 4\n```\n\n**Constraints**\n* `1 <= k, candidates <= costs.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search the candidates each time",
+   "idea": "Go through both ends of the list for every hire.",
+   "approach": "**Direct simulation.** Read the first and the last `candidates` workers and take the cheapest one. Comparing with \"less than\" from left to right chooses the smaller index for equal costs. The list closes the gap by itself.\n\n* Time: **O(k · n)** — each round reads the candidates and moves the list.\n* Space: **O(n)** — the list.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(W, k, c) {\n  W = W.slice(); let t = 0; const n = k; A.step(`Hire ${k} workers from the first and the last ${c}.`, A.arr('costs', W)); for (let r = 1; r <= n; r++) { let b = 0; const H = {}; W.forEach((x, i) => { if (i < c || i >= W.length - c) { H[i] = 'sel'; if (x < W[b]) b = i; } }); t += W[b]; A.step(`Round ${r}: the cheapest candidate costs ${W[b]}.`, A.arr('costs', W, { hl: { ...H, [b]: 'ok' } }), A.vars({ total: t })); W.splice(b, 1); A.step(`${W.length} worker${W.length === 1 ? ' is' : 's are'} left.`, A.arr('costs', W), A.vars({ total: t })); } A.step(`${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Nine workers', 'k = 3, candidates = 4', () => run([17, 12, 10, 2, 7, 2, 11, 20, 8], 3, 4));\nA.scenario('Few workers', '[1,2,4,1], k = 3, candidates = 3', () => run([1, 2, 4, 1], 3, 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Two heaps from both ends",
+   "idea": "Two min-heaps hold the first and last `candidates` workers; each round hire the cheaper top and refill that side.",
+   "approach": "**Two heaps + two pointers.** Fill `left` with the first `candidates` and `right` with the last (without overlap). Each session, take the\nsmaller top (left on ties, since it has the smaller index) and refill that heap from its pointer if workers remain between the pointers.\n\n* Time: **O((k + candidates) log candidates)** — heap operations.\n* Space: **O(candidates)** — the two heaps.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(c, k, cand) {\n  const L = [], R = []; let lo = 0, hi = c.length - 1, total = 0; const hired = {};\n  for (let s = 0; s < k; s++) {\n    while (L.length < cand && lo <= hi) L.push([c[lo], lo++]);\n    while (R.length < cand && lo <= hi) R.push([c[hi], hi--]);\n    L.sort((x, y) => x[0] - y[0] || x[1] - y[1]); R.sort((x, y) => x[0] - y[0] || x[1] - y[1]);\n    const a = L[0] ? L[0][0] : Infinity, b = R[0] ? R[0][0] : Infinity;\n    const [cost, idx] = a <= b ? L.shift() : R.shift(); total += cost; hired[idx] = 'ok';\n    A.step(`Session ${s + 1}: the cheapest of the front group is ${a === Infinity ? '—' : a}, of the back group ${b === Infinity ? '—' : b}. Hire worker ${idx} for ${cost}. Total ${total}.`, A.arr('costs', c, { hl: { ...Object.fromEntries(L.map(([, i]) => [i, 'sel'])), ...Object.fromEntries(R.map(([, i]) => [i, 'alt'])), ...hired, [idx]: 'cur' } }), A.vars({ total }));\n  }\n  A.step(`Total cost: ${total}.`, A.text('Result', total, 'ok'));\n}\nA.scenario('k = 3, candidates = 4', 'costs = [17,12,10,2,7,2,11,20,8]', () => run([17, 12, 10, 2, 7, 2, 11, 20, 8], 3, 4));"
+  }
+ ]
+}

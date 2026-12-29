@@ -1,0 +1,31 @@
+{
+ "num": 2257,
+ "slug": "count-unguarded-cells-in-the-grid",
+ "title": "Count Unguarded Cells in the Grid",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "CountUnguarded",
+ "order": 735,
+ "companies": 6,
+ "spec": "In an `m × n` grid, guards see in all four directions until a wall or another guard blocks the view. Return how many empty cells no guard can see.\n\n**Example**\n```\nm = 4, n = 6, guards = [[0,0],[1,1],[2,3]], walls = [[0,1],[2,2],[1,4]] → 7\nm = 3, n = 3, guards = [[1,1]], walls = [[0,1],[1,0],[2,1],[1,2]]       → 4\n```\n\n**Constraints**\n* `2 <= m * n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Rays from every guard",
+   "idea": "Mark the cells each guard sees until something blocks the view.",
+   "approach": "**Simulation.** Walk from each guard in four directions and stop at walls and guards. A cell can be crossed by at most two guards per axis, since guards block each other, so this is linear as well.\n\n* Time: **O(m · n)** — each cell is crossed at most four times.\n* Space: **O(m · n)** — the grid.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(m, n, G, W) {\n  const g = [...Array(m)].map(() => new Array(n).fill('')); G.forEach(([r, c]) => (g[r][c] = 'G')); W.forEach(([r, c]) => (g[r][c] = '■')); const S = {}; let f = m * n - G.length - W.length; A.step('Follow the view of each guard.', A.grid('grid (G guard, ■ wall)', g), A.vars({ unseen: f })); for (const [a, b] of G) { const h = {}; for (const [x, y] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) for (let r = a + x, c = b + y; r >= 0 && c >= 0 && r < m && c < n && !g[r][c]; r += x, c += y) { if (!S[`${r},${c}`]) f--; S[`${r},${c}`] = 'sel'; h[`${r},${c}`] = 'bad'; } A.step(`The guard at (${a}, ${b}) sees ${Object.keys(h).length} cell${Object.keys(h).length === 1 ? '' : 's'}.`, A.grid('grid (G guard, ■ wall)', g, { hl: { ...S, ...h, [`${a},${b}`]: 'cur' } }), A.vars({ unseen: f })); } A.step(`${f} empty cells are not seen.`, A.text('Result', f, 'ok'));\n}\nA.scenario('Three guards', '4 × 6', () => run(4, 6, [[0, 0], [1, 1], [2, 3]], [[0, 1], [2, 2], [1, 4]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sweep rows and columns",
+   "idea": "Carry the information \"a guard is looking\" along each row and column in both directions.",
+   "approach": "**Four sweeps.** Go through a line and remember the last object: after a guard, the following empty cells are seen; a wall ends this. Doing this from left, right, top and bottom covers all views, and no cell is visited more than four times.\n\n* Time: **O(m · n)** — four passes.\n* Space: **O(m · n)** — the grid.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(m, n, G, W) {\n  const g = [...Array(m)].map(() => new Array(n).fill('')); G.forEach(([r, c]) => (g[r][c] = 'G')); W.forEach(([r, c]) => (g[r][c] = '■')); const S = {}; const V = () => A.grid('grid (G guard, ■ wall)', g, { hl: S }); A.step('Sweep over the grid in four directions.', V()); const sw = (r, c, x, y) => { let s = false; for (; r >= 0 && c >= 0 && r < m && c < n; r += x, c += y) { if (g[r][c]) s = g[r][c] === 'G'; else if (s) S[`${r},${c}`] = 'bad'; } }; for (const [t, x, y] of [['left to right', 0, 1], ['right to left', 0, -1], ['top to bottom', 1, 0], ['bottom to top', -1, 0]]) { if (y) for (let r = 0; r < m; r++) sw(r, y > 0 ? 0 : n - 1, x, y); else for (let c = 0; c < n; c++) sw(x > 0 ? 0 : m - 1, c, x, y); A.step(`Sweep from ${t}: ${Object.keys(S).length} cells are seen so far.`, V()); } let f = 0; g.forEach((r, i) => r.forEach((x, j) => { if (!x && !S[`${i},${j}`]) { S[`${i},${j}`] = 'ok'; f++; } })); A.step(`${f} empty cells are not seen.`, V(), A.text('Result', f, 'ok'));\n}\nA.scenario('Three guards', '4 × 6', () => run(4, 6, [[0, 0], [1, 1], [2, 3]], [[0, 1], [2, 2], [1, 4]]));\nA.scenario('Guard behind walls', '3 × 3', () => run(3, 3, [[1, 1]], [[0, 1], [1, 0], [2, 1], [1, 2]]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 668,
+ "slug": "kth-smallest-number-in-multiplication-table",
+ "title": "Kth Smallest Number in Multiplication Table",
+ "diff": "Hard",
+ "topic": "Binary Search",
+ "cls": "MultiplicationTable",
+ "order": 925,
+ "companies": 5,
+ "spec": "The table has `m` rows and `n` columns with `table[i][j] = i · j`, counted from 1. Return the `k`-th smallest entry.\n\n**Example**\n```\nm = 3, n = 3, k = 5 → 3   (1, 2, 2, 3, 3, 4, 6, 6, 9)\nm = 2, n = 3, k = 6 → 6\n```\n\n**Constraints**\n* `1 <= m, n <= 3 * 10^4`, `1 <= k <= m · n`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Merge the rows",
+   "idea": "Every row is sorted; a heap always gives the smallest next entry.",
+   "approach": "**k-way merge.** Start with the first entry of each row. After taking `i · j`, insert the next entry of the row, `i · (j + 1)`. With up to 900 million entries, this is too slow for the largest inputs.\n\n* Time: **O(k log m)** — one heap operation per entry.\n* Space: **O(m)** — one entry per row.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(m, n, k) {\n  const T = [...Array(m)].map((_, i) => [...Array(n)].map((_, j) => (i + 1) * (j + 1))), P = new Array(m).fill(0), H = {}; let v; A.step('One candidate per row.', A.grid('table', T, { hl: Object.fromEntries(P.map((_, i) => [`${i},0`, 'alt'])) })); for (let q = 1; q <= k; q++) { let b = -1; P.forEach((p, i) => { if (p < n && (b < 0 || T[i][p] < T[b][P[b]])) b = i; }); v = T[b][P[b]]; H[`${b},${P[b]}`] = 'sel'; const h = { ...H, [`${b},${P[b]}`]: 'ok' }; P[b]++; P.forEach((p, i) => { if (p < n) h[`${i},${p}`] = 'alt'; }); A.step(`Entry ${q}: ${v} from row ${b + 1}.`, A.grid('table', T, { hl: h })); } A.step(`Entry number ${k} is ${v}.`, A.text('Result', v, 'ok'));\n}\nA.scenario('Small table', 'm = 3, n = 3, k = 5', () => run(3, 3, 5));"
+  },
+  {
+   "v": "v2",
+   "name": "Search the value",
+   "idea": "For a value, each row tells directly how many of its entries are not larger.",
+   "approach": "**Binary search on the answer.** Row `i` contains `min(v / i, n)` entries up to `v`. Search the smallest `v` with at least `k` entries up to it. This `v` occurs in the table, because the count only jumps at existing entries.\n\n* Time: **O(m log(m · n))** — one count over the rows per round.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(m, n, k) {\n  const T = [...Array(m)].map((_, i) => [...Array(n)].map((_, j) => (i + 1) * (j + 1))); let l = 1, h = m * n; A.step(`Search entry number ${k}.`, A.grid('table', T)); while (l < h) { const v = (l + h) >> 1, H = {}; let c = 0; T.forEach((r, i) => r.forEach((x, j) => { if (x <= v) { c++; H[`${i},${j}`] = 'ok'; } })); A.step(`${c} entries are at most ${v}: ${c >= k ? 'enough, try less' : 'too few'}.`, A.grid('table', T, { hl: H }), A.vars({ low: l, high: h })); if (c >= k) h = v; else l = v + 1; } A.step(`Entry number ${k} is ${l}.`, A.text('Result', l, 'ok'));\n}\nA.scenario('Small table', 'm = 3, n = 3, k = 5', () => run(3, 3, 5));\nA.scenario('Wider table', 'm = 4, n = 6, k = 17', () => run(4, 6, 17));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1404,
+ "slug": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one",
+ "title": "Number of Steps to Reduce a Number in Binary Representation to One",
+ "diff": "Medium",
+ "topic": "Bit Manipulation",
+ "cls": "StepsToOne",
+ "order": 598,
+ "companies": 8,
+ "spec": "`s` is a number in binary. If it is even, divide it by 2; if it is odd, add 1. Return the number of steps until it is 1.\n\n**Example**\n```\n\"1101\" → 6   (13, 14, 7, 8, 4, 2, 1)\n\"10\"   → 1\n\"1\"    → 0\n```\n\n**Constraints**\n* `1 <= s.length <= 500`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Simulate on the digits",
+   "idea": "Apply both rules directly to the binary string.",
+   "approach": "**Do what the task says.** An even number loses its last character. For an odd one, add 1 with the usual carry through the trailing ones.\n\n* Time: **O(n²)** — each addition may touch all digits.\n* Space: **O(n)** — the changing number.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  let v = parseInt(s, 2), n = 0; A.step(`Start with ${v}.`, A.chars('binary', s)); while (v > 1) { const e = v % 2 === 0; v = e ? v / 2 : v + 1; n++; A.step(e ? `Even: drop the last bit, giving ${v}.` : `Odd: add 1, giving ${v}.`, A.chars('binary', v.toString(2), { hl: { [v.toString(2).length - 1]: e ? 'ok' : 'cur' } }), A.vars({ value: v, steps: n })); } A.step(`${n} steps.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Thirteen', '\"1101\"', () => run('1101'));"
+  },
+  {
+   "v": "v2",
+   "name": "Count with a carry",
+   "idea": "Read the bits from the right: a bit that becomes 1 with the carry costs two steps, otherwise one.",
+   "approach": "**No big arithmetic.** Dividing removes the last bit. Adding 1 to an odd number creates a carry that stays from then on. Look at `bit + carry`: if it is 1, the number is odd: add and divide, two steps, and the carry is 1. If it is 0 or 2, only divide. At the first bit, a carry turns `1` into `10`,\nwhich costs one more division.\n\n* Time: **O(n)** — one pass over the bits.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let c = 0, n = 0; A.step('Read the bits from the right with a carry.', A.chars('s', s), A.vars({ carry: 0, steps: 0 })); for (let i = s.length - 1; i > 0; i--) { const v = +s[i] + c; if (v === 1) { n += 2; const o = c; c = 1; A.step(`${s[i]} with carry ${o} is odd: add 1 and divide, two steps. The carry is 1.`, A.chars('s', s, { hl: { [i]: 'bad' } }), A.vars({ carry: c, steps: n })); } else { n++; A.step(`${s[i]} with carry ${c} is even: divide, one step.`, A.chars('s', s, { hl: { [i]: 'ok' } }), A.vars({ carry: c, steps: n })); } } A.step(c ? 'The first bit with the carry is 10: one more division.' : 'The first bit is 1: done.', A.chars('s', s, { hl: { 0: 'cur' } }), A.vars({ carry: c, steps: n + c })); A.step(`${n + c} steps.`, A.text('Result', n + c, 'ok'));\n}\nA.scenario('Thirteen', '\"1101\"', () => run('1101'));\nA.scenario('Even number', '\"10100\"', () => run('10100'));"
+  }
+ ]
+}

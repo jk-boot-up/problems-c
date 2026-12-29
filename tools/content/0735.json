@@ -1,0 +1,31 @@
+{
+ "num": 735,
+ "slug": "asteroid-collision",
+ "title": "Asteroid Collision",
+ "diff": "Medium",
+ "topic": "Stack",
+ "cls": "AsteroidCollision",
+ "order": 269,
+ "companies": 35,
+ "spec": "Each asteroid's size is `|a|` and its direction is its sign (`+` right, `-` left); all move at the same speed. When two meet, the smaller\nexplodes; equal sizes both explode. Return the asteroids left after all collisions.\n\n**Example**\n```\n[5,10,-5] → [5,10],   [8,-8] → [],   [10,2,-5] → [10],   [-2,-1,1,2] → [-2,-1,1,2]\n```\n\n**Constraints**\n* `2 <= n <= 10^4`; `a != 0`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search the next collision",
+   "idea": "Find two neighbours that fly towards each other and resolve them, until there are none.",
+   "approach": "**Simulation on a list.** Only a positive number directly followed by a negative one collides. Remove the smaller one, or both if they are equal, and start the search again.\n\n* Time: **O(n²)** — up to `n` collisions, each with a new search.\n* Space: **O(n)** — the list.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a) {\n  a = a.slice(); A.step('Positive numbers fly to the right, negative ones to the left.', A.arr('row', a)); for (;;) { const i = a.findIndex((x, j) => x > 0 && a[j + 1] < 0); if (i < 0) break; const [x, y] = [a[i], a[i + 1]], s = x + y; A.step(`${x} meets ${y}: ${s > 0 ? `${x} survives` : s < 0 ? `${y} survives` : 'both explode'}.`, A.arr('row', a, { hl: { [i]: s > 0 ? 'ok' : 'bad', [i + 1]: s < 0 ? 'ok' : 'bad' } })); a.splice(s > 0 ? i + 1 : i, s ? 1 : 2); A.step(`${a.length} left.`, A.arr('row', a)); } A.step('Nobody meets any more.', A.arr('row', a)); A.step('These remain.', A.arr('Result', a, { noIdx: true }));\n}\nA.scenario('Chain collision', '[10,2,-5]', () => run([10, 2, -5]));\nA.scenario('Several collisions', '[5,10,-5,-15,3]', () => run([5, 10, -5, -15, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Stack of survivors",
+   "idea": "A stack of surviving asteroids; a left-moving one collides with right-moving ones on top until it dies or none remain.",
+   "approach": "**Stack.** Right-movers just push. A left-mover fights the right-movers on top of the stack: it destroys smaller ones, dies against larger\nones, and both vanish on a tie. If it survives, push it.\n\n* Time: **O(n)** — each asteroid is pushed and popped at most once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const st = [];\n  a.forEach((x, i) => {\n    let alive = true;\n    while (alive && x < 0 && st.length && st[st.length - 1] > 0) {\n      const top = st[st.length - 1];\n      if (top < -x) { st.pop(); A.step(`${x} hits ${top}: ${top} is smaller and explodes.`, A.arr('asteroids', a, { hl: { [i]: 'cur' } }), A.stack('survivors', st)); }\n      else { alive = false; if (top === -x) { st.pop(); A.step(`${x} hits ${top}: equal sizes, both explode.`, A.arr('asteroids', a, { hl: { [i]: 'bad' } }), A.stack('survivors', st)); } else A.step(`${x} hits ${top}: ${x} is smaller and explodes.`, A.arr('asteroids', a, { hl: { [i]: 'bad' } }), A.stack('survivors', st)); }\n    }\n    if (alive) { st.push(x); A.step(`${x} ${x > 0 ? 'moves right' : 'meets nothing'}: it survives for now.`, A.arr('asteroids', a, { hl: { [i]: 'ok' } }), A.stack('survivors', st)); }\n  });\n  A.step(`Survivors: [${st}].`, A.text('Result', JSON.stringify(st), 'ok'));\n}\nA.scenario('Chain collision', 'asteroids = [10,2,-5]', () => run([10, 2, -5]));\nA.scenario('Mixed', 'asteroids = [5,10,-5,-15,3]', () => run([5, 10, -5, -15, 3]));"
+  }
+ ]
+}

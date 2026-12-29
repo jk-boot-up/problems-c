@@ -1,0 +1,62 @@
+# 1926. Nearest Exit from Entrance in Maze — v2: BFS from the entrance
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Graph BFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/)
+
+## Problem
+
+In a maze of `'.'` (empty) and `'+'` (wall), starting at `entrance`, return the number of steps to the nearest **exit**: an empty cell on the
+border that is not the entrance. Return `-1` if none is reachable.
+
+**Example**
+```
+maze = [["+","+",".","+"],[".",".",".","+"],["+","+","+","."]], entrance = [1,2] → 1
+maze = [["+","+","+"],[".",".","."],["+","+","+"]], entrance = [1,0]             → 2
+```
+
+**Constraints**
+* `1 <= m, n <= 100`
+
+## Approach: BFS from the entrance
+
+> BFS from the entrance; the first empty border cell reached (other than the entrance) is the nearest exit.
+
+**Level-order BFS.** Mark cells as visited when enqueued. Each level is one step; the first border cell dequeued (excluding the start)
+is the answer.
+
+* Time: **O(m·n)** — each cell once.
+* Space: **O(m·n)** — the queue and marks.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/nearest_exit.h` | Interface, with who frees what |
+| `src/nearest_exit.c` | Solution |
+| `tests/test_nearest_exit.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-search-from-all-exits](../v1-search-from-all-exits/README.md): Search from all exits (`O(m · n)` time, `O(m · n)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 2861,
+ "slug": "maximum-number-of-alloys",
+ "title": "Maximum Number of Alloys",
+ "diff": "Medium",
+ "topic": "Binary Search",
+ "cls": "MaximumAlloys",
+ "order": 759,
+ "companies": 5,
+ "spec": "Machine `i` needs `composition[i][j]` units of metal `j` per alloy. `stock[j]` units are available, more cost `cost[j]` each. All alloys must come from a single machine. Return the largest number for a total price of at most `budget`.\n\n**Example**\n```\ncomposition = [[1,1,1],[1,1,10]], stock = [0,0,0], cost = [1,2,3], budget = 15   → 2\ncomposition = [[1,1,1],[1,1,10]], stock = [0,0,100], cost = [1,2,3], budget = 15 → 5\n```\n\n**Constraints**\n* `1 <= n, k <= 100`, `budget, stock[j] <= 10^8`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Use up the stock, then divide",
+   "idea": "Sort the metals by when their stock runs out; between two such points the price per alloy is constant.",
+   "approach": "**Piecewise linear price.** Metal `j` is free for the first `stock / need` alloys. Sort the metals by this number. After a metal runs out, each further alloy costs `need · cost` more. Walk through the segments and see how far the budget reaches.\n\n* Time: **O(k · n log n)** — sorting per machine.\n* Space: **O(n)** — the sorted order.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(B, C, S, K) {\n  let b = 0; A.step('Each metal is free until its stock runs out.', C.map((c, i) => A.arr(`machine ${i} needs`, c)), A.arr('stock', S), A.arr('cost', K)); C.forEach((c, i) => { const f = c.map((q, j) => Math.floor(S[j] / q)), o = c.map((_, j) => j).sort((x, y) => f[x] - f[y]); let r = 0, F = 0, g = 0; A.step(`Machine ${i}: the stock is enough for ${f.join(', ')} alloys.`, A.arr('free alloys per metal', f)); for (let t = 0; t < o.length; t++) { const j = o[t]; r += c[j] * K[j]; F += S[j] * K[j]; const x = Math.floor((B + F) / r), e = t + 1 < o.length ? f[o[t + 1]] : Infinity; g = Math.max(f[j], Math.min(x, e)); A.step(`Metal ${j} has to be bought: x alloys cost ${r}x${F ? ` − ${F}` : ''}. The budget reaches ${x}${x > e ? `, but at ${e} the next metal runs out` : ''}.`, A.arr('free alloys per metal', f, { hl: { [j]: 'cur' } }), A.vars({ reachable: g })); if (x <= e) break; } b = Math.max(b, g); }); A.step(`${b} alloys.`, A.text('Result', b, 'ok'));\n}\nA.scenario('A large stock', 'budget 15', () => run(15, [[1, 1, 1], [1, 1, 10]], [0, 0, 100], [1, 2, 3]));\nA.scenario('Some of everything', 'budget 10', () => run(10, [[2, 1], [1, 2]], [4, 3], [2, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Search the number per machine",
+   "idea": "The price for x alloys grows with x, so search the largest affordable number for each machine.",
+   "approach": "**Binary search on the answer.** For `x` alloys, metal `j` costs `max(0, x · need - stock) · cost`. At most `stock + budget` alloys are possible, since each needs at least one unit of the first metal. Start the search for each machine at the best number so far.\n\n* Time: **O(k · n · log V)** — `V` is at most 2 · 10^8.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(B, C, S, K) {\n  let b = 0; A.step(`Budget ${B}. Find the best machine.`, C.map((c, i) => A.arr(`machine ${i} needs`, c)), A.arr('stock', S), A.arr('cost', K)); C.forEach((c, i) => { let l = b, h = S[0] + B; while (l < h) { const x = Math.floor((l + h + 1) / 2), y = c.map((q, j) => Math.max(0, q * x - S[j])), p = y.reduce((t, q, j) => t + q * K[j], 0), o = p <= B; A.step(`Machine ${i}, ${x} alloys: price ${p}. ${o ? 'Affordable.' : 'Too expensive.'}`, A.arr(`machine ${i} needs`, c), A.arr('units to buy', y, { hl: Object.fromEntries(y.map((q, j) => [j, q ? (o ? 'cur' : 'bad') : 'ok'])) }), A.vars({ low: l, high: h })); if (o) l = x; else h = x - 1; } A.step(l > b ? `Machine ${i} makes ${l} alloys: the best so far.` : `Machine ${i} is not better than ${b}.`, A.vars({ best: l })); b = l; }); A.step(`${b} alloys.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Nothing in stock', 'budget 15', () => run(15, [[1, 1, 1], [1, 1, 10]], [0, 0, 0], [1, 2, 3]));\nA.scenario('A large stock', 'budget 15', () => run(15, [[1, 1, 1], [1, 1, 10]], [0, 0, 100], [1, 2, 3]));"
+  }
+ ]
+}

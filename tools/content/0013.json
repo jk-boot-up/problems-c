@@ -1,0 +1,31 @@
+{
+ "num": 13,
+ "slug": "roman-to-integer",
+ "title": "Roman to Integer",
+ "diff": "Easy",
+ "topic": "Array / String",
+ "cls": "RomanToInteger",
+ "order": 16,
+ "companies": 31,
+ "spec": "Roman numerals use `I=1, V=5, X=10, L=50, C=100, D=500, M=1000`. Symbols are usually written largest to smallest,\nexcept for six subtractive pairs: `IV=4, IX=9, XL=40, XC=90, CD=400, CM=900`. Convert a valid Roman numeral `s` to an integer.\n\n**Example 1**\n```\nInput:  s = \"LVIII\"\nOutput: 58\n```\n\n**Example 2**\n```\nInput:  s = \"MCMXCIV\"\nOutput: 1994   (M + CM + XC + IV)\n```\n\n**Constraints**\n* `1 <= s.length <= 15`\n* `s` is a valid Roman numeral in the range `[1, 3999]`.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add everything, then correct",
+   "idea": "Sum all symbols and subtract twice the small one for each special pair.",
+   "approach": "**Correction afterwards.** In `IV`, the plain sum counts 1 + 5 = 6 instead of 4: twice the smaller value too much. Each of the six pairs occurs at most once in a valid number, so `contains` is enough to find them.\n\n* Time: **O(n)** — one pass and six searches.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const V = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 }; let t = 0; A.step('First add all values.', A.chars('s', s)); [...s].forEach((c, i) => { t += V[c]; A.step(`${c} = ${V[c]}.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.vars({ sum: t })); }); for (const [P, d] of [[['IV', 'IX'], 2], [['XL', 'XC'], 20], [['CD', 'CM'], 200]]) { const p = P.find(x => s.includes(x)), k = p ? s.indexOf(p) : -1; if (p) t -= d; A.step(p ? `${p} occurs: subtract ${d}.` : `Neither ${P.join(' nor ')}.`, A.chars('s', s, { hl: p ? { [k]: 'ok', [k + 1]: 'ok' } : {} }), A.vars({ sum: t })); } A.step(`${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Three special pairs', 'MCMXCIV', () => run('MCMXCIV'));\nA.scenario('No special pair', 'LVIII', () => run('LVIII'));"
+  },
+  {
+   "v": "v2",
+   "name": "Look one ahead",
+   "idea": "Add each symbol's value, but subtract it when a larger symbol follows (IV, IX, XL, ...).",
+   "approach": "**Look one ahead.** For each symbol, if the next symbol is larger, this one is subtracted; otherwise it is added.\n\n* Time: **O(n)** — one pass over the string.\n* Space: **O(1)** — a fixed symbol table.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "const V = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };\nfunction run(s) {\n  let total = 0;\n  A.step('Read left to right. A symbol is subtracted when the next symbol is larger; otherwise it is added.', A.chars('s', s), A.vars({ total }));\n  for (let i = 0; i < s.length; i++) {\n    const v = V[s[i]], nx = i + 1 < s.length ? V[s[i + 1]] : 0;\n    if (v < nx) { total -= v; A.step(`${s[i]} (${v}) is followed by the larger ${s[i + 1]} (${nx}), so subtract ${v}. Total is ${total}.`, A.chars('s', s, { hl: { [i]: 'bad', [i + 1]: 'sel' } }), A.vars({ total })); }\n    else { total += v; A.step(`${s[i]} (${v}) is not followed by anything larger, so add ${v}. Total is ${total}.`, A.chars('s', s, { hl: { [i]: 'ok' } }), A.vars({ total })); }\n  }\n  A.step(`${s} equals ${total}.`, A.chars('s', s), A.text('Result', total, 'ok'));\n}\nA.scenario('With subtractive pairs', 's = \"MCMXCIV\"', () => run('MCMXCIV'));\nA.scenario('Additive only', 's = \"LVIII\"', () => run('LVIII'));"
+  }
+ ]
+}

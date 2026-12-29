@@ -1,0 +1,60 @@
+# 547. Number of Provinces — v2: Union-find
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Graph General &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/number-of-provinces/)
+
+## Problem
+
+`isConnected[i][j] = 1` means cities `i` and `j` are directly connected. A province is a group of directly or indirectly connected cities.
+Return the number of provinces.
+
+**Example**
+```
+[[1,1,0],[1,1,0],[0,0,1]] → 2,   [[1,0,0],[0,1,0],[0,0,1]] → 3
+```
+
+**Constraints**
+* `1 <= n <= 200`
+
+## Approach: Union-find
+
+> Count connected components with union-find: every successful union merges two provinces.
+
+**Disjoint sets.** Start with `n` provinces; for each connected pair `(i, j)` with `j > i`, a union of two different roots reduces the count.
+
+* Time: **O(n²·α(n))** — every matrix cell is examined.
+* Space: **O(n)** — the parent array.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/number_of_provinces.h` | Interface, with who frees what |
+| `src/number_of_provinces.c` | Solution |
+| `tests/test_number_of_provinces.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-depth-first-search](../v1-depth-first-search/README.md): Depth-first search (`O(n²)` time, `O(n)` space)

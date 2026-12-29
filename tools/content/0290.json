@@ -1,0 +1,31 @@
+{
+ "num": 290,
+ "slug": "word-pattern",
+ "title": "Word Pattern",
+ "diff": "Easy",
+ "topic": "Hashmap",
+ "cls": "WordPattern",
+ "order": 40,
+ "companies": 9,
+ "spec": "Given a `pattern` of letters and a string `s` of space-separated words, return `true` if `s` **follows** the pattern: there is a\none-to-one correspondence between pattern letters and words.\n\n**Example 1**\n```\nInput:  pattern = \"abba\", s = \"dog cat cat dog\"\nOutput: true\n```\n\n**Example 2**\n```\nInput:  pattern = \"abba\", s = \"dog cat cat fish\"\nOutput: false\n```\n\n**Example 3**\n```\nInput:  pattern = \"aaaa\", s = \"dog cat cat dog\"\nOutput: false\n```\n\n**Constraints**\n* `1 <= pattern.length <= 300`; `1 <= s.length <= 3000`; words are lowercase and separated by single spaces.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare first positions",
+   "idea": "A letter and its word must appear for the first time at the same index.",
+   "approach": "**Library search.** For each index, compare the first position of the letter in the pattern with the first position of the word in the list. If they always agree, letters and words belong together one to one.\n\n* Time: **O(n²)** — a search for each index.\n* Space: **O(n)** — the words.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(p, s) {\n  const W = s.split(' '); A.step('Compare the first positions.', A.chars('pattern', p), A.arr('words', W)); if (W.length !== p.length) { A.step(`${p.length} letters, but ${W.length} word${W.length === 1 ? '' : 's'}.`, A.vars({ letters: p.length, words: W.length })); A.step('Different lengths.', A.text('Result', false, 'bad')); return; } for (let i = 0; i < W.length; i++) { const a = p.indexOf(p[i]), b = W.indexOf(W[i]), o = a === b; A.step(`Index ${i}: ${p[i]} first at ${a}, ${W[i]} first at ${b}${o ? '' : ': no match'}.`, A.chars('pattern', p, { hl: { [a]: 'sel', [i]: o ? 'ok' : 'bad' } }), A.arr('words', W, { hl: { [b]: 'sel', [i]: o ? 'ok' : 'bad' } })); if (!o) { A.step('It does not follow the pattern.', A.text('Result', false, 'bad')); return; } } A.step('It follows the pattern.', A.text('Result', true, 'ok'));\n}\nA.scenario('Follows the pattern', 'abba', () => run('abba', 'dog cat cat dog'));\nA.scenario('One word for two letters', 'abba', () => run('abba', 'dog dog dog dog'));"
+  },
+  {
+   "v": "v2",
+   "name": "Two-way mapping",
+   "idea": "Each pattern letter must map to exactly one word and each word to exactly one letter.",
+   "approach": "**Bijection check.** Split `s` into words; if the counts differ, return `false`. Walk both together with two maps\n(letter → word and word → letter); any conflict means the pattern is not followed.\n\n* Time: **O(n)** — n is the length of s; each word is hashed once.\n* Space: **O(n)** — the maps hold the distinct words.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(p, s) {\n  const w = s.split(' '), pw = new Map(), wp = new Map();\n  A.step(`Split s into ${w.length} words and pair them with the ${p.length} pattern letters.`, A.chars('pattern', p), A.arr('words', w));\n  if (w.length !== p.length) { A.step('The counts differ, so the pattern cannot match.', A.text('Result', 'false', 'bad')); return; }\n  for (let i = 0; i < w.length; i++) {\n    const c = p[i];\n    if ((pw.has(c) && pw.get(c) !== w[i]) || (wp.has(w[i]) && wp.get(w[i]) !== c)) {\n      A.step(pw.has(c) && pw.get(c) !== w[i] ? `'${c}' already means \"${pw.get(c)}\", not \"${w[i]}\". The pattern is not followed.` : `\"${w[i]}\" already belongs to '${wp.get(w[i])}', so '${c}' cannot use it. The pattern is not followed.`, A.chars('pattern', p, { hl: { [i]: 'bad' } }), A.arr('words', w, { hl: { [i]: 'bad' } }), A.hashTable('letter → word', pw), A.hashTable('word → letter', wp), A.text('Result', 'false', 'bad'));\n      return;\n    }\n    pw.set(c, w[i]); wp.set(w[i], c);\n    A.step(`'${c}' ↔ \"${w[i]}\" is consistent.`, A.chars('pattern', p, { hl: { [i]: 'ok' } }), A.arr('words', w, { hl: { [i]: 'ok' } }), A.hashTable('letter → word', pw), A.hashTable('word → letter', wp));\n  }\n  A.step('Every pair was consistent in both directions, so the answer is true.', A.text('Result', 'true', 'ok'));\n}\nA.scenario('Follows the pattern', 'pattern = \"abba\", s = \"dog cat cat dog\"', () => run('abba', 'dog cat cat dog'));\nA.scenario('Word reused for two letters', 'pattern = \"abba\", s = \"dog dog dog dog\"', () => run('abba', 'dog dog dog dog'));"
+  }
+ ]
+}

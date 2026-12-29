@@ -1,0 +1,31 @@
+{
+ "num": 813,
+ "slug": "largest-sum-of-averages",
+ "title": "Largest Sum of Averages",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "SumOfAverages",
+ "order": 1085,
+ "companies": 4,
+ "spec": "Split the array into at most `k` neighbouring, non-empty parts. The score is the sum of the averages of all parts. Return the largest score.\n\n**Example**\n```\n[9,1,2,3,9], k = 3     → 20.0   (9 + 2 + 9)\n[1,2,3,4,5,6,7], k = 4 → 20.5\n```\n\n**Constraints**\n* `1 <= k <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all splits",
+   "idea": "Choose the end of the first part, then split the rest.",
+   "approach": "**Recursion.** The same suffixes are solved again and again, so this only works for short arrays.\n\n* Time: **O(2^n)** — all ways to set the borders.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const f = x => +x.toFixed(2), C = []; let b = 0; A.step(`Try all ways with at most ${k} parts.`, A.arr('nums', a)); const g = (s, S) => { if (s === a.length) { const v = S.reduce((x, y) => x + y, 0), o = v > b; b = Math.max(b, v); A.step(`${S.map(f).join(' + ')} = ${f(v)}${o ? ', the best so far' : ''}.`, A.arr('nums', a, { hl: Object.fromEntries(a.map((_, i) => [i, ['ok', 'alt', 'cur'][C.filter(c => c <= i).length % 3]])) }), A.vars({ best: f(b) })); return; } if (S.length === k) return; let t = 0; for (let e = s; e < a.length; e++) { t += a[e]; C.push(e + 1); g(e + 1, [...S, t / (e - s + 1)]); C.pop(); } }; g(0, []); A.step(`Largest score ${f(b)}.`, A.text('Result', f(b), 'ok'));\n}\nA.scenario('Large numbers at the ends', 'k = 3', () => run([9, 1, 2, 3, 9], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "One more part per round",
+   "idea": "The best score of a prefix with p parts ends with one last part; try all its beginnings.",
+   "approach": "**DP over prefixes.** `best[i]` is the largest score of the first `i` numbers with the current number of parts. With one more part, the last part begins at some `j`: `best[j] + average(j … i)`. Prefix sums give the average at once. Going from long to short prefixes, one array is enough. More parts never reduce the score, so exactly `k` parts are optimal.\n\n* Time: **O(k · n²)** — for each number of parts, all pairs of `i` and `j`.\n* Space: **O(n)** — prefix sums and one row.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const n = a.length, f = x => +x.toFixed(2), P = [0], B = [0]; a.forEach((x, i) => { P.push(P[i] + x); B.push(P[i + 1] / (i + 1)); }); A.step('Prefix sums give the average of every part.', A.arr('nums', a), A.arr('prefix', P)); A.step('With one part, the score is the average of the prefix.', A.arr('best, 1 part', B.map(f))); for (let p = 2; p <= k; p++) for (let i = n; i >= p; i--) { let w = -1; for (let j = p - 1; j < i; j++) { const v = B[j] + (P[i] - P[j]) / (i - j); if (v > B[i] + 1e-9) { B[i] = v; w = j; } } A.step(w >= 0 ? `First ${i} numbers with ${p} parts: the last part begins at ${w}, score ${f(B[i])}.` : `First ${i} numbers with ${p} parts: no improvement.`, A.arr('nums', a, w >= 0 ? { range: [w, i - 1] } : {}), A.arr(`best, ${p} parts`, B.map(f), { hl: { [i]: 'ok', [w]: 'alt' } })); } A.step(`Largest score ${f(B[n])}.`, A.text('Result', f(B[n]), 'ok'));\n}\nA.scenario('Large numbers at the ends', 'k = 3', () => run([9, 1, 2, 3, 9], 3));\nA.scenario('Ascending numbers', 'k = 4', () => run([1, 2, 3, 4, 5, 6, 7], 4));"
+  }
+ ]
+}

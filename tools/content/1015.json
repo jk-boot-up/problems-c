@@ -1,0 +1,31 @@
+{
+ "num": 1015,
+ "slug": "smallest-integer-divisible-by-k",
+ "title": "Smallest Integer Divisible by K",
+ "diff": "Medium",
+ "topic": "Math",
+ "cls": "SmallestRepunit",
+ "order": 871,
+ "companies": 6,
+ "spec": "Return the length of the smallest number that consists only of the digit 1 and is divisible by `k`, or -1.\n\n**Example**\n```\n1 → 1\n2 → -1\n3 → 3   (111)\n```\n\n**Constraints**\n* `1 <= k <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Remember all remainders",
+   "idea": "Stop when a remainder comes back.",
+   "approach": "**Cycle detection.** No knowledge about 2 and 5 is needed: if a remainder repeats before 0 appears, everything after it repeats too.\n\n* Time: **O(k)** — at most `k` different remainders.\n* Space: **O(k)** — the marks.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(k) {\n  const S = []; let r = 0; A.step(`Mark the remainders for ${k}.`, A.vars({ k })); for (let l = 1; ; l++) { r = (10 * r + 1) % k; const d = S.indexOf(r); if (d < 0) S.push(r); A.step(`${'1'.repeat(l)} mod ${k} = ${r}${d >= 0 ? ': seen before' : ''}.`, A.arr('remainders', S, { hl: { [d >= 0 ? d : S.length - 1]: d >= 0 ? 'bad' : r ? 'cur' : 'ok' } })); if (!r) { A.step(`Divisible: length ${l}.`, A.text('Result', l, 'ok')); return; } if (d >= 0) { A.step('From here on, everything repeats.', A.text('Result', -1, 'bad')); return; } }\n}\nA.scenario('Remainders repeat', 'k = 12', () => run(12));\nA.scenario('Six ones', 'k = 7', () => run(7));"
+  },
+  {
+   "v": "v2",
+   "name": "Follow the remainder",
+   "idea": "Appending a 1 changes only the remainder, and there are at most k of them.",
+   "approach": "**Keep the number small.** From `n` to `10n + 1`, the remainder goes from `r` to `(10r + 1) mod k`. After `k` steps without a 0, some remainder has occurred twice, so the sequence repeats and never reaches 0. This happens exactly if `k` is divisible by 2 or 5.\n\n* Time: **O(k)** — at most `k` steps.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(k) {\n  A.step(`Find a number of ones that is divisible by ${k}.`, A.vars({ k })); A.step(`${k} is ${k % 2 && k % 5 ? 'not ' : ''}divisible by 2 or 5.`, A.vars({ 'k mod 2': k % 2, 'k mod 5': k % 5 })); if (k % 2 === 0 || k % 5 === 0) { A.step('Numbers of ones end in 1, multiples of 2 and 5 do not.', A.vars({ k })); A.step('So there is no such number.', A.vars({ k })); A.step('Impossible.', A.text('Result', -1, 'bad')); return; } let r = 1 % k, l = 1; const R = [r]; A.step(`1 mod ${k} = ${r}.`, A.chars('number', '1'), A.arr('remainders', R)); while (r) { const q = r; r = (10 * r + 1) % k; l++; R.push(r); A.step(`(10 · ${q} + 1) mod ${k} = ${r}.`, A.chars('number', '1'.repeat(l)), A.arr('remainders', R, { hl: { [l - 1]: r ? 'cur' : 'ok' } })); } A.step(`${'1'.repeat(l)} is divisible by ${k}: length ${l}.`, A.text('Result', l, 'ok'));\n}\nA.scenario('Six ones', 'k = 7', () => run(7));\nA.scenario('Sixteen ones', 'k = 17', () => run(17));\nA.scenario('Impossible', 'k = 10', () => run(10));"
+  }
+ ]
+}

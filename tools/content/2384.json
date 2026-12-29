@@ -1,0 +1,31 @@
+{
+ "num": 2384,
+ "slug": "largest-palindromic-number",
+ "title": "Largest Palindromic Number",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "LargestPalindrome",
+ "order": 953,
+ "companies": 4,
+ "spec": "Form the largest possible palindrome from some digits of `num`, without a leading zero.\n\n**Example**\n```\n\"444947137\" → \"7449447\"\n\"00009\"     → \"9\"\n```\n\n**Constraints**\n* `1 <= num.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort the digits",
+   "idea": "In descending order, equal digits are neighbours and form the pairs.",
+   "approach": "**Two neighbours at a time.** Go through the sorted digits. If two neighbours are equal, use them as a pair and move on by two; otherwise the first one is left over, and the first digit left over is the largest candidate for the middle. Pairs of zeros are skipped if nothing stands before them.\n\n* Time: **O(n log n)** — sorting; then one pass.\n* Space: **O(n)** — the digits and the result.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s) {\n  const D = [...s].sort().reverse(), H = {}; let h = '', m = ''; A.step('The digits.', A.chars('num', s)); A.step('Sort them in descending order.', A.chars('sorted', D)); for (let i = 0; i < D.length; i++) { const p = D[i] === D[i + 1]; let t; const a = i; if (p) { if (D[i] === '0' && !h) { t = 'A pair of zeros must not be outside.'; H[a] = H[a + 1] = 'bad'; } else { h += D[i]; t = `Two times ${D[i]}: a pair.`; H[a] = H[a + 1] = 'ok'; } i++; } else if (!m) { m = D[i]; t = `${m} is left over: use it as the middle.`; H[a] = 'alt'; } else { t = `${D[i]} is left over and not needed.`; H[a] = 'bad'; } A.step(t, A.chars('sorted', D, { hl: { ...H } }), A.text('palindrome', `${h} ${m || '·'} ${[...h].reverse().join('')}`)); } const r = h + m + [...h].reverse().join('') || '0'; A.step(`Largest palindrome: ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Pairs and a middle', '\"444947137\"', () => run('444947137'));\nA.scenario('Zeros must not lead', '\"0000910\"', () => run('0000910'));"
+  },
+  {
+   "v": "v2",
+   "name": "Pairs outside, largest digit in the middle",
+   "idea": "Place pairs from 9 down to 0 on both sides; the largest single digit goes to the center.",
+   "approach": "**Length first, then size.** Every pair makes the number longer, so use all of them, the largest outside. Pairs of zeros are only allowed if another digit stands before them. Among the digits left over, the largest is the middle. If nothing can be used, only zeros exist: the answer is `\"0\"`.\n\n* Time: **O(n)** — counting and building.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const C = new Array(10).fill(0); [...s].forEach(c => C[c]++); let h = '', m = ''; A.step('Count the digits.', A.chars('num', s), A.arr('count', C)); for (let d = 9; d >= 0; d--) { if (!C[d]) continue; const p = C[d] >> 1, z = d === 0 && !h, n = m === '' && C[d] % 2; if (n) m = String(d); if (!z) h += String(d).repeat(p); A.step(`${d} occurs ${C[d]} time${C[d] > 1 ? 's' : ''}: ${p ? (z ? 'pairs of zeros must not be outside' : `${p} pair${p > 1 ? 's' : ''}`) : 'no pair'}${n ? '; largest single digit, take it for the middle' : ''}.`, A.arr('count', C, { hl: { [d]: 'cur' } }), A.text('palindrome', `${h} ${m || '·'} ${[...h].reverse().join('')}`)); } const r = h + m + [...h].reverse().join('') || '0'; A.step(`Largest palindrome: ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Pairs and a middle', '\"444947137\"', () => run('444947137'));\nA.scenario('Zeros must not lead', '\"0000910\"', () => run('0000910'));\nA.scenario('Only zeros and one digit', '\"00009\"', () => run('00009'));"
+  }
+ ]
+}

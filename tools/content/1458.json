@@ -1,0 +1,31 @@
+{
+ "num": 1458,
+ "slug": "max-dot-product-of-two-subsequences",
+ "title": "Max Dot Product of Two Subsequences",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "MaxDotProduct",
+ "order": 1014,
+ "companies": 5,
+ "spec": "Choose non-empty subsequences of equal length from `nums1` and `nums2`. Return the largest possible dot product.\n\n**Example**\n```\n[2,1,-2,5], [3,0,-6] → 18   (2·3 + (-2)·(-6))\n[3,-2], [2,-6,7]     → 21\n[-1,-1], [1,1]       → -1\n```\n\n**Constraints**\n* up to `500` numbers each, from `-1000` to `1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Choose every next pair",
+   "idea": "Take any later pair as the next one and try all of them.",
+   "approach": "**Recursion.** From positions `i` and `j`, each pair further to the right can come next; stopping is allowed after the first pair.\n\n* Time: **O(2^(n+m))** — all pairs of subsequences of equal length.\n* Space: **O(n)** — recursion depth, for the shorter array.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  let m = -Infinity; const P = []; A.step('Choose pairs from left to right.', A.arr('nums1', a), A.arr('nums2', b)); const f = (i, j, s) => { for (let x = i; x < a.length; x++) for (let y = j; y < b.length; y++) { P.push([x, y]); const t = s + a[x] * b[y], n = t > m; m = Math.max(m, t); A.step(`${P.map(([p, q]) => `${a[p]} · ${b[q]}`).join(' + ')} = ${t}${n ? ', the best so far' : ''}.`, A.arr('nums1', a, { hl: Object.fromEntries(P.map(p => [p[0], n ? 'ok' : 'cur'])) }), A.arr('nums2', b, { hl: Object.fromEntries(P.map(p => [p[1], n ? 'ok' : 'cur'])) }), A.vars({ best: m })); f(x + 1, y + 1, t); P.pop(); } }; f(0, 0, 0); A.step(`Largest dot product ${m}.`, A.text('Result', m, 'ok'));\n}\nA.scenario('One pair is best', '2 and 3 numbers', () => run([3, -2], [2, -6, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Pairs of prefixes",
+   "idea": "Either the last two numbers are multiplied, or one of them is left out.",
+   "approach": "**DP with \"start here\".** `best[i][j]` is the answer for the first `i` and `j` numbers. Pair the last two: their product, plus `best[i-1][j-1]` if that is positive. Or leave out one of them. Because a negative rest is not used, the subsequences are never empty and never made worse. One row is enough.\n\n* Time: **O(n · m)** — constant work per pair of prefixes.\n* Space: **O(m)** — one row.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const D = a.map(() => b.map(() => '')), g = (i, j) => (i < 0 || j < 0 ? -Infinity : D[i][j]); A.step('Rows: numbers of the first array, columns: numbers of the second.', A.arr('nums1', a), A.arr('nums2', b)); a.forEach((x, i) => b.forEach((y, j) => { const d = g(i - 1, j - 1), p = x * y + Math.max(0, d), r = Math.max(p, g(i - 1, j), g(i, j - 1)); D[i][j] = r; A.step(`${x} · ${y} = ${x * y + 0}${d > 0 ? `, plus ${d}` : ''}: ${r === p ? `use the pair, ${r}` : `better leave one out, ${r}`}.`, A.arr('nums1', a, { hl: { [i]: 'cur' } }), A.arr('nums2', b, { hl: { [j]: 'cur' } }), A.grid('best', D, { hl: { [`${i},${j}`]: r === p ? 'ok' : 'cur' } })); })); const r = D.at(-1).at(-1); A.step(`Largest dot product ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Two negatives together', '4 and 3 numbers', () => run([2, 1, -2, 5], [3, 0, -6]));\nA.scenario('Only negative products', '2 and 2 numbers', () => run([-1, -1], [1, 1]));"
+  }
+ ]
+}

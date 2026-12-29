@@ -1,0 +1,31 @@
+{
+ "num": 221,
+ "slug": "maximal-square",
+ "title": "Maximal Square",
+ "diff": "Medium",
+ "topic": "Multidimensional DP",
+ "cls": "MaximalSquare",
+ "order": 149,
+ "companies": 23,
+ "spec": "Given an `m × n` binary matrix of `'0'` and `'1'`, return the **area** of the largest square containing only `'1'`s.\n\n**Example**\n```\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0   → 4\n```\n\n**Constraints**\n* `1 <= m, n <= 300`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Widths from the right",
+   "idea": "Know how many ones end at each cell, then go up row by row.",
+   "approach": "**Lower right corners.** `width[r][c]` is the number of consecutive ones to the left, including the cell. For a square with its lower right corner at `(r, c)`, go up and keep the smallest width. With `h` rows, a square of side `h` is possible as long as this width is at least `h`.\n\n* Time: **O(m² · n)** — up to `m` steps upwards for each cell.\n* Space: **O(m · n)** — the widths.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(M) {\n  M = M.map(r => [...r].map(Number)); const n = M[0].length, W = M.map(r => r.map(() => 0)); let b = 0; A.step('Count the ones to the left for each cell.', A.grid('matrix', M)); M.forEach((q, r) => q.forEach((x, c) => { if (!x) return; W[r][c] = c ? W[r][c - 1] + 1 : 1; let k = n, h = 1; for (; h <= r + 1; h++) { k = Math.min(k, W[r - h + 1][c]); if (k < h) break; } h--; const o = h > b; b = Math.max(b, h); const H = {}; for (let i = 0; i < h; i++) for (let j = 0; j < h; j++) H[`${r - i},${c - j}`] = o ? 'ok' : 'cur'; A.step(`Corner (${r}, ${c}): width ${W[r][c]}, largest side ${h}.`, A.grid('matrix', M, { hl: H }), A.grid('width', W, { hl: { [`${r},${c}`]: 'cur' } }), A.vars({ side: b })); })); A.step(`Largest area ${b * b}.`, A.text('Result', b * b, 'ok'));\n}\nA.scenario('Side 2', '4 × 5', () => run(['10100', '10111', '11111', '10010']));\nA.scenario('Side 3', '3 × 4', () => run(['1110', '1111', '1111']));"
+  },
+  {
+   "v": "v2",
+   "name": "DP on square sides",
+   "idea": "side[i][j] = 1 + min(top, left, top-left): a square is limited by its smallest neighbouring square.",
+   "approach": "**Side lengths.** `side[i][j]` is the largest all-ones square whose bottom-right corner is `(i, j)`. For a `'1'` it is\n`1 + min(side[i-1][j], side[i][j-1], side[i-1][j-1])`; for a `'0'` it is 0. Track the maximum side and return its square.\n\n* Time: **O(m·n)** — each cell once.\n* Space: **O(m·n)** — the side table (one row would also do).",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(rows) {\n  const m = rows.length, n = rows[0].length, side = [...Array(m)].map(() => new Array(n).fill(''));\n  let best = 0, bi = 0, bj = 0;\n  const view = (msg, i, j, extra = {}) => A.step(msg, A.grid('matrix', rows.map(r => [...r]), { hl: rows.flatMap((r, x) => [...r].map((c, y) => [`${x},${y}`, c === '1' ? 'sel' : 'dim'])).concat(Object.entries(extra)) }), A.grid('side of best square ending here', side, { hl: i >= 0 ? { [`${i},${j}`]: 'cur' } : {} }), A.vars({ bestSide: best }));\n  view('For each 1, compute the side of the largest all-ones square whose bottom-right corner is that cell.', -1, -1);\n  for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) {\n    if (rows[i][j] === '0') { side[i][j] = 0; continue; }\n    const up = i ? +side[i - 1][j] : 0, left = j ? +side[i][j - 1] : 0, diag = i && j ? +side[i - 1][j - 1] : 0;\n    side[i][j] = 1 + Math.min(up, left, diag);\n    if (side[i][j] > best) { best = side[i][j]; bi = i; bj = j; }\n    if (side[i][j] > 1 || (i + j) % 3 === 0) view(`(${i},${j}): 1 + min(above ${up}, left ${left}, diagonal ${diag}) = ${side[i][j]}.`, i, j);\n  }\n  const sq = {}; for (let x = bi - best + 1; x <= bi; x++) for (let y = bj - best + 1; y <= bj; y++) sq[`${x},${y}`] = 'ok';\n  view(`The largest square has side ${best}, so its area is ${best * best}.`, bi, bj, sq);\n  A.step(`Area: ${best * best}.`, A.text('Result', best * best, 'ok'));\n}\nA.scenario('Classic', '4 × 5 matrix', () => run(['10100', '10111', '11111', '10010']));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 36,
+ "slug": "valid-sudoku",
+ "title": "Valid Sudoku",
+ "diff": "Medium",
+ "topic": "Matrix",
+ "cls": "ValidSudoku",
+ "order": 33,
+ "companies": 23,
+ "spec": "Decide whether a partially filled 9×9 Sudoku board is **valid**. Only the filled cells need to follow the rules:\n* each row has the digits `1-9` at most once,\n* each column has the digits `1-9` at most once,\n* each of the nine 3×3 boxes has the digits `1-9` at most once.\n\nEmpty cells are `'.'`. A valid board does not need to be solvable.\n\n**Example**\n```\nInput: the classic example board (rows \"53..7....\", \"6..195...\", ...)\nOutput: true\nChanging the top-left 5 to 8 makes column 0 contain 8 twice → false\n```\n\n**Constraints**\n* `board` is 9×9; each cell is a digit `1-9` or `'.'`.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Three separate checks",
+   "idea": "Test all rows, then all columns, then all boxes.",
+   "approach": "**One helper for all groups.** Each of the 27 groups consists of nine cells. A single function gets the position of the first cell and the step pattern, and looks for a repeated digit. The board is read three times.\n\n* Time: **O(1)** — 3 · 81 cells.\n* Space: **O(1)** — nine marks.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(B) {\n  const G = B.map(r => [...r]), X = [...Array(9).keys()]; A.step('Collect row, column and box with the same number.', A.grid('board', G)); for (const i of X) for (const [n, K] of [['Row', X.map(k => [i, k])], ['Column', X.map(k => [k, i])], ['Box', X.map(k => [Math.floor(i / 3) * 3 + Math.floor(k / 3), i % 3 * 3 + k % 3])]]) { const v = K.map(([r, c]) => G[r][c]), d = v.find((x, j) => x !== '.' && v.indexOf(x) !== j); A.step(d ? `${n} ${i}: ${d} occurs twice.` : `${n} ${i}: no repetition.`, A.grid('board', G, { hl: Object.fromEntries(K.map(([r, c]) => [`${r},${c}`, d ? (G[r][c] === d ? 'bad' : 'sel') : 'ok'])) })); if (d) { A.step('The board is not valid.', A.vars({ digit: d })); A.step('Not valid.', A.text('Result', false, 'bad')); return; } } A.step('All 27 groups are fine.', A.text('Result', true, 'ok'));\n}\nconst good = ['53..7....', '6..195...', '.98....6.', '8...6...3', '4..8.3..1', '7...2...6', '.6....28.', '...419..5', '....8..79'];\nA.scenario('Valid board', '30 digits', () => run(good));\nA.scenario('Digit twice in a box', 'second row 6.5195...', () => run([good[0], '6.5195...', ...good.slice(2)]));"
+  },
+  {
+   "v": "v2",
+   "name": "Seen sets in one pass",
+   "idea": "One pass over the cells, remembering each digit per row, per column and per 3×3 box.",
+   "approach": "**Boolean tables.** Keep `rows[9][9]`, `cols[9][9]` and `boxes[9][9]`. For each digit `d` at `(r, c)`, the box index is\n`(r / 3) * 3 + c / 3`. If any of the three tables already marks `d`, the board is invalid; otherwise mark it.\n\n* Time: **O(1)** — the board is always 81 cells.\n* Space: **O(1)** — three fixed 9×9 tables.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(rowsStr, title) {\n  const g = rowsStr.map(r => [...r].map(c => (c === '.' ? '' : c)));\n  const R = Array.from({ length: 9 }, () => new Set()), C = Array.from({ length: 9 }, () => new Set()), B = Array.from({ length: 9 }, () => new Set());\n  const hl = [];\n  A.step('Visit every filled cell once. Each digit must be new in its row, its column and its 3×3 box.', A.grid('board', g));\n  for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {\n    const d = g[r][c]; if (!d) continue;\n    const b = Math.floor(r / 3) * 3 + Math.floor(c / 3);\n    const where = R[r].has(d) ? 'row ' + r : C[c].has(d) ? 'column ' + c : B[b].has(d) ? 'box ' + b : '';\n    if (where) {\n      const clash = [];\n      for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) if (g[x][y] === d && ((where.startsWith('row') && x === r) || (where.startsWith('col') && y === c) || (where.startsWith('box') && Math.floor(x / 3) * 3 + Math.floor(y / 3) === b))) clash.push([`${x},${y}`, 'bad']);\n      A.step(`Digit ${d} at (${r}, ${c}) already appears in ${where}. The board is invalid.`, A.grid('board', g, { hl: hl.concat(clash) }), A.text('Result', 'false', 'bad'));\n      return;\n    }\n    R[r].add(d); C[c].add(d); B[b].add(d); hl.push([`${r},${c}`, 'ok']);\n    if (hl.length % 6 === 1 || hl.length < 4) A.step(`Digit ${d} at (${r}, ${c}) is new in row ${r}, column ${c} and box ${b}.`, A.grid('board', g, { hl: hl.slice(0, -1).concat([[`${r},${c}`, 'cur']]) }), A.vars({ checked: hl.length }));\n  }\n  A.step('Every digit was unique in its row, column and box. The board is valid.', A.grid('board', g, { hl }), A.text('Result', 'true', 'ok'));\n}\nconst VALID = ['53..7....', '6..195...', '.98....6.', '8...6...3', '4..8.3..1', '7...2...6', '.6....28.', '...419..5', '....8..79'];\nA.scenario('Valid board', 'the classic example', () => run(VALID));\nA.scenario('Duplicate in a box', 'row 1 = \"6.5195...\"', () => run(['53..7....', '6.5195...'].concat(VALID.slice(2))));"
+  }
+ ]
+}

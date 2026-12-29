@@ -1,0 +1,31 @@
+{
+ "num": 2381,
+ "slug": "shifting-letters-ii",
+ "title": "Shifting Letters II",
+ "diff": "Medium",
+ "topic": "Prefix Sum",
+ "cls": "ShiftingLetters",
+ "order": 782,
+ "companies": 6,
+ "spec": "`shifts[i] = [start, end, direction]` moves the letters from `start` to `end` (inclusive) one step forward (1) or backward (0) in the alphabet, wrapping around. Return the final string.\n\n**Example**\n```\n\"abc\", [[0,1,0],[1,2,1],[0,2,1]] → \"ace\"\n\"dztz\", [[0,0,0],[1,1,1]]        → \"catz\"\n```\n\n**Constraints**\n* up to `5 * 10^4` letters and shifts",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Shift letter by letter",
+   "idea": "Carry out every shift on the whole range.",
+   "approach": "**Direct simulation.** Change each letter of the range by one step.\n\n* Time: **O(n · q)** — `q` shifts, up to `n` letters each.\n* Space: **O(n)** — the character array.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, Q) {\n  const o = [...s]; A.step('Carry out the shifts one after another.', A.chars('s', o)); for (const [a, b, k] of Q) for (let i = a; i <= b; i++) { const c = o[i]; o[i] = String.fromCharCode(97 + (c.charCodeAt(0) - 97 + (k ? 1 : 25)) % 26); A.step(`Range ${a} to ${b} ${k ? 'forward' : 'backward'}: ${c} becomes ${o[i]}.`, A.chars('s', o, { range: [a, b], hl: { [i]: 'ok' } })); } A.step('Done.', A.text('Result', o.join(''), 'ok'));\n}\nA.scenario('Overlapping ranges', '\"abc\"', () => run('abc', [[0, 1, 0], [1, 2, 1], [0, 2, 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Difference array",
+   "idea": "Each range changes only two entries; a running sum gives the shift of every letter.",
+   "approach": "**Mark the borders.** Add ±1 at `start` and take it back at `end + 1`. The prefix sum up to `i` is the total shift of letter `i`; reduce it modulo 26 to a number from 0 to 25.\n\n* Time: **O(n + q)** — `q` shifts, one pass over the string.\n* Space: **O(n)** — the difference array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s, Q) {\n  const d = new Array(s.length + 1).fill(0), o = [...s]; A.step('Record only where each shift begins and ends.', A.chars('s', s), A.arr('change', d)); for (const [a, b, k] of Q) { const x = k ? 1 : -1; d[a] += x; d[b + 1] -= x; A.step(`Letters ${a} to ${b} ${k ? 'forward' : 'backward'}: ${x > 0 ? '+1' : '−1'} at ${a}, ${x > 0 ? '−1' : '+1'} at ${b + 1}.`, A.chars('s', s, { range: [a, b] }), A.arr('change', d, { hl: { [a]: 'cur', [b + 1]: 'alt' } })); } let t = 0; for (let i = 0; i < s.length; i++) { t += d[i]; o[i] = String.fromCharCode(97 + ((s.charCodeAt(i) - 97 + t) % 26 + 26) % 26); A.step(`Total shift ${t}: ${s[i]} becomes ${o[i]}.`, A.arr('change', d, { hl: { [i]: 'cur' } }), A.chars('result', o, { hl: { [i]: 'ok' } }), A.vars({ shift: t })); } A.step('Done.', A.text('Result', o.join(''), 'ok'));\n}\nA.scenario('Overlapping ranges', '\"abc\"', () => run('abc', [[0, 1, 0], [1, 2, 1], [0, 2, 1]]));\nA.scenario('Around the end of the alphabet', '\"zaby\"', () => run('zaby', [[0, 1, 1], [1, 1, 0], [1, 1, 0], [3, 3, 1]]));"
+  }
+ ]
+}

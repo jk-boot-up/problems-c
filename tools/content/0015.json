@@ -1,0 +1,31 @@
+{
+ "num": 15,
+ "slug": "3sum",
+ "title": "3Sum",
+ "diff": "Medium",
+ "topic": "Two Pointers",
+ "cls": "ThreeSum",
+ "order": 28,
+ "companies": 40,
+ "spec": "Return all **unique** triplets `[a, b, c]` from `nums` (at different indices) with `a + b + c == 0`. The answer must not\ncontain duplicate triplets; order does not matter.\n\n**Example 1**\n```\nInput:  nums = [-1,0,1,2,-1,-4]\nOutput: [[-1,-1,2],[-1,0,1]]\n```\n\n**Example 2**\n```\nInput:  nums = [0,1,1]\nOutput: []\n```\n\n**Example 3**\n```\nInput:  nums = [0,0,0]\nOutput: [[0,0,0]]\n```\n\n**Constraints**\n* `3 <= nums.length <= 3000`\n* `-10^5 <= nums[i] <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Hash set per fixed number",
+   "idea": "Fix nums[i]; scan the rest with a hash set looking for the value that completes the triplet.",
+   "approach": "**Hashing.** Sort (so triplets come out in a canonical order), then for each `i` scan `j > i` with a set of seen values:\nif `-(nums[i] + nums[j])` was seen, record the triplet. A `Set<List<Integer>>` removes duplicates.\n\n* Time: **O(n²)** — n fixed values × a linear scan.\n* Space: **O(n)** — the seen set (plus the output).",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(orig) {\n  const a = orig.slice().sort((x, y) => x - y), found = new Set();\n  A.step('Sort, then for each fixed value scan the rest with a set of values seen so far.', A.arr('sorted', a));\n  for (let i = 0; i < a.length - 2; i++) {\n    const seen = new Set();\n    for (let j = i + 1; j < a.length; j++) {\n      const need = -a[i] - a[j], hit = seen.has(need);\n      if (hit) found.add(`[${a[i]},${need},${a[j]}]`);\n      A.step(`Fixed ${a[i]}, current ${a[j]}: we need ${need}. ${hit ? 'It was seen, so record the triplet.' : 'Not seen yet.'}`, A.arr('sorted', a, { hl: { [i]: 'alt', [j]: hit ? 'ok' : 'cur' } }), A.hashTable('seen', seen), A.arr('triplets', [...found]));\n      seen.add(a[j]);\n    }\n  }\n  A.step(`The set removed duplicates. ${found.size} unique triplet${found.size === 1 ? '' : 's'}.`, A.arr('triplets', [...found], { hl: [...found].map((_, t) => [t, 'ok']) }));\n}\nA.scenario('Small input', 'nums = [-1,0,1,2,-1]', () => run([-1, 0, 1, 2, -1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort + two pointers",
+   "idea": "Sort, fix the first number, then find pairs summing to its negative with two pointers, skipping duplicates.",
+   "approach": "**Sort + two pointers.** Sort the array. For each `i` (skipping a value equal to the previous one), search `i+1..n-1` with `l`\nand `r` for pairs summing to `-nums[i]`. On a hit, record it and skip equal neighbours on both sides. Stop once\n`nums[i] > 0`, because then all three numbers are positive.\n\n* Time: **O(n²)** — n choices of i, each with a linear two-pointer scan (the sort is O(n log n)).\n* Space: **O(1)** — apart from sorting and the output.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(orig) {\n  const a = orig.slice().sort((x, y) => x - y), out = [];\n  A.step('Sort first. Then fix one number and look for a pair that cancels it.', A.arr('input', orig), A.arr('sorted', a));\n  for (let i = 0; i < a.length - 2 && a[i] <= 0; i++) {\n    if (i > 0 && a[i] === a[i - 1]) { A.step(`${a[i]} equals the previous fixed value. Skip it to avoid duplicate triplets.`, A.arr('nums', a, { ptr: [[i, 'i']], hl: { [i]: 'dim' } })); continue; }\n    let l = i + 1, r = a.length - 1;\n    A.step(`Fix nums[${i}] = ${a[i]}. We need a pair summing to ${-a[i]}.`, A.arr('nums', a, { ptr: [[i, 'i'], [l, 'l'], [r, 'r']], hl: { [i]: 'alt' } }), A.arr('triplets', out.map(t => `[${t}]`)));\n    while (l < r) {\n      const s = a[i] + a[l] + a[r];\n      const base = { [i]: 'alt', [l]: 'cur', [r]: 'cur' };\n      if (s < 0) { A.step(`${a[i]} + ${a[l]} + ${a[r]} = ${s} is below 0. Move l right.`, A.arr('nums', a, { ptr: [[i, 'i'], [l, 'l'], [r, 'r']], hl: base })); l++; }\n      else if (s > 0) { A.step(`${a[i]} + ${a[l]} + ${a[r]} = ${s} is above 0. Move r left.`, A.arr('nums', a, { ptr: [[i, 'i'], [l, 'l'], [r, 'r']], hl: base })); r--; }\n      else {\n        out.push([a[i], a[l], a[r]]);\n        A.step(`${a[i]} + ${a[l]} + ${a[r]} = 0. Record [${a[i]}, ${a[l]}, ${a[r]}], skip any equal neighbours, then move both pointers.`, A.arr('nums', a, { ptr: [[i, 'i'], [l, 'l'], [r, 'r']], hl: { [i]: 'ok', [l]: 'ok', [r]: 'ok' } }), A.arr('triplets', out.map(t => `[${t}]`), { hl: { [out.length - 1]: 'ok' } }));\n        while (l < r && a[l] === a[l + 1]) l++;\n        while (l < r && a[r] === a[r - 1]) r--;\n        l++; r--;\n      }\n    }\n  }\n  A.step(`Found ${out.length} unique triplet${out.length === 1 ? '' : 's'}.`, A.arr('triplets', out.map(t => `[${t}]`), { hl: out.map((_, t) => [t, 'ok']) }), A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Duplicates in input', 'nums = [-1,0,1,2,-1,-4]', () => run([-1, 0, 1, 2, -1, -4]));\nA.scenario('Edge: all zeros', 'nums = [0,0,0,0]', () => run([0, 0, 0, 0]));"
+  }
+ ]
+}

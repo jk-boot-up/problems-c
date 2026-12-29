@@ -1,0 +1,31 @@
+{
+ "num": 1260,
+ "slug": "shift-2d-grid",
+ "title": "Shift 2D Grid",
+ "diff": "Easy",
+ "topic": "Matrix",
+ "cls": "Shift2DGrid",
+ "order": 343,
+ "companies": 3,
+ "spec": "One shift moves every element one place right in row-major order, with the last element wrapping to the top-left. Return the grid after `k`\nshifts.\n\n**Example**\n```\ngrid = [[1,2,3],[4,5,6],[7,8,9]], k = 1 → [[9,1,2],[3,4,5],[6,7,8]]\n```\n\n**Constraints**\n* `1 <= m, n <= 50`; `0 <= k <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Shift step by step",
+   "idea": "Move all numbers by one place and repeat this k times.",
+   "approach": "**Direct simulation.** Carry one number along: put it into the next cell and take the old number from there. The number of the last cell begins the next round at the first cell.\n\n* Time: **O(k · m · n)** — one pass per shift.\n* Space: **O(1)** — in place, besides the result.",
+   "tc": "n3",
+   "sc": "1",
+   "trace": "function run(G, k) {\n  G = G.map(r => r.slice()); const m = G.length, n = G[0].length; A.step(`Shift ${k} time${k > 1 ? 's' : ''}.`, A.grid('grid', G)); for (let s = 1; s <= k; s++) { let x = G[m - 1][n - 1]; A.step(`Shift ${s}: ${x} leaves the last cell and goes to the first one.`, A.grid('grid', G, { hl: { [`${m - 1},${n - 1}`]: 'cur' } })); for (let r = 0; r < m; r++) { for (let c = 0; c < n; c++) [G[r][c], x] = [x, G[r][c]]; A.step(r < m - 1 ? `Row ${r} is shifted, ${x} goes on to the next row.` : `Row ${r} is shifted.`, A.grid('grid', G, { hl: Object.fromEntries(G[r].map((_, c) => [`${r},${c}`, 'ok'])) })); } } A.step('Done.', A.grid('Result', G));\n}\nA.scenario('Two shifts', '3 × 3 grid, k = 2', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 2));\nA.scenario('One shift', '2 × 3 grid, k = 1', () => run([[1, 2, 3], [4, 5, 6]], 1));"
+  },
+  {
+   "v": "v2",
+   "name": "Flat index rotation",
+   "idea": "Treat the grid as one flat list of m·n cells and rotate it right by k.",
+   "approach": "**Index arithmetic.** Cell number `i` (row-major) moves to `(i + k) mod (m·n)`.\n\n* Time: **O(m·n)** — each cell once.\n* Space: **O(m·n)** — the output grid.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(g, k) {\n  const m = g.length, n = g[0].length, t = m * n, out = [...Array(m)].map(() => new Array(n).fill(''));\n  A.step(`Read the grid row by row as one list of ${t} cells. Each cell moves ${k} places forward, wrapping around.`, A.grid('grid', g), A.grid('shifted', out));\n  for (let i = 0; i < t; i++) { const j = (i + k) % t; out[Math.floor(j / n)][j % n] = g[Math.floor(i / n)][i % n]; A.step(`Cell #${i} (${g[Math.floor(i / n)][i % n]}) moves to #${j}.`, A.grid('grid', g, { hl: { [`${Math.floor(i / n)},${i % n}`]: 'cur' } }), A.grid('shifted', out, { hl: { [`${Math.floor(j / n)},${j % n}`]: 'ok' } })); }\n}\nA.scenario('k = 2', '3 × 3 grid', () => run([[1, 2, 3], [4, 5, 6], [7, 8, 9]], 2));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 2551,
+ "slug": "put-marbles-in-bags",
+ "title": "Put Marbles in Bags",
+ "diff": "Hard",
+ "topic": "Greedy",
+ "cls": "PutMarblesInBags",
+ "order": 591,
+ "companies": 10,
+ "spec": "Split `weights` into `k` non-empty contiguous bags. A bag from `i` to `j` costs `weights[i] + weights[j]`; the score is the sum of all costs. Return the difference between the largest and the smallest possible score.\n\n**Example**\n```\n[1,3,5,1], k = 2 → 4\n[1,3], k = 2     → 0\n```\n\n**Constraints**\n* `1 <= k <= weights.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "DP over bags",
+   "idea": "Compute the smallest and largest score for every prefix and number of bags.",
+   "approach": "**Try the last bag.** The best score for the first `j` marbles in `b` bags is the best over the start `i` of the last bag. Do this once for the minimum and once for the maximum.\n\n* Time: **O(k · n²)** — each bag count, end and start.\n* Space: **O(n)** — one row for each bag count, replaced as it grows.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(w, k) {\n  const n = w.length; const go = (nm, f, z) => { let p = [0, ...w.map(() => z)]; for (let b = 1; b <= k; b++) { const q = new Array(n + 1).fill(z); for (let j = b; j <= n; j++) for (let i = b - 1; i < j; i++) q[j] = f(q[j], p[i] + w[i] + w[j - 1]); p = q; A.step(`${nm} score with ${b} bag${b > 1 ? 's' : ''} for the first j marbles.`, A.arr('weights', w), A.arr(`${nm.toLowerCase()} by prefix length`, p.map(x => (Math.abs(x) === Infinity ? '–' : x)), { hl: { [n]: 'cur' } })); } return p[n]; }; A.step('Try every start for the last bag.', A.arr('weights', w)); const a = go('Smallest', Math.min, Infinity), b = go('Largest', Math.max, -Infinity); A.step(`${b} − ${a} = ${b - a}.`, A.text('Result', b - a, 'ok'));\n}\nA.scenario('One cut', '[1,3,5,1], k = 2', () => run([1, 3, 5, 1], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort the cut costs",
+   "idea": "Each cut between two bags costs the sum of its two neighbours, whatever the other cuts are.",
+   "approach": "**Independent cuts.** The first and last marble count in every split. A cut between `i` and `i + 1` adds `weights[i] + weights[i + 1]`. Choose `k - 1` cuts: the largest ones for the maximum, the smallest for the minimum.\n\n* Time: **O(n log n)** — sorting the cut costs.\n* Space: **O(n)** — the cut costs.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(w, k) {\n  const c = w.slice(1).map((x, i) => w[i] + x); A.step(`${k} bags need ${k - 1} cut${k === 2 ? '' : 's'}.`, A.arr('weights', w)); c.forEach((x, i) => A.step(`A cut between ${w[i]} and ${w[i + 1]} costs ${x}.`, A.arr('weights', w, { hl: { [i]: 'cur', [i + 1]: 'cur' } }), A.arr('cut costs', c.slice(0, i + 1)))); c.sort((a, b) => a - b); const lo = c.slice(0, k - 1).reduce((a, b) => a + b, 0), hi = c.slice(c.length - k + 1).reduce((a, b) => a + b, 0); A.step(`Sorted: the smallest cut${k === 2 ? '' : 's'} cost ${lo}, the largest ${hi}.`, A.arr('sorted cut costs', c, { hl: { ...Object.fromEntries([...Array(k - 1).keys()].map(i => [i, 'ok'])), ...Object.fromEntries([...Array(k - 1).keys()].map(i => [c.length - 1 - i, 'alt'])) } })); A.step(`Difference: ${hi - lo}.`, A.text('Result', hi - lo, 'ok'));\n}\nA.scenario('One cut', '[1,3,5,1], k = 2', () => run([1, 3, 5, 1], 2));\nA.scenario('Two cuts', '[1,4,2,8,2,3], k = 3', () => run([1, 4, 2, 8, 2, 3], 3));"
+  }
+ ]
+}

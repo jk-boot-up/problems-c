@@ -1,0 +1,61 @@
+# 52. N-Queens II — v1: Boolean arrays
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Backtracking &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/n-queens-ii/)
+
+## Problem
+
+Place `n` queens on an `n × n` chessboard so that no two attack each other (no shared row, column or diagonal). Return the number of
+distinct solutions.
+
+**Example**
+```
+Input:  n = 4
+Output: 2
+```
+
+**Constraints**
+* `1 <= n <= 9`
+
+## Approach: Boolean arrays
+
+> Same row-by-row search, tracking attacked columns and diagonals in bool arrays.
+
+**Three bool arrays.** `col[c]`, `d1[r + c]` and `d2[r - c + n - 1]` mark attacked columns and diagonals.
+
+* Time: **O(n!)** — same search tree as the bitmask version, with slightly more work per step.
+* Space: **O(n)** — the arrays and recursion.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/n_queens_ii.h` | Interface, with who frees what |
+| `src/n_queens_ii.c` | Solution |
+| `tests/test_n_queens_ii.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-bitmask-backtracking](../v2-bitmask-backtracking/README.md): Bitmask backtracking (`O(n!)` time, `O(n)` space)

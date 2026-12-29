@@ -1,0 +1,31 @@
+{
+ "num": 1432,
+ "slug": "max-difference-you-can-get-from-changing-an-integer",
+ "title": "Max Difference You Can Get From Changing an Integer",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "MaxDifferenceDigits",
+ "order": 863,
+ "companies": 5,
+ "spec": "Choose a digit `x` and a digit `y` and replace every `x` in `num` by `y`. Do this twice independently, giving `a` and `b`; no leading zero is allowed. Return the largest `a - b`.\n\n**Example**\n```\n555 → 888   (999 − 111)\n9   → 8\n```\n\n**Constraints**\n* `1 <= num <= 10^8`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Try all replacements",
+   "idea": "There are only 100 pairs of digits.",
+   "approach": "**Brute force.** Replace `x` by `y` for all pairs, skip results with a leading zero, and keep the largest and smallest one.\n\n* Time: **O(log num)** — 100 replacements of all digits.\n* Space: **O(log num)** — the digits as text.",
+   "tc": "logn",
+   "sc": "logn",
+   "trace": "function run(n) {\n  const s = String(n); let H = n, L = n; A.step('Replace each digit by all others.', A.chars('num', s)); for (const x of [...new Set(s)].sort()) { const R = [...'0123456789'].map(y => s.replaceAll(x, y)), o = R.map(t => t[0] !== '0'); R.forEach((t, i) => { if (o[i]) { H = Math.max(H, t); L = Math.min(L, t); } }); A.step(`Replace ${x} by 0 to 9.`, A.arr('results', R, { hl: Object.fromEntries(R.map((t, i) => [i, !o[i] ? 'bad' : +t === H ? 'ok' : +t === L ? 'alt' : ''])) }), A.vars({ largest: H, smallest: L })); } A.step('Replacing a digit that does not occur changes nothing.', A.vars({ largest: H, smallest: L })); A.step(`${H} − ${L} = ${H - L}.`, A.text('Result', H - L, 'ok'));\n}\nA.scenario('Leading 9', '9288', () => run(9288));"
+  },
+  {
+   "v": "v2",
+   "name": "Choose the best digit directly",
+   "idea": "The leftmost digit that can be improved decides.",
+   "approach": "**Largest and smallest result.** For the largest, turn the first digit that is not 9 into 9. For the smallest, turn the first digit into 1 if it is not 1 already. If it is, turn the first later digit above 1 into 0; the digit 1 itself must not become 0, because it leads the number.\n\n* Time: **O(log num)** — a few passes over the digits.\n* Space: **O(log num)** — the digits as text.",
+   "tc": "log",
+   "sc": "log",
+   "trace": "function run(n) {\n  const s = String(n), i = [...s].findIndex(c => c !== '9'), H = i < 0 ? s : s.replaceAll(s[i], '9'); const M = (t, c) => A.chars('num', t, { hl: Object.fromEntries([...s].map((x, k) => [k, x === c ? 'ok' : ''])) }); A.step('Look for the largest and the smallest result.', A.chars('num', s)); A.step(i < 0 ? 'All digits are 9: nothing to raise.' : `Largest: the first digit that is not 9 is ${s[i]}.`, M(s, i < 0 ? '' : s[i])); A.step(`Largest result: ${H}.`, A.chars('a', H)); const f = s[0] !== '1', j = f ? 0 : [...s].findIndex(c => c > '1'), L = j < 0 ? s : s.replaceAll(s[j], f ? '1' : '0'); A.step(f ? `Smallest: the first digit ${s[0]} becomes 1.` : j < 0 ? 'Smallest: only 0 and 1 occur, nothing to lower.' : `Smallest: the first digit is 1 already, so ${s[j]} becomes 0.`, M(s, j < 0 ? '' : s[j])); A.step(`Smallest result: ${L}.`, A.chars('b', L)); A.step(`${H} − ${L} = ${H - L}.`, A.text('Result', H - L, 'ok'));\n}\nA.scenario('Leading 1', '123456', () => run(123456));\nA.scenario('Leading 9', '9288', () => run(9288));"
+  }
+ ]
+}

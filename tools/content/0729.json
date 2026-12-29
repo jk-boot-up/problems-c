@@ -1,0 +1,31 @@
+{
+ "num": 729,
+ "slug": "my-calendar-i",
+ "title": "My Calendar I",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "MyCalendar",
+ "order": 678,
+ "companies": 7,
+ "spec": "`book(start, end)` adds the half-open event `[start, end)` and returns true if it overlaps with no earlier booking; otherwise it returns false and adds nothing.\n\n**Example**\n```\nbook(10, 20) → true, book(15, 25) → false, book(20, 30) → true\n```\n\n**Constraints**\n* `0 <= start < end <= 10^9`, up to `1000` calls",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Check all bookings",
+   "idea": "Compare the new event with every booked one.",
+   "approach": "**Overlap test.** Two half-open intervals overlap exactly if each starts before the other ends.\n\n* Time: **O(n)** — per booking.\n* Space: **O(n)** — the bookings.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(B) {\n  const E = []; A.step('Compare each request with all bookings.', A.arr('bookings', [])); for (const [s, e] of B) { const k = E.findIndex(x => s < x[1] && x[0] < e); if (k < 0) E.push([s, e]); A.step(k < 0 ? `book(${s}, ${e}): no overlap, add it.` : `book(${s}, ${e}): overlaps with ${E[k].join('–')}.`, A.arr('bookings', E.map(x => x.join('–')), { noIdx: true, hl: { [k < 0 ? E.length - 1 : k]: k < 0 ? 'ok' : 'bad' } }), A.text('Result', k < 0, k < 0 ? 'ok' : 'bad')); }\n}\nA.scenario('Touching is allowed', '4 requests', () => run([[10, 20], [15, 25], [20, 30], [5, 10]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Neighbours in a sorted map",
+   "idea": "Only the events directly before and after the new one can overlap with it.",
+   "approach": "**Sorted by start.** A `TreeMap` maps start to end. The event with the largest start not after the new one must have ended by `start`; the next event must not begin before `end`. As booked events never overlap, no other one can be a problem.\n\n* Time: **O(log n)** — per booking.\n* Space: **O(n)** — the bookings.",
+   "tc": "log",
+   "sc": "n",
+   "trace": "function run(B) {\n  const E = []; A.step('Keep the bookings sorted by start.', A.arr('bookings', [])); for (const [s, e] of B) { const p = E.filter(x => x[0] <= s).at(-1), n = E.find(x => x[0] >= s), bad = (p && p[1] > s) || (n && n[0] < e), i = E.indexOf(p), j = E.indexOf(n); const hl = {}; if (p) hl[i] = p[1] > s ? 'bad' : 'cur'; if (n) hl[j] = n[0] < e ? 'bad' : 'cur'; A.step(`book(${s}, ${e}): ${p ? `before it ${p.join('–')}` : 'nothing before'}, ${n ? `after it ${n.join('–')}` : 'nothing after'}. ${bad ? 'Overlap: false.' : 'No overlap: true.'}`, A.arr('bookings', E.map(x => x.join('–')), { noIdx: true, hl }), A.text('Result', !bad, bad ? 'bad' : 'ok')); if (!bad) { E.push([s, e]); E.sort((a, b) => a[0] - b[0]); } } A.step(`${E.length} bookings are in the calendar.`, A.arr('bookings', E.map(x => x.join('–')), { noIdx: true }));\n}\nA.scenario('Touching is allowed', '4 requests', () => run([[10, 20], [15, 25], [20, 30], [5, 10]]));\nA.scenario('A request around another', '4 requests', () => run([[20, 25], [10, 40], [30, 35], [25, 30]]));"
+  }
+ ]
+}

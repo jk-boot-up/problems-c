@@ -1,0 +1,31 @@
+{
+ "num": 918,
+ "slug": "maximum-sum-circular-subarray",
+ "title": "Maximum Sum Circular Subarray",
+ "diff": "Medium",
+ "topic": "Kadane's Algorithm",
+ "cls": "MaximumCircularSubarray",
+ "order": 112,
+ "companies": 11,
+ "spec": "`nums` is a **circular** array (the end connects to the start). Return the maximum possible sum of a non-empty subarray, where each\nelement may be used at most once.\n\n**Example 1**\n```\nInput:  nums = [5,-3,5]\nOutput: 10   ([5,5], wrapping around)\n```\n\n**Example 2**\n```\nInput:  nums = [-3,-2,-3]\nOutput: -2\n```\n\n**Constraints**\n* `1 <= n <= 3 * 10^4`; `-3 * 10^4 <= nums[i] <= 3 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "All starts and lengths",
+   "idea": "Begin at each number and go at most once around.",
+   "approach": "**Brute force.** The remainder `% n` continues at the front. A part may contain every number at most once, so its length ends at `n`.\n\n* Time: **O(n²)** — `n` starts with `n` lengths.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  const n = a.length; let b = a[0]; A.step('The first number follows after the last one.', A.arr('nums', a)); for (let i = 0; i < n; i++) { let s = 0; for (let l = 0; l < n; l++) { s += a[(i + l) % n]; const m = s > b || (!i && !l); b = Math.max(b, s); A.step(`Start ${i}, length ${l + 1}: sum ${s}${m ? ', a new maximum' : ''}.`, A.arr('nums', a, { hl: { ...Object.fromEntries([...Array(l + 1).keys()].map(k => [(i + k) % n, m ? 'ok' : 'sel'])), [i]: 'cur' } }), A.vars({ best: b })); } } A.step(`Largest sum ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Around the end', '[5,-3,5]', () => run([5, -3, 5]));\nA.scenario('Only negative numbers', '[-3,-2,-3]', () => run([-3, -2, -3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Max and min Kadane",
+   "idea": "A wrapping subarray is the total minus a minimum middle subarray; take the better of that and normal Kadane.",
+   "approach": "**Two Kadanes in one pass.** The best subarray either does not wrap (normal Kadane maximum) or wraps, in which case it is\n`total - (minimum subarray)`. If every number is negative, the minimum subarray is the whole array and the wrap formula would give an\nempty subarray, so return the normal maximum.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — a few running sums.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let total = 0, cmax = 0, cmin = 0, best = a[0], worst = a[0];\n  A.step('Track the best subarray (normal Kadane) and the worst subarray at the same time. A wrapping answer equals total minus the worst middle part.', A.arr('nums', a), A.vars({ best, worst, total }));\n  a.forEach((x, i) => {\n    cmax = Math.max(x, cmax + x); best = Math.max(best, cmax);\n    cmin = Math.min(x, cmin + x); worst = Math.min(worst, cmin);\n    total += x;\n    A.step(`Index ${i} (${x}): best ending here ${cmax}, worst ending here ${cmin}.`, A.arr('nums', a, { hl: { [i]: 'cur' } }), A.vars({ best, worst, total }));\n  });\n  const wrap = total - worst, res = best < 0 ? best : Math.max(best, wrap);\n  A.step(best < 0 ? `Every number is negative, so the answer is the single largest value: ${best}.` : `Without wrapping: ${best}. With wrapping: ${total} − (${worst}) = ${wrap}. The answer is ${res}.`, A.text('Result', res, 'ok'));\n}\nA.scenario('Wrapping wins', 'nums = [5,-3,5]', () => run([5, -3, 5]));\nA.scenario('No wrap', 'nums = [1,-2,3,-2]', () => run([1, -2, 3, -2]));\nA.scenario('Edge: all negative', 'nums = [-3,-2,-3]', () => run([-3, -2, -3]));"
+  }
+ ]
+}

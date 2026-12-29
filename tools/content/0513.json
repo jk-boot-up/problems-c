@@ -1,0 +1,31 @@
+{
+ "num": 513,
+ "slug": "find-bottom-left-tree-value",
+ "title": "Find Bottom Left Tree Value",
+ "diff": "Medium",
+ "topic": "Binary Tree BFS",
+ "cls": "BottomLeftValue",
+ "order": 430,
+ "companies": 6,
+ "spec": "Return the leftmost value in the **last** row of a binary tree.\n\n**Example**\n```\n[2,1,3]                          → 1\n[1,2,3,4,null,5,6,null,null,7]   → 7\n```\n\n**Constraints**\n* `1 <= n <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Right-to-left BFS",
+   "idea": "Do a BFS that visits each level right to left; the very last node dequeued is the bottom-left one.",
+   "approach": "**Reverse BFS.** Enqueue the right child before the left child. Then the last node dequeued is in the deepest level and is its leftmost\nnode.\n\n* Time: **O(n)** — every node enters the queue once.\n* Space: **O(w)** — the widest level.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), q = [root], hl = {}; let last = root;\n  A.step('BFS, but push the right child before the left. The last node out is the leftmost node of the deepest row.', A.tree('tree', root), A.arr('queue', [root.val]));\n  while (q.length) {\n    last = q.shift(); hl[last.id] = 'dim';\n    if (last.right) q.push(last.right); if (last.left) q.push(last.left);\n    A.step(`Dequeue ${last.val}; enqueue ${[last.right, last.left].filter(Boolean).map(n => n.val).join(' then ') || 'nothing'}.`, A.tree('tree', root, { hl: { ...hl, [last.id]: 'cur' } }), A.arr('queue', q.map(n => n.val)));\n  }\n  A.step(`The last node dequeued is ${last.val}.`, A.tree('tree', root, { hl: { [last.id]: 'ok' } }), A.text('Result', last.val, 'ok'));\n}\nA.scenario('Deep left', '[1,2,3,4,null,5,6,null,null,7]', () => run([1, 2, 3, 4, null, 5, 6, null, null, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Depth-first search",
+   "idea": "The first node on a new depth is the leftmost one.",
+   "approach": "**Left side first.** The search always visits the left child before the right one. So the first node that is deeper than all before it is the leftmost of its row. The last such node is the result.\n\n* Time: **O(n)** — one visit per node.\n* Space: **O(h)** — recursion depth, up to `n`.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V); let d = 0, v = null; A.step('Visit the left side first.', A.tree('tree', R)); const f = (x, k) => { if (!x) return; const n = k > d; if (n) { d = k; v = x; } A.step(n ? `${x.val} is the first node on depth ${k}.` : `${x.val} is on depth ${k}, which is already known.`, A.tree('tree', R, { hl: { [v.id]: 'ok', ...(n ? {} : { [x.id]: 'cur' }) } }), A.vars({ deepest: d, value: v.val })); f(x.left, k + 1); f(x.right, k + 1); }; f(R, 1); A.step(`${v.val}.`, A.text('Result', v.val, 'ok'));\n}\nA.scenario('Deep on the right', '[1,2,3,4,null,5,6,null,null,7]', () => run([1, 2, 3, 4, null, 5, 6, null, null, 7]));\nA.scenario('Two levels', '[2,1,3]', () => run([2, 1, 3]));"
+  }
+ ]
+}

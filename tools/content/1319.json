@@ -1,0 +1,31 @@
+{
+ "num": 1319,
+ "slug": "number-of-operations-to-make-network-connected",
+ "title": "Number of Operations to Make Network Connected",
+ "diff": "Medium",
+ "topic": "Union Find",
+ "cls": "ConnectNetwork",
+ "order": 567,
+ "companies": 10,
+ "spec": "`n` computers are linked by cables. You may unplug a cable and use it between any two computers. Return the minimum number of moves to connect all, or -1 if it is impossible.\n\n**Example**\n```\nn = 4, [[0,1],[0,2],[1,2]]             → 1\nn = 6, [[0,1],[0,2],[0,3],[1,2],[1,3]] → 2\nn = 6, [[0,1],[0,2],[0,3],[1,2]]       → -1\n```\n\n**Constraints**\n* `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count components with DFS",
+   "idea": "Start a search at every computer not visited yet; each start is one component.",
+   "approach": "**Graph search.** Build neighbour lists, visit everything reachable from an unvisited computer, and count the starts.\n\n* Time: **O(n + e)** — every computer and cable once.\n* Space: **O(n + e)** — neighbour lists.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, E) {\n  const N = [...Array(n).keys()].map(i => ({ id: i })), s = {}; let c = 0; A.step(`${E.length} cables are enough for ${n} computers. Count the parts.`, A.graph('network', N, E));\n  for (let i = 0; i < n; i++) { if (s[i]) continue; c++; const q = [i], g = [i]; s[i] = 'cur'; while (q.length) { const x = q.pop(); E.forEach(([a, b]) => { const y = a === x ? b : b === x ? a : -1; if (y >= 0 && !s[y]) { s[y] = 'cur'; q.push(y); g.push(y); } }); } A.step(`Search from ${i} reaches {${g}}: part number ${c}.`, A.graph('network', N, E, { hl: s }), A.vars({ parts: c })); g.forEach(x => (s[x] = 'sel')); }\n  A.step(`Answer: ${c - 1}.`, A.text('Result', c - 1, 'ok'));\n}\nA.scenario('Two computers without a cable', 'n = 6', () => run(6, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Count components",
+   "idea": "With at least n − 1 cables, every move joins two separate parts.",
+   "approach": "**Enough cables is all that matters.** `n` computers need `n - 1` cables. If there are that many, every cable missing between components exists as a spare inside one. So the answer is the number of components minus 1. Union–find counts components: each successful union\nreduces them by one.\n\n* Time: **O(n + e · α(n))** — nearly linear.\n* Space: **O(n)** — the parents.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, E) {\n  const N = [...Array(n).keys()].map(i => ({ id: i })), p = [...Array(n).keys()], f = x => { while (p[x] !== x) x = p[x]; return x; }; let c = n, sp = 0; A.step(`${n} computers need at least ${n - 1} cables; there are ${E.length}.`, A.graph('network', N, E)); if (E.length < n - 1) { A.step('Too few cables, wherever they are plugged in.', A.graph('network', N, E, { hl: Object.fromEntries(N.map(x => [x.id, 'bad'])) })); A.step('Impossible.', A.vars({ cables: E.length, needed: n - 1 })); A.step('Return -1.', A.text('Result', -1, 'bad')); return; }\n  E.forEach(([a, b], i) => { const x = f(a), y = f(b), j = x !== y; if (j) { p[x] = y; c--; } else sp++; A.step(j ? `${a}–${b} joins two parts: ${c} left.` : `${a}–${b} is inside one part: a spare cable.`, A.graph('network', N, E.slice(0, i + 1), { hl: { [a]: j ? 'ok' : 'alt', [b]: j ? 'ok' : 'alt' } }), A.vars({ parts: c, 'spare cables': sp })); });\n  A.step(`${c} parts need ${c - 1} move${c === 2 ? '' : 's'}.`, A.text('Result', c - 1, 'ok'));\n}\nA.scenario('Two computers without a cable', 'n = 6', () => run(6, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3]]));\nA.scenario('Too few cables', 'n = 6', () => run(6, [[0, 1], [0, 2], [0, 3], [1, 2]]));"
+  }
+ ]
+}

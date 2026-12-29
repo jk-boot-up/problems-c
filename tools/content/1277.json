@@ -1,0 +1,31 @@
+{
+ "num": 1277,
+ "slug": "count-square-submatrices-with-all-ones",
+ "title": "Count Square Submatrices with All Ones",
+ "diff": "Medium",
+ "topic": "Multidimensional DP",
+ "cls": "CountSquareSubmatrices",
+ "order": 625,
+ "companies": 8,
+ "spec": "Return how many square submatrices of a binary matrix contain only ones.\n\n**Example**\n```\n[[0,1,1,1],[1,1,1,1],[0,1,1,1]] → 15\n[[1,0,1],[1,1,0],[1,1,0]]       → 7\n```\n\n**Constraints**\n* `1 <= m, n <= 300`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Grow a square from each corner",
+   "idea": "For every top-left corner, enlarge the square while the new border is all ones.",
+   "approach": "**Check only the new border.** A square of side `k + 1` is valid if the one of side `k` was and the added row and column hold only ones.\n\n* Time: **O(m · n · min(m, n)²)** — each border cell of each growing square.\n* Space: **O(1)**",
+   "tc": "n3",
+   "sc": "1",
+   "trace": "function run(M) {\n  let t = 0; A.step('Take each cell as the top-left corner and grow.', A.grid('matrix', M)); M.forEach((r, i) => r.forEach((_, j) => { let k = 0; const ok = s => { for (let p = 0; p <= s; p++) for (let q = 0; q <= s; q++) if (!M[i + p]?.[j + q]) return false; return true; }; while (ok(k)) k++; t += k; const hl = {}; for (let p = 0; p < k; p++) for (let q = 0; q < k; q++) hl[`${i + p},${j + q}`] = 'ok'; A.step(`Corner (${i}, ${j}): ${k} square${k === 1 ? '' : 's'}.`, A.grid('matrix', M, { hl: k ? hl : { [`${i},${j}`]: 'bad' } }), A.vars({ total: t })); })); A.step(`${t} squares.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Few squares', '3 × 3', () => run([[1, 0, 1], [1, 1, 0], [1, 1, 0]]));"
+  },
+  {
+   "v": "v2",
+   "name": "DP on the bottom-right corner",
+   "idea": "The largest square ending at a cell also tells how many squares end there.",
+   "approach": "**Side length per corner.** `side(r, c)` is the side of the largest all-one square whose bottom-right corner is `(r, c)`: 1 plus the minimum of the three neighbours above, left and diagonal. Exactly that many squares end at this cell, one for every size. Sum them up, keeping only one row.\n\n* Time: **O(m · n)** — each cell once.\n* Space: **O(n)** — one row.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(M) {\n  const d = M.map(r => r.map(() => '')); let t = 0; A.step('For each cell, find the largest square that ends there.', A.grid('matrix', M)); M.forEach((r, i) => r.forEach((x, j) => { const a = d[i - 1]?.[j] || 0, b = d[i][j - 1] || 0, c = d[i - 1]?.[j - 1] || 0; d[i][j] = x ? 1 + Math.min(a, b, c) : 0; t += d[i][j]; const hl = {}; for (let p = 0; p < d[i][j]; p++) for (let q = 0; q < d[i][j]; q++) hl[`${i - p},${j - q}`] = 'ok'; A.step(x ? `(${i}, ${j}): 1 + min(${a}, ${b}, ${c}) = ${d[i][j]} square${d[i][j] > 1 ? 's' : ''} end${d[i][j] > 1 ? '' : 's'} here.` : `(${i}, ${j}) is 0: no square.`, A.grid('matrix', M, { hl: x ? hl : { [`${i},${j}`]: 'bad' } }), A.grid('largest side', d, { hl: { [`${i},${j}`]: 'cur' } }), A.vars({ total: t })); })); A.step(`${t} squares.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Many squares', '3 × 4', () => run([[0, 1, 1, 1], [1, 1, 1, 1], [0, 1, 1, 1]]));\nA.scenario('Few squares', '3 × 3', () => run([[1, 0, 1], [1, 1, 0], [1, 1, 0]]));"
+  }
+ ]
+}

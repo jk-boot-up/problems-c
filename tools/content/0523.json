@@ -1,0 +1,31 @@
+{
+ "num": 523,
+ "slug": "continuous-subarray-sum",
+ "title": "Continuous Subarray Sum",
+ "diff": "Medium",
+ "topic": "Prefix Sum",
+ "cls": "ContinuousSubarraySum",
+ "order": 432,
+ "companies": 11,
+ "spec": "Return `true` if `nums` has a contiguous subarray of length **at least 2** whose sum is a multiple of `k` (0 counts as a multiple).\n\n**Example**\n```\nnums = [23,2,4,6,7], k = 6  → true   ([2,4])\nnums = [23,2,6,4,7], k = 6  → true   (whole array, 42)\nnums = [23,2,6,4,7], k = 13 → false\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`, `0 <= nums[i] <= 10^9`, `1 <= k <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test all parts",
+   "idea": "Extend each start and check the remainder of the sum.",
+   "approach": "**Brute force.** Only parts with at least two numbers count. The sum is kept as a remainder, so it cannot overflow.\n\n* Time: **O(n²)** — all pairs of start and end.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  A.step(`Which part with two or more numbers is divisible by ${k}?`, A.arr('nums', a)); for (let i = 0; i < a.length; i++) { let s = a[i]; for (let j = i + 1; j < a.length; j++) { s += a[j]; const o = s % k === 0; A.step(`${i} to ${j}: sum ${s}, remainder ${s % k}.`, A.arr('nums', a, { range: [i, j], hl: { [j]: o ? 'ok' : 'bad' } }), A.vars({ sum: s, remainder: s % k })); if (o) { A.step('Found.', A.text('Result', true, 'ok')); return; } } } A.step('No part works.', A.text('Result', false, 'bad'));\n}\nA.scenario('Found', '[23,2,4,6,7], k = 6', () => run([23, 2, 4, 6, 7], 6));\nA.scenario('Not found', '[23,2,6,4,7], k = 13', () => run([23, 2, 6, 4, 7], 13));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefix remainders in a hash map",
+   "idea": "Two prefix sums with the same remainder mod k bracket a subarray whose sum is a multiple of k.",
+   "approach": "**Same remainder.** If `prefix[j] % k == prefix[i] % k` then `nums[i..j-1]` sums to a multiple of `k`. Record the **earliest** index of\neach remainder in a `HashMap` (remainder 0 at index -1, for subarrays starting at 0); if a remainder repeats at least two positions\nlater, return `true`. Use `long long` because the running value plus `nums[i]` can pass `2^31`.\n\n* Time: **O(n)** — one map access per number.\n* Space: **O(min(n, k))** — distinct remainders.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(nums, k) {\n  const first = new Map([[0, -1]]); let mod = 0;\n  A.step(`Remainder 0 is \"seen\" before the array starts (index −1). Equal remainders mod ${k} bracket a multiple of ${k}.`, A.arr('nums', nums), A.hashTable('remainder → first index', first));\n  for (let i = 0; i < nums.length; i++) {\n    mod = (mod + nums[i]) % k;\n    if (!first.has(mod)) { first.set(mod, i); A.step(`Prefix through index ${i} has remainder ${mod}. New: remember index ${i}.`, A.arr('nums', nums, { hl: { [i]: 'cur' } }), A.hashTable('remainder → first index', first, { hl: mod })); continue; }\n    const j = first.get(mod);\n    if (i - j >= 2) { A.step(`Remainder ${mod} was first seen at index ${j}. nums[${j + 1}..${i}] sums to a multiple of ${k}.`, A.arr('nums', nums, { range: [j + 1, i] }), A.hashTable('remainder → first index', first, { hl: mod }), A.text('Result', 'true', 'ok')); return; }\n    A.step(`Remainder ${mod} repeats, but only one element apart (index ${j}): too short.`, A.arr('nums', nums, { hl: { [i]: 'bad' } }), A.hashTable('remainder → first index', first, { hl: mod }));\n  }\n  A.step('No remainder repeated far enough apart.', A.text('Result', 'false', 'bad'));\n}\nA.scenario('Found', '[23,2,4,6,7], k = 6', () => run([23, 2, 4, 6, 7], 6));\nA.scenario('Not found', '[23,2,6,4,7], k = 13', () => run([23, 2, 6, 4, 7], 13));"
+  }
+ ]
+}

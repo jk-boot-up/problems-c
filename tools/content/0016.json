@@ -1,0 +1,31 @@
+{
+ "num": 16,
+ "slug": "3sum-closest",
+ "title": "3Sum Closest",
+ "diff": "Medium",
+ "topic": "Two Pointers",
+ "cls": "ThreeSumClosest",
+ "order": 244,
+ "companies": 12,
+ "spec": "Find three numbers in `nums` whose sum is closest to `target` and return that sum. Exactly one answer exists.\n\n**Example**\n```\nnums = [-1,2,1,-4], target = 1 → 2   (-1 + 2 + 1)\nnums = [0,0,0], target = 1     → 0\n```\n\n**Constraints**\n* `3 <= nums.length <= 500`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test all triples",
+   "idea": "Compute every sum of three numbers and keep the closest one.",
+   "approach": "**Brute force.** No order is needed, and an exact hit cannot be improved.\n\n* Time: **O(n³)** — all groups of three.\n* Space: **O(1)**",
+   "tc": "n3",
+   "sc": "1",
+   "trace": "function run(a, t) {\n  let b = null; A.step(`Which sum is closest to ${t}?`, A.arr('nums', a)); const n = a.length; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) { const s = a[i] + a[j] + a[k], d = Math.abs(s - t), o = b === null || d < Math.abs(b - t); if (o) b = s; A.step(`${a[i]} + ${a[j]} + ${a[k]} = ${s}, distance ${d}${o ? ', the closest so far' : ''}.`, A.arr('nums', a, { hl: { [i]: o ? 'ok' : 'bad', [j]: o ? 'ok' : 'bad', [k]: o ? 'ok' : 'bad' } }), A.vars({ best: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Four numbers', '[-1,2,1,-4], target 1', () => run([-1, 2, 1, -4], 1));\nA.scenario('Five numbers', '[4,0,5,-5,3], target 6', () => run([4, 0, 5, -5, 3], 6));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort + two pointers",
+   "idea": "Sort, fix one number, and move two pointers toward the target sum, remembering the closest sum seen.",
+   "approach": "**Two pointers per fixed element.** Sort. For each `i`, move `l` and `r` inward: if the sum is below the target, `l++`; above, `r--`;\nequal, return immediately. Track the sum with the smallest distance.\n\n* Time: **O(n²)** — n fixed values × a linear scan.\n* Space: **O(log n)** — sorting.",
+   "tc": "n2",
+   "sc": "log",
+   "trace": "function run(nums, t) {\n  const a = nums.slice().sort((x, y) => x - y); let best = a[0] + a[1] + a[2];\n  A.step(`Sort, then for each fixed number move two pointers toward ${t}.`, A.arr('sorted', a), A.vars({ target: t, best }));\n  for (let i = 0; i < a.length - 2; i++) {\n    let l = i + 1, r = a.length - 1;\n    while (l < r) {\n      const s = a[i] + a[l] + a[r];\n      if (Math.abs(s - t) < Math.abs(best - t)) best = s;\n      A.step(`${a[i]} + ${a[l]} + ${a[r]} = ${s}${s === best ? ' (closest so far)' : ''}. ${s < t ? 'Too small: move l right.' : s > t ? 'Too big: move r left.' : 'Exactly the target.'}`, A.arr('sorted', a, { ptr: [[i, 'i'], [l, 'l'], [r, 'r']], hl: { [i]: 'alt', [l]: 'cur', [r]: 'cur' } }), A.vars({ target: t, best }));\n      if (s === t) { A.step('Exact match.', A.text('Result', s, 'ok')); return; }\n      if (s < t) l++; else r--;\n    }\n  }\n  A.step(`Closest sum: ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 'nums = [-1,2,1,-4], target = 1', () => run([-1, 2, 1, -4], 1));"
+  }
+ ]
+}

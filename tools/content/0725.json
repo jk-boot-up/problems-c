@@ -1,0 +1,31 @@
+{
+ "num": 725,
+ "slug": "split-linked-list-in-parts",
+ "title": "Split Linked List in Parts",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "SplitListToParts",
+ "order": 1016,
+ "companies": 5,
+ "spec": "Split a linked list into `k` consecutive parts whose lengths differ by at most one; earlier parts are never shorter than later ones. Parts can be empty (`NULL`).\n\n**Example**\n```\n[1,2,3], k = 5                → [[1],[2],[3],[],[]]\n[1,2,3,4,5,6,7,8,9,10], k = 3 → [[1,2,3,4],[5,6,7],[8,9,10]]\n```\n\n**Constraints**\n* up to `1000` nodes, `1 <= k <= 50`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Nodes in an array",
+   "idea": "Copy the nodes into a list and compute where each part begins.",
+   "approach": "**Direct access.** Part `i` begins at index `i · (n / k) + min(i, n % k)`. The node before each beginning loses its link.\n\n* Time: **O(n + k)** — one pass and one step per part.\n* Space: **O(n)** — the array of nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const n = a.length, S = []; A.step('Put all nodes into an array.', A.arr('nodes', a)); for (let i = 0; i < k; i++) { const s = i * Math.floor(n / k) + Math.min(i, n % k); if (s < n) S.push(s); A.step(`Part ${i}: ${i} · ${Math.floor(n / k)} + ${Math.min(i, n % k)} = ${s}${s >= n ? ', behind the end: empty' : `, begins with ${a[s]}`}.`, A.arr('nodes', a, { hl: { ...Object.fromEntries(S.map(x => [x, 'ok'])), [s - 1]: 'bad' } }), A.vars({ start: s })); } const P = S.map((s, i) => a.slice(s, S[i + 1])); while (P.length < k) P.push([]); A.step('Cut before each start.', P.map((q, j) => A.list(`part ${j}`, q))); A.step(`${k} parts.`, A.arr('Result', P.map(q => `[${q.join(',')}]`)));\n}\nA.scenario('One extra node', 'k = 3', () => run([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Divide the length",
+   "idea": "Length divided by k gives the size of all parts; the remainder gives one extra node to the first ones.",
+   "approach": "**Count, then cut.** First count the nodes. Every part has `n / k` nodes, the first `n % k` parts one more. Walk to the last node of each part and cut the link behind it.\n\n* Time: **O(n + k)** — two passes over the list.\n* Space: **O(1)** — besides the array of parts.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  const n = a.length, P = []; let i = 0; A.step('Count the nodes first.', A.list('list', a)); A.step(`${n} nodes in ${k} parts: ${Math.floor(n / k)} each, and one more for the first ${n % k}.`, A.vars({ n, k, size: Math.floor(n / k), extra: n % k })); for (let p = 0; p < k; p++) { const s = Math.floor(n / k) + (p < n % k ? 1 : 0), h = Object.fromEntries(a.map((_, j) => [j, j < i ? 'sel' : j < i + s ? 'ok' : ''])); P.push(a.slice(i, i + s)); A.step(s ? `Part ${p} gets ${s} node${s > 1 ? 's' : ''}. Cut behind ${a[i + s - 1]}.` : `Part ${p} stays empty.`, A.list('list', a, { hl: h }), P.map((q, j) => A.list(`part ${j}`, q))); i += s; } A.step(`${k} parts.`, A.arr('Result', P.map(q => `[${q.join(',')}]`)));\n}\nA.scenario('One extra node', 'k = 3', () => run([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3));\nA.scenario('More parts than nodes', 'k = 5', () => run([1, 2, 3], 5));"
+  }
+ ]
+}

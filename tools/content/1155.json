@@ -1,0 +1,31 @@
+{
+ "num": 1155,
+ "slug": "number-of-dice-rolls-with-target-sum",
+ "title": "Number of Dice Rolls With Target Sum",
+ "diff": "Medium",
+ "topic": "Dynamic Programming",
+ "cls": "DiceRollsTargetSum",
+ "order": 497,
+ "companies": 4,
+ "spec": "Roll `n` dice with `k` faces each (`1..k`). Return the number of ordered outcomes whose faces sum to `target`, modulo `10^9 + 7`.\n\n**Example**\n```\nn = 1, k = 6, target = 3   → 1\nn = 2, k = 6, target = 7   → 6\nn = 30, k = 30, target = 500 → 222616187\n```\n\n**Constraints**\n* `1 <= n, k <= 30`, `1 <= target <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion with memory",
+   "idea": "Choose the first die and solve the rest with one die less.",
+   "approach": "**Top-down.** The number of ways depends only on the number of dice and the missing sum. Without the memory, there would be `kⁿ` ways to follow. A value of `NULL` means \"not computed yet\", because 0 is a possible result.\n\n* Time: **O(n · target · k)** — `k` faces for each pair of dice and sum.\n* Space: **O(n · target)** — the memory.",
+   "tc": "n3",
+   "sc": "n2",
+   "trace": "function run(n, k, t) {\n  const M = Array.from({ length: n + 1 }, () => Array(t + 1).fill('')); const V = (d, r) => A.grid('ways, row: dice, column: missing sum', M, { hl: { [`${d},${r}`]: 'cur' } }); A.step(`${n} dice with ${k} faces, sum ${t}.`, V(n, t)); let u = 0; const f = (d, r) => { if (r < 0) return 0; if (!d) return r ? 0 : 1; if (M[d][r] !== '') { u++; A.step(`${d} ${d > 1 ? 'dice' : 'die'}, sum ${r}: ${M[d][r]} is already stored.`, V(d, r), A.vars({ reused: u })); return M[d][r]; } let w = 0; for (let x = 1; x <= k; x++) w += f(d - 1, r - x); M[d][r] = w; A.step(`${d} ${d > 1 ? 'dice' : 'die'}, sum ${r}: ${w} way${w === 1 ? '' : 's'}.`, V(d, r), A.vars({ reused: u })); return w; }, r = f(n, t); A.step(`${r}.`, A.text('Result', r, r ? 'ok' : 'bad'));\n}\nA.scenario('Two dice', 'n = 2, k = 6, target 7', () => run(2, 6, 7));\nA.scenario('Three small dice', 'n = 3, k = 3, target 6', () => run(3, 3, 6));"
+  },
+  {
+   "v": "v2",
+   "name": "DP over dice and sums",
+   "idea": "ways[d][s] adds up ways[d − 1][s − f] over every face f of the last die.",
+   "approach": "**Last die.** With one fewer die, every sum `s - f` for a face `f` extends to `s`. Keep one row `ways[s]` for the dice so far and build the\nnext row from it. Reduce modulo `10^9 + 7` as you add.\n\n* Time: **O(n · target · k)** — `k` faces for each pair of dice and sum.\n* Space: **O(target)** — two rows.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(n, k, target) {\n  let ways = new Array(target + 1).fill(0); ways[0] = 1; const rows = [ways.slice()];\n  A.step(`With 0 dice, only sum 0 is possible (1 way). Each die adds a face from 1 to ${k}.`, A.grid('ways[dice][sum]', rows));\n  for (let d = 1; d <= n; d++) {\n    const next = new Array(target + 1).fill(0);\n    for (let s = 1; s <= target; s++) for (let f = 1; f <= k && f <= s; f++) next[s] += ways[s - f];\n    ways = next; rows.push(ways.slice());\n    A.step(`${d} ${d === 1 ? 'die' : 'dice'}: ways[s] adds up the previous row at s − 1 … s − ${k}.`, A.grid('ways[dice][sum]', rows, { hl: Object.fromEntries(ways.map((v, s) => [`${d},${s}`, v ? 'cur' : ''])) }));\n  }\n  A.step(`${ways[target]} way${ways[target] === 1 ? '' : 's'} to roll ${target} with ${n} dice.`, A.grid('ways[dice][sum]', rows, { hl: { [`${n},${target}`]: 'ok' } }), A.text('Result', ways[target], 'ok'));\n}\nA.scenario('Two dice', 'n = 2, k = 6, target 7', () => run(2, 6, 7));"
+  }
+ ]
+}

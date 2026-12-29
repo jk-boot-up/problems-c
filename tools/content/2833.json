@@ -1,0 +1,31 @@
+{
+ "num": 2833,
+ "slug": "furthest-point-from-origin",
+ "title": "Furthest Point From Origin",
+ "diff": "Easy",
+ "topic": "Counting",
+ "cls": "FurthestPoint",
+ "order": 1082,
+ "companies": 4,
+ "spec": "Each move goes one step left (`L`) or right (`R`) on the number line, starting at 0. For a blank `_`, you choose the direction. Return the largest possible distance from 0 after all moves.\n\n**Example**\n```\n\"L_RL__R\" → 3\n\"_R__LL_\" → 5\n\"_______\" → 7\n```\n\n**Constraints**\n* up to `50` moves",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Walk twice",
+   "idea": "Try all blanks to the right, then all blanks to the left.",
+   "approach": "**Two candidates.** The furthest point is the furthest one on the right or on the left. Mixing directions never helps.\n\n* Time: **O(n)** — two passes.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  A.step('Walk once with each direction for the blanks.', A.chars('moves', s)); const D = [1, -1].map(d => { let p = 0; [...s].forEach((c, i) => { p += c === 'R' ? 1 : c === 'L' ? -1 : d; A.step(`Blanks to the ${d > 0 ? 'right' : 'left'}, move ${i}: position ${p}.`, A.chars('moves', [...s].map(x => (x === '_' ? (d > 0 ? 'R' : 'L') : x)), { hl: { [i]: c === '_' ? 'alt' : 'cur' } }), A.vars({ position: p })); }); return Math.abs(p); }); A.step(`Larger distance of ${D[0]} and ${D[1]}.`, A.text('Result', Math.max(...D), 'ok'));\n}\nA.scenario('Left is ahead', '\"_R__LL_\"', () => run('_R__LL_'));"
+  },
+  {
+   "v": "v2",
+   "name": "Blanks strengthen the larger side",
+   "idea": "All blanks should go in the direction that is already ahead.",
+   "approach": "**Count.** The fixed moves end at a distance of `|R - L|`. Each blank adds one more step in the same direction.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let p = 0, b = 0; A.step('Count the fixed moves and the blanks.', A.chars('moves', s), A.vars({ position: 0, blanks: 0 })); [...s].forEach((c, i) => { if (c === 'R') p++; else if (c === 'L') p--; else b++; A.step(c === '_' ? 'A blank: decide later.' : `${c}: one step to the ${c === 'R' ? 'right' : 'left'}.`, A.chars('moves', s, { hl: { [i]: c === '_' ? 'alt' : 'cur' } }), A.vars({ position: p, blanks: b })); }); A.step(p ? `The fixed moves lead to the ${p > 0 ? 'right' : 'left'}: all blanks go there too.` : 'The fixed moves cancel out: any direction is fine for the blanks.', A.vars({ position: p, blanks: b })); A.step(`${Math.abs(p)} + ${b} = ${Math.abs(p) + b}.`, A.text('Result', Math.abs(p) + b, 'ok'));\n}\nA.scenario('Left is ahead', '\"_R__LL_\"', () => run('_R__LL_'));\nA.scenario('Balanced', '\"L_RR_L\"', () => run('L_RR_L'));"
+  }
+ ]
+}

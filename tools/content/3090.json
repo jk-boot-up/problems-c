@@ -1,0 +1,31 @@
+{
+ "num": 3090,
+ "slug": "maximum-length-substring-with-two-occurrences",
+ "title": "Maximum Length Substring With Two Occurrences",
+ "diff": "Easy",
+ "topic": "Sliding Window",
+ "cls": "MaxLengthTwoOccurrences",
+ "order": 671,
+ "companies": 7,
+ "spec": "Return the length of the longest substring in which each letter occurs at most twice.\n\n**Example**\n```\n\"bcbbbcba\" → 4   (\"bcba\")\n\"aaaa\"     → 2\n```\n\n**Constraints**\n* `2 <= s.length <= 100`, lowercase letters",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Extend from every start",
+   "idea": "Start at each index and stop at the first letter that occurs a third time.",
+   "approach": "**Brute force.** Fresh counters for each start.\n\n* Time: **O(n²)** — formally; since a window has at most 52 letters, each start stops early.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s) {\n  let b = 0; A.step('Extend from every start.', A.chars('s', s)); for (let i = 0; i < s.length; i++) { const c = {}; let j = i; while (j < s.length && (c[s[j]] = (c[s[j]] || 0) + 1) <= 2) j++; b = Math.max(b, j - i); A.step(`From ${i}: \"${s.slice(i, j)}\", ${j < s.length ? `then a third ${s[j]}` : 'up to the end'}.`, A.chars('s', s, { range: [i, j - 1], hl: j < s.length ? { [j]: 'bad' } : {} }), A.vars({ best: b })); } A.step(`Longest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Many b', '\"bcbbbcba\"', () => run('bcbbbcba'));"
+  },
+  {
+   "v": "v2",
+   "name": "Shrink when a letter occurs three times",
+   "idea": "Extend the window to the right; if the new letter is there three times, move the left end.",
+   "approach": "**Sliding window.** Only the letter just added can break the rule. Drop letters on the left until its count is 2 again.\n\n* Time: **O(n)** — both ends only move forward.\n* Space: **O(1)** — 26 counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  let f = 0, b = 0; const c = {}; A.step('Extend the window letter by letter.', A.chars('s', s)); for (let t = 0; t < s.length; t++) { const x = s[t], o = f; c[x] = (c[x] || 0) + 1; while (c[x] > 2) c[s[f++]]--; b = Math.max(b, t - f + 1); A.step(f > o ? `A third ${x}: drop ${f - o} letter${f - o > 1 ? 's' : ''} on the left.` : `${x} occurs ${c[x]} time${c[x] > 1 ? 's' : ''}: fine.`, A.chars('s', s, { range: [f, t], hl: { [t]: f > o ? 'bad' : 'cur' } }), A.map('count', Object.fromEntries(Object.entries(c).filter(e => e[1]))), A.vars({ length: t - f + 1, best: b })); } A.step(`Longest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Many b', '\"bcbbbcba\"', () => run('bcbbbcba'));\nA.scenario('Only one letter', '\"aaaa\"', () => run('aaaa'));"
+  }
+ ]
+}

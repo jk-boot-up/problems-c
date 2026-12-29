@@ -1,0 +1,31 @@
+{
+ "num": 3484,
+ "slug": "design-spreadsheet",
+ "title": "Design Spreadsheet",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "Spreadsheet",
+ "order": 751,
+ "companies": 6,
+ "spec": "A sheet has columns `A` to `Z` and rows `1` to `rows`. `setCell(\"B2\", v)` stores a value, `resetCell(\"B2\")` sets it to 0, and `getValue(\"=X+Y\")` returns the sum of two operands, each a cell or a non-negative number.\n\n**Example**\n```\ngetValue(\"=5+7\") → 12\nsetCell(\"A1\", 10), getValue(\"=A1+6\") → 16\nsetCell(\"B2\", 15), getValue(\"=A1+B2\") → 25\nresetCell(\"A1\"), getValue(\"=A1+B2\") → 15\n```\n\n**Constraints**\n* `1 <= rows <= 1000`, up to `10^4` calls",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Two-dimensional array",
+   "idea": "Reserve all cells and compute the position from the name.",
+   "approach": "**Direct access.** The letter gives the column, the number the row. No hashing is needed, but all `26 · rows` cells take memory at once.\n\n* Time: **O(1)** — per call; creating the sheet takes O(26 · rows).\n* Space: **O(26 · rows)** — the whole sheet.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(O) {\n  const G = [...Array(3)].map(() => [0, 0, 0, 0]), P = x => [+x.slice(1) - 1, x.charCodeAt(0) - 65]; const V = h => A.grid('sheet (columns A to D, rows 1 to 3)', G, { hl: h }); A.step('All cells start with 0.', V({})); for (const [o, x, v] of O) { if (o !== 'get') { const [r, c] = P(x); G[r][c] = v || 0; A.step(o === 'set' ? `setCell(${x}, ${v}).` : `resetCell(${x}).`, V({ [`${r},${c}`]: 'cur' })); } else { const h = {}, q = x.slice(1).split('+').map(y => { if (!/[A-Z]/.test(y[0])) return +y; const [r, c] = P(y); h[`${r},${c}`] = 'ok'; return G[r][c]; }); A.step(`getValue(\"${x}\") = ${q[0]} + ${q[1]} = ${q[0] + q[1]}.`, V(h), A.text('Result', q[0] + q[1], 'ok')); } }\n}\nA.scenario('Numbers and cells', '7 calls', () => run([['get', '=5+7'], ['set', 'A1', 10], ['get', '=A1+6'], ['set', 'B2', 15], ['get', '=A1+B2'], ['reset', 'A1'], ['get', '=A1+B2']]));"
+  },
+  {
+   "v": "v2",
+   "name": "Map of set cells",
+   "idea": "Only cells with a value are stored; missing ones count as 0.",
+   "approach": "**Hash map by name.** The cell name is the key. For a formula, split at `+` and evaluate both operands: a capital letter at the start means a cell, otherwise parse the number.\n\n* Time: **O(1)** — per call; the names and numbers are short.\n* Space: **O(c)** — `c` cells that have been set.",
+   "tc": "1",
+   "sc": "n",
+   "trace": "function run(O) {\n  const c = {}; A.step('No cell is set.', A.map('cells', c)); for (const [o, x, v] of O) { if (o === 'set') { c[x] = v; A.step(`setCell(${x}, ${v}).`, A.map('cells', c, { hl: x })); } else if (o === 'reset') { delete c[x]; A.step(`resetCell(${x}): remove it.`, A.map('cells', c)); } else { const p = x.slice(1).split('+'), q = p.map(y => (/[A-Z]/.test(y[0]) ? c[y] || 0 : +y)); A.step(`getValue(\"${x}\"): ${p.map((y, i) => (y === String(q[i]) ? `${y} is a number` : `${y} is ${q[i]}`)).join(', ')}. Sum ${q[0] + q[1]}.`, A.map('cells', c, { hl: p.find(y => c[y] !== undefined) }), A.text('Result', q[0] + q[1], 'ok')); } }\n}\nA.scenario('Numbers and cells', '8 calls', () => run([['get', '=5+7'], ['set', 'A1', 10], ['get', '=A1+6'], ['set', 'B2', 15], ['get', '=A1+B2'], ['reset', 'A1'], ['get', '=A1+B2']]));\nA.scenario('Cells that were never set', '4 calls', () => run([['get', '=C3+4'], ['set', 'C3', 9], ['get', '=C3+C3'], ['get', '=D1+C3']]));"
+  }
+ ]
+}

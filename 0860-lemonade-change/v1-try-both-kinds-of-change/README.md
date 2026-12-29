@@ -1,0 +1,60 @@
+# 860. Lemonade Change — v1: Try both kinds of change
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Greedy &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/lemonade-change/)
+
+## Problem
+
+A lemonade costs $5. Customers pay in order with a $5, $10 or $20 bill, and you start without change. Return whether every customer can get the correct change.
+
+**Example**
+```
+[5,5,5,10,20]  → true
+[5,5,10,10,20] → false
+```
+
+**Constraints**
+* `1 <= bills.length <= 10^5`
+
+## Approach: Try both kinds of change
+
+> For a twenty, test both ways to give change and see whether one of them works to the end.
+
+**Recursion.** Without the greedy insight, branch on every twenty: a ten and a five, or three fives.
+
+* Time: **O(2^n)** — two choices per twenty.
+* Space: **O(n)** — recursion depth.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/lemonade_change.h` | Interface, with who frees what |
+| `src/lemonade_change.c` | Solution |
+| `tests/test_lemonade_change.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-keep-the-fives](../v2-keep-the-fives/README.md): Keep the fives (`O(n)` time, `O(1)` space)

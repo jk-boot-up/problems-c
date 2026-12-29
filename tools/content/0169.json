@@ -1,0 +1,40 @@
+{
+ "num": 169,
+ "slug": "majority-element",
+ "title": "Majority Element",
+ "diff": "Easy",
+ "topic": "Array / String",
+ "cls": "MajorityElement",
+ "order": 4,
+ "companies": 20,
+ "spec": "Given an array `nums` of size `n`, return the **majority element**: the value that appears more than `⌊n / 2⌋` times.\nYou may assume a majority element always exists.\n\n**Example 1**\n```\nInput:  nums = [3,2,3]\nOutput: 3\n```\n\n**Example 2**\n```\nInput:  nums = [2,2,1,1,1,2,2]\nOutput: 2\n```\n\n**Constraints**\n* `1 <= n <= 5 * 10^4`\n* `-10^9 <= nums[i] <= 10^9`\n\n**Follow-up:** solve it in linear time and O(1) space.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Hash map counting",
+   "idea": "Count every value in a hash map; return the first one whose count passes n / 2.",
+   "approach": "**Count occurrences.** Increment `count[x]` for each value; as soon as a count exceeds `n / 2`, that value is the answer.\n\n* Time: **O(n)** — one pass with O(1) map updates.\n* Space: **O(n)** — up to n distinct keys in the map.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a) {\n  const c = new Map();\n  A.step(`Count each value. The majority must appear more than ${Math.floor(a.length / 2)} times.`, A.arr('nums', a), A.hashTable('count', c));\n  for (let i = 0; i < a.length; i++) {\n    c.set(a[i], (c.get(a[i]) || 0) + 1);\n    const done = c.get(a[i]) > a.length / 2;\n    A.step(`${a[i]} has now been seen ${c.get(a[i])} time${c.get(a[i]) > 1 ? 's' : ''}.${done ? ' That is more than half, so it is the answer.' : ''}`, A.arr('nums', a, { hl: { [i]: done ? 'ok' : 'cur' } }), A.hashTable('count', c));\n    if (done) { A.step(`The majority element is ${a[i]}.`, A.text('Result', a[i], 'ok')); return; }\n  }\n}\nA.scenario('Majority spread out', 'nums = [2,2,1,1,1,2,2]', () => run([2, 2, 1, 1, 1, 2, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort and take the middle",
+   "idea": "After sorting, the majority value always covers the middle index.",
+   "approach": "**Sort.** A value that fills more than half of the array must cover index `n / 2` once sorted.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(log n)** — the sort's recursion stack.",
+   "tc": "nlogn",
+   "sc": "log",
+   "trace": "function run(a) {\n  const s = a.slice().sort((x, y) => x - y), mid = Math.floor(s.length / 2);\n  A.step('Sort the values. Equal values end up next to each other.', A.arr('nums', a), A.arr('sorted', s));\n  A.step(`The majority fills more than half of the array, so whatever its position, it covers the middle index ${mid}.`, A.arr('sorted', s, { ptr: [[mid, 'mid']], hl: s.map((v, i) => [i, v === s[mid] ? 'sel' : 'dim']).concat([[mid, 'ok']]) }));\n  A.step(`The majority element is ${s[mid]}.`, A.text('Result', s[mid], 'ok'));\n}\nA.scenario('Majority spread out', 'nums = [2,2,1,1,1,2,2]', () => run([2, 2, 1, 1, 1, 2, 2]));\nA.scenario('Majority is small', 'nums = [1,3,1,1,2]', () => run([1, 3, 1, 1, 2]));"
+  },
+  {
+   "v": "v3",
+   "name": "Boyer–Moore voting",
+   "idea": "Boyer–Moore voting: the majority value survives when every vote is cancelled by a different value.",
+   "approach": "**Boyer–Moore voting.** Keep a `candidate` and a `count`. When `count` is 0, adopt the current value as the candidate.\nA matching value adds a vote, a different value removes one. Each different value cancels one copy of the majority,\nbut the majority has more copies than all other values together, so it is the candidate left at the end.\n\n* Time: **O(n)** — one pass over the votes.\n* Space: **O(1)** — just a candidate and a counter, no hash map.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let cand = null, count = 0;\n  A.step('Boyer–Moore voting: keep one candidate and a vote count. A matching value adds a vote; a different value cancels one.', A.arr('nums', a), A.vars({ candidate: '-', count }));\n  a.forEach((x, i) => {\n    let msg = '';\n    if (count === 0) { cand = x; msg = `The count is 0, so ${x} becomes the new candidate. `; }\n    if (x === cand) { count++; msg += `${x} matches the candidate, so count rises to ${count}.`; }\n    else { count--; msg += `${x} differs from candidate ${cand}, cancelling one vote. Count is ${count}.`; }\n    A.step(msg, A.arr('nums', a, { ptr: [[i, 'i']], hl: a.map((v, t) => [t, t < i ? 'dim' : t === i ? (x === cand ? 'ok' : 'bad') : '']) }), A.vars({ candidate: cand, count }));\n  });\n  A.step(`The candidate left standing is ${cand}: the majority element.`, A.arr('nums', a, { hl: a.map((v, i) => [i, v === cand ? 'ok' : 'dim']) }), A.text('Result', cand, 'ok'));\n}\nA.scenario('Majority spread out', 'nums = [2,2,1,1,1,2,2]', () => run([2, 2, 1, 1, 1, 2, 2]));\nA.scenario('Candidate changes', 'nums = [1,3,3,1,3]', () => run([1, 3, 3, 1, 3]));\nA.scenario('Edge: single value', 'nums = [5]', () => run([5]));"
+  }
+ ]
+}

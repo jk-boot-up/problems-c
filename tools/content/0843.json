@@ -1,0 +1,31 @@
+{
+ "num": 843,
+ "slug": "guess-the-word",
+ "title": "Guess the Word",
+ "diff": "Hard",
+ "topic": "Strings",
+ "cls": "GuessTheWord",
+ "order": 569,
+ "companies": 10,
+ "spec": "`words` holds unique six-letter words, one of them secret. `Master.guess(word)` returns the number of positions that match the secret, or -1 if the word is not in the list. Find the secret with at most `allowedGuesses` (10 to 30) calls.\n\n**Example**\n```\nsecret \"acckzz\", words [\"acckzz\",\"ccbazz\",\"eiowzz\",\"abcczz\"] → found\nsecret \"hamada\", words [\"hamada\",\"khaled\"]                    → found\n```\n\n**Constraints**\n* `1 <= words.length <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Guess the first candidate",
+   "idea": "Take any remaining word and filter by the answer.",
+   "approach": "**Filter only.** Every guess still removes all words that contradict the answer, but the guess is not chosen carefully, so an unlucky list can need more calls.\n\n* Time: **O(g · n)** — one filter per guess.\n* Space: **O(n)** — the candidates.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(W, secret) {\n  const M = (a, b) => [...a].filter((c, i) => c === b[i]).length; let L = W.slice(), n = 0; A.step('Guess the first word that is still possible.', A.arr('candidates', L, { noIdx: true }));\n  while (L.length) { const g = L[0], a = M(g, secret); n++; if (a === 6) { A.step(`\"${g}\" has 6 matches: found.`, A.arr('candidates', L, { noIdx: true, hl: { 0: 'ok' } })); break; } const k = L.filter(w => M(w, g) === a && w !== g); A.step(`\"${g}\" has ${a} match${a === 1 ? '' : 'es'}: ${k.length} word${k.length === 1 ? '' : 's'} fit${k.length === 1 ? 's' : ''} this answer.`, A.arr('candidates', L, { noIdx: true, hl: { ...Object.fromEntries(L.map((w, i) => [i, k.includes(w) ? 'ok' : 'bad'])), 0: 'cur' } })); L = k; }\n  A.step(`Found with ${n} guesses.`, A.text('Result', secret, 'ok'));\n}\nA.scenario('Six words', 'secret \"cobalt\"', () => run(['planet', 'basalt', 'cabins', 'planer', 'comets', 'cobalt'], 'cobalt'));"
+  },
+  {
+   "v": "v2",
+   "name": "Minimax guess",
+   "idea": "Guess the word whose worst answer leaves the fewest candidates, then keep only the words that fit the answer.",
+   "approach": "**Use every answer.** After a guess with answer `m`, the secret matches the guess in exactly `m` positions, so drop all other words. To shrink the list quickly, pick the guess whose largest group of words with the same answer is as small as possible.\n\n* Time: **O(g · n²)** — comparing all pairs for each of the `g` guesses.\n* Space: **O(n)** — the candidates.",
+   "tc": "n3",
+   "sc": "n",
+   "trace": "function run(W, secret) {\n  const M = (a, b) => [...a].filter((c, i) => c === b[i]).length; let L = W.slice(), n = 0; A.step('Any of these words can be the secret.', A.arr('candidates', L, { noIdx: true }));\n  while (L.length) { const worst = L.map(g => { const c = {}; L.forEach(w => { const m = M(g, w); c[m] = (c[m] || 0) + 1; }); return Math.max(...Object.values(c)); }), k = worst.indexOf(Math.min(...worst)), g = L[k]; A.step(`Worst case left over for each guess. \"${g}\" is safest with ${worst[k]}.`, A.arr('candidates', L, { noIdx: true, hl: { [k]: 'cur' } }), A.arr('worst group', worst, { noIdx: true })); const a = M(g, secret); n++; if (a === 6) { A.step(`Guess ${g}: 6 matches. Found with ${n} guess${n > 1 ? 'es' : ''}.`, A.text('Result', g, 'ok')); return; } const keep = L.filter(w => M(w, g) === a && w !== g); A.step(`Guess ${g}: ${a} match${a === 1 ? '' : 'es'}. Keep the words that also share ${a} with it: ${keep.length}.`, A.arr('candidates', L, { noIdx: true, hl: Object.fromEntries(L.map((w, i) => [i, keep.includes(w) ? 'ok' : 'bad'])) })); L = keep; }\n}\nA.scenario('Six words', 'secret \"cobalt\"', () => run(['planet', 'cobalt', 'basalt', 'planer', 'comets', 'cabins'], 'cobalt'));\nA.scenario('Four words', 'secret \"abcczz\"', () => run(['acckzz', 'ccbazz', 'eiowzz', 'abcczz'], 'abcczz'));"
+  }
+ ]
+}

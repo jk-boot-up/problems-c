@@ -1,0 +1,31 @@
+{
+ "num": 1376,
+ "slug": "time-needed-to-inform-all-employees",
+ "title": "Time Needed to Inform All Employees",
+ "diff": "Medium",
+ "topic": "Tree",
+ "cls": "TimeToInform",
+ "order": 465,
+ "companies": 4,
+ "spec": "A company has `n` employees; `manager[i]` is the direct manager of `i` (`-1` for the head, `headID`). Starting with the head, each manager\nneeds `informTime[i]` minutes to tell all direct reports, who then pass it on. Return the minutes until everyone knows.\n\n**Example**\n```\nn = 6, headID = 2, manager = [2,2,-1,2,2,2], informTime = [0,0,1,0,0,0] → 1\nn = 7, headID = 6, manager = [1,2,3,4,5,6,-1], informTime = [0,6,5,4,3,2,1] → 21\n```\n\n**Constraints**\n* `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "BFS down the management tree",
+   "idea": "The company is a tree rooted at the head; the answer is the slowest root-to-leaf chain of inform times.",
+   "approach": "**Tree paths.** Build child lists from `manager` (as linked arrays, so no per-node lists). Traverse from the head with a queue, carrying the\ntime at which each employee hears the news: a child hears at `time[parent] + informTime[parent]`. The answer is the latest time. Iteration\navoids deep recursion on a 10⁵-long chain.\n\n* Time: **O(n)** — every employee enters the queue once.\n* Space: **O(n)** — the lists of direct reports and the queue.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(n, head, manager, inform) {\n  const nodes = [...Array(n).keys()].map(i => ({ id: i, label: `${i}` })), edges = manager.map((m, i) => (m >= 0 ? [m, i, inform[m] + 'm'] : null)).filter(Boolean);\n  const kids = p => manager.map((m, i) => (m === p ? i : -1)).filter(i => i >= 0), time = new Array(n).fill(null), hl = {};\n  time[head] = 0; let q = [head], best = 0;\n  A.step(`The head, ${head}, knows at minute 0. Edge labels show how long each manager takes to inform their reports.`, A.graph('company', nodes, edges, { directed: true, hl: { [head]: 'cur' } }));\n  while (q.length) {\n    const next = [];\n    q.forEach(p => { best = Math.max(best, time[p]); hl[p] = 'ok'; kids(p).forEach(c => { time[c] = time[p] + inform[p]; next.push(c); }); });\n    if (next.length) A.step(`Next to hear: ${next.map(c => `${c} at minute ${time[c]}`).join(', ')}.`, A.graph('company', nodes, edges, { directed: true, hl: { ...hl, ...Object.fromEntries(next.map(c => [c, 'cur'])) } }), A.arr('time heard', time.map(t => (t === null ? '·' : t))));\n    q = next;\n  }\n  A.step(`The last employee hears at minute ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Two levels', 'head 0', () => run(6, 0, [-1, 0, 0, 1, 1, 2], [3, 2, 4, 0, 0, 0]));\nA.scenario('Chain', 'head 3', () => run(4, 3, [1, 2, 3, -1], [0, 1, 2, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Climb up to the head",
+   "idea": "Add the times on the way up and store them, so that no way is walked again.",
+   "approach": "**Reuse the input arrays.** For each employee, the first walk adds the times of all managers above. The second walk stores for every person on the way when their own team is informed, and removes the link to the manager. Later walks end there. The answer is the latest time of all.\n\n* Time: **O(n)** — each link is walked at most twice.\n* Space: **O(1)** — the input arrays are overwritten.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(M, T) {\n  M = M.slice(); T = T.slice(); let b = 0; const V = h => [A.arr('manager', M, { hl: h }), A.arr('time', T, { hl: h })]; A.step('time[i]: minutes that i needs to inform the own team.', V({})); for (let i = 0; i < M.length; i++) { let t = 0; const P = [i]; for (let p = i; M[p] >= 0; p = M[p]) { t += T[M[p]]; P.push(M[p]); } b = Math.max(b, t); A.step(P.length > 1 ? `Employee ${i}: the way ${P.join('→')} takes ${t} minute${t === 1 ? '' : 's'}.` : `${i} is the head or already finished.`, V(Object.fromEntries(P.map((p, k) => [p, k ? 'sel' : 'cur']))), A.vars({ latest: b })); if (P.length < 2) continue; for (let p = i; M[p] >= 0; ) { const a = M[p], u = t - T[a]; T[p] += t; M[p] = -1; t = u; p = a; } A.step('Store the times on this way and remove the links.', V(Object.fromEntries(P.slice(0, -1).map(p => [p, 'ok']))), A.vars({ latest: b })); } A.step(`${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Chain', 'head 3', () => run([1, 2, 3, -1], [0, 1, 2, 3]));\nA.scenario('Two levels', 'head 0', () => run([-1, 0, 0, 1, 1, 2], [3, 2, 4, 0, 0, 0]));"
+  }
+ ]
+}

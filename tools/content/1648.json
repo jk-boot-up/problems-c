@@ -1,0 +1,40 @@
+{
+ "num": 1648,
+ "slug": "sell-diminishing-valued-colored-balls",
+ "title": "Sell Diminishing-Valued Colored Balls",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "SellColoredBalls",
+ "order": 638,
+ "companies": 6,
+ "spec": "A ball of a colour is worth the number of balls of that colour still in stock. Return the largest total for selling `orders` balls, modulo `10^9 + 7`.\n\n**Example**\n```\ninventory = [2,5], orders = 4 → 14   (5 + 4 + 3 + 2)\ninventory = [3,5], orders = 6 → 19   (5 + 4 + 3 + 3 + 2 + 2)\n```\n\n**Constraints**\n* `1 <= inventory.length <= 10^5`, `orders <= min(sum, 10^9)`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sell one ball at a time",
+   "idea": "Take the largest pile from a max-heap for every order.",
+   "approach": "**Heap simulation.** Correct, but the number of orders can be a billion.\n\n* Time: **O(k log n)** — `k` orders.\n* Space: **O(n)** — the heap.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const p = a.slice(); let t = 0; A.step('Sell from the largest pile each time.', A.arr('piles', p)); for (let i = 1; i <= k; i++) { const m = p.indexOf(Math.max(...p)); t += p[m]; const v = p[m]--; A.step(`Order ${i}: price ${v}.`, A.arr('piles', p, { hl: { [m]: 'ok' } }), A.vars({ total: t })); } A.step(`Largest total: ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Two piles', '[3,5], 6 orders', () => run([3, 5], 6));"
+  },
+  {
+   "v": "v2",
+   "name": "Binary search on the last price",
+   "idea": "Find the lowest price that has to be accepted, then sell everything above it.",
+   "approach": "**Threshold.** Selling all balls with a price of at least `p` takes the sum of `max(0, pile - p + 1)`. Search the smallest `p` for which this does not exceed `orders`, add these series, and sell the remaining orders at price `p - 1`.\n\n* Time: **O(n log V)** — `V` is the largest pile.\n* Space: **O(1)**",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  let lo = 1, hi = Math.max(...a) + 1; A.step(`Search the lowest price p for which at most ${k} balls cost p or more.`, A.arr('piles', a)); while (lo < hi) { const m = (lo + hi) >> 1, c = a.map(x => Math.max(0, x - m + 1)), n = c.reduce((x, y) => x + y); A.step(`Price ${m} or more: ${n} balls. ${n <= k ? 'Not too many: try lower.' : 'Too many: go higher.'}`, A.arr('piles', a), A.arr('balls sold per pile', c), A.vars({ low: lo, high: hi })); if (n <= k) hi = m; else lo = m + 1; } let t = 0, l = k; a.forEach(x => { for (let v = x; v >= lo; v--) { t += v; l--; } }); A.step(`All balls at ${lo} or more bring ${t}.`, A.vars({ price: lo, total: t, 'orders left': l })); t += l * (lo - 1); A.step(l ? `${l} more at price ${lo - 1}: total ${t}.` : `No orders are left: total ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Five piles', '[2,8,4,10,6], 20 orders', () => run([2, 8, 4, 10, 6], 20));"
+  },
+  {
+   "v": "v3",
+   "name": "Lower the highest level",
+   "idea": "Always sell from the largest piles; in sorted order whole levels can be sold at once.",
+   "approach": "**Sell in layers.** Sort the piles. The `w` largest piles are all at the same height `high` and can go down to the next pile's height `low`. That sells `w · (high - low)` balls at prices from `high` to `low + 1`: an arithmetic series. If fewer orders are left, sell full levels as far as possible and the rest at the next price.\n\n* Time: **O(n log n)** — sorting; then one step per pile.\n* Space: **O(1)** — besides sorting.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(a, k) {\n  a = a.slice().sort((x, y) => x - y); let t = 0, l = k; const n = a.length; A.step('Sort the piles. The highest pile has the best price.', A.arr('piles', a), A.vars({ orders: l, total: 0 })); const p = a.slice(); for (let i = n - 1; l > 0; i--) { const w = n - i, h = p[i], lo = i ? p[i - 1] : 0, v = Math.min(h - lo, Math.floor(l / w)), b = h - v; if (v) { let s = 0; for (let x = h; x > b; x--) s += x; t += s * w; l -= v * w; for (let q = i; q < n; q++) p[q] = b; A.step(`${w} pile${w > 1 ? 's' : ''} from height ${h} to ${b}: ${v * w} balls for ${s * w}.`, A.arr('piles', p, { hl: Object.fromEntries([...Array(w).keys()].map(q => [n - 1 - q, 'ok'])) }), A.vars({ orders: l, total: t })); } if (b > lo && l) { t += b * l; for (let q = 0; q < l; q++) p[n - 1 - q]--; A.step(`Only ${l} order${l > 1 ? 's' : ''} left: sell at price ${b}, adding ${b * l}.`, A.arr('piles', p, { hl: Object.fromEntries([...Array(l).keys()].map(q => [n - 1 - q, 'cur'])) }), A.vars({ orders: 0, total: t })); l = 0; } } A.step(`Largest total: ${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Two piles', '[2,5], 4 orders', () => run([2, 5], 4));\nA.scenario('Five piles', '[2,8,4,10,6], 20 orders', () => run([2, 8, 4, 10, 6], 20));"
+  }
+ ]
+}

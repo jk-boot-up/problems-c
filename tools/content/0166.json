@@ -1,0 +1,31 @@
+{
+ "num": 166,
+ "slug": "fraction-to-recurring-decimal",
+ "title": "Fraction to Recurring Decimal",
+ "diff": "Medium",
+ "topic": "Hash Map",
+ "cls": "FractionToDecimal",
+ "order": 370,
+ "companies": 8,
+ "spec": "Given two integers `numerator` and `denominator`, return the fraction as a string. If the fractional part repeats, wrap the repeating\npart in parentheses.\n\n**Example**\n```\n1 / 2    → \"0.5\"\n2 / 1    → \"2\"\n4 / 333  → \"0.(012)\"\n1 / 6    → \"0.1(6)\"\n-50 / 8  → \"-6.25\"\n```\n\n**Constraints**\n* `-2^31 <= numerator, denominator <= 2^31 - 1`, `denominator != 0`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Search repeated remainders in a list",
+   "idea": "Store all remainders in order and compare each new one with them.",
+   "approach": "**Without a map.** The division repeats as soon as a remainder occurs again. The index of the first occurrence is the place of the opening bracket. The search in the list takes longer with every digit.\n\n* Time: **O(d²)** — `d` digits before the repetition, up to the size of the denominator.\n* Space: **O(d)** — remainders and digits.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(n, d) {\n  const a = Math.abs(n), b = Math.abs(d), w = (n < 0 !== d < 0 && n ? '-' : '') + Math.floor(a / b), R = [], D = []; let r = a % b; A.step(`${a} / ${b} = ${Math.floor(a / b)}, remainder ${r}.`, A.text('whole part', w)); while (r && !R.includes(r)) { R.push(r); const q = Math.floor(10 * r / b); D.push(q); A.step(`${10 * r} / ${b} = ${q}, remainder ${10 * r % b}.`, A.arr('remainders', R, { hl: { [R.length - 1]: 'cur' } }), A.arr('digits', D, { hl: { [D.length - 1]: 'ok' } })); r = 10 * r % b; } let t = D.join(''); if (r) { const i = R.indexOf(r); A.step(`Remainder ${r} is already at ${i}: the digits from there on repeat.`, A.arr('remainders', R, { hl: { [i]: 'bad' } }), A.arr('digits', D, { range: [i, D.length - 1] })); t = `${t.slice(0, i)}(${t.slice(i)})`; } else A.step('The remainder is 0: the division is finished.', A.arr('digits', D)); A.step('Done.', A.text('Result', t ? `${w}.${t}` : w, 'ok'));\n}\nA.scenario('Repeating end', '1 / 6', () => run(1, 6));\nA.scenario('Everything repeats', '4 / 333', () => run(4, 333));\nA.scenario('Finite', '-50 / 8', () => run(-50, 8));"
+  },
+  {
+   "v": "v2",
+   "name": "Long division with a remainder map",
+   "idea": "Long division repeats exactly when a remainder repeats; remember where each remainder first appeared.",
+   "approach": "**Long division.** Work with `long long` absolute values (so `-2^31` does not overflow) and add the sign first. After the integer part, keep\nmultiplying the remainder by 10 to produce the next digit. Store each remainder with the position of the digit it produces. When a\nremainder comes back, the digits from that position onward repeat forever: insert `(` there and close with `)`.\n\n* Time: **O(d)** — `d` is the denominator; there are fewer than `d` distinct remainders.\n* Space: **O(d)** — the remainder map.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(num, den) {\n  let s = String(Math.floor(num / den)), r = num % den;\n  A.step(`Long division of ${num} by ${den}. Each remainder decides every digit after it, so a repeated remainder means repeating digits.`, A.vars({ numerator: num, denominator: den }));\n  A.step(`Integer part: ${num} ÷ ${den} = ${s}, remainder ${r}.`, A.vars({ remainder: r }), A.text('Result so far', s));\n  if (r === 0) { A.step('The remainder is 0, so the division is exact.', A.text('Result', s, 'ok')); return; }\n  s += '.'; const seen = new Map();\n  while (r !== 0 && !seen.has(r)) {\n    seen.set(r, s.length); const old = r; r *= 10; const q = Math.floor(r / den); s += q;\n    A.step(`Remainder ${old} is new; it produces the digit at position ${seen.get(old)}. ${r} ÷ ${den} = ${q}, next remainder ${r % den}.`, A.hashTable('remainder → position', seen, { hl: old }), A.text('Result so far', s));\n    r %= den;\n  }\n  if (r === 0) { A.step('The remainder reached 0: the decimal ends here.', A.text('Result', s, 'ok')); return; }\n  const at = seen.get(r); s = s.slice(0, at) + '(' + s.slice(at) + ')';\n  A.step(`Remainder ${r} was seen before at position ${at}. Everything from there repeats, so wrap it in parentheses.`, A.hashTable('remainder → position', seen, { hl: r }), A.text('Result', s, 'ok'));\n}\nA.scenario('Repeating tail', '1 / 6', () => run(1, 6));\nA.scenario('Pure repeat', '4 / 333', () => run(4, 333));\nA.scenario('Terminating', '1 / 8', () => run(1, 8));"
+  }
+ ]
+}

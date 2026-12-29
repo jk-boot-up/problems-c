@@ -1,0 +1,31 @@
+{
+ "num": 763,
+ "slug": "partition-labels",
+ "title": "Partition Labels",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "PartitionLabels",
+ "order": 238,
+ "companies": 8,
+ "spec": "Split `s` into as many parts as possible so that each letter appears in at most one part. Return the part sizes in order.\n\n**Example**\n```\n\"ababcbacadefegdehijhklij\" → [9,7,8]\n\"eccbbbbdec\"               → [10]\n```\n\n**Constraints**\n* `1 <= s.length <= 500`; lowercase letters.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Merge the areas of the letters",
+   "idea": "Each letter covers an area; overlapping areas belong together.",
+   "approach": "**Intervals.** For every letter, take the area from its first to its last occurrence. This is \"Merge Intervals\": sort by start and join overlapping areas. There are at most 26 of them.\n\n* Time: **O(26 · n)** — a search per letter; sorting 26 areas costs nothing in comparison.\n* Space: **O(1)** — at most 26 areas.",
+   "tc": "nlogn",
+   "sc": "1",
+   "trace": "function run(s) {\n  const L = [...new Set(s)].map(c => [c, s.indexOf(c), s.lastIndexOf(c)]).sort((a, b) => a[1] - b[1]), N = L.map(a => `${a[0]}: ${a[1]}–${a[2]}`), O = []; A.step('Find the area of each letter.', A.chars('s', s), A.arr('areas', N)); let b = 0, e = L[0][2]; L.forEach(([c, f, l], i) => { const n = f > e; if (n) { O.push(e - b + 1); b = f; } e = Math.max(e, l); A.step(n ? `${c} begins after ${b - 1}: the last part had ${O.at(-1)} letters.` : `${c} lies in the current part, which now reaches ${e}.`, A.chars('s', s, { range: [b, e] }), A.arr('areas', N, { hl: { [i]: n ? 'alt' : 'ok' } }), A.arr('sizes', O, { noIdx: true })); }); O.push(e - b + 1); A.step(`The last part has ${O.at(-1)} letters.`, A.arr('Result', O, { noIdx: true }));\n}\nA.scenario('Three parts', '\"ababcbacadefegdehijhklij\"', () => run('ababcbacadefegdehijhklij'));\nA.scenario('One part', '\"eccbbbbdec\"', () => run('eccbbbbdec'));"
+  },
+  {
+   "v": "v2",
+   "name": "Last-occurrence greedy",
+   "idea": "A part must extend at least to the last occurrence of every letter it contains; cut as soon as that reach is met.",
+   "approach": "**Reach.** Record each letter's last index. Scan, extending `end = max(end, last[c])`; when `i == end`, the part is closed.\n\n* Time: **O(n)** — two passes.\n* Space: **O(1)** — 26 last indices.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(s) {\n  const last = {}; [...s].forEach((c, i) => (last[c] = i));\n  const sizes = []; let start = 0, end = 0;\n  A.step('Record the last position of every letter. A part must reach at least the last occurrence of each of its letters.', A.chars('s', s), A.map('last index', last));\n  for (let i = 0; i < s.length; i++) {\n    end = Math.max(end, last[s[i]]);\n    if (i === end) { sizes.push(end - start + 1); A.step(`At ${i}, nothing in this part appears later. Cut: size ${end - start + 1}.`, A.chars('s', s, { range: [start, end], hl: Object.fromEntries([...Array(end - start + 1)].map((_, t) => [start + t, 'ok'])) }), A.arr('sizes', sizes)); start = i + 1; }\n    else if (last[s[i]] === end && i > start) A.step(`'${s[i]}' appears again at ${last[s[i]]}, so this part must reach at least ${end}.`, A.chars('s', s, { range: [start, end], hl: { [i]: 'cur', [end]: 'alt' } }));\n  }\n}\nA.scenario('Classic', 's = \"ababcbacadefegdehijhklij\"', () => run('ababcbacadefegdehijhklij'));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1721,
+ "slug": "swapping-nodes-in-a-linked-list",
+ "title": "Swapping Nodes in a Linked List",
+ "diff": "Medium",
+ "topic": "Linked List",
+ "cls": "SwapNodesInList",
+ "order": 488,
+ "companies": 5,
+ "spec": "Swap the **values** of the `k`-th node from the beginning and the `k`-th node from the end (1-indexed) and return the head.\n\n**Example**\n```\nhead = [1,2,3,4,5], k = 2 → [1,4,3,2,5]\nhead = [7,9,6,6,7,8,3,0,9,5], k = 5 → [7,9,6,6,8,7,3,0,9,5]\n```\n\n**Constraints**\n* `1 <= k <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Nodes in an array",
+   "idea": "Store all nodes, so that both can be reached by index.",
+   "approach": "**Direct access.** The node at `k` from the front has the index `k - 1`, the one from the end `n - k`.\n\n* Time: **O(n)** — one walk.\n* Space: **O(n)** — references to all nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L, k) {\n  const n = L.length, i = k - 1, j = n - k; A.step('Put all nodes into an array.', A.list('list', L), A.arr('nodes', L)); A.step(`Number ${k} from the front: index ${i}.`, A.arr('nodes', L, { hl: { [i]: 'cur' } })); A.step(`Number ${k} from the end: index ${n} - ${k} = ${j}.`, A.arr('nodes', L, { hl: { [i]: 'cur', [j]: 'alt' } })); const M = L.slice(); [M[i], M[j]] = [M[j], M[i]]; A.step(`Swap ${L[i]} and ${L[j]}.`, A.list('Result', M, { hl: { [i]: 'ok', [j]: 'ok' } }));\n}\nA.scenario('Second node', '1→2→3→4→5, k = 2', () => run([1, 2, 3, 4, 5], 2));\nA.scenario('Neighbours', '1→2→3→4, k = 2', () => run([1, 2, 3, 4], 2));"
+  },
+  {
+   "v": "v2",
+   "name": "Two pointers, swap values",
+   "idea": "Walk k − 1 steps to find the k-th node; a second pointer started at the head reaches the k-th from the end when the first one falls off.",
+   "approach": "**Gap of k.** Move `fast` to the `k`-th node and remember it as `first`. Then move `fast` and `slow` (from the head) together until `fast`\nis the last node; `slow` is now the `k`-th from the end. Swap the two values.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals, k) {\n  const a = vals.slice(), n = a.length; let fast = k - 1;\n  A.step(`Move a pointer to the ${k}th node.`, A.list('list', a, { hl: { [fast]: 'cur' }, ptr: { [fast]: 'first' } }));\n  let slow = 0;\n  while (fast < n - 1) { fast++; slow++; A.step('Move fast and slow together; they stay k − 1 apart.', A.list('list', a, { hl: { [k - 1]: 'cur', [slow]: 'alt' }, ptr: { [k - 1]: 'first', [slow]: 'slow', ...(fast !== slow && fast !== k - 1 ? { [fast]: 'fast' } : {}) } })); }\n  A.step(`fast is at the end, so slow is the ${k}th node from the end (value ${a[slow]}).`, A.list('list', a, { hl: { [k - 1]: 'cur', [slow]: 'alt' } }));\n  [a[k - 1], a[slow]] = [a[slow], a[k - 1]];\n  A.step(`Swap the values: [${a}].`, A.list('list', a, { hl: { [k - 1]: 'ok', [slow]: 'ok' } }));\n}\nA.scenario('Example', '[1,2,3,4,5], k = 2', () => run([1, 2, 3, 4, 5], 2));"
+  }
+ ]
+}

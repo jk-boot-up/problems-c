@@ -1,0 +1,31 @@
+{
+ "num": 214,
+ "slug": "shortest-palindrome",
+ "title": "Shortest Palindrome",
+ "diff": "Hard",
+ "topic": "String Matching",
+ "cls": "ShortestPalindrome",
+ "order": 606,
+ "companies": 8,
+ "spec": "Add characters in front of `s` to make it a palindrome. Return the shortest possible result.\n\n**Example**\n```\n\"aacecaaa\" → \"aaacecaaa\"\n\"abcd\"     → \"dcbabcd\"\n```\n\n**Constraints**\n* `0 <= s.length <= 5 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test every prefix",
+   "idea": "Check prefixes from the longest to the shortest until one is a palindrome.",
+   "approach": "**Two pointers.** For each end, compare characters from both sides. The first palindrome found is the longest.\n\n* Time: **O(n²)** — up to n prefixes with up to n comparisons.\n* Space: **O(n)** — the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s) {\n  A.step('Test prefixes, the longest first.', A.chars('s', s)); for (let e = s.length; e > 0; e--) { let i = 0, j = e - 1; while (i < j && s[i] === s[j]) { i++; j--; } const ok = i >= j; A.step(ok ? `\"${s.slice(0, e)}\" is a palindrome.` : `\"${s.slice(0, e)}\": '${s[i]}' and '${s[j]}' differ.`, A.chars('s', s, { range: [0, e - 1], hl: ok ? Object.fromEntries([...Array(e).keys()].map(k => [k, 'ok'])) : { [i]: 'bad', [j]: 'bad' } })); if (ok) { const r = [...s.slice(e)].reverse().join(''); A.step(`Mirror the rest, \"${s.slice(e)}\", in front.`, A.text('Result', r + s, 'ok')); return; } }\n}\nA.scenario('Only one letter fits', '\"abcd\"', () => run('abcd'));\nA.scenario('Palindrome at the start', '\"aacecaaa\"', () => run('aacecaaa'));"
+  },
+  {
+   "v": "v2",
+   "name": "KMP on s + reverse",
+   "idea": "Find the longest palindrome at the start of s; only the rest has to be mirrored in front.",
+   "approach": "**Prefix that equals a reversed suffix.** A prefix of `s` is a palindrome exactly if it is also the end of `reverse(s)`. The KMP failure table of `s + \"#\" + reverse(s)` gives at its last position the longest prefix of `s` with this property. Put the reversed remainder in front.\n\n* Time: **O(n)** — one failure table of length 2n + 1.\n* Space: **O(n)** — the table.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const r = [...s].reverse().join(''), t = s + '#' + r, f = [0]; A.step('Join s, a separator, and s reversed. Compute the failure table.', A.chars('text', t)); for (let i = 1, k = 0; i < t.length; i++) { while (k && t[i] !== t[k]) k = f[k - 1]; if (t[i] === t[k]) k++; f[i] = k; A.step(`Position ${i}, '${t[i]}': ${k ? `the last ${k} character${k > 1 ? 's equal' : ' equals'} the start` : 'nothing matches the start'}.`, A.chars('text', t, { hl: { ...Object.fromEntries([...Array(k).keys()].map(j => [j, 'ok'])), [i]: 'cur' } }), A.arr('fail', f)); } const k = f.at(-1); A.step(`The first ${k} character${k > 1 ? 's' : ''} \"${s.slice(0, k)}\" form the longest palindrome at the start.`, A.chars('s', s, { hl: Object.fromEntries([...s].map((_, j) => [j, j < k ? 'ok' : 'bad'])) })); A.step(`Put \"${r.slice(0, s.length - k)}\" in front.`, A.text('Result', r.slice(0, s.length - k) + s, 'ok'));\n}\nA.scenario('Palindrome at the start', '\"aacecaaa\"', () => run('aacecaaa'));\nA.scenario('Only one letter fits', '\"abcd\"', () => run('abcd'));"
+  }
+ ]
+}

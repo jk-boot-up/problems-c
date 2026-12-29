@@ -1,0 +1,31 @@
+{
+ "num": 1674,
+ "slug": "minimum-moves-to-make-array-complementary",
+ "title": "Minimum Moves to Make Array Complementary",
+ "diff": "Medium",
+ "topic": "Prefix Sum",
+ "cls": "MakeComplementary",
+ "order": 787,
+ "companies": 6,
+ "spec": "`n` is even. One move replaces an element with any number from 1 to `limit`. All sums `nums[i] + nums[n - 1 - i]` must become equal. Return the smallest number of moves.\n\n**Example**\n```\n[1,2,4,3], limit = 4 → 1\n[1,2,2,1], limit = 2 → 2\n[1,2,1,2], limit = 2 → 0\n```\n\n**Constraints**\n* `2 <= n <= 10^5`, `limit <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test every target sum",
+   "idea": "Add up the moves of all pairs for each possible sum.",
+   "approach": "**Brute force.** For a target, a pair costs 0, 1 or 2 moves according to the same rules.\n\n* Time: **O(n · limit)** — all pairs for all targets.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, L) {\n  const n = a.length, P = [...Array(n / 2).keys()].map(i => [a[i], a[n - 1 - i]]); let b = n; A.step('Try every target sum.', A.arr('pairs', P.map(p => p.join(' + ')), { noIdx: true })); for (let t = 2; t <= 2 * L; t++) { const c = P.map(([x, y]) => (x + y === t ? 0 : t > Math.min(x, y) && t <= Math.max(x, y) + L ? 1 : 2)), s = c.reduce((x, y) => x + y); b = Math.min(b, s); A.step(`Target ${t}: ${c.join(' + ')} = ${s}.`, A.arr('pairs', P.map(p => p.join(' + ')), { noIdx: true, hl: Object.fromEntries(c.map((x, i) => [i, ['ok', 'cur', 'bad'][x]])) }), A.arr('moves', c, { noIdx: true }), A.vars({ best: b })); } A.step(`${b} move${b === 1 ? '' : 's'}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('One move is enough', 'limit = 4', () => run([1, 2, 4, 3], 4));"
+  },
+  {
+   "v": "v2",
+   "name": "Difference array over the target sum",
+   "idea": "For each pair, the number of moves is constant on a few ranges of the target sum.",
+   "approach": "**Cost of a pair by target.** For a pair `a <= b`, the target `a + b` costs 0 moves. With one move, any target from `a + 1` to `b + limit` can be reached. All others need 2. Enter these changes into a difference array over the targets `2 … 2 · limit`; the smallest prefix sum is the answer.\n\n* Time: **O(n + limit)** — four entries per pair, then one pass.\n* Space: **O(limit)** — the difference array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, L) {\n  const n = a.length, d = new Array(2 * L + 2).fill(0), H = d.map((_, i) => i); A.step(`Without any information, each of the ${n / 2} pairs costs 2 moves.`, A.arr('nums', a), A.arr('change by target sum', d)); for (let i = 0; i < n / 2; i++) { const x = Math.min(a[i], a[n - 1 - i]), y = Math.max(a[i], a[n - 1 - i]); d[x + 1]--; d[x + y]--; d[x + y + 1]++; d[y + L + 1]++; A.step(`Pair ${a[i]}, ${a[n - 1 - i]}: 0 moves for ${x + y}, 1 move from ${x + 1} to ${y + L}.`, A.arr('nums', a, { hl: { [i]: 'cur', [n - 1 - i]: 'cur' } }), A.arr('change by target sum', d, { hl: { [x + 1]: 'sel', [x + y + 1]: 'alt', [y + L + 1]: 'bad', [x + y]: 'ok' } })); } let m = n, b = n; const M = H.map(() => ''); for (let t = 2; t <= 2 * L; t++) { m += d[t]; b = Math.min(b, m); M[t] = m; } A.step('The running sum gives the moves for every target.', A.arr('change by target sum', d), A.arr('moves by target sum', M, { hl: { [M.indexOf(b)]: 'ok' } })); A.step(`Best target ${M.indexOf(b)}: ${b} move${b === 1 ? '' : 's'}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('One move is enough', 'limit = 4', () => run([1, 2, 4, 3], 4));\nA.scenario('Three pairs', 'limit = 5', () => run([5, 1, 3, 3, 2, 4], 5));"
+  }
+ ]
+}

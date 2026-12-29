@@ -1,0 +1,31 @@
+{
+ "num": 103,
+ "slug": "binary-tree-zigzag-level-order-traversal",
+ "title": "Binary Tree Zigzag Level Order Traversal",
+ "diff": "Medium",
+ "topic": "Binary Tree BFS",
+ "cls": "ZigzagLevelOrder",
+ "order": 84,
+ "companies": 18,
+ "spec": "Return the zigzag level-order traversal: the first level left to right, the next right to left, and so on.\n\n**Example**\n```\nInput:  [3,9,20,null,null,15,7]\nOutput: [[3],[20,9],[15,7]]\n```\n\n**Constraints**\n* `0 <= n <= 2000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Normal levels, then reverse",
+   "idea": "Collect the levels from left to right and turn every second one around.",
+   "approach": "**Two steps.** A depth-first search puts each value into the list of its depth. Since left children are visited first, all lists are in normal order. Finally, reverse the lists with an odd depth.\n\n* Time: **O(n)** — each value is stored once and moved at most once.\n* Space: **O(n)** — recursion depth up to the height; the lists are the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(V) {\n  const R = A.mkTree(V), L = []; const M = () => A.map('levels', Object.fromEntries(L.map((l, i) => [i, l.join(', ')]))); A.step('Collect the values by depth.', A.tree('tree', R)); const f = (x, d) => { if (!x) return; (L[d] ??= []).push(x.val); A.step(`${x.val} belongs to level ${d}.`, A.tree('tree', R, { hl: { [x.id]: 'cur' } }), M()); f(x.left, d + 1); f(x.right, d + 1); }; f(R, 0); for (let d = 1; d < L.length; d += 2) { L[d].reverse(); A.step(`Reverse level ${d}.`, M()); } A.step('Done.', A.arr('Result', L.map(l => `[${l}]`), { noIdx: true }));\n}\nA.scenario('Four levels', '[1,2,3,4,5,6,7,8]', () => run([1, 2, 3, 4, 5, 6, 7, 8]));"
+  },
+  {
+   "v": "v2",
+   "name": "BFS with alternating direction",
+   "idea": "Do a normal level-order traversal, but fill every other level from the right.",
+   "approach": "**BFS + deque per level.** Process levels as usual. For left-to-right levels append values at the back; for right-to-left levels\nadd them at the front. Flip the direction after each level.\n\n* Time: **O(n)** — each node is processed once.\n* Space: **O(w)** — the widest level.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), out = [], hl = {}; let q = [root], ltr = true;\n  while (q.length) {\n    const vals = q.map(n => n.val); if (!ltr) vals.reverse();\n    out.push(vals);\n    q.forEach(n => (hl[n.id] = 'cur'));\n    A.step(`Level ${out.length}, read ${ltr ? 'left to right' : 'right to left'}: [${vals}].`, A.tree('tree', root, { hl }), A.arr('levels', out.map(l => `[${l}]`), { hl: { [out.length - 1]: 'ok' } }));\n    q.forEach(n => (hl[n.id] = 'ok'));\n    q = q.flatMap(n => [n.left, n.right].filter(Boolean)); ltr = !ltr;\n  }\n  A.step(`Zigzag order: ${JSON.stringify(out)}.`, A.text('Result', JSON.stringify(out), 'ok'));\n}\nA.scenario('Four levels', '[1,2,3,4,5,6,7,8]', () => run([1, 2, 3, 4, 5, 6, 7, 8]));"
+  }
+ ]
+}

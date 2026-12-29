@@ -1,0 +1,31 @@
+{
+ "num": 11,
+ "slug": "container-with-most-water",
+ "title": "Container With Most Water",
+ "diff": "Medium",
+ "topic": "Two Pointers",
+ "cls": "ContainerWithMostWater",
+ "order": 27,
+ "companies": 50,
+ "spec": "`height[i]` is the height of a vertical line at position `i`. Choose two lines that, together with the x-axis, form a container\nholding the most water. Return that maximum amount: `min(height[i], height[j]) × (j - i)`.\n\n**Example 1**\n```\nInput:  height = [1,8,6,2,5,4,8,3,7]\nOutput: 49   (lines at 1 and 8: min(8,7) × 7)\n```\n\n**Example 2**\n```\nInput:  height = [1,1]\nOutput: 1\n```\n\n**Constraints**\n* `2 <= n <= 10^5`\n* `0 <= height[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Brute force",
+   "idea": "Measure every pair of lines.",
+   "approach": "**All pairs.** For every `i < j`, the area is `min(h[i], h[j]) * (j - i)`; keep the maximum.\n\n* Time: **O(n²)** — about n²/2 pairs.\n* Space: **O(1)** — the best area.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(h) {\n  let best = 0, pairs = 0;\n  A.step('Measure every pair of lines.', A.arr('height', h), A.vars({ best }));\n  for (let i = 0; i < h.length; i++) for (let j = i + 1; j < h.length; j++) {\n    pairs++;\n    const area = Math.min(h[i], h[j]) * (j - i), nb = area > best;\n    if (nb) best = area;\n    A.step(`Lines ${i} and ${j}: min(${h[i]}, ${h[j]}) × ${j - i} = ${area}.${nb ? ' New best.' : ''}`, A.arr('height', h, { range: [i, j], hl: { [i]: 'cur', [j]: nb ? 'ok' : 'cur' } }), A.vars({ best, pairsChecked: pairs }));\n  }\n  A.step(`Best area ${best} after ${pairs} pairs; the pair count grows quadratically.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Small input', 'height = [1,8,6,2,7]', () => run([1, 8, 6, 2, 7]));"
+  },
+  {
+   "v": "v2",
+   "name": "Two pointers",
+   "idea": "Start with the widest container and always move the shorter wall inward: that is the only move that might help.",
+   "approach": "**Two pointers.** Start with `l = 0` and `r = n - 1` (maximum width). The area is limited by the shorter wall.\nMoving the taller wall inward can only shrink the width without raising the limit, so always move the **shorter** one.\n\n* Time: **O(n)** — each step moves one pointer inward.\n* Space: **O(1)** — two pointers and the best area.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(h) {\n  const H = Math.max(...h);\n  let l = 0, r = h.length - 1, best = 0, bl = 0, br = 0;\n  const pic = () => { const g = []; for (let y = H; y >= 1; y--) g.push(h.map(() => '')); return g; };\n  const ghl = () => { const o = [], lv = Math.min(h[l], h[r]); for (let y = H; y >= 1; y--) h.forEach((v, x) => { const k = `${H - y},${x}`; if (v >= y && (x === l || x === r)) o.push([k, 'bar,cur']); else if (x > l && x < r && y <= lv) o.push([k, 'water']); else if (v >= y) o.push([k, 'bar']); }); return o; };\n  A.step('Start with the widest container: the first and last lines.', A.grid('lines', pic(), { hl: ghl() }), A.vars({ best }));\n  while (l < r) {\n    const area = Math.min(h[l], h[r]) * (r - l);\n    if (area > best) { best = area; bl = l; br = r; }\n    const moveL = h[l] < h[r];\n    A.step(`Lines ${l} and ${r}: the height is min(${h[l]}, ${h[r]}) = ${Math.min(h[l], h[r])}, the width is ${r - l}, so the area is ${area}.${area === best && bl === l && br === r ? ' That is a new best.' : ''} Move the shorter line, on the ${moveL ? 'left' : 'right'}, inward.`, A.grid('lines', pic(), { hl: ghl() }), A.arr('height', h, { ptr: [[l, 'l'], [r, 'r']], hl: { [moveL ? l : r]: 'bad' } }), A.vars({ area, best }));\n    if (moveL) l++; else r--;\n  }\n  l = bl; r = br;\n  A.step(`The best container uses lines ${bl} and ${br}, with area ${best}.`, A.grid('lines', pic(), { hl: ghl() }), A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 'height = [1,8,6,2,5,4,8,3,7]', () => run([1, 8, 6, 2, 5, 4, 8, 3, 7]));\nA.scenario('Edge: equal walls', 'height = [4,3,2,1,4]', () => run([4, 3, 2, 1, 4]));"
+  }
+ ]
+}

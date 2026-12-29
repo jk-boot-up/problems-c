@@ -1,0 +1,62 @@
+# 16. 3Sum Closest — v2: Sort + two pointers
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Two Pointers &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/3sum-closest/)
+
+## Problem
+
+Find three numbers in `nums` whose sum is closest to `target` and return that sum. Exactly one answer exists.
+
+**Example**
+```
+nums = [-1,2,1,-4], target = 1 → 2   (-1 + 2 + 1)
+nums = [0,0,0], target = 1     → 0
+```
+
+**Constraints**
+* `3 <= nums.length <= 500`
+
+## Approach: Sort + two pointers
+
+> Sort, fix one number, and move two pointers toward the target sum, remembering the closest sum seen.
+
+**Two pointers per fixed element.** Sort. For each `i`, move `l` and `r` inward: if the sum is below the target, `l++`; above, `r--`;
+equal, return immediately. Track the sum with the smallest distance.
+
+* Time: **O(n²)** — n fixed values × a linear scan.
+* Space: **O(log n)** — sorting.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/three_sum_closest.h` | Interface, with who frees what |
+| `src/three_sum_closest.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_three_sum_closest.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-test-all-triples](../v1-test-all-triples/README.md): Test all triples (`O(n³)` time, `O(1)` space)

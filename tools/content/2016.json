@@ -1,0 +1,31 @@
+{
+ "num": 2016,
+ "slug": "maximum-difference-between-increasing-elements",
+ "title": "Maximum Difference Between Increasing Elements",
+ "diff": "Easy",
+ "topic": "Array",
+ "cls": "MaximumIncrease",
+ "order": 892,
+ "companies": 6,
+ "spec": "Return the largest `nums[j] - nums[i]` with `i < j` and `nums[i] < nums[j]`, or -1.\n\n**Example**\n```\n[7,1,5,4]  → 4\n[9,4,3,2]  → -1\n[1,5,2,10] → 9\n```\n\n**Constraints**\n* `2 <= nums.length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Compare all pairs",
+   "idea": "Test each number with all later ones.",
+   "approach": "**Brute force.** Sufficient for 1000 numbers.\n\n* Time: **O(n²)** — all pairs.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = -1; A.step('Compare each number with the later ones.', A.arr('nums', a)); for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { const d = a[j] - a[i]; if (d > 0) b = Math.max(b, d); A.step(d > 0 ? `${a[j]} − ${a[i]} = ${d}.` : `${a[j]} is not larger than ${a[i]}.`, A.arr('nums', a, { hl: { [i]: 'alt', [j]: d > 0 ? 'ok' : 'bad' } }), A.vars({ best: b })); } A.step(b < 0 ? 'The numbers never rise.' : `Largest difference: ${b}.`, A.text('Result', b, b < 0 ? 'bad' : 'ok'));\n}\nA.scenario('Minimum in the middle', '[7,1,5,4]', () => run([7, 1, 5, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Remember the smallest so far",
+   "idea": "The best partner for each number is the smallest one before it.",
+   "approach": "**Running minimum.** If the current number is larger than the minimum, the difference is a candidate; otherwise the number becomes the new minimum.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let m = 0, b = -1; A.step('Remember the smallest number so far.', A.arr('nums', a, { hl: { 0: 'alt' } })); a.forEach((x, i) => { if (!i) return; const u = x > a[m]; if (u) b = Math.max(b, x - a[m]); else m = i; A.step(u ? `${x} − ${a[m]} = ${x - a[m]}.` : `${x} is the new minimum.`, A.arr('nums', a, { hl: { [m]: 'alt', ...(u ? { [i]: 'ok' } : {}) } }), A.vars({ minimum: a[m], best: b })); }); A.step(b < 0 ? 'The numbers never rise.' : `Largest difference: ${b}.`, A.text('Result', b, b < 0 ? 'bad' : 'ok'));\n}\nA.scenario('Minimum in the middle', '[7,1,5,4]', () => run([7, 1, 5, 4]));\nA.scenario('Always falling', '[9,4,3,2]', () => run([9, 4, 3, 2]));\nA.scenario('Rise at the end', '[3,8,2,5,11]', () => run([3, 8, 2, 5, 11]));"
+  }
+ ]
+}

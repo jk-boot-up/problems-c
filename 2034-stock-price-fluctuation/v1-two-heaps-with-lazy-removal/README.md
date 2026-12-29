@@ -1,0 +1,63 @@
+# 2034. Stock Price Fluctuation — v1: Two heaps with lazy removal
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Design &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/stock-price-fluctuation/)
+
+## Problem
+
+Records `(timestamp, price)` arrive in any order; a later record for the same timestamp corrects the earlier one. Support `update`, `current()` (price at the latest timestamp), `maximum()` and `minimum()`.
+
+**Example**
+```
+update(1,10), update(2,5), current() → 5, maximum() → 10
+update(1,3), maximum() → 5, update(4,2), minimum() → 2
+```
+
+**Constraints**
+* up to `10^5` calls
+
+## Approach: Two heaps with lazy removal
+
+> Leave outdated records in the heaps and skip them when they reach the top.
+
+**Check on reading.** Every update adds the record to a max-heap and a min-heap. When reading, remove records from the top whose price is no longer the one in the map.
+
+* Time: **O(log n)** — amortized; each record is removed at most once per heap.
+* Space: **O(u)** — all `u` updates stay in the heaps until they surface.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/stock_price.h` | Interface, with who frees what |
+| `src/stock_price.c` | Solution |
+| `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
+| `src/heap.h` | Binary heap written from scratch |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_stock_price.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sorted-array-of-prices-with-counters](../v2-sorted-array-of-prices-with-counters/README.md): Sorted array of prices with counters (`O(n)` time, `O(n)` space)

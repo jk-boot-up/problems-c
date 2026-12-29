@@ -1,0 +1,31 @@
+{
+ "num": 1047,
+ "slug": "remove-all-adjacent-duplicates-in-string",
+ "title": "Remove All Adjacent Duplicates In String",
+ "diff": "Easy",
+ "topic": "Stack",
+ "cls": "RemoveAdjacentDuplicates",
+ "order": 340,
+ "companies": 13,
+ "spec": "Repeatedly remove two adjacent equal letters from `s` until no such pair remains. Return the final string (it is unique).\n\n**Example**\n```\n\"abbaca\" → \"ca\",   \"azxxzy\" → \"ay\"\n```\n\n**Constraints**\n* `1 <= s.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Delete pairs repeatedly",
+   "idea": "Search two equal neighbours, remove them, and begin from the front.",
+   "approach": "**Simulation.** A deletion brings two new letters together, which may be equal again. Starting from the front each time is simple, but repeats much work.\n\n* Time: **O(n²)** — up to `n / 2` deletions with one pass each.\n* Space: **O(n)** — the text.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s) {\n  A.step('Search two equal neighbours.', A.chars('s', s)); for (;;) { let i = 1; while (i < s.length && s[i] !== s[i - 1]) i++; if (i >= s.length) break; A.step(`${s[i]}${s[i]} at ${i - 1}: delete the pair.`, A.chars('s', s, { hl: { [i - 1]: 'bad', [i]: 'bad' } })); s = s.slice(0, i - 1) + s.slice(i + 1); A.step(`${s.length} letters are left.`, A.chars('s', s || ' ')); } A.step('No pair is left.', A.chars('s', s || ' ')); A.step(`\"${s}\".`, A.text('Result', `\"${s}\"`, 'ok'));\n}\nA.scenario('Deletions in a row', '\"azxxzy\"', () => run('azxxzy'));\nA.scenario('Two separate pairs', '\"abbaca\"', () => run('abbaca'));"
+  },
+  {
+   "v": "v2",
+   "name": "Stack via string buffer",
+   "idea": "Use the result as a stack: a letter equal to the top cancels it, otherwise it is pushed.",
+   "approach": "**Stack.** For each letter: if it equals the last kept letter, delete that letter; otherwise append it.\n\n* Time: **O(n)** — O(1) per letter.\n* Space: **O(n)** — the builder.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const st = [];\n  [...s].forEach((c, i) => { const hit = st.length && st[st.length - 1] === c; if (hit) st.pop(); else st.push(c); A.step(hit ? `'${c}' matches the top: both vanish.` : `Push '${c}'.`, A.chars('s', s, { hl: { [i]: hit ? 'bad' : 'cur' } }), A.stack('kept', st)); });\n  A.step(`Result: \"${st.join('')}\".`, A.text('Result', st.join(''), 'ok'));\n}\nA.scenario('Chain reaction', 's = \"azxxzy\"', () => run('azxxzy'));"
+  }
+ ]
+}

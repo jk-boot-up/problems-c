@@ -1,0 +1,31 @@
+{
+ "num": 25,
+ "slug": "reverse-nodes-in-k-group",
+ "title": "Reverse Nodes in k-Group",
+ "diff": "Hard",
+ "topic": "Linked List",
+ "cls": "ReverseKGroup",
+ "order": 61,
+ "companies": 21,
+ "spec": "Reverse the nodes of a linked list `k` at a time and return the new head. If the number of remaining nodes is less than `k`,\nleave them as they are. Only change the links, not the values.\n\n**Example 1**\n```\nInput:  head = 1 → 2 → 3 → 4 → 5, k = 2\nOutput: 2 → 1 → 4 → 3 → 5\n```\n\n**Example 2**\n```\nInput:  head = 1 → 2 → 3 → 4 → 5, k = 3\nOutput: 3 → 2 → 1 → 4 → 5\n```\n\n**Constraints**\n* `1 <= k <= n <= 5000`\n\n**Follow-up:** O(1) extra memory.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Nodes in an array",
+   "idea": "Put all nodes into a list, reverse each complete group there, and link them again.",
+   "approach": "**Index instead of pointers.** With direct access to every node, reversing a group is a loop with two indices. Afterwards, connect each node to the next one. The nodes themselves are moved, not their values.\n\n* Time: **O(n)** — three passes.\n* Space: **O(n)** — the list of nodes.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(L, k) {\n  const a = L.slice(), H = {}; A.step('Collect all nodes in an array.', A.list('list', L)); A.step(`Reverse complete groups of ${k}.`, A.arr('nodes', a)); for (let s = 0; s < a.length; s += k) { if (s + k > a.length) { A.step(`Only ${a.length - s} node${a.length - s > 1 ? 's are' : ' is'} left: keep the order.`, A.arr('nodes', a, { range: [s, a.length - 1], hl: H })); break; } a.splice(s, k, ...a.slice(s, s + k).reverse()); for (let i = s; i < s + k; i++) H[i] = 'ok'; A.step(`Group from ${s} to ${s + k - 1} is reversed.`, A.arr('nodes', a, { range: [s, s + k - 1], hl: H })); } A.step('Link each node to the next one.', A.list('Result', a));\n}\nA.scenario('Groups of two', 'k = 2', () => run([1, 2, 3, 4, 5], 2));\nA.scenario('Groups of three', 'k = 3', () => run([1, 2, 3, 4, 5, 6, 7], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Iterative group reversal",
+   "idea": "For each full group of k nodes, reverse it in place and stitch it between the previous group and the rest.",
+   "approach": "**Group by group.** `groupPrev` is the node before the current group. Check that `k` nodes follow; if not, stop. Reverse those `k`\nnodes with the usual three-pointer loop, then connect `groupPrev` to the new group head and the old group head (now the tail) to\nthe next group. Move `groupPrev` to that tail.\n\n* Time: **O(n)** — each node is checked once and reversed once.\n* Space: **O(1)** — a fixed number of pointers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(vals, k) {\n  const a = vals.slice();\n  A.step(`Split the list into groups of ${k}. Full groups get reversed; a short last group stays as it is.`, A.list('list', a, { hl: a.map((_, i) => [i, Math.floor(i / k) % 2 ? 'alt' : 'sel']) }));\n  for (let s = 0; ; s += k) {\n    if (s + k > a.length) { A.step(`Only ${a.length - s} node${a.length - s === 1 ? '' : 's'} left, fewer than ${k}. Leave them unchanged.`, A.list('list', a, { range: [s, a.length - 1] })); break; }\n    A.step(`Group ${s / k + 1}: nodes ${a.slice(s, s + k).join(', ')}. Reverse their links.`, A.list('list', a, { range: [s, s + k - 1], hl: { [s]: 'cur', [s + k - 1]: 'cur' } }));\n    const g = a.slice(s, s + k).reverse(); a.splice(s, k, ...g);\n    A.step(`Reversed and stitched back in: the previous group now points to ${g[0]}, and ${g[k - 1]} points to the next group.`, A.list('list', a, { range: [s, s + k - 1], hl: [...Array(k).keys()].map(t => [s + t, 'ok']) }));\n  }\n  A.step(`Result: ${a.join(' → ')}.`, A.text('Result', a.join(' → '), 'ok'));\n}\nA.scenario('k = 2', '1→2→3→4→5', () => run([1, 2, 3, 4, 5], 2));\nA.scenario('k = 3', '1→2→3→4→5', () => run([1, 2, 3, 4, 5], 3));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 326,
+ "slug": "power-of-three",
+ "title": "Power of Three",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "PowerOfThree",
+ "order": 402,
+ "companies": 7,
+ "spec": "Return `true` if `n` is a power of three (`n == 3^x` for some integer `x >= 0`).\n\n**Example**\n```\n27 → true\n0  → false\n-1 → false\n45 → false\n```\n\n**Constraints**\n* `-2^31 <= n <= 2^31 - 1`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Repeated division",
+   "idea": "Divide by 3 while it divides evenly; a power of three ends at 1.",
+   "approach": "**Loop.** For positive `n`, divide by 3 while `n % 3 == 0`, then check `n == 1`.\n\n* Time: **O(log n)** — at most 19 divisions.\n* Space: **O(1)**.",
+   "tc": "log",
+   "sc": "1",
+   "trace": "function run(n) {\n  A.step(`Start with ${n}.`, A.vars({ n }));\n  let m = n;\n  while (m > 0 && m % 3 === 0) { A.step(`${m} is divisible by 3 → ${m / 3}.`, A.vars({ n: m / 3 })); m /= 3; }\n  A.step(`${m} is not divisible by 3.`, A.vars({ n: m }));\n  A.step(m === 1 ? 'We reached 1: a power of three.' : `We stopped at ${m}, not 1.`, A.text('Result', String(m === 1), m === 1 ? 'ok' : 'bad'));\n}\nA.scenario('Power', 'n = 27', () => run(27));"
+  },
+  {
+   "v": "v2",
+   "name": "Divisor of 3^19",
+   "idea": "3^19 is the largest power of three in an int, and its only divisors are smaller powers of three.",
+   "approach": "**One modulo.** `3^19 = 1162261467` is the biggest power of three that fits in an `int`. Since 3 is prime, the positive divisors of\n`3^19` are exactly `3^0 … 3^19`. So `n` is a power of three iff `n > 0` and `1162261467 % n == 0`.\n\n* Time: **O(1)** — one division with remainder.\n* Space: **O(1)**.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(n) {\n  const BIG = 1162261467;\n  A.step(`Is ${n} a power of three? The largest power of three in an int is 3^19 = ${BIG}.`, A.vars({ n, '3^19': BIG }));\n  if (n <= 0) { A.step(`${n} is not positive, so it is not a power of three.`, A.text('Result', 'false', 'bad')); return; }\n  A.step('3 is prime, so the only numbers dividing 3^19 evenly are 3^0, 3^1, …, 3^19.', A.arr('powers of 3', [1, 3, 9, 27, 81, 243, '…', BIG]));\n  const r = BIG % n;\n  A.step(`${BIG} mod ${n} = ${r}.`, A.vars({ remainder: r }));\n  A.step(r === 0 ? `${n} divides 3^19, so it is a power of three.` : `${n} does not divide 3^19, so it has some other factor.`, A.text('Result', String(r === 0), r === 0 ? 'ok' : 'bad'));\n}\nA.scenario('Power', 'n = 27', () => run(27));\nA.scenario('Not a power', 'n = 45', () => run(45));"
+  }
+ ]
+}

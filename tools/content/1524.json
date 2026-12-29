@@ -1,0 +1,31 @@
+{
+ "num": 1524,
+ "slug": "number-of-sub-arrays-with-odd-sum",
+ "title": "Number of Sub-arrays With Odd Sum",
+ "diff": "Medium",
+ "topic": "Prefix Sum",
+ "cls": "OddSumSubarrays",
+ "order": 783,
+ "companies": 6,
+ "spec": "Return the number of subarrays with an odd sum, modulo `10^9 + 7`.\n\n**Example**\n```\n[1,3,5]         → 4\n[2,4,6]         → 0\n[1,2,3,4,5,6,7] → 16\n```\n\n**Constraints**\n* `1 <= arr.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add up from each start",
+   "idea": "Extend every subarray and test its sum.",
+   "approach": "**Brute force.** Only the parity is needed, so flip a flag for each odd number.\n\n* Time: **O(n²)** — all subarrays.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let t = 0; A.step('Extend subarrays from every start.', A.arr('arr', a)); a.forEach((_, i) => { let s = 0; const S = a.map((x, j) => (j < i ? '' : (s += x))), n = S.filter(x => x !== '' && x % 2).length; t += n; A.step(`From index ${i}: ${n} odd sum${n === 1 ? '' : 's'}.`, A.arr('arr', a, { hl: { [i]: 'cur' } }), A.arr('sum up to here', S, { hl: Object.fromEntries(S.map((x, j) => [j, x !== '' && x % 2 ? 'ok' : ''])) }), A.vars({ total: t })); }); A.step(`${t} subarrays.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Mixed numbers', '[2,1,4,3,6]', () => run([2, 1, 4, 3, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Count prefix parities",
+   "idea": "A subarray sum is odd if exactly one of its two prefix sums is odd.",
+   "approach": "**Two counters.** Count how many prefix sums so far are even and odd (the empty prefix is even). If the current one is odd, each even one before it gives an odd subarray, and vice versa.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — two counters.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let e = 1, o = 0, s = 0, t = 0; A.step('The empty prefix has the even sum 0.', A.arr('arr', a), A.vars({ 'even prefixes': 1, 'odd prefixes': 0 })); a.forEach((x, i) => { s += x; const d = s % 2, g = d ? e : o; t += g; if (d) o++; else e++; A.step(`Prefix sum ${s} is ${d ? 'odd' : 'even'}: with ${g} ${d ? 'even' : 'odd'} prefix${g === 1 ? '' : 'es'} before it, add ${g}.`, A.arr('arr', a, { range: [0, i], hl: { [i]: 'cur' } }), A.vars({ 'even prefixes': e, 'odd prefixes': o, total: t })); }); A.step(`${t} subarrays.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Only odd numbers', '[1,3,5]', () => run([1, 3, 5]));\nA.scenario('Mixed numbers', '[2,1,4,3,6]', () => run([2, 1, 4, 3, 6]));"
+  }
+ ]
+}

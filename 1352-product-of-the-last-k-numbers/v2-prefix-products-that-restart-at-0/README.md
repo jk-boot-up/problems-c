@@ -1,0 +1,61 @@
+# 1352. Product of the Last K Numbers — v2: Prefix products that restart at 0
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Design &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/product-of-the-last-k-numbers/)
+
+## Problem
+
+`add(num)` appends a number to a stream. `getProduct(k)` returns the product of the last `k` numbers.
+
+**Example**
+```
+add 3, 0, 2, 5, 4: getProduct(2) → 20, getProduct(3) → 40, getProduct(4) → 0
+add 8:             getProduct(2) → 32
+```
+
+**Constraints**
+* `0 <= num <= 100`, up to `4 * 10^4` calls, products fit in an `int`
+
+## Approach: Prefix products that restart at 0
+
+> A quotient of two prefix products gives any product; a zero wipes out everything before it.
+
+**Prefix products.** Each entry is the product of all numbers since the last zero, with a 1 in front. The product of the last `k` is the last entry divided by the one `k` places earlier. A zero clears the list; if `k` reaches back to or beyond it, the product is 0.
+
+* Time: **O(1)** — per call.
+* Space: **O(n)** — the prefix products.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/product_of_numbers.h` | Interface, with who frees what |
+| `src/product_of_numbers.c` | Solution |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_product_of_numbers.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-multiply-on-demand](../v1-multiply-on-demand/README.md): Multiply on demand (`O(k)` time, `O(n)` space)

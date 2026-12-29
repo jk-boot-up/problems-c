@@ -1,0 +1,31 @@
+{
+ "num": 1559,
+ "slug": "detect-cycles-in-2d-grid",
+ "title": "Detect Cycles in 2D Grid",
+ "diff": "Medium",
+ "topic": "Union Find",
+ "cls": "CyclesInGrid",
+ "order": 754,
+ "companies": 6,
+ "spec": "Return whether the grid contains a cycle of cells with the same letter: at least 4 cells, moving in four directions, without going straight back to the previous cell.\n\n**Example**\n```\n[[a,a,a,a],[a,b,b,a],[a,b,b,a],[a,a,a,a]] → true\n[[a,b,b],[b,z,b],[b,b,a]]                 → false\n```\n\n**Constraints**\n* `1 <= m, n <= 500`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Depth-first search with the previous cell",
+   "idea": "A visited cell that is not the one we came from proves a cycle.",
+   "approach": "**Search each region.** From each unvisited cell, visit all equal neighbours. Skip only the cell from which we came; any other visited neighbour is reached in a second way. An explicit stack avoids deep recursion.\n\n* Time: **O(m · n)** — each cell once.\n* Space: **O(m · n)** — marks and stack.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(R) {\n  const m = R.length, n = R[0].length, G = R.map(r => [...r]), S = {}; A.step('Search every region of equal letters.', A.grid('grid', G)); for (let i = 0; i < m * n; i++) { const k0 = `${Math.floor(i / n)},${i % n}`; if (S[k0]) continue; S[k0] = 'sel'; const Q = [[Math.floor(i / n), i % n, -1, -1]]; while (Q.length) { const [r, c, a, b] = Q.pop(), h = {}; for (const [x, y] of [[r, c + 1], [r + 1, c], [r, c - 1], [r - 1, c]]) { if (x < 0 || y < 0 || x >= m || y >= n || R[x][y] !== R[r][c] || (x === a && y === b)) continue; if (S[`${x},${y}`]) { A.step(`From (${r}, ${c}), the neighbour (${x}, ${y}) was visited already: a cycle.`, A.grid('grid', G, { hl: { ...S, [`${r},${c}`]: 'cur', [`${x},${y}`]: 'ok' } }), A.text('Result', true, 'ok')); return; } S[`${x},${y}`] = 'sel'; h[`${x},${y}`] = 'alt'; Q.push([x, y, r, c]); } A.step(`Visit (${r}, ${c}): ${Object.keys(h).length} new neighbour${Object.keys(h).length === 1 ? '' : 's'}.`, A.grid('grid', G, { hl: { ...S, ...h, [`${r},${c}`]: 'cur' } })); } } A.step('All cells are visited without a cycle.', A.text('Result', false, 'bad'));\n}\nA.scenario('Ring of a', '3 × 3', () => run(['aaa', 'aba', 'aaa']));\nA.scenario('Almost a ring', '3 × 3', () => run(['abb', 'bzb', 'bba']));"
+  },
+  {
+   "v": "v2",
+   "name": "Union with right and lower neighbour",
+   "idea": "An edge between two cells that are already connected closes a cycle.",
+   "approach": "**Each edge once.** Connect every cell with its right and its lower neighbour if the letters are equal. If both already belong to the same group, there are now two different ways between them: a cycle. Cycles in a grid automatically have at least 4 cells.\n\n* Time: **O(m · n)** — practically; two unions per cell with path halving.\n* Space: **O(m · n)** — the parent array.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(R) {\n  const m = R.length, n = R[0].length, p = [...Array(m * n).keys()], f = x => (p[x] === x ? x : f(p[x])), G = R.map(r => [...r]), K = i => `${Math.floor(i / n)},${i % n}`; A.step('Connect equal neighbours to the right and below.', A.grid('grid', G)); for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) { const a = r * n + c, E = []; if (c + 1 < n && R[r][c] === R[r][c + 1]) E.push(a + 1); if (r + 1 < m && R[r][c] === R[r + 1][c]) E.push(a + n); for (const b of E) { if (f(a) === f(b)) { const g = f(a), hl = Object.fromEntries(p.map((_, i) => [K(i), f(i) === g ? 'sel' : ''])); A.step(`(${K(a)}) and (${K(b)}) are connected already: a cycle.`, A.grid('grid', G, { hl: { ...hl, [K(a)]: 'ok', [K(b)]: 'ok' } }), A.text('Result', true, 'ok')); return; } p[f(a)] = f(b); } if (E.length) A.step(`(${K(a)}): connect with ${E.map(b => `(${K(b)})`).join(' and ')}.`, A.grid('grid', G, { hl: { ...Object.fromEntries(p.map((_, i) => [K(i), f(i) === f(a) ? 'sel' : ''])), [K(a)]: 'cur' } })); } A.step('No edge closed a cycle.', A.text('Result', false, 'bad'));\n}\nA.scenario('Ring of a', '3 × 3', () => run(['aaa', 'aba', 'aaa']));\nA.scenario('Almost a ring', '3 × 3', () => run(['abb', 'bzb', 'bba']));"
+  }
+ ]
+}

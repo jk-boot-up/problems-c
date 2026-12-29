@@ -1,0 +1,31 @@
+{
+ "num": 67,
+ "slug": "add-binary",
+ "title": "Add Binary",
+ "diff": "Easy",
+ "topic": "Bit Manipulation",
+ "cls": "AddBinary",
+ "order": 124,
+ "companies": 13,
+ "spec": "Given two binary strings `a` and `b`, return their sum as a binary string.\n\n**Example**\n```\na = \"11\",   b = \"1\"    → \"100\"\na = \"1010\", b = \"1011\" → \"10101\"\n```\n\n**Constraints**\n* `1 <= a.length, b.length <= 10^4`; no leading zeros except \"0\" itself.",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Large integers",
+   "idea": "Parse both numbers in base 2, add them, and convert back.",
+   "approach": "**Library arithmetic.** `BigInteger` reads and writes any base. The texts can have 10,000 places, so `Integer.parseInt` would overflow.\n\n* Time: **O(n²)** — `n` is the longer length; the library reads the text in groups and multiplies the whole number so far for each group.\n* Space: **O(n)** — the numbers.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const p = BigInt('0b' + a), q = BigInt('0b' + b), W = (s) => [...s].map((c, i) => (c === '1' ? 2 ** (s.length - 1 - i) : 0)); A.step('Read both texts in base 2.', A.chars('a', a), A.chars('b', b)); A.step(`${a} = ${W(a).filter(x => x).join(' + ') || 0} = ${p}.`, A.chars('a', a, { hl: Object.fromEntries([...a].flatMap((c, i) => (c === '1' ? [[i, 'ok']] : []))) })); A.step(`${b} = ${W(b).filter(x => x).join(' + ') || 0} = ${q}.`, A.chars('b', b, { hl: Object.fromEntries([...b].flatMap((c, i) => (c === '1' ? [[i, 'ok']] : []))) })); const s = p + q, r = s.toString(2); A.step(`${p} + ${q} = ${s}.`, A.vars({ sum: String(s) })); A.step(`${s} in base 2 is ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('Four places', '1010 + 1011', () => run('1010', '1011'));\nA.scenario('One more place', '11 + 1', () => run('11', '1'));"
+  },
+  {
+   "v": "v2",
+   "name": "Right-to-left with carry",
+   "idea": "Add digit by digit from the right with a carry, exactly like on paper.",
+   "approach": "**Schoolbook addition.** Walk both strings from the end; `sum = carry + bitA + bitB`; append `sum % 2`, carry `sum / 2`. Reverse at the end.\n\n* Time: **O(max(m, n))** — one step per digit.\n* Space: **O(max(m, n))** — the result builder.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const w = Math.max(a.length, b.length) + 1, A2 = a.padStart(w, ' '), B2 = b.padStart(w, ' ');\n  const out = new Array(w).fill(''); let carry = 0;\n  const g = () => [[...A2].map(c => c.trim()), [...B2].map(c => c.trim()), out.slice()];\n  A.step('Line the numbers up on the right and add column by column, carrying into the next column.', A.grid('a / b / sum', g()), A.vars({ carry }));\n  for (let c = w - 1; c >= 0; c--) {\n    const x = A2[c] === '1' ? 1 : 0, y = B2[c] === '1' ? 1 : 0;\n    if (A2[c] === ' ' && B2[c] === ' ' && !carry) break;\n    const s = x + y + carry; out[c] = String(s % 2);\n    A.step(`Column ${w - 1 - c}: ${x} + ${y}${carry ? ' + carry 1' : ''} = ${s}. Write ${s % 2}${s >= 2 ? ', carry 1' : ''}.`, A.grid('a / b / sum', g(), { hl: { [`0,${c}`]: 'cur', [`1,${c}`]: 'cur', [`2,${c}`]: 'ok' } }), A.vars({ carry: s >> 1 }));\n    carry = s >> 1;\n  }\n  A.step(`Sum: ${out.join('')}.`, A.text('Result', out.join(''), 'ok'));\n}\nA.scenario('1010 + 1011', 'a = \"1010\", b = \"1011\"', () => run('1010', '1011'));\nA.scenario('Carry out', 'a = \"11\", b = \"1\"', () => run('11', '1'));"
+  }
+ ]
+}

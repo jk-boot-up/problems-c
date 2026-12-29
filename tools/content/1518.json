@@ -1,0 +1,31 @@
+{
+ "num": 1518,
+ "slug": "water-bottles",
+ "title": "Water Bottles",
+ "diff": "Easy",
+ "topic": "Math",
+ "cls": "WaterBottles",
+ "order": 668,
+ "companies": 8,
+ "spec": "You have `numBottles` full bottles. `numExchange` empty ones can be exchanged for a full one. Return how many bottles you can drink.\n\n**Example**\n```\n9, 3  → 13\n15, 4 → 19\n```\n\n**Constraints**\n* `1 <= numBottles <= 100`, `2 <= numExchange <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Simulate the exchanges",
+   "idea": "Exchange as many empty bottles as possible in each round.",
+   "approach": "**Rounds.** In each round, `empty / x` new bottles are drunk; they and the remainder are the empty bottles of the next round.\n\n* Time: **O(log n)** — the number of empty bottles shrinks by a factor each round.\n* Space: **O(1)**",
+   "tc": "logn",
+   "sc": "1",
+   "trace": "function run(n, x) {\n  let d = n, e = n; A.step(`Drink all ${n} bottles.`, A.vars({ drunk: d, empty: e })); while (e >= x) { const f = Math.floor(e / x), r = e % x; A.step(`${e} empty bottles give ${f} full one${f > 1 ? 's' : ''}; ${r} stay${r === 1 ? 's' : ''} over.`, A.vars({ full: f, over: r })); d += f; e = r + f; A.step('Drink them.', A.vars({ drunk: d, empty: e })); } A.step(`${e} empty bottle${e > 1 ? 's are' : ' is'} not enough. Total ${d}.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Fifteen bottles', '15 bottles, exchange 4', () => run(15, 4));"
+  },
+  {
+   "v": "v2",
+   "name": "Each exchange costs x − 1 bottles",
+   "idea": "An exchange takes x empty bottles and gives one back later, so the number of exchanges is a division.",
+   "approach": "**Net loss per exchange.** After drinking the new bottle, you have it empty again, so each exchange loses `x - 1` bottles. You can go on while at least `x` are left, which means that at least one always remains: `(n - 1) / (x - 1)` exchanges.\n\n* Time: **O(1)** — one division.\n* Space: **O(1)**",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(n, x) {\n  A.step(`Drink all ${n} bottles.`, A.vars({ drunk: n, empty: n })); let e = n, d = n, k = 0; while (e >= x) { e -= x - 1; d++; k++; A.step(`Exchange ${x} empty ones, drink the new one, and keep it empty: ${x - 1} fewer.`, A.vars({ drunk: d, empty: e, exchanges: k })); } A.step(`The number of exchanges is (${n} − 1) / (${x} − 1), rounded down: ${k}.`, A.vars({ exchanges: k })); A.step(`${n} + ${k} = ${d}.`, A.text('Result', d, 'ok'));\n}\nA.scenario('Nine bottles', '9 bottles, exchange 3', () => run(9, 3));\nA.scenario('Fifteen bottles', '15 bottles, exchange 4', () => run(15, 4));"
+  }
+ ]
+}

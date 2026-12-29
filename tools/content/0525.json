@@ -1,0 +1,31 @@
+{
+ "num": 525,
+ "slug": "contiguous-array",
+ "title": "Contiguous Array",
+ "diff": "Medium",
+ "topic": "Prefix Sum",
+ "cls": "ContiguousArray",
+ "order": 433,
+ "companies": 14,
+ "spec": "Given a binary array, return the length of the longest contiguous subarray with an equal number of 0s and 1s.\n\n**Example**\n```\n[0,1]                 → 2\n[0,1,0]               → 2\n[0,1,1,1,1,1,0,0,0]   → 6\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Test all parts",
+   "idea": "Keep the balance of ones and zeros for each start.",
+   "approach": "**Brute force.** A one counts +1 and a zero counts -1. Whenever the balance is 0, the part contains equally many of both.\n\n* Time: **O(n²)** — all pairs of start and end.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let b = 0; A.step('A one counts +1, a zero -1.', A.arr('nums', a)); for (let i = 0; i < a.length; i++) { let s = 0, e = -1; const B = a.map(() => ''); for (let j = i; j < a.length; j++) { s += a[j] ? 1 : -1; B[j] = s; if (!s) e = j; } const l = e < 0 ? 0 : e - i + 1, n = l > b; b = Math.max(b, l); A.step(e < 0 ? `From ${i}: the balance never becomes 0.` : `From ${i}: balance 0 for the last time at ${e}, length ${l}${n ? ', a new maximum' : ''}.`, A.arr('nums', a, { range: [i, e < 0 ? a.length - 1 : e], hl: { [i]: 'cur' } }), A.arr('balance', B, { hl: { [e]: 'ok' } }), A.vars({ best: b })); } A.step(`Longest: ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Not the whole array', '[0,1,1,1,0,0,1]', () => run([0, 1, 1, 1, 0, 0, 1]));\nA.scenario('Only ones', '[1,1,1]', () => run([1, 1, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Earliest index of each balance",
+   "idea": "Count 0 as −1; equal running balances mark a stretch with as many 0s as 1s.",
+   "approach": "**Balance.** Add +1 for a 1 and -1 for a 0. A subarray is balanced exactly when the running balance is the same at both ends. The balance\nstays within `[-n, n]`, so a plain array (offset by `n`) stores the earliest index of each balance; no hash map is needed.\n\n* Time: **O(n)** — one map access per number.\n* Space: **O(n)** — the `2n + 1` slots.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const first = new Map([[0, -1]]); let bal = 0, best = 0, range = null;\n  A.step('Treat 0 as −1 and 1 as +1. Balance 0 is seen before the array (index −1).', A.arr('nums', nums), A.vars({ balance: 0, best }));\n  for (let i = 0; i < nums.length; i++) {\n    bal += nums[i] ? 1 : -1;\n    if (!first.has(bal)) { first.set(bal, i); A.step(`Balance ${bal} first appears at index ${i}.`, A.arr('nums', nums, { hl: { [i]: 'cur' } }), A.vars({ balance: bal, best }), A.map('balance → first index', first)); }\n    else { const len = i - first.get(bal); if (len > best) { best = len; range = [first.get(bal) + 1, i]; } A.step(`Balance ${bal} was seen at index ${first.get(bal)}: nums[${first.get(bal) + 1}..${i}] is balanced, length ${len}.`, A.arr('nums', nums, { range: [first.get(bal) + 1, i] }), A.vars({ balance: bal, best })); }\n  }\n  A.step(`Longest balanced stretch: ${best}.`, A.arr('nums', nums, range ? { range } : {}), A.text('Result', best, 'ok'));\n}\nA.scenario('Long run', '[0,1,1,1,1,1,0,0,0]', () => run([0, 1, 1, 1, 1, 1, 0, 0, 0]));"
+  }
+ ]
+}

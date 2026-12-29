@@ -1,0 +1,31 @@
+{
+ "num": 864,
+ "slug": "shortest-path-to-get-all-keys",
+ "title": "Shortest Path to Get All Keys",
+ "diff": "Hard",
+ "topic": "Shortest Path",
+ "cls": "ShortestPathAllKeys",
+ "order": 739,
+ "companies": 6,
+ "spec": "`@` is the start, `#` a wall, small letters are keys and capital letters their locks. A lock can only be entered with its key. Return the fewest steps to collect all keys, or -1.\n\n**Example**\n```\n[\"@.a..\",\"###.#\",\"b.A.B\"] → 8\n[\"@..aA\",\"..B#.\",\"....b\"] → 6\n[\"@Aa\"]                   → -1\n```\n\n**Constraints**\n* `1 <= m, n <= 30`, 1 to 6 keys",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Orders of the keys",
+   "idea": "Compute the distances for every order in which the keys can be collected.",
+   "approach": "**Backtracking over orders.** From the current place, a breadth-first search with the present keys gives the distance to every other key. Try each reachable one next and keep the shortest total. With `k` keys there are up to `k!` orders.\n\n* Time: **O(k! · m · n)** — a search for each partial order.\n* Space: **O(m · n)** — one search at each of the `k` levels.",
+   "tc": "exp",
+   "sc": "n2",
+   "trace": "function run(G) {\n  const m = G.length, n = G[0].length, F = G.join(''), all = new Set([...F].filter(x => /[a-z]/.test(x))); let b = Infinity; const V = h => A.grid('grid', G.map(r => [...r].map(x => (x === '#' ? '■' : x === '.' ? '' : x))), { hl: h }), K = i => `${Math.floor(i / n)},${i % n}`; A.step(`Try the keys ${[...all].join(', ')} in every order.`, V({ [K(F.indexOf('@'))]: 'cur' })); (function f(s, k, t) { if (k.length === all.size) { b = Math.min(b, t); A.step(`Order ${k.join(', ')}: ${t} steps in total.`, V(Object.fromEntries(k.map(x => [K(F.indexOf(x)), 'ok']))), A.vars({ best: b })); return; } const D = { [s]: 0 }, Q = [s], r = []; while (Q.length) { const a = Q.shift(), h = F[a]; if (/[a-z]/.test(h) && !k.includes(h)) { r.push([h, a, D[a]]); continue; } const y = Math.floor(a / n), x = a % n; for (const [p, q] of [[y, x + 1], [y, x - 1], [y + 1, x], [y - 1, x]]) { const z = p * n + q; if (p < 0 || q < 0 || p >= m || q >= n || D[z] !== undefined || F[z] === '#' || (/[A-Z]/.test(F[z]) && !k.includes(F[z].toLowerCase()))) continue; D[z] = D[a] + 1; Q.push(z); } } A.step(`${k.length ? `After ${k.join(', ')} with ${t} steps` : 'From the start'}: ${r.length ? `reachable ${r.map(x => `${x[0]} (${x[2]} steps)`).join(', ')}` : 'no new key is reachable'}.`, V({ ...Object.fromEntries(Object.keys(D).map(i => [K(+i), 'sel'])), ...Object.fromEntries(r.map(x => [K(x[1]), 'ok'])), [K(s)]: 'cur' })); r.forEach(x => f(x[1], [...k, x[0]], t + x[2])); })(F.indexOf('@'), [], 0); const o = b < Infinity; A.step(o ? `${b} steps.` : 'Not all keys can be reached.', A.text('Result', o ? b : -1, o ? 'ok' : 'bad'));\n}\nA.scenario('Two orders', '3 × 5', () => run(['@..aA', '..B#.', '....b']));\nA.scenario('Back and through the lock', '3 × 5', () => run(['@.a..', '###.#', 'b.A.B']));"
+  },
+  {
+   "v": "v2",
+   "name": "BFS over position and keys",
+   "idea": "The state is the cell together with the set of collected keys, written as bits.",
+   "approach": "**More states, plain search.** Coming back to a cell can make sense, but only with more keys. So mark `(row, column, keys)` as visited. All steps cost 1, so the breadth-first search finds the shortest way; stop as soon as all bits are set.\n\n* Time: **O(m · n · 2^k)** — `k` keys, at most 64 key sets.\n* Space: **O(m · n · 2^k)** — visited states.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(G) {\n  const m = G.length, n = G[0].length, F = G.join(''), all = [...F].reduce((s, x) => s | (/[a-z]/.test(x) ? 1 << x.charCodeAt(0) - 97 : 0), 0), nm = k => [...'abcdef'].filter((_, i) => k >> i & 1).join(', ') || 'none'; let L = []; G.forEach((r, i) => [...r].forEach((x, j) => { if (x === '@') L.push([i, j, 0]); })); const S = new Set([L[0].join()]); A.step(`Collect the keys ${nm(all)}.`, A.grid('grid', G.map(r => [...r].map(x => (x === '#' ? '■' : x === '.' ? '' : x))), { hl: { [`${L[0][0]},${L[0][1]}`]: 'cur' } })); const V = h => A.grid('grid', G.map(r => [...r].map(x => (x === '#' ? '■' : x === '.' ? '' : x))), { hl: h }); for (let st = 1; L.length; st++) { const N = [], got = []; let end = null; for (const [a, b, k0] of L) for (const [x, y] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) { const r = a + x, c = b + y; let k = k0; if (end || r < 0 || c < 0 || r >= m || c >= n || G[r][c] === '#') continue; const q = G[r][c]; if (/[A-Z]/.test(q) && !(k >> q.charCodeAt(0) - 65 & 1)) continue; if (/[a-z]/.test(q) && !(k >> q.charCodeAt(0) - 97 & 1)) { k |= 1 << q.charCodeAt(0) - 97; got.push(q); } if (k === all) { end = [r, c]; continue; } const z = `${r},${c},${k}`; if (S.has(z)) continue; S.add(z); N.push([r, c, k]); } const h = Object.fromEntries(N.map(s => [`${s[0]},${s[1]}`, s[2] ? 'alt' : 'cur'])); if (end) { A.step(`Step ${st}: the last key is found.`, V({ ...h, [end.join(',')]: 'ok' })); A.step(`${st} steps.`, A.text('Result', st, 'ok')); return; } L = N; A.step(N.length ? `Step ${st}: ${N.length} new state${N.length > 1 ? 's' : ''}.${got.length ? ` Key ${[...new Set(got)].join(', ')} is picked up.` : ''}` : `Step ${st}: nothing new can be reached.`, V(h), A.arr('key sets at the front', [...new Set(N.map(s => nm(s[2])))], { noIdx: true })); } A.step('Not all keys can be reached.', A.text('Result', -1, 'bad'));\n}\nA.scenario('Back and through the lock', '3 × 5', () => run(['@.a..', '###.#', 'b.A.B']));\nA.scenario('Key behind its own lock', '1 × 5', () => run(['..@Aa']));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 284,
+ "slug": "peeking-iterator",
+ "title": "Peeking Iterator",
+ "diff": "Medium",
+ "topic": "Design",
+ "cls": "PeekingIterator",
+ "order": 391,
+ "companies": 3,
+ "spec": "Wrap an `Iterator<Integer>` in a `PeekingIterator` that also supports `peek()`, which returns the next element **without** advancing.\n\n* `PeekingIterator(Iterator<Integer> it)`\n* `Integer next()`, `bool hasNext()`, `Integer peek()`\n\n**Example**\n```\niterator over [1,2,3]\nnext() → 1, peek() → 2, next() → 2, next() → 3, hasNext() → false\n```\n\n**Constraints**\n* `1 <= length <= 1000`; `next` and `peek` are only called when an element remains",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Copy everything",
+   "idea": "Read all elements into a list and remember a position.",
+   "approach": "**Random access.** In a list, `peek` is just a look at the current position. But all elements are read in advance, which is impossible for endless iterators and wasteful if only a few elements are used.\n\n* Time: **O(n)** — for the create function; O(1) for the other operations.\n* Space: **O(n)** — the copy.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, O) {\n  let p = 0; const V = (h = 'cur') => [A.arr('values', a, { hl: p < a.length ? { [p]: h } : {} }), A.vars({ position: p })]; A.step('Copy all elements.', V()); for (const o of O) { if (o === 'hasNext') { A.step(`hasNext(): ${p < a.length}.`, V(), A.text('Returned', p < a.length, p < a.length ? 'ok' : 'bad')); continue; } const x = a[p]; if (o === 'next') { A.step(`next() reads ${x}.`, V('ok'), A.text('Returned', x, 'ok')); p++; A.step('Move on by one place.', V()); } else A.step(`peek() reads ${x} and does not move.`, V('ok'), A.text('Returned', x, 'ok')); }\n}\nA.scenario('Three elements', '[1,2,3]', () => run([1, 2, 3], ['next', 'peek', 'next', 'next', 'hasNext']));"
+  },
+  {
+   "v": "v2",
+   "name": "Cache the next element",
+   "idea": "Read one element ahead and keep it in a field; peek returns it, next hands it over and reads the next one.",
+   "approach": "**One element of look-ahead.** In the create function, pull the first element (if any) into `ahead`. `peek` returns `ahead`. `next` returns\n`ahead` and refills it from the inner iterator. A separate flag, not `NULL`, records whether `ahead` is valid.\n\n* Time: **O(1)** — per call.\n* Space: **O(1)** — one cached element.",
+   "tc": "1",
+   "sc": "1",
+   "trace": "function run(vals, ops) {\n  let pos = 0, ahead = vals[0], has = vals.length > 0; pos = has ? 1 : 0;\n  const view = () => A.arr('inner iterator', vals, { hl: Object.fromEntries(vals.map((_, i) => [i, i < pos - (has ? 1 : 0) ? 'dim' : i === pos - 1 && has ? 'cur' : ''])) });\n  A.step(`The create function reads one element ahead: ahead = ${ahead}.`, view(), A.vars({ ahead, hasAhead: has }));\n  ops.forEach(op => {\n    if (op === 'peek') A.step(`peek() returns the cached ${ahead} and does not move.`, view(), A.vars({ ahead, hasAhead: has }), A.text('Returned', ahead, 'ok'));\n    else if (op === 'next') { const v = ahead; has = pos < vals.length; ahead = has ? vals[pos] : null; pos++; A.step(`next() hands over ${v} and reads the next one: ahead = ${ahead === null ? 'none' : ahead}.`, view(), A.vars({ ahead: ahead === null ? '—' : ahead, hasAhead: has }), A.text('Returned', v, 'ok')); }\n    else A.step(`hasNext() is ${has}: ${has ? 'an element is cached' : 'nothing is cached'}.`, view(), A.vars({ hasAhead: has }), A.text('Returned', String(has), has ? 'ok' : 'bad'));\n  });\n}\nA.scenario('Example', '[1,2,3]', () => run([1, 2, 3], ['next', 'peek', 'next', 'next', 'hasNext']));"
+  }
+ ]
+}

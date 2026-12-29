@@ -1,0 +1,40 @@
+{
+ "num": 123,
+ "slug": "best-time-to-buy-and-sell-stock-iii",
+ "title": "Best Time to Buy and Sell Stock III",
+ "diff": "Hard",
+ "topic": "Multidimensional DP",
+ "cls": "BestTimeToBuyAndSellStockIII",
+ "order": 147,
+ "companies": 13,
+ "spec": "`prices[i]` is the stock price on day `i`. You may complete **at most two** transactions (buy then sell), and must sell before buying\nagain. Return the maximum profit.\n\n**Example**\n```\n[3,3,5,0,0,3,1,4] → 6   (buy 0 sell 3, buy 1 sell 4)\n[1,2,3,4,5]       → 4\n[7,6,4,3,1]       → 0\n```\n\n**Constraints**\n* `1 <= prices.length <= 10^5`; `0 <= prices[i] <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Split the time",
+   "idea": "Choose a day, trade once before it and once after it.",
+   "approach": "**Brute force over the split.** Two trades never overlap, so some day separates them. For each day, solve the simple problem with one trade on both sides. One side may also bring no profit.\n\n* Time: **O(n²)** — two passes per split.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(P) {\n  const n = P.length, S = (f, t) => { let l = f, B = [0, f, f]; for (let i = f; i <= t; i++) { if (P[i] < P[l]) l = i; if (P[i] - P[l] > B[0]) B = [P[i] - P[l], l, i]; } return B; }; let b = 0; A.step('Trade once before and once after a split.', A.arr('prices', P)); for (let s = 0; s < n; s++) { const x = S(0, s), y = S(s, n - 1), t = x[0] + y[0], m = t > b; b = Math.max(b, t); A.step(`Split at day ${s}: ${x[0]} + ${y[0]} = ${t}${m ? ', a new maximum' : ''}.`, A.arr('prices', P, { hl: { [s]: 'cur', ...(x[0] ? { [x[1]]: 'sel', [x[2]]: 'ok' } : {}), ...(y[0] ? { [y[1]]: 'sel', [y[2]]: 'ok' } : {}) } }), A.vars({ before: x[0], after: y[0], best: b })); } A.step(`Largest profit ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two trades', '[3,3,5,0,0,3,1,4]', () => run([3, 3, 5, 0, 0, 3, 1, 4]));\nA.scenario('Only falling', '[7,6,4,3,1]', () => run([7, 6, 4, 3, 1]));"
+  },
+  {
+   "v": "v2",
+   "name": "Best trade before and after",
+   "idea": "Compute both sides for all splits with one pass each.",
+   "approach": "**Prefix and suffix.** `before[i]` is the best single trade up to day `i`; it grows from the left with the lowest price. The best trade from day `i` on is built from the right with the highest price, so it can be combined at once.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — one array.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(P) {\n  const n = P.length, B = [0]; let l = P[0]; A.step('From the left: the best trade up to each day.', A.arr('prices', P)); for (let i = 1; i < n; i++) { l = Math.min(l, P[i]); B[i] = Math.max(B[i - 1], P[i] - l); A.step(`Day ${i}: lowest price ${l}, best trade ${B[i]}.`, A.arr('prices', P, { hl: { [i]: 'cur' } }), A.arr('before', B, { hl: { [i]: 'ok' } })); } let h = 0, a = 0, b = 0; for (let i = n - 1; i >= 0; i--) { h = Math.max(h, P[i]); a = Math.max(a, h - P[i]); const s = B[i] + a, m = s > b; b = Math.max(b, s); A.step(`Day ${i} from the right: ${B[i]} before + ${a} after = ${s}${m ? ', a new maximum' : ''}.`, A.arr('prices', P, { hl: { [i]: 'cur' } }), A.arr('before', B, { hl: { [i]: m ? 'ok' : 'sel' } }), A.vars({ after: a, best: b })); } A.step(`Largest profit ${b}.`, A.text('Result', b, 'ok'));\n}\nA.scenario('Two trades', '[3,3,5,0,0,3,1,4]', () => run([3, 3, 5, 0, 0, 3, 1, 4]));\nA.scenario('One trade is enough', '[1,2,3,4,5]', () => run([1, 2, 3, 4, 5]));"
+  },
+  {
+   "v": "v3",
+   "name": "Four-state machine",
+   "idea": "Track four running best balances: after the 1st buy, 1st sell, 2nd buy and 2nd sell.",
+   "approach": "**State machine.** `buy1` = best balance after the first buy (`max(buy1, -p)`), `sell1 = max(sell1, buy1 + p)`,\n`buy2 = max(buy2, sell1 - p)`, `sell2 = max(sell2, buy2 + p)`. Each state builds on the one before it, on the same day, which is\nharmless (it amounts to a zero-profit trade).\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — four numbers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(p) {\n  let b1 = -Infinity, s1 = 0, b2 = -Infinity, s2 = 0;\n  const f = v => (v === -Infinity ? '−∞' : v);\n  A.step('Four running balances: after the first buy, the first sell, the second buy and the second sell. Each builds on the one before.', A.arr('prices', p), A.vars({ buy1: '−∞', sell1: 0, buy2: '−∞', sell2: 0 }));\n  p.forEach((x, i) => {\n    b1 = Math.max(b1, -x); s1 = Math.max(s1, b1 + x); b2 = Math.max(b2, s1 - x); s2 = Math.max(s2, b2 + x);\n    A.step(`Day ${i}, price ${x}: buy1 = ${f(b1)}, sell1 = ${s1}, buy2 = ${f(b2)}, sell2 = ${s2}.`, A.arr('prices', p, { hl: { [i]: 'cur' } }), A.vars({ buy1: f(b1), sell1: s1, buy2: f(b2), sell2: s2 }));\n  });\n  A.step(`The best profit with at most two trades is ${s2}.`, A.text('Result', s2, 'ok'));\n}\nA.scenario('Two trades', 'prices = [3,3,5,0,0,3,1,4]', () => run([3, 3, 5, 0, 0, 3, 1, 4]));"
+  }
+ ]
+}

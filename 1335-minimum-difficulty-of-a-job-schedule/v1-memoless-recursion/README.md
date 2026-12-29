@@ -1,0 +1,63 @@
+# 1335. Minimum Difficulty of a Job Schedule — v1: Memoless recursion
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-difficulty-of-a-job-schedule/)
+
+## Problem
+
+Jobs must be done in order, with at least one job on each of `d` days. A day is as hard as its hardest job. Return the smallest sum over all days, or -1 if there are fewer jobs than days.
+
+**Example**
+```
+[6,5,4,3,2,1], d = 2 → 7
+[9,9,9], d = 4       → -1
+[1,1,1], d = 3       → 3
+```
+
+**Constraints**
+* `1 <= jobDifficulty.length <= 300`, `1 <= d <= 10`
+
+## Approach: Memoless recursion
+
+> Choose where the first day ends and solve the rest.
+
+**Try every split.** `best(i, d)` puts jobs `i..j` on the first day, for each possible `j`, and adds the result for the rest with `d - 1` days.
+
+* Time: **O(C(n, d))** — all ways to cut the jobs into `d` days, up to 2^n.
+* Space: **O(d)** — recursion depth.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/job_schedule_difficulty.h` | Interface, with who frees what |
+| `src/job_schedule_difficulty.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_job_schedule_difficulty.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-dp-over-the-last-day](../v2-dp-over-the-last-day/README.md): DP over the last day (`O(d · n²)` time, `O(n)` space)
+* [v3-dp-with-a-monotonic-stack](../v3-dp-with-a-monotonic-stack/README.md): DP with a monotonic stack (`O(n · d)` time, `O(n)` space)

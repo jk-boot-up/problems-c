@@ -1,0 +1,31 @@
+{
+ "num": 876,
+ "slug": "middle-of-the-linked-list",
+ "title": "Middle of the Linked List",
+ "diff": "Easy",
+ "topic": "Linked List",
+ "cls": "MiddleOfLinkedList",
+ "order": 335,
+ "companies": 12,
+ "spec": "Return the middle node of a linked list; with two middle nodes, return the second.\n\n**Example**\n```\n1→2→3→4→5 → node 3,   1→2→3→4→5→6 → node 4\n```\n\n**Constraints**\n* `1 <= n <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count first",
+   "idea": "Count the nodes, then walk half of the way again.",
+   "approach": "**Two passes.** The middle is at index `n / 2`; for an even length, this is the second middle node, as required.\n\n* Time: **O(n)** — one and a half passes.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(L) {\n  const n = L.length, m = n >> 1; A.step('Count the nodes first.', A.list('list', L)); L.forEach((x, i) => A.step(`Node ${x}.`, A.list('list', L, { hl: { [i]: 'cur' } }), A.vars({ count: i + 1 }))); A.step(`${n} nodes: walk ${m} steps from the front.`, A.list('list', L, { hl: { 0: 'cur' } })); for (let i = 1; i <= m; i++) A.step(`Step ${i}.`, A.list('list', L, { hl: { [i]: i === m ? 'ok' : 'cur' } })); A.step('Return the list from here on.', A.list('Result', L.slice(m)));\n}\nA.scenario('Even length', 'six nodes', () => run([1, 2, 3, 4, 5, 6]));\nA.scenario('Odd length', 'five nodes', () => run([1, 2, 3, 4, 5]));"
+  },
+  {
+   "v": "v2",
+   "name": "Slow and fast pointers",
+   "idea": "Fast moves two steps for each step of slow; when fast reaches the end, slow is in the middle.",
+   "approach": "**Tortoise and hare.** Move slow by 1 and fast by 2 while fast and fast.next exist.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — two pointers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(v) {\n  let s = 0, f = 0;\n  A.step('slow takes one step while fast takes two.', A.list('list', v, { ptr: [[0, 'slow,fast']] }));\n  while (f < v.length && f + 1 < v.length) { s++; f += 2; A.step(`slow → ${v[s]}, fast → ${f < v.length ? v[f] : 'null'}.`, A.list('list', v, { ptr: [[s, 'slow'], ...(f < v.length ? [[f, 'fast']] : [])] })); }\n  A.step(`fast reached the end, so slow (${v[s]}) is the middle.`, A.list('list', v, { hl: { [s]: 'ok' } }), A.text('Result', v[s], 'ok'));\n}\nA.scenario('Even length', '1→2→3→4→5→6', () => run([1, 2, 3, 4, 5, 6]));"
+  }
+ ]
+}

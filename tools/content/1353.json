@@ -1,0 +1,31 @@
+{
+ "num": 1353,
+ "slug": "maximum-number-of-events-that-can-be-attended",
+ "title": "Maximum Number of Events That Can Be Attended",
+ "diff": "Medium",
+ "topic": "Heap",
+ "cls": "MaxEventsAttended",
+ "order": 514,
+ "companies": 16,
+ "spec": "`events[i] = [start, end]` can be attended on any single day from `start` to `end`. You can attend one event per day. Return the maximum number of events\nyou can attend.\n\n**Example**\n```\n[[1,2],[2,3],[3,4]]       → 3\n[[1,2],[2,3],[3,4],[1,2]] → 4\n```\n\n**Constraints**\n* `1 <= events.length <= 10^5`, `1 <= start <= end <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Next free day with union–find",
+   "idea": "Sort by end day and book the first free day at or after each start; a union–find skips over booked days.",
+   "approach": "**Book the earliest free day.** Handle events in order of end day. `next[d]` leads to the first free day `>= d`. If that day is within the event, book it and link\nit to the following day. Path compression keeps lookups short.\n\n* Time: **O(n log n + D)** — sorting, plus near-constant lookups over `D` days.\n* Space: **O(D)** — one link per day.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(ev) {\n  const e = ev.slice().sort((a, b) => a[1] - b[1]), D = e.at(-1)[1] + 2, nx = [...Array(D).keys()], f = d => { while (nx[d] !== d) d = nx[d]; return d; }, L = e.map(x => `${x[0]}–${x[1]}`), book = new Array(D).fill(''); let c = 0;\n  A.step('Sort by end day. next[d] leads to the first free day from d on.', A.arr('events', L), A.arr('next', nx));\n  e.forEach((x, i) => { const d = f(x[0]), ok = d <= x[1]; if (ok) { c++; nx[d] = d + 1; book[d] = L[i]; } A.step(`${L[i]}: the first free day from ${x[0]} is ${d}. ${ok ? 'Book it.' : 'Too late, skip.'}`, A.arr('events', L, { hl: { [i]: ok ? 'ok' : 'bad' } }), A.arr('day booked by', book, { hl: ok ? { [d]: 'ok' } : {} }), A.arr('next', nx)); });\n  A.step(`${c} events attended.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Everything fits', '4 events', () => run([[1, 2], [2, 3], [3, 4], [1, 2]]));\nA.scenario('Tight schedule', 'one is missed', () => run([[1, 4], [4, 4], [2, 2], [3, 4], [1, 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Day by day with a min-heap",
+   "idea": "Each day, attend the open event that ends soonest.",
+   "approach": "**Most urgent first.** Sort by start day. Move through the days with a heap of end days of the events already open. Each day: add the events that start, throw\naway those that have ended, and attend the one with the earliest end. When the heap is empty, jump to the next start.\n\n* Time: **O(n log n)** — sorting, plus one push and pop per event.\n* Space: **O(n)** — the heap.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(ev) {\n  const e = ev.slice().sort((a, b) => a[0] - b[0]), L = e.map(x => `${x[0]}–${x[1]}`); let h = [], i = 0, day = 0, c = 0; const hl = {};\n  A.step('Sort the events by start day and go through the days.', A.arr('events', L));\n  while (i < e.length || h.length) {\n    if (!h.length) day = Math.max(day, e[i][0]); while (i < e.length && e[i][0] <= day) h.push(i++);\n    const late = h.filter(k => e[k][1] < day); late.forEach(k => (hl[k] = 'bad')); h = h.filter(k => e[k][1] >= day).sort((a, b) => e[a][1] - e[b][1]);\n    if (!h.length) { A.step(`Day ${day}: every open event has ended.`, A.arr('events', L, { hl })); continue; }\n    const k = h.shift(); hl[k] = 'ok'; c++; A.step(`Day ${day}: ${late.length ? `${late.length} missed. ` : ''}Attend ${L[k]}, the open event that ends first.`, A.arr('events', L, { hl: { ...hl, [k]: 'cur' } }), A.arr('still open (end days)', h.map(x => e[x][1]), { noIdx: true }), A.vars({ attended: c })); day++;\n  }\n  A.step(`${c} of ${e.length} events attended.`, A.arr('events', L, { hl }), A.text('Result', c, 'ok'));\n}\nA.scenario('Everything fits', '4 events', () => run([[1, 2], [2, 3], [3, 4], [1, 2]]));\nA.scenario('Tight schedule', 'one is missed', () => run([[1, 4], [4, 4], [2, 2], [3, 4], [1, 1]]));"
+  }
+ ]
+}

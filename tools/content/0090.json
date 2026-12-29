@@ -1,0 +1,31 @@
+{
+ "num": 90,
+ "slug": "subsets-ii",
+ "title": "Subsets II",
+ "diff": "Medium",
+ "topic": "Backtracking",
+ "cls": "SubsetsII",
+ "order": 162,
+ "companies": 8,
+ "spec": "`nums` may contain duplicates. Return all **distinct** subsets, in any order.\n\n**Example**\n```\n[1,2,2] → [[],[1],[1,2],[1,2,2],[2],[2,2]]\n```\n\n**Constraints**\n* `1 <= nums.length <= 10`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "All selections and a set",
+   "idea": "Build every subset as bits and drop repeated ones.",
+   "approach": "**Subsets with deduplication.** After sorting, equal subsets look the same, so a hash set recognizes them. The found subsets are sorted at the end, which gives the usual order: shorter ones before their extensions.\n\n* Time: **O(n · 2ⁿ · n)** — all subsets, plus sorting them.\n* Space: **O(n · 2ⁿ)** — the set with all subsets.",
+   "tc": "exp",
+   "sc": "exp",
+   "trace": "function run(a) {\n  a = a.slice().sort((x, y) => x - y); const n = a.length, O = []; A.step(`Sorted: ${2 ** n} selections.`, A.arr('nums', a)); for (let m = 0; m < 2 ** n; m++) { const I = [...Array(n).keys()].filter(i => (m >> i) & 1), s = `[${I.map(i => a[i])}]`, o = !O.includes(s); if (o) O.push(s); A.step(`${s}: ${o ? 'new' : 'already in the set'}.`, A.arr('nums', a, { hl: Object.fromEntries(I.map(i => [i, o ? 'ok' : 'bad'])) }), A.arr('set', O, { noIdx: true })); } const K = O.map(s => JSON.parse(s)).sort((x, y) => { for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] - y[i]; return x.length - y.length; }); A.step('Sort the subsets.', A.arr('Result', K.map(s => `[${s}]`), { noIdx: true }));\n}\nA.scenario('One repeated number', '[1,2,2]', () => run([1, 2, 2]));\nA.scenario('Two repeated numbers', '[1,1,2,2]', () => run([1, 1, 2, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sorted backtracking with skips",
+   "idea": "Sort, then at each depth skip a value equal to the previous one tried at that same depth.",
+   "approach": "**Skip duplicate branches.** Sort. In the loop at a given depth, skip `i > start` with `nums[i] == nums[i-1]`: that choice would\nstart a branch identical to the one just explored.\n\n* Time: **O(n · 2ⁿ)** — at most 2ⁿ subsets, each copied in O(n).\n* Space: **O(n)** — the recursion depth.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(nums) {\n  const a = nums.slice().sort((x, y) => x - y), out = [], path = [];\n  (function bt(start) {\n    out.push('[' + path + ']');\n    A.step(`Record [${path}].`, A.stack('path', path), A.arr('subsets', out, { hl: { [out.length - 1]: 'ok' } }));\n    for (let i = start; i < a.length; i++) {\n      if (i > start && a[i] === a[i - 1]) { A.step(`Skip a second ${a[i]} at this depth: it would repeat the branch we just explored.`, A.arr('sorted', a, { hl: { [i]: 'bad', [i - 1]: 'sel' } }), A.stack('path', path)); continue; }\n      path.push(a[i]); bt(i + 1); path.pop();\n    }\n  })(0);\n  A.step(`${out.length} distinct subsets.`, A.arr('subsets', out));\n}\nA.scenario('Duplicate 2s', 'nums = [1,2,2]', () => run([1, 2, 2]));"
+  }
+ ]
+}

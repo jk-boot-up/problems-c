@@ -1,0 +1,61 @@
+# 2073. Time Needed to Buy Tickets — v2: Count what each person buys
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Queue &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/time-needed-to-buy-tickets/)
+
+## Problem
+
+In each second, the person at the front buys one ticket and goes to the end of the line, or leaves if no more are needed. Return the time until person `k` has bought all tickets.
+
+**Example**
+```
+tickets = [2,3,2], k = 2   → 6
+tickets = [5,1,1,1], k = 0 → 8
+```
+
+**Constraints**
+* `1 <= n, tickets[i] <= 100`
+
+## Approach: Count what each person buys
+
+> Until person k is finished, everybody buys as many tickets as k, at most what they want.
+
+**Direct formula.** People up to `k` have `tickets[k]` turns before `k` is finished, those behind only `tickets[k] - 1`. Each uses at most as many turns as tickets wanted: add `min(tickets[i], turns)`.
+
+* Time: **O(n)** — one pass.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/ticket_queue.h` | Interface, with who frees what |
+| `src/ticket_queue.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `tests/test_ticket_queue.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-simulate-the-queue](../v1-simulate-the-queue/README.md): Simulate the queue (`O(n · t)` time, `O(n)` space)

@@ -1,0 +1,31 @@
+{
+ "num": 88,
+ "slug": "merge-sorted-array",
+ "title": "Merge Sorted Array",
+ "diff": "Easy",
+ "topic": "Array / String",
+ "cls": "MergeSortedArray",
+ "order": 0,
+ "companies": 33,
+ "spec": "You get two integer arrays `nums1` and `nums2`, both sorted in non-decreasing order, plus two counts `m` and `n`.\nOnly the first `m` values of `nums1` are real; its last `n` slots hold `0` as placeholders. `nums2` holds exactly `n` values.\n\nMerge `nums2` into `nums1` **in place** so that `nums1` becomes one sorted array of length `m + n`. The function returns nothing.\n\n**Example 1**\n```\nInput:  nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3\nOutput: nums1 = [1,2,2,3,5,6]\n```\n\n**Example 2**\n```\nInput:  nums1 = [0], m = 0, nums2 = [1], n = 1\nOutput: nums1 = [1]\n```\n\n**Constraints**\n* `nums1.length == m + n`, `nums2.length == n`\n* `0 <= m, n <= 200`, `1 <= m + n <= 200`\n* `-10^9 <= nums1[i], nums2[j] <= 10^9`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Copy and sort",
+   "idea": "Copy nums2 into the empty tail of nums1, then sort the whole array.",
+   "approach": "**Copy, then sort.** The last `n` slots of `nums1` are free, so copy `nums2` there and call `qsort`.\nSimple and correct, but it ignores that both inputs are already sorted.\n\n* Time: **O((m + n) log(m + n))** — the sort dominates.\n* Space: **O(log(m + n))** — the recursion stack of the sort on primitives.",
+   "tc": "nlogn",
+   "sc": "log",
+   "trace": "function run(a, m, b) {\n  A.step('nums1 has free slots at the end. Copy nums2 into them.', A.arr('nums1', a, { hl: a.map((_, i) => [i, i >= m ? 'dim' : '']) }), A.arr('nums2', b));\n  b.forEach((x, j) => { a[m + j] = x; A.step(`Copy ${x} into slot ${m + j}.`, A.arr('nums1', a, { hl: { [m + j]: 'sel' } }), A.arr('nums2', b, { hl: { [j]: 'cur' } })); });\n  a.sort((x, y) => x - y);\n  A.step('Sort the whole array. The sort does not use the fact that both halves were already sorted, so it costs O(n log n).', A.arr('nums1', a, { hl: a.map((_, i) => [i, 'ok']) }), A.text('Result', JSON.stringify(a), 'ok'));\n}\nA.scenario('Interleaved values', 'nums1 = [1,2,3,_,_,_], nums2 = [2,5,6]', () => run([1, 2, 3, 0, 0, 0], 3, [2, 5, 6]));"
+  },
+  {
+   "v": "v2",
+   "name": "Three pointers from the back",
+   "idea": "Fill nums1 from the back with the larger of the two current tails, so nothing unread is overwritten.",
+   "approach": "**Three pointers, writing from the back.** `i` points at the last real value of `nums1`, `j` at the last value of `nums2`,\nand `k` at the last slot of `nums1`. At every step copy the larger of `nums1[i]` and `nums2[j]` into `nums1[k]`, then move\nthe pointer you copied from, and `k`, one step left. Writing from the back means we only ever overwrite slots we have already read.\nWhen `nums2` runs out, the rest of `nums1` is already in place.\n\n* Time: **O(m + n)** — every slot of nums1 is written exactly once.\n* Space: **O(1)** — only three index variables.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, m, b) {\n  const n = b.length;\n  let i = m - 1, j = n - 1, k = m + n - 1;\n  const view = (h1 = {}, h2 = {}) => [A.arr('nums1', a, { ptr: [[i, 'i'], [k, 'k']], hl: Object.assign(Object.fromEntries(a.map((_, x) => [x, x >= m && x > k ? '' : x >= m ? 'dim' : ''])), h1) }), A.arr('nums2', b, { ptr: [[j, 'j']], hl: h2 }), A.vars({ i, j, k })];\n  A.step('We merge from the back. i marks the last real value of nums1, j the end of nums2, and k the last free slot.', view());\n  while (j >= 0) {\n    if (i >= 0 && a[i] > b[j]) {\n      A.step(`Compare ${a[i]} and ${b[j]}. ${a[i]} is larger, so it belongs in slot ${k}.`, view({ [i]: 'cur', [k]: 'sel' }, { [j]: 'cur' }));\n      a[k] = a[i]; i--; k--;\n      A.step(`Placed ${a[k + 1]}. Move i and k one step left.`, view({ [k + 1]: 'ok' }));\n    } else {\n      A.step(i >= 0 ? `Compare ${a[i]} and ${b[j]}. ${b[j]} is at least as large, so it belongs in slot ${k}.` : `nums1 has no values left to compare, so copy ${b[j]} into slot ${k}.`, view(i >= 0 ? { [i]: 'cur', [k]: 'sel' } : { [k]: 'sel' }, { [j]: 'cur' }));\n      a[k] = b[j]; j--; k--;\n      A.step(`Placed ${a[k + 1]}. Move j and k one step left.`, view({ [k + 1]: 'ok' }));\n    }\n  }\n  A.step('nums2 is used up. Whatever remains in nums1 is already in place, so the merge is complete.', A.arr('nums1', a, { hl: a.map((_, x) => [x, 'ok']) }), A.text('Result', JSON.stringify(a), 'ok'));\n}\nA.scenario('Interleaved values', 'nums1 = [1,2,3,_,_,_], nums2 = [2,5,6]', () => run([1, 2, 3, 0, 0, 0], 3, [2, 5, 6]));\nA.scenario('nums2 all smaller', 'nums1 = [4,5,6,_,_,_], nums2 = [1,2,3]', () => run([4, 5, 6, 0, 0, 0], 3, [1, 2, 3]));\nA.scenario('Edge: nums1 empty', 'm = 0, nums2 = [1]', () => run([0], 0, [1]));"
+  }
+ ]
+}

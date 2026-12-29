@@ -1,0 +1,31 @@
+{
+ "num": 3234,
+ "slug": "count-the-number-of-substrings-with-dominant-ones",
+ "title": "Count the Number of Substrings With Dominant Ones",
+ "diff": "Medium",
+ "topic": "Enumeration",
+ "cls": "DominantOnes",
+ "order": 1073,
+ "companies": 5,
+ "spec": "A binary string has dominant ones if its number of ones is at least the square of its number of zeros. Return how many substrings have dominant ones.\n\n**Example**\n```\n\"00011\"  → 5\n\"101101\" → 16\n```\n\n**Constraints**\n* `1 <= s.length <= 4 * 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Count every substring",
+   "idea": "Extend from each start and keep both counts.",
+   "approach": "**Brute force.** One more character changes only one of the two counts.\n\n* Time: **O(n²)** — all substrings.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(s) {\n  let t = 0; A.step('Extend from each start.', A.chars('s', s)); for (let i = 0; i < s.length; i++) { let z = 0, o = 0; for (let j = i; j < s.length; j++) { if (s[j] === '0') z++; else o++; const g = o >= z * z; if (g) t++; A.step(`${s.slice(i, j + 1)}: ${o} one${o === 1 ? '' : 's'}, ${z}² = ${z * z}: ${g ? 'good' : 'not enough'}.`, A.chars('s', s, { range: [i, j], hl: { [j]: g ? 'ok' : 'bad' } }), A.vars({ total: t })); } } A.step(`${t} substrings.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Zeros first', '\"00011\"', () => run('00011'));"
+  },
+  {
+   "v": "v2",
+   "name": "Jump from zero to zero",
+   "idea": "A dominant substring has few zeros, so for each end only about √n groups of starts are possible.",
+   "approach": "**Group the starts by the number of zeros.** For a fixed end, go to the left from zero to zero. All starts between two zeros have the same number of zeros, and one more 1 for each step to the left. With `z` zeros, the longest one has `ones` ones; exactly `ones - z² + 1` of these starts are good, but not more than the group has. As soon as `z²` is larger than the length, stop.\n\n* Time: **O(n · √n)** — at most `√n` jumps per end.\n* Space: **O(n)** — the previous zero of each index.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const n = s.length; let t = 0; A.step('Fix the end and go left from zero to zero.', A.chars('s', s)); for (let e = 0; e < n; e++) { let z = s[e] === '0' ? 1 : 0; for (let p = e; p >= 0 && z * z <= n; z++) { let b = p - 1; while (b >= 0 && s[b] === '1') b--; const o = e - b - z, c = o >= z * z ? Math.min(p - b, o - z * z + 1) : 0; t += c; A.step(`End ${e}, starts ${b + 1} to ${p}, ${z} zero${z === 1 ? '' : 's'}, up to ${o} one${o === 1 ? '' : 's'}: ${c} good.`, A.chars('s', s, { range: [b + 1, e], hl: { ...Object.fromEntries([...Array(p - b).keys()].map(k => [b + 1 + k, k < c ? 'ok' : 'bad'])), [e]: 'cur' } }), A.vars({ total: t })); p = b; } } A.step(`${t} substrings.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Many ones', '\"101101\"', () => run('101101'));\nA.scenario('Zeros first', '\"00011\"', () => run('00011'));"
+  }
+ ]
+}

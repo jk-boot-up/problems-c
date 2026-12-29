@@ -1,0 +1,31 @@
+{
+ "num": 2503,
+ "slug": "maximum-number-of-points-from-grid-queries",
+ "title": "Maximum Number of Points From Grid Queries",
+ "diff": "Hard",
+ "topic": "Heap",
+ "cls": "GridQueries",
+ "order": 1042,
+ "companies": 5,
+ "spec": "For each query `q`, begin in the upper left cell. A cell can be entered only if its value is less than `q`; each new cell gives one point. Moves go in four directions. Return the largest number of points for each query.\n\n**Example**\n```\n[[1,2,3],[2,5,7],[3,5,1]], [5,6,2] → [5,8,1]\n[[5,2,1],[1,1,2]], [3]             → [0]\n```\n\n**Constraints**\n* up to `10^5` cells and `10^4` queries",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "One search per query",
+   "idea": "Begin a new breadth-first search for each query.",
+   "approach": "**Brute force.** Every query visits the same small cells again.\n\n* Time: **O(k · N)** — one search per query.\n* Space: **O(N)** — marks and queue.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(G, Q) {\n  const R = Q.map(() => ''); A.step('Search again from the start for each query.', A.grid('grid', G), A.arr('queries', Q)); Q.forEach((l, k) => { const S = {}; let q = G[0][0] < l ? [[0, 0]] : [], p = 0; if (q.length) S['0,0'] = 'ok'; while (q.length) { const N = []; for (const [r, c] of q) { p++; for (const [a, b] of [[r - 1, c], [r, c - 1], [r + 1, c], [r, c + 1]]) if (G[a]?.[b] < l && !S[`${a},${b}`]) { S[`${a},${b}`] = 'ok'; N.push([a, b]); } } A.step(`Query ${l}: ${p} cell${p > 1 ? 's' : ''} so far.`, A.grid('grid', G, { hl: { ...S, ...Object.fromEntries(q.map(x => [x.join(), 'cur'])) } }), A.arr('answers', R)); q = N; } R[k] = p; A.step(`Query ${l}: ${p} point${p === 1 ? '' : 's'}.`, A.grid('grid', G, { hl: S }), A.arr('answers', R, { hl: { [k]: 'ok' } })); }); A.step('All queries are answered.', A.arr('Result', R));\n}\nA.scenario('Three queries', '3 × 3', () => run([[1, 2, 3], [2, 5, 7], [3, 5, 1]], [5, 6, 2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Answer small queries first",
+   "idea": "A larger query reaches everything that a smaller one does, so the search can simply go on.",
+   "approach": "**Offline with a heap.** Sort the queries. The heap holds the border of the visited area, smallest value first. For each query, take cells from the heap as long as their value is less than `q` and add their neighbours. The count continues with the next query.\n\n* Time: **O(N log N + k log k)** — `N` cells, `k` queries.\n* Space: **O(N + k)** — heap, marks and the order of the queries.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(G, Q) {\n  const O = Q.map((_, i) => i).sort((a, b) => Q[a] - Q[b]), R = Q.map(() => ''), S = { '0,0': 1 }, D = {}; let B = [[G[0][0], 0, 0]], p = 0; const V = h => [A.grid('grid', G, { hl: { ...Object.fromEntries(B.map(b => [`${b[1]},${b[2]}`, 'alt'])), ...D, ...h } }), A.arr('border values', B.map(b => b[0]), { noIdx: true, hl: { 0: 'cur' } })]; A.step('Sort the queries. The border holds only the start.', A.arr('queries', Q), V({})); for (const q of O) { while (B.length && B[0][0] < Q[q]) { const [v, r, c] = B.shift(); p++; D[`${r},${c}`] = 'ok'; for (const [a, b] of [[r - 1, c], [r, c - 1], [r + 1, c], [r, c + 1]]) if (G[a]?.[b] !== undefined && !S[`${a},${b}`]) { S[`${a},${b}`] = 1; B.push([G[a][b], a, b]); } B.sort((x, y) => x[0] - y[0]); A.step(`${v} is less than ${Q[q]}: enter this cell.`, V({ [`${r},${c}`]: 'cur' }), A.vars({ query: Q[q], points: p })); } R[q] = p; A.step(B.length ? `The smallest border value ${B[0][0]} is not less than ${Q[q]}: ${p} point${p === 1 ? '' : 's'}.` : `All cells are visited: ${p} points.`, V({}), A.arr('queries', Q, { hl: { [q]: 'cur' } }), A.arr('answers', R, { hl: { [q]: 'ok' } })); } A.step('All queries are answered.', A.arr('Result', R));\n}\nA.scenario('Three queries', '3 × 3', () => run([[1, 2, 3], [2, 5, 7], [3, 5, 1]], [5, 6, 2]));\nA.scenario('Start is blocked at first', '2 × 3', () => run([[4, 2, 1], [1, 1, 6]], [3, 7]));"
+  }
+ ]
+}

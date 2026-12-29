@@ -1,0 +1,31 @@
+{
+ "num": 3208,
+ "slug": "alternating-groups-ii",
+ "title": "Alternating Groups II",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "AlternatingGroups",
+ "order": 663,
+ "companies": 7,
+ "spec": "`colors` is a circle of red (0) and blue (1) tiles. Count the groups of `k` neighbouring tiles whose colours alternate.\n\n**Example**\n```\n[0,1,0,1,0], k = 3     → 3\n[0,1,0,0,1,0,1], k = 6 → 2\n[1,1,0,1], k = 4       → 0\n```\n\n**Constraints**\n* `3 <= k <= colors.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Check every group",
+   "idea": "Test the k tiles from each start.",
+   "approach": "**Brute force.** For each start, compare all neighbours inside the group.\n\n* Time: **O(n · k)** — up to `k - 1` comparisons per start.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(c, k) {\n  const n = c.length; let g = 0; A.step(`Check ${k} tiles from every start.`, A.arr('tiles', c)); for (let i = 0; i < n; i++) { let l = 1; while (l < k && c[(i + l) % n] !== c[(i + l - 1) % n]) l++; const ok = l === k; if (ok) g++; const hl = {}; for (let j = 0; j < l; j++) hl[(i + j) % n] = ok ? 'ok' : 'sel'; if (!ok) hl[(i + l) % n] = 'bad'; A.step(`From ${i}: ${ok ? 'all neighbours differ' : `equal neighbours after ${l} tile${l > 1 ? 's' : ''}`}.`, A.arr('tiles', c, { hl }), A.vars({ groups: g })); } A.step(`${g} groups.`, A.text('Result', g, 'ok'));\n}\nA.scenario('Across the border', '[0,1,0,1,0], k = 3', () => run([0, 1, 0, 1, 0], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Length of the alternating run",
+   "idea": "Walk around the circle and count each position where the current run has at least k tiles.",
+   "approach": "**One run counter.** Go `k - 1` tiles beyond the end, so that groups across the border are complete. If a tile differs from the one before, the run grows, otherwise it restarts at 1. Whenever it is at least `k`, one group ends here.\n\n* Time: **O(n + k)** — one pass around the circle and a bit more.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(c, k) {\n  const n = c.length, e = [...c, ...c.slice(0, k - 1)]; let r = 1, g = 0; A.step(`Repeat the first ${k - 1} tiles at the end to close the circle.`, A.arr('tiles', e, { range: [0, n - 1] })); for (let i = 1; i < e.length; i++) { r = e[i] !== e[i - 1] ? r + 1 : 1; if (r >= k) g++; A.step(e[i] === e[i - 1] ? 'Same colour as before: the run restarts.' : `The colour changes: run of ${r}${r >= k ? `, a group of ${k} ends here` : ''}.`, A.arr('tiles', e, { range: [i - Math.min(r, k) + 1, i], hl: { [i]: r >= k ? 'ok' : 'cur' } }), A.vars({ run: r, groups: g })); } A.step(`${g} groups.`, A.text('Result', g, 'ok'));\n}\nA.scenario('Across the border', '[0,1,0,1,0], k = 3', () => run([0, 1, 0, 1, 0], 3));\nA.scenario('Long groups', '[0,1,0,0,1,0,1], k = 6', () => run([0, 1, 0, 0, 1, 0, 1], 6));"
+  }
+ ]
+}

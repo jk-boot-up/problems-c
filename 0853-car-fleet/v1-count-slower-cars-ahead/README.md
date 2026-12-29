@@ -1,0 +1,60 @@
+# 853. Car Fleet — v1: Count slower cars ahead
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Stack &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/car-fleet/)
+
+## Problem
+
+Cars on a one-lane road drive toward `target`. Car `i` starts at `position[i]` with speed `speed[i]`. A faster car that catches a slower
+one slows down and they move together as a **fleet**. Return the number of fleets that reach the target.
+
+**Example**
+```
+target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3] → 3
+```
+
+**Constraints**
+* `1 <= n <= 10^5`; positions are distinct and `< target`.
+
+## Approach: Count slower cars ahead
+
+> A car leads its own fleet if no car in front needs at least as long.
+
+**Brute force.** Compute the arrival time without traffic. A car joins another fleet exactly if some car further ahead needs the same time or longer. Count the cars for which this is not true. To avoid rounding, compare the times with a cross product.
+
+* Time: **O(n²)** — all pairs of cars.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/car_fleet.h` | Interface, with who frees what |
+| `src/car_fleet.c` | Solution |
+| `tests/test_car_fleet.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sort-by-position-compare-arrival-times](../v2-sort-by-position-compare-arrival-times/README.md): Sort by position, compare arrival times (`O(n log n)` time, `O(n)` space)

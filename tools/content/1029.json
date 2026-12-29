@@ -1,0 +1,31 @@
+{
+ "num": 1029,
+ "slug": "two-city-scheduling",
+ "title": "Two City Scheduling",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "TwoCityScheduling",
+ "order": 494,
+ "companies": 7,
+ "spec": "`2n` people are interviewing; `costs[i] = [aCost, bCost]` is the cost of flying person `i` to city A or B. Exactly `n` people must go to\neach city. Return the minimum total cost.\n\n**Example**\n```\n[[10,20],[30,200],[400,50],[30,20]] → 110   (A: 10, 30; B: 50, 20)\n```\n\n**Constraints**\n* `2 <= costs.length <= 100`, even",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Table by people in the first city",
+   "idea": "Decide for each person, knowing how many went to city A so far.",
+   "approach": "**DP.** `best[a]` is the lowest cost with `a` people in city A; the others are in city B. Each person continues either from `a - 1` (goes to A) or from `a` (goes to B). Going down with `a` keeps the old values intact.\n\n* Time: **O(n²)** — up to `n / 2` counts per person.\n* Space: **O(n)** — one row.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(C) {\n  const h = C.length / 2, F = Infinity, s = v => (v === F ? '–' : v); let B = Array(h + 1).fill(F); B[0] = 0; A.step(`${h} people go to each city.`, A.grid('cost in A, cost in B', C), A.arr('best with a people in A', B.map(s))); C.forEach(([x, y], i) => { const N = B.map((v, a) => Math.min(a ? B[a - 1] + x : F, i - a < h ? v + y : F)); B = N; A.step(`Person ${i}: ${x} for A or ${y} for B.`, A.grid('cost in A, cost in B', C, { hl: { [`${i},0`]: 'cur', [`${i},1`]: 'cur' } }), A.arr('best with a people in A', B.map(s))); }); A.step(`${h} people in A: ${B[h]}.`, A.arr('best with a people in A', B.map(s), { hl: { [h]: 'ok' } }), A.text('Result', B[h], 'ok'));\n}\nA.scenario('Four people', '[[10,20],[30,200],[400,50],[30,20]]', () => run([[10, 20], [30, 200], [400, 50], [30, 20]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Sort by cost difference",
+   "idea": "Sort people by how much cheaper city A is for them; send the first half to A and the rest to B.",
+   "approach": "**Relative cost.** Imagine everyone flies to B first; sending person `i` to A instead changes the total by `aCost - bCost`. Choose the `n`\npeople with the smallest (most negative) changes. Sorting by `aCost - bCost` does exactly that.\n\n* Time: **O(n log n)** — sorting; the sum is linear.\n* Space: **O(n)** — the sorted copy.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(costs) {\n  const c = costs.slice().sort((x, y) => (x[0] - x[1]) - (y[0] - y[1])), n = c.length / 2; let total = 0;\n  A.step('Sending a person to A instead of B changes the cost by a − b. Sort by that difference.', A.arr('people [a, b]', costs.map(x => `[${x}]`)), A.arr('sorted by a − b', c.map(x => x[0] - x[1])));\n  c.forEach((x, i) => { const a = i < n; total += a ? x[0] : x[1]; A.step(`[${x}] (a − b = ${x[0] - x[1]}) goes to ${a ? 'A' : 'B'} for ${a ? x[0] : x[1]}.`, A.arr('sorted people', c.map(y => `[${y}]`), { hl: { [i]: a ? 'cur' : 'alt' } }), A.vars({ total })); });\n  A.step(`Minimum total: ${total}.`, A.text('Result', total, 'ok'));\n}\nA.scenario('Example', '[[10,20],[30,200],[400,50],[30,20]]', () => run([[10, 20], [30, 200], [400, 50], [30, 20]]));"
+  }
+ ]
+}

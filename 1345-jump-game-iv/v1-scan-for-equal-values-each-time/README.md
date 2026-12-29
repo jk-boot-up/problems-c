@@ -1,0 +1,61 @@
+# 1345. Jump Game IV — v1: Scan for equal values each time
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Graph BFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/jump-game-iv/)
+
+## Problem
+
+From index `i` you may go to `i + 1`, `i - 1`, or any `j` with `arr[j] == arr[i]`. Return the smallest number of steps from the first to the last index.
+
+**Example**
+```
+[100,-23,-23,404,100,23,23,23,3,404] → 3
+[7]                                  → 0
+[7,6,9,6,9,6,9,7]                    → 1
+```
+
+**Constraints**
+* `1 <= arr.length <= 5 * 10^4`
+
+## Approach: Scan for equal values each time
+
+> Look through the whole array for every index taken from the queue.
+
+**Without preparation.** The same search, but the equal values are looked for again and again. With many equal numbers this becomes slow.
+
+* Time: **O(n²)** — a scan per index.
+* Space: **O(n)** — steps and queue.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/jump_to_equal_values.h` | Interface, with who frees what |
+| `src/jump_to_equal_values.c` | Solution |
+| `tests/test_jump_to_equal_values.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-bfs-that-uses-each-value-once](../v2-bfs-that-uses-each-value-once/README.md): BFS that uses each value once (`O(n)` time, `O(n)` space)

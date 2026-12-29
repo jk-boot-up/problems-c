@@ -1,0 +1,31 @@
+{
+ "num": 994,
+ "slug": "rotting-oranges",
+ "title": "Rotting Oranges",
+ "diff": "Medium",
+ "topic": "Graph BFS",
+ "cls": "RottingOranges",
+ "order": 224,
+ "companies": 46,
+ "spec": "In a grid, `0` is empty, `1` a fresh orange and `2` a rotten one. Every minute, fresh oranges next to (4-directionally) a rotten one\nbecome rotten. Return the minutes until no fresh orange remains, or `-1` if that never happens.\n\n**Example**\n```\n[[2,1,1],[1,1,0],[0,1,1]] → 4\n[[2,1,1],[0,1,1],[1,0,1]] → -1\n[[0,2]]                   → 0\n```\n\n**Constraints**\n* `1 <= m, n <= 10`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Scan the grid every minute",
+   "idea": "Search the whole grid for oranges that rotted in the last minute.",
+   "approach": "**Simulation without a queue.** The value 2 means rotten at the beginning, 3 rotten after one minute, and so on. In minute `t`, go through all cells with the value `t + 2` and set their fresh neighbours to `t + 3`. The process ends when nothing changes. The input grid stores all marks.\n\n* Time: **O((m · n)²)** — up to `m · n` minutes, each with a complete scan.\n* Space: **O(1)** — the grid itself is changed.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(G) {\n  G = G.map(r => r.slice()); const H = f => Object.fromEntries(G.flatMap((r, i) => r.flatMap((x, j) => (f(x) ? [[`${i},${j}`, f(x)]] : [])))); A.step('2 is rotten, 1 is fresh.', A.grid('grid', G, { hl: H(x => (x === 2 ? 'bad' : '')) })); let t = 0; for (;; t++) { const N = []; G.forEach((r, i) => r.forEach((x, j) => { if (x === t + 2) for (const [a, b] of [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]]) if (G[a]?.[b] === 1) { G[a][b] = t + 3; N.push(1); } })); A.step(N.length ? `Minute ${t + 1}: scan for ${t + 2}. ${N.length} neighbour${N.length > 1 ? 's' : ''} become${N.length > 1 ? '' : 's'} ${t + 3}.` : `Scan for ${t + 2}: no fresh neighbour.`, A.grid('grid', G, { hl: H(x => (x === t + 3 ? 'cur' : x > 1 ? 'bad' : '')) }), A.vars({ minutes: N.length ? t + 1 : t })); if (!N.length) break; } const f = G.flat().filter(x => x === 1).length; A.step(f ? `${f} orange${f > 1 ? 's stay' : ' stays'} fresh.` : 'No orange is fresh.', A.grid('grid', G, { hl: H(x => (x === 1 ? 'ok' : '')) })); A.step(f ? 'Impossible.' : `${t} minutes.`, A.text('Result', f ? -1 : t, f ? 'bad' : 'ok'));\n}\nA.scenario('Four minutes', '3 × 3', () => run([[2, 1, 1], [1, 1, 0], [0, 1, 1]]));\nA.scenario('Unreachable orange', '3 × 3', () => run([[2, 1, 1], [0, 1, 1], [1, 0, 1]]));"
+  },
+  {
+   "v": "v2",
+   "name": "Multi-source BFS",
+   "idea": "Multi-source BFS: all rotten oranges spread together, one minute per BFS level.",
+   "approach": "**BFS from every rotten orange at once.** Queue all rotten cells and count fresh ones. Each BFS level is one minute: rot the fresh\nneighbours of the current level. At the end, any fresh orange left means `-1`.\n\n* Time: **O(m·n)** — each cell is processed once.\n* Space: **O(m·n)** — the queue.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(g0) {\n  const g = g0.map(r => r.slice()), m = g.length, n = g[0].length; let q = [], fresh = 0;\n  g.forEach((r, i) => r.forEach((v, j) => { if (v === 2) q.push([i, j]); else if (v === 1) fresh++; }));\n  const view = (msg, now = []) => A.step(msg, A.grid('grid', g.map(r => r.map(v => (v === 0 ? '' : v === 1 ? '🍊' : '🟤'))), { hl: g.flatMap((r, i) => r.map((v, j) => [`${i},${j}`, now.some(([a, b]) => a === i && b === j) ? 'bad' : v === 2 ? 'dim' : v === 1 ? 'ok' : ''])) }), A.vars({ fresh }));\n  view('Every rotten orange spreads at the same time. Each round of the BFS is one minute.');\n  let minutes = 0;\n  while (fresh && q.length) {\n    minutes++; const nq = [];\n    for (const [r, c] of q) for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = r + dr, b = c + dc; if (a >= 0 && a < m && b >= 0 && b < n && g[a][b] === 1) { g[a][b] = 2; fresh--; nq.push([a, b]); } }\n    q = nq;\n    view(`Minute ${minutes}: ${nq.length} orange${nq.length === 1 ? '' : 's'} rot.`, nq);\n  }\n  A.step(fresh ? `${fresh} orange${fresh === 1 ? ' is' : 's are'} cut off and never rot: the answer is -1.` : `All oranges are rotten after ${minutes} minutes.`, A.text('Result', fresh ? -1 : minutes, fresh ? 'bad' : 'ok'));\n}\nA.scenario('Four minutes', '[[2,1,1],[1,1,0],[0,1,1]]', () => run([[2, 1, 1], [1, 1, 0], [0, 1, 1]]));\nA.scenario('Unreachable orange', '[[2,1,1],[0,1,1],[1,0,1]]', () => run([[2, 1, 1], [0, 1, 1], [1, 0, 1]]));"
+  }
+ ]
+}

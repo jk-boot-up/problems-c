@@ -1,0 +1,31 @@
+{
+ "num": 53,
+ "slug": "maximum-subarray",
+ "title": "Maximum Subarray",
+ "diff": "Medium",
+ "topic": "Kadane's Algorithm",
+ "cls": "MaximumSubarray",
+ "order": 111,
+ "companies": 49,
+ "spec": "Given an integer array `nums`, find the contiguous subarray (at least one element) with the largest sum, and return that sum.\n\n**Example 1**\n```\nInput:  nums = [-2,1,-3,4,-1,2,1,-5,4]\nOutput: 6   ([4,-1,2,1])\n```\n\n**Example 2**\n```\nInput:  nums = [-1]\nOutput: -1\n```\n\n**Constraints**\n* `1 <= nums.length <= 10^5`; `-10^4 <= nums[i] <= 10^4`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Brute force over all starts",
+   "idea": "For each start, extend to every end, keeping a running sum.",
+   "approach": "**All subarrays.** For each start `i`, accumulate `sum` while extending `j` and keep the maximum.\n\n* Time: **O(n²)** — about n²/2 subarrays.\n* Space: **O(1)** — a running sum.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a) {\n  let best = -Infinity, checks = 0;\n  for (let i = 0; i < a.length; i++) {\n    let sum = 0, bj = i, bsum = -Infinity;\n    for (let j = i; j < a.length; j++) { sum += a[j]; checks++; if (sum > bsum) { bsum = sum; bj = j; } }\n    if (bsum > best) best = bsum;\n    A.step(`Start ${i}: the best end is ${bj}, with sum ${bsum}. Overall best: ${best}.`, A.arr('nums', a, { range: [i, bj], hl: { [i]: 'cur' } }), A.vars({ best, subarraysChecked: checks }));\n  }\n  A.step(`${checks} subarrays checked. The answer is ${best}.`, A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 'nums = [-2,1,-3,4,-1,2,1,-5,4]', () => run([-2, 1, -3, 4, -1, 2, 1, -5, 4]));"
+  },
+  {
+   "v": "v2",
+   "name": "Kadane's algorithm",
+   "idea": "Kadane: the best subarray ending here either extends the previous one or starts fresh at this element.",
+   "approach": "**Kadane's algorithm.** `cur` = best sum of a subarray ending at `i` = `max(nums[i], cur + nums[i])`: extending only helps if `cur`\nis positive. Track the maximum `cur` ever seen.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)** — two numbers.",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a) {\n  let cur = a[0], best = a[0], start = 0, bs = 0, be = 0;\n  A.step('cur is the best sum of a subarray ending at the current index. Start with the first element.', A.arr('nums', a, { range: [0, 0] }), A.vars({ cur, best }));\n  for (let i = 1; i < a.length; i++) {\n    const prev = cur, fresh = a[i] > prev + a[i];\n    if (fresh) { cur = a[i]; start = i; } else cur += a[i];\n    const nb = cur > best;\n    if (nb) { best = cur; bs = start; be = i; }\n    A.step(fresh ? `The sum so far is ${prev}, which is negative, so ${a[i]} alone (${a[i]}) beats extending (${prev + a[i]}). Restart the subarray at index ${i}.${nb ? ' New best.' : ''}` : `Extend the subarray with ${a[i]}: cur = ${prev} + ${a[i]} = ${cur}.${nb ? ' New best.' : ''}`, A.arr('nums', a, { range: [start, i], hl: { [i]: fresh ? 'alt' : 'cur' } }), A.vars({ cur, best }));\n  }\n  A.step(`The best subarray is indices ${bs}..${be}, with sum ${best}.`, A.arr('nums', a, { range: [bs, be], hl: Object.fromEntries([...Array(be - bs + 1).keys()].map(t => [bs + t, 'ok'])) }), A.text('Result', best, 'ok'));\n}\nA.scenario('Classic', 'nums = [-2,1,-3,4,-1,2,1,-5,4]', () => run([-2, 1, -3, 4, -1, 2, 1, -5, 4]));\nA.scenario('Edge: all negative', 'nums = [-3,-1,-2]', () => run([-3, -1, -2]));"
+  }
+ ]
+}

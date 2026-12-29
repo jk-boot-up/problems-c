@@ -1,0 +1,40 @@
+{
+ "num": 1343,
+ "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+ "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+ "diff": "Medium",
+ "topic": "Sliding Window",
+ "cls": "SubarraysAboveAverage",
+ "order": 743,
+ "companies": 7,
+ "spec": "Return the number of subarrays of length `k` whose average is at least `threshold`.\n\n**Example**\n```\n[2,2,2,2,5,5,5,8], k = 3, threshold = 4          → 3\n[11,13,17,23,29,31,7,5,2,3], k = 3, threshold = 5 → 6\n```\n\n**Constraints**\n* `1 <= k <= arr.length <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add up each window",
+   "idea": "Compute every sum from scratch.",
+   "approach": "**Brute force.** `k` additions for each start.\n\n* Time: **O(n · k)** — each window is added up.\n* Space: **O(1)**",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(a, k, t) {\n  let c = 0; A.step(`Add up ${k} elements from each start.`, A.arr('arr', a)); for (let i = 0; i + k <= a.length; i++) { const w = a.slice(i, i + k), s = w.reduce((x, y) => x + y), o = s >= k * t; if (o) c++; A.step(`${w.join(' + ')} = ${s}, average ${(s / k).toFixed(2)}.`, A.arr('arr', a, { hl: Object.fromEntries(w.map((_, j) => [i + j, o ? 'ok' : 'bad'])) }), A.vars({ count: c })); } A.step(`${c} subarrays.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Falling values', 'k = 2, threshold 6', () => run([9, 7, 6, 5, 7, 2], 2, 6));"
+  },
+  {
+   "v": "v2",
+   "name": "Prefix sums",
+   "idea": "Compute each window sum as a difference of two prefix sums.",
+   "approach": "**Differences.** With `prefix[i]` as the sum of the first `i` elements, a window ending before `i` has the sum `prefix[i] - prefix[i - k]`.\n\n* Time: **O(n)** — two passes.\n* Space: **O(n)** — the prefix sums.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k, t) {\n  const p = [0]; a.forEach(x => p.push(p.at(-1) + x)); let c = 0; A.step('Compute the prefix sums.', A.arr('arr', a), A.arr('prefix', p)); for (let i = k; i <= a.length; i++) { const s = p[i] - p[i - k], o = s >= k * t; if (o) c++; A.step(`${p[i]} − ${p[i - k]} = ${s}: ${o ? 'at least' : 'less than'} ${k * t}.`, A.arr('arr', a, { range: [i - k, i - 1] }), A.arr('prefix', p, { hl: { [i]: o ? 'ok' : 'bad', [i - k]: 'alt' } }), A.vars({ count: c })); } A.step(`${c} subarrays.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Falling values', 'k = 2, threshold 6', () => run([9, 7, 6, 5, 7, 2], 2, 6));"
+  },
+  {
+   "v": "v3",
+   "name": "Compare sums, not averages",
+   "idea": "An average of at least the threshold means a sum of at least k times the threshold.",
+   "approach": "**Fixed window.** Start with the sum lowered by `k · threshold`; a window counts if this value is not negative. Moving the window adds one element and removes one.\n\n* Time: **O(n)** — one pass.\n* Space: **O(1)**",
+   "tc": "n",
+   "sc": "1",
+   "trace": "function run(a, k, t) {\n  let s = 0, c = 0; A.step(`The sum of ${k} elements must be at least ${k} × ${t} = ${k * t}.`, A.arr('arr', a)); a.forEach((x, i) => { s += x; if (i >= k) s -= a[i - k]; if (i < k - 1) return; const o = s >= k * t; if (o) c++; A.step(`Sum ${s}: ${o ? 'enough' : 'too small'}.`, A.arr('arr', a, { range: [i - k + 1, i], hl: { [i]: o ? 'ok' : 'bad' } }), A.vars({ sum: s, count: c })); }); A.step(`${c} subarrays.`, A.text('Result', c, 'ok'));\n}\nA.scenario('Large values at the end', 'k = 3, threshold 4', () => run([2, 2, 2, 2, 5, 5, 5, 8], 3, 4));\nA.scenario('Falling values', 'k = 2, threshold 6', () => run([9, 7, 6, 5, 7, 2], 2, 6));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 101,
+ "slug": "symmetric-tree",
+ "title": "Symmetric Tree",
+ "diff": "Easy",
+ "topic": "Binary Tree General",
+ "cls": "SymmetricTree",
+ "order": 70,
+ "companies": 9,
+ "spec": "Return `true` if a binary tree is a mirror of itself (symmetric around its centre).\n\n**Example 1**\n```\nInput:  [1,2,2,3,4,4,3]\nOutput: true\n```\n\n**Example 2**\n```\nInput:  [1,2,2,null,3,null,3]\nOutput: false\n```\n\n**Constraints**\n* `1 <= n <= 1000`; `-100 <= Node.val <= 100`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Iterative queue of pairs",
+   "idea": "Push mirror pairs onto a queue and check them one by one.",
+   "approach": "**Queue of pairs.** Start with `(root.left, root.right)`. Pop a pair; skip if both NULL; fail if one is NULL or the values differ;\notherwise push `(a.left, b.right)` and `(a.right, b.left)`.\n\n* Time: **O(n)** — each node is enqueued once.\n* Space: **O(w)** — the queue holds about one level.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), q = [[root.left, root.right]], hl = {};\n  while (q.length) {\n    const [a, b] = q.shift();\n    if (!a && !b) continue;\n    if (!a || !b || a.val !== b.val) { [a, b].forEach(x => x && (hl[x.id] = 'bad')); A.step('A pair does not match. Not symmetric.', A.tree('tree', root, { hl }), A.text('Result', 'false', 'bad')); return; }\n    hl[a.id] = hl[b.id] = 'ok';\n    q.push([a.left, b.right], [a.right, b.left]);\n    A.step(`Pair (${a.val}, ${b.val}) matches. Queue its outer and inner child pairs.`, A.tree('tree', root, { hl }), A.arr('queued pairs', q.map(([x, y]) => `(${x ? x.val : '∅'},${y ? y.val : '∅'})`)));\n  }\n  A.step('All pairs matched. Symmetric.', A.text('Result', 'true', 'ok'));\n}\nA.scenario('Symmetric', '[1,2,2,3,4,4,3]', () => run([1, 2, 2, 3, 4, 4, 3]));"
+  },
+  {
+   "v": "v2",
+   "name": "Recursive mirror check",
+   "idea": "A tree is symmetric when its left subtree mirrors its right: outer pairs and inner pairs must both match.",
+   "approach": "**Mirror pairs.** `mirror(a, b)`: both NULL → true; one NULL or values differ → false; otherwise\n`mirror(a.left, b.right) && mirror(a.right, b.left)`. Start with `mirror(root.left, root.right)`.\n\n* Time: **O(n)** — each node is compared once.\n* Space: **O(h)** — the recursion stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(arr) {\n  const root = A.mkTree(arr), hl = {};\n  A.step('Compare the left subtree with the mirror image of the right subtree.', A.tree('tree', root, { hl: { [root.id]: 'alt' } }));\n  function mirror(a, b) {\n    if (!a || !b) { if (a !== b) { hl[(a || b).id] = 'bad'; A.step(`Node ${(a || b).val} has no mirror partner. Not symmetric.`, A.tree('tree', root, { hl })); } return a === b; }\n    hl[a.id] = hl[b.id] = 'cur';\n    if (a.val !== b.val) { hl[a.id] = hl[b.id] = 'bad'; A.step(`${a.val} and ${b.val} are mirror partners but differ. Not symmetric.`, A.tree('tree', root, { hl })); return false; }\n    A.step(`${a.val} mirrors ${b.val}. Next compare outer with outer, and inner with inner.`, A.tree('tree', root, { hl }));\n    hl[a.id] = hl[b.id] = 'ok';\n    return mirror(a.left, b.right) && mirror(a.right, b.left);\n  }\n  const r = mirror(root.left, root.right);\n  A.step(r ? 'Every pair matched, so the tree is symmetric.' : 'A pair did not match.', A.tree('tree', root, { hl }), A.text('Result', String(r), r ? 'ok' : 'bad'));\n}\nA.scenario('Symmetric', '[1,2,2,3,4,4,3]', () => run([1, 2, 2, 3, 4, 4, 3]));\nA.scenario('Not symmetric', '[1,2,2,null,3,null,3]', () => run([1, 2, 2, null, 3, null, 3]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 516,
+ "slug": "longest-palindromic-subsequence",
+ "title": "Longest Palindromic Subsequence",
+ "diff": "Medium",
+ "topic": "Multidimensional DP",
+ "cls": "LongestPalindromicSubsequence",
+ "order": 207,
+ "companies": 12,
+ "spec": "Return the length of the longest **palindromic subsequence** of `s`.\n\n**Example**\n```\n\"bbbab\" → 4 (\"bbbb\"),   \"cbbd\" → 2 (\"bb\")\n```\n\n**Constraints**\n* `1 <= s.length <= 1000`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion from both ends",
+   "idea": "Equal ends count together; otherwise, drop one of them.",
+   "approach": "**Direct translation.** For the part from `i` to `j`: equal ends belong to the palindrome and add 2. If they differ, solve the part without the left or without the right letter. The same parts appear many times.\n\n* Time: **O(2ⁿ)** — two calls per difference.\n* Space: **O(n)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(s) {\n  let n = 0; const D = new Set(); A.step('Compare both ends.', A.chars('s', s)); const f = (i, j) => { n++; if (i > j) return 0; const k = s.slice(i, j + 1), old = D.has(`${i},${j}`), e = s[i] === s[j]; D.add(`${i},${j}`); A.step(`${k}: ${i === j ? 'one letter, length 1' : e ? 'equal ends, count 2' : 'different ends, try both sides'}.${old ? ' This part was already solved.' : ''}`, A.chars('s', s, { range: [i, j], hl: { [i]: e ? 'ok' : 'bad', [j]: e ? 'ok' : 'bad' } }), A.vars({ calls: n })); if (i === j) return 1; return e ? f(i + 1, j - 1) + 2 : Math.max(f(i + 1, j), f(i, j - 1)); }; const r = f(0, s.length - 1); A.step(`Length ${r}.`, A.text('Result', r, 'ok'));\n}\nA.scenario('One foreign letter', '\"bbbab\"', () => run('bbbab'));\nA.scenario('Pair in the middle', '\"cbbd\"', () => run('cbbd'));"
+  },
+  {
+   "v": "v2",
+   "name": "Interval DP",
+   "idea": "Matching ends add 2 to the inner answer; otherwise drop one end.",
+   "approach": "**Interval DP.** `dp[i][j]` for `s[i..j]`: `dp[i][i] = 1`; equal ends give `dp[i+1][j-1] + 2`; otherwise `max(dp[i+1][j], dp[i][j-1])`.\nFill `i` from right to left.\n\n* Time: **O(n²)** — each interval once.\n* Space: **O(n²)** — the table.",
+   "tc": "n2",
+   "sc": "n2",
+   "trace": "function run(s) {\n  const n = s.length, dp = [...Array(n)].map(() => new Array(n).fill(''));\n  const g = () => [[''].concat([...s])].concat(dp.map((r, i) => [s[i]].concat(r)));\n  for (let i = n - 1; i >= 0; i--) {\n    dp[i][i] = 1;\n    for (let j = i + 1; j < n; j++) dp[i][j] = s[i] === s[j] ? (dp[i + 1][j - 1] || 0) + 2 : Math.max(dp[i + 1][j], dp[i][j - 1]);\n    A.step(`Row ${i}: intervals starting at '${s[i]}'. Equal ends add 2 to the inside; otherwise drop one end.`, A.grid('dp[i][j]', g(), { hl: Object.fromEntries(dp[i].map((v, j) => [`${i + 1},${j + 1}`, v === '' ? '' : j === i ? 'sel' : s[i] === s[j] ? 'ok' : 'cur'])) }));\n  }\n  A.step(`The longest palindromic subsequence has length ${dp[0][n - 1]}.`, A.text('Result', dp[0][n - 1], 'ok'));\n}\nA.scenario('bbbab', 's = \"bbbab\"', () => run('bbbab'));"
+  }
+ ]
+}

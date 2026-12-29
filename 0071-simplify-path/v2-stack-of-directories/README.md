@@ -1,0 +1,78 @@
+# 71. Simplify Path — v2: Stack of directories
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Stack &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/simplify-path/)
+
+## Problem
+
+Convert an absolute Unix-style `path` to its **canonical** form:
+* `.` means the current directory and `..` the parent directory (staying at `/` if already there);
+* multiple slashes count as one; other names, including `...`, are directory names;
+* the result starts with one `/`, separates directories with single slashes and has no trailing slash.
+
+**Example 1**
+```
+Input:  path = "/home//foo/"
+Output: "/home/foo"
+```
+
+**Example 2**
+```
+Input:  path = "/a/./b/../../c/"
+Output: "/c"
+```
+
+**Example 3**
+```
+Input:  path = "/.../a/../b/c/../d/./"
+Output: "/.../b/d"
+```
+
+**Constraints**
+* `1 <= path.length <= 3000`; letters, digits, `.`, `/`, `_`; starts with `/`.
+
+## Approach: Stack of directories
+
+> Split on '/', push real directory names, pop on '..', ignore '.' and empty parts.
+
+**Stack.** Split on `/`. Skip empty parts and `.`; for `..` pop if possible; otherwise push the name. Join the stack from bottom
+to top with `/`.
+
+* Time: **O(n)** — splitting and joining are linear.
+* Space: **O(n)** — the parts and the stack.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/simplify_path.h` | Interface, with who frees what |
+| `src/simplify_path.c` | Solution |
+| `src/util.h` | Small helpers: min / max, comparators, copies |
+| `src/vec.h` | Growable array and string buffer |
+| `tests/test_simplify_path.c` | Tests |
+| `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
+
+```bash
+make test
+```
+
+The tests run with the address and undefined-behaviour sanitizers, and fail if the code leaks memory.
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-from-the-right](../v1-from-the-right/README.md): From the right (`O(n)` time, `O(n)` space)

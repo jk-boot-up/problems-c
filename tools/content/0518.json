@@ -1,0 +1,31 @@
+{
+ "num": 518,
+ "slug": "coin-change-ii",
+ "title": "Coin Change II",
+ "diff": "Medium",
+ "topic": "1D DP",
+ "cls": "CoinChangeII",
+ "order": 205,
+ "companies": 12,
+ "spec": "Return the number of **combinations** of coins (unlimited supply) that make up `amount`. Order does not matter.\n\n**Example**\n```\namount = 5, coins = [1,2,5] → 4,   amount = 3, coins = [2] → 0,   amount = 10, coins = [10] → 1\n```\n\n**Constraints**\n* `0 <= amount <= 5000`; `1 <= coins.length <= 300`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Recursion over the coins",
+   "idea": "Use the current coin once more, or go to the next one.",
+   "approach": "**Two choices.** By never returning to an earlier coin, each combination is counted in only one order. The same pair of coin and rest is solved many times.\n\n* Time: **O(2^(c + a))** — `c` coins and amount `a`, with two calls per step.\n* Space: **O(c + a)** — recursion depth.",
+   "tc": "exp",
+   "sc": "n",
+   "trace": "function run(t, C) {\n  let n = 0; const P = [], O = []; const V = (i, l) => [A.arr('coins', C, { hl: { [i]: 'cur' } }), A.arr('used', P, { noIdx: true }), A.vars({ left: l, found: n })]; A.step(`Pay ${t}.`, V(-1, t)); const f = (i, l) => { if (!l) { n++; O.push(P.join('+') || 'nothing'); A.step(`${P.join(' + ') || 'Nothing'} is exact.`, V(-1, l), A.arr('combinations', O, { noIdx: true })); return; } if (l < 0) { A.step(`${P.join(' + ')} is too much.`, V(i, l)); return; } if (i === C.length) return; P.push(C[i]); f(i, l - C[i]); P.pop(); f(i + 1, l); }; f(0, t); A.step(`${n} combination${n === 1 ? '' : 's'}.`, A.text('Result', n, 'ok'));\n}\nA.scenario('Amount 5', 'coins 1, 2, 5', () => run(5, [1, 2, 5]));\nA.scenario('Not payable', 'amount 3, coin 2', () => run(3, [2]));"
+  },
+  {
+   "v": "v2",
+   "name": "Unbounded knapsack counting",
+   "idea": "Loop coins on the outside so each combination is counted once, in a fixed coin order.",
+   "approach": "**Coins outer, amounts inner.** `ways[0] = 1`. For each coin `c`, for `a` from `c` up to `amount`: `ways[a] += ways[a - c]`. Because\ncoins are processed one at a time, `1+2` and `2+1` are not both counted.\n\n* Time: **O(coins · amount)** — every pair.\n* Space: **O(amount)** — one array.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(amount, coins) {\n  const ways = [1, ...new Array(amount).fill(0)];\n  A.step('ways[a] counts coin combinations making a. Process one coin type at a time so order does not matter.', A.arr('ways', ways));\n  coins.forEach(c => { for (let a = c; a <= amount; a++) ways[a] += ways[a - c]; A.step(`Allow coin ${c}: ways[a] += ways[a − ${c}].`, A.arr('ways', ways, { hl: Object.fromEntries([...Array(amount - c + 1)].map((_, t) => [c + t, 'sel'])) })); });\n  A.step(`${ways[amount]} combinations make ${amount}.`, A.arr('ways', ways, { hl: { [amount]: 'ok' } }), A.text('Result', ways[amount], 'ok'));\n}\nA.scenario('amount = 5', 'coins = [1,2,5]', () => run(5, [1, 2, 5]));"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "num": 1337,
+ "slug": "the-k-weakest-rows-in-a-matrix",
+ "title": "The K Weakest Rows in a Matrix",
+ "diff": "Easy",
+ "topic": "Binary Search",
+ "cls": "KWeakestRows",
+ "order": 463,
+ "companies": 5,
+ "spec": "Each row of a binary matrix has its soldiers (`1`) before its civilians (`0`). Row `i` is weaker than row `j` if it has fewer soldiers,\nor the same number and `i < j`. Return the indices of the `k` weakest rows, weakest first.\n\n**Example**\n```\n[[1,1,0,0,0],\n [1,1,1,1,0],\n [1,0,0,0,0],\n [1,1,0,0,0],\n [1,1,1,1,1]], k = 3 → [2,0,3]\n```\n\n**Constraints**\n* `2 <= m, n <= 100`, `1 <= k <= m`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Binary search counts + sort",
+   "idea": "Soldiers (1s) come first in each row, so binary search counts them; then sort rows by (count, index).",
+   "approach": "**Count, then order.** Binary search each row for the first `0`; its index is the soldier count. Encode each row as `count * m + index`\nso a plain integer sort orders by count, then by index, and take the first `k`.\n\n* Time: **O(m log n + m log m)** — one binary search per row, then sorting the rows.\n* Space: **O(m)** — one entry per row.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(mat, k) {\n  const m = mat.length, cnt = [];\n  A.step('Each row starts with its soldiers. Binary search for the first civilian to count them.', A.grid('matrix', mat));\n  mat.forEach((row, i) => { let lo = 0, hi = row.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (row[mid]) lo = mid + 1; else hi = mid; } cnt.push(lo); A.step(`Row ${i}: ${lo} soldier${lo === 1 ? '' : 's'}.`, A.grid('matrix', mat, { hl: Object.fromEntries(row.map((_, c) => [`${i},${c}`, c < lo ? 'cur' : 'dim'])) }), A.arr('soldiers', cnt)); });\n  const order = [...Array(m).keys()].sort((a, b) => cnt[a] - cnt[b] || a - b);\n  A.step(`Sort rows by (soldiers, index): [${order}]. Take the first ${k}.`, A.arr('weakest first', order, { hl: Object.fromEntries(order.slice(0, k).map((_, i) => [i, 'ok'])) }), A.text('Result', `[${order.slice(0, k)}]`, 'ok'));\n}\nA.scenario('Example', 'k = 3', () => run([[1, 1, 0, 0, 0], [1, 1, 1, 1, 0], [1, 0, 0, 0, 0], [1, 1, 0, 0, 0], [1, 1, 1, 1, 1]], 3));"
+  },
+  {
+   "v": "v2",
+   "name": "Column by column",
+   "idea": "Rows whose ones end early are found first.",
+   "approach": "**Without sorting.** All ones stand in front. Go through the columns from left to right: a row is weaker if its first 0 comes earlier. In each column, the rows are read from top to bottom, which gives the correct order for equal rows. Rows without a 0 come last. The search can end after `k` rows.\n\n* Time: **O(m · n)** — up to all cells.\n* Space: **O(1)** — besides the result.",
+   "tc": "n2",
+   "sc": "1",
+   "trace": "function run(M, k) {\n  const n = M[0].length, O = [], D = {}; A.step(`Search the ${k} rows whose ones end first.`, A.grid('mat', M)); for (let c = 0; c <= n && O.length < k; c++) { const F = []; M.forEach((q, r) => { if (O.length < k && (c === n || !q[c]) && (!c || q[c - 1])) { O.push(r); F.push(r); } }); F.forEach(r => (D[`${r},${Math.min(c, n - 1)}`] = 'ok')); A.step(`${c === n ? 'Rows without a 0' : `Column ${c}`}: ${F.length ? `row${F.length > 1 ? 's' : ''} ${F.join(' and ')}` : 'no row ends here'}.`, A.grid('mat', M, { hl: { ...(c < n ? Object.fromEntries(M.map((_, r) => [`${r},${c}`, 'sel'])) : {}), ...D } }), A.arr('weakest', O, { noIdx: true })); } A.step('Done.', A.arr('Result', O));\n}\nA.scenario('Three of five', '5 × 5 matrix, k = 3', () => run([[1, 1, 0, 0, 0], [1, 1, 1, 1, 0], [1, 0, 0, 0, 0], [1, 1, 0, 0, 0], [1, 1, 1, 1, 1]], 3));\nA.scenario('Row without zeros', '2 × 2 matrix, k = 2', () => run([[1, 1], [0, 0]], 2));"
+  }
+ ]
+}

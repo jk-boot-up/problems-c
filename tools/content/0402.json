@@ -1,0 +1,31 @@
+{
+ "num": 402,
+ "slug": "remove-k-digits",
+ "title": "Remove K Digits",
+ "diff": "Medium",
+ "topic": "Monotonic Stack",
+ "cls": "RemoveKDigits",
+ "order": 414,
+ "companies": 20,
+ "spec": "Given a non-negative integer as a string `num` and an integer `k`, remove `k` digits so the remaining number is as small as possible.\nReturn it without leading zeros (`\"0\"` if nothing is left).\n\n**Example**\n```\nnum = \"1432219\", k = 3 → \"1219\"\nnum = \"10200\",   k = 1 → \"200\"\nnum = \"10\",      k = 2 → \"0\"\n```\n\n**Constraints**\n* `1 <= k <= num.length <= 10^5`; `num` has no leading zeros except `\"0\"` itself",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Remove one digit at a time",
+   "idea": "Delete the first digit that is larger than its right neighbour, k times.",
+   "approach": "**Greedy rule, repeated.** With equal length, the front digits matter most. The number gets smallest if the first digit with a smaller successor disappears; without one, remove the last digit. Each round searches from the beginning.\n\n* Time: **O(k · n)** — one search and one deletion per round.\n* Space: **O(n)** — the digits.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(s, k) {\n  let d = [...s]; A.step(`Remove ${k} digit${k > 1 ? 's' : ''}.`, A.chars('num', d)); for (let r = 1; r <= k; r++) { let i = 0; while (i + 1 < d.length && d[i] <= d[i + 1]) i++; A.step(i + 1 < d.length ? `Round ${r}: ${d[i]} is larger than ${d[i + 1]}, remove it.` : `Round ${r}: no digit is larger than the next one, remove the last.`, A.chars('num', d, { hl: { [i]: 'bad', [i + 1]: 'cur' } })); d.splice(i, 1); A.step('Rest.', A.chars('num', d.length ? d : ' ')); } const t = d.join('').replace(/^0+/, '') || '0'; A.step(t === d.join('') ? 'There is no leading zero.' : 'Remove leading zeros.', A.chars('num', t)); A.step(`${t}.`, A.text('Result', t, 'ok'));\n}\nA.scenario('Three digits', '\"1432219\", k = 3', () => run('1432219', 3));\nA.scenario('Leading zeros', '\"10200\", k = 1', () => run('10200', 1));"
+  },
+  {
+   "v": "v2",
+   "name": "Monotonic increasing stack",
+   "idea": "Scan left to right; whenever a digit is smaller than the one before it, removing the bigger one earlier helps most.",
+   "approach": "**Greedy with a stack.** A smaller digit should move as far left as possible. Push digits onto a stack; before pushing `d`, pop larger\ndigits while removals remain. Leftover removals come off the end (the stack is then non-decreasing, so the tail is the largest). Finally\nstrip leading zeros.\n\n* Time: **O(n)** — each digit is pushed and popped at most once.\n* Space: **O(n)** — the stack.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(num, k) {\n  const st = [];\n  A.step(`Remove ${k} digits. Keep a stack of digits; a smaller digit kicks out bigger digits before it while removals remain.`, A.chars('num', num), A.stack('kept', st), A.vars({ k }));\n  for (let i = 0; i < num.length; i++) {\n    const d = num[i], popped = [];\n    while (k > 0 && st.length && st[st.length - 1] > d) { popped.push(st.pop()); k--; }\n    st.push(d);\n    A.step(popped.length ? `${d} is smaller than ${popped.join(', ')}: remove ${popped.length === 1 ? 'it' : 'them'}, then keep ${d}.` : `Keep ${d}.`, A.chars('num', num, { hl: { [i]: popped.length ? 'bad' : 'cur' } }), A.stack('kept', st), A.vars({ 'removals left': k }));\n  }\n  if (k) { st.length -= k; A.step(`${k} removal${k > 1 ? 's' : ''} left: drop from the end, where the largest digits are.`, A.stack('kept', st)); }\n  const res = st.join('').replace(/^0+(?=.)/, '') || '0';\n  A.step(`Strip leading zeros: \"${res}\".`, A.text('Result', res, 'ok'));\n}\nA.scenario('Classic', '\"1432219\", k = 3', () => run('1432219', 3));\nA.scenario('Leading zeros', '\"10200\", k = 1', () => run('10200', 1));"
+  }
+ ]
+}

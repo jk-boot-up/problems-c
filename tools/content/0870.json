@@ -1,0 +1,31 @@
+{
+ "num": 870,
+ "slug": "advantage-shuffle",
+ "title": "Advantage Shuffle",
+ "diff": "Medium",
+ "topic": "Greedy",
+ "cls": "AdvantageShuffle",
+ "order": 930,
+ "companies": 4,
+ "spec": "Rearrange `nums1` so that as many indices as possible have `nums1[i] > nums2[i]`. Return any best arrangement.\n\n**Example**\n```\n[2,7,11,15], [1,10,4,11]   → [2,11,7,15]\n[12,24,8,32], [13,25,32,11] → [24,32,8,12]\n```\n\n**Constraints**\n* `1 <= n <= 10^5`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Smallest winner from a sorted map",
+   "idea": "For each opponent, take the smallest of our numbers that is larger.",
+   "approach": "**TreeMap as a multiset.** `higherKey` finds the cheapest winner; if there is none, use the smallest number, which is the least useful for others. The opponents can be handled in any order.\n\n* Time: **O(n log n)** — tree operations per element.\n* Space: **O(n)** — the map.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const s = a.slice().sort((x, y) => x - y), R = b.map(() => ''); let w = 0; A.step('Our numbers, sorted.', A.arr('own', s, { noIdx: true }), A.arr('nums2', b)); b.forEach((y, i) => { const k = s.findIndex(x => x > y), o = k >= 0, j = o ? k : 0, x = s[j]; if (o) w++; A.step(o ? `The smallest number above ${y} is ${x}.` : `Nothing beats ${y}: use the smallest number ${x}.`, A.arr('own', s, { noIdx: true, hl: { [j]: o ? 'ok' : 'bad' } }), A.arr('nums2', b, { hl: { [i]: 'cur' } }), A.vars({ wins: w })); s.splice(j, 1); R[i] = x; }); A.step(`${w} advantages.`, A.arr('Result', R));\n}\nA.scenario('One is sacrificed', '4 numbers', () => run([12, 24, 8, 32], [13, 25, 32, 11]));"
+  },
+  {
+   "v": "v2",
+   "name": "Strongest against strongest",
+   "idea": "Serve the largest opponents first: beat them with the largest number, or sacrifice the smallest.",
+   "approach": "**Two pointers on the sorted numbers.** If our largest number beats the largest opponent, use it there. If it does not, nobody can beat this opponent, so give the smallest number away. Sort the indices of `nums2` to know where each number belongs.\n\n* Time: **O(n log n)** — sorting.\n* Space: **O(n)** — sorted copy and indices.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(a, b) {\n  const s = a.slice().sort((x, y) => x - y), n = a.length, O = b.map((_, i) => i).sort((x, y) => b[y] - b[x]), R = b.map(() => ''); let l = 0, h = n - 1, w = 0; const V = (i, o) => [A.arr('own, sorted', s, { range: [l, h] }), A.arr('nums2', b, { hl: { [i]: o ? 'ok' : 'bad' } }), A.arr('result', R, { hl: { [i]: o ? 'ok' : 'bad' } })]; A.step('Sort our own numbers.', A.arr('own, sorted', s), A.arr('nums2', b)); for (const i of O) { const o = s[h] > b[i], x = o ? s[h--] : s[l++]; if (o) w++; R[i] = x; A.step(o ? `${x} beats the largest remaining opponent ${b[i]}.` : `Nobody beats ${b[i]}: give away the smallest number ${x}.`, V(i, o), A.vars({ wins: w })); } A.step(`${w} advantages.`, A.arr('Result', R));\n}\nA.scenario('One is sacrificed', '4 numbers', () => run([12, 24, 8, 32], [13, 25, 32, 11]));\nA.scenario('All win', '4 numbers', () => run([2, 7, 11, 15], [1, 10, 4, 11]));"
+  }
+ ]
+}

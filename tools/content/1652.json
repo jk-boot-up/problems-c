@@ -1,0 +1,31 @@
+{
+ "num": 1652,
+ "slug": "defuse-the-bomb",
+ "title": "Defuse the Bomb",
+ "diff": "Easy",
+ "topic": "Sliding Window",
+ "cls": "DefuseTheBomb",
+ "order": 652,
+ "companies": 8,
+ "spec": "Replace every number of a circular array at the same time: by the sum of the next `k` numbers if `k > 0`, of the previous `-k` numbers if `k < 0`, and by 0 if `k == 0`.\n\n**Example**\n```\n[5,7,1,4], k = 3  → [12,10,16,13]\n[1,2,3,4], k = 0  → [0,0,0,0]\n[2,4,9,3], k = -2 → [12,5,6,13]\n```\n\n**Constraints**\n* `1 <= n <= 100`, `|k| < n`",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Add up every window",
+   "idea": "Compute each sum on its own.",
+   "approach": "**Direct solution.** For each position, add `|k|` numbers in the right direction.\n\n* Time: **O(n · |k|)** — `|k|` additions per position.\n* Space: **O(n)** — the result.",
+   "tc": "n2",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const n = a.length, o = []; A.step(`Add ${Math.abs(k)} numbers for every position.`, A.arr('code', a)); for (let i = 0; i < n; i++) { const w = [...Array(Math.abs(k)).keys()].map(j => (i + (j + 1) * Math.sign(k) + n) % n); o.push(w.reduce((s, j) => s + a[j], 0)); A.step(`Position ${i}: ${w.map(j => a[j]).join(' + ')} = ${o[i]}.`, A.arr('code', a, { hl: { [i]: 'cur', ...Object.fromEntries(w.map(j => [j, 'ok'])) } }), A.arr('result', o)); } A.step('Done.', A.arr('Result', o));\n}\nA.scenario('Previous two numbers', '[2,4,9,3], k = -2', () => run([2, 4, 9, 3], -2));"
+  },
+  {
+   "v": "v2",
+   "name": "Circular window",
+   "idea": "The sum for the next position is the old one plus one new and minus one old number.",
+   "approach": "**One window for both signs.** For position 0 the window is `1..k` or `n + k..n - 1`. Compute its sum, then move it: add the number after its end, subtract its first one, with indices modulo `n`.\n\n* Time: **O(n)** — constant work per position.\n* Space: **O(n)** — the result.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(a, k) {\n  const n = a.length, z = Math.abs(k), f = k > 0 ? 1 : n + k, o = []; let s = 0; for (let i = 0; i < z; i++) s += a[(f + i) % n]; const W = i => Object.fromEntries([...Array(z).keys()].map(j => [(f + i + j) % n, 'ok'])); A.step(`Each number becomes the sum of the ${z} ${k > 0 ? 'next' : 'previous'} ones.`, A.arr('code', a)); A.step(`The window of position 0 has the sum ${s}.`, A.arr('code', a, { hl: { 0: 'cur', ...W(0) } })); for (let i = 0; i < n; i++) { o.push(s); const x = a[(f + z + i) % n], y = a[(f + i) % n]; A.step(`Position ${i}: ${s}.${i < n - 1 ? ` Then add ${x} and subtract ${y}.` : ''}`, A.arr('code', a, { hl: { [i]: 'cur', ...W(i) } }), A.arr('result', o)); s += x - y; } A.step('Done.', A.arr('Result', o));\n}\nA.scenario('Next three numbers', '[5,7,1,4], k = 3', () => run([5, 7, 1, 4], 3));\nA.scenario('Previous two numbers', '[2,4,9,3], k = -2', () => run([2, 4, 9, 3], -2));"
+  }
+ ]
+}

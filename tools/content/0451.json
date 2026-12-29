@@ -1,0 +1,31 @@
+{
+ "num": 451,
+ "slug": "sort-characters-by-frequency",
+ "title": "Sort Characters By Frequency",
+ "diff": "Medium",
+ "topic": "Sorting",
+ "cls": "FrequencySort",
+ "order": 423,
+ "companies": 14,
+ "spec": "Sort a string so that characters appearing more often come first; equal characters stay together. Among characters with the same count,\nthis project lists them in character-code order.\n\n**Example**\n```\n\"tree\"   → \"eert\"\n\"cccaaa\" → \"aaaccc\"\n\"Aabb\"   → \"bbAa\"\n```\n\n**Constraints**\n* `1 <= s.length <= 5 * 10^5`; letters and digits",
+ "variants": [
+  {
+   "v": "v1",
+   "name": "Sort the characters",
+   "idea": "Count each character and sort all of them by their counts.",
+   "approach": "**Library sort.** Sort the characters of the text by descending count. Equal counts are ordered by the character itself, so that copies stay together.\n\n* Time: **O(n log n)** — sorting all characters.\n* Space: **O(n)** — the list of characters.",
+   "tc": "nlogn",
+   "sc": "n",
+   "trace": "function run(s) {\n  const C = {}; A.step('Count the characters.', A.chars('s', s)); [...s].forEach((c, i) => { C[c] = (C[c] || 0) + 1; A.step(`${c}: ${C[c]}.`, A.chars('s', s, { hl: { [i]: 'cur' } }), A.map('count', C, { hl: c })); }); const r = [...s].sort((a, b) => C[b] - C[a] || (a < b ? -1 : a > b ? 1 : 0)); A.step('Sort by count, equal counts by character.', A.chars('sorted', r), A.map('count', C)); A.step(`${r.join('')}.`, A.text('Result', r.join(''), 'ok'));\n}\nA.scenario('One letter twice', '\"tree\"', () => run('tree'));\nA.scenario('Digits and letters', '\"2a554442\"', () => run('2a554442'));"
+  },
+  {
+   "v": "v2",
+   "name": "Bucket sort by count",
+   "idea": "Count the characters, then bucket them by count and read the buckets from high to low.",
+   "approach": "**Buckets.** Count every character (128 counters). Counts are at most `n`, so put each character in bucket `count`. Walk the buckets\nfrom `n` down to 1 and write each character `count` times.\n\n* Time: **O(n)** — counting, plus `n + 128` bucket work.\n* Space: **O(n)** — the buckets and output.",
+   "tc": "n",
+   "sc": "n",
+   "trace": "function run(s) {\n  const cnt = {}; [...s].forEach(c => (cnt[c] = (cnt[c] || 0) + 1));\n  A.step('Count every character.', A.chars('s', s), A.map('counts', cnt));\n  const buckets = Array.from({ length: s.length + 1 }, () => []);\n  Object.keys(cnt).sort().forEach(c => buckets[cnt[c]].push(c));\n  A.step('Bucket i holds the characters that appear exactly i times.', A.arr('buckets', buckets.map(b => b.join('') || '·')));\n  let out = '';\n  for (let f = s.length; f > 0; f--) if (buckets[f].length) { buckets[f].forEach(c => (out += c.repeat(f))); A.step(`Bucket ${f}: write ${buckets[f].map(c => `'${c}' × ${f}`).join(', ')}.`, A.arr('buckets', buckets.map(b => b.join('') || '·'), { hl: { [f]: 'cur' } }), A.chars('output', out)); }\n  A.step(`Result: \"${out}\".`, A.text('Result', out, 'ok'));\n}\nA.scenario('Example', '\"tree\"', () => run('tree'));\nA.scenario('Mixed', '\"2a554442\"', () => run('2a554442'));"
+  }
+ ]
+}

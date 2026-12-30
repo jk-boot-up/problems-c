@@ -23,6 +23,9 @@ the same 1,100 problems with the same versions, written in C.
 Every version has `animation/index.html`, a single file that works offline: a step-by-step walkthrough with narration that can be turned
 off, a complexity chart, and Light, Medium and Dark themes.
 
+The narration uses the voice "Samantha" by default when the computer has it (Apple devices do), and otherwise another female English voice.
+The voice picked in the player is remembered.
+
 ## 4. Index
 
 `index.html` (searchable) and `README.md` list every problem, version and animation in the best order for learning.

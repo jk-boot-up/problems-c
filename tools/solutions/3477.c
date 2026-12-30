@@ -6,7 +6,7 @@
 int num_of_unplaced_fruits(const int *fruits, const int *baskets, int n);
 //// v1
 int num_of_unplaced_fruits(const int *fruits, const int *baskets, int n) {
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     int unplaced = 0;
     for (int f = 0; f < n; f++) {
         int b = 0;
@@ -20,7 +20,7 @@ int num_of_unplaced_fruits(const int *fruits, const int *baskets, int n) {
 int num_of_unplaced_fruits(const int *fruits, const int *baskets, int n) {
     int size = 1, unplaced = 0;
     while (size < n) size *= 2;
-    int *max = calloc(2 * (size_t)size, sizeof *max); /* segment tree: the root is 1, the leaves begin at size */
+    int *max = xcalloc(2 * (size_t)size, sizeof *max); /* segment tree: the root is 1, the leaves begin at size */
     memcpy(max + size, baskets, (size_t)n * sizeof *max);
     for (int i = size - 1; i > 0; i--) max[i] = imax(max[2 * i], max[2 * i + 1]);
     for (int f = 0; f < n; f++) {

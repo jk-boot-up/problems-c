@@ -3,12 +3,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 char *frequency_sort(const char *s) {
     int count[128] = {0}, n = (int)strlen(s);
     for (int i = 0; i < n; i++) count[(int)s[i]]++;
-    Vec *buckets = calloc((size_t)n + 1, sizeof *buckets); /* buckets[f] = letters that occur f times */
+    Vec *buckets = xcalloc((size_t)n + 1, sizeof *buckets); /* buckets[f] = letters that occur f times */
     for (int c = 0; c < 128; c++) {
         if (count[c] > 0) vec_push(&buckets[count[c]], c);
     }

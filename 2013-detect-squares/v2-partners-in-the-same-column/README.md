@@ -30,6 +30,7 @@ add (11,2): count(11,10) → 2
 |------|----------|
 | `src/detect_squares.h` | Interface, with who frees what |
 | `src/detect_squares.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_detect_squares.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

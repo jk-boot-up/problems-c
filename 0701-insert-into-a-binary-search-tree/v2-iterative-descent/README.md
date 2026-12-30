@@ -29,6 +29,7 @@ root = [4,2,7,1,3], val = 5 → [4,2,7,1,3,5]
 |------|----------|
 | `src/insert_into_bst.h` | Interface, with who frees what |
 | `src/insert_into_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_insert_into_bst.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

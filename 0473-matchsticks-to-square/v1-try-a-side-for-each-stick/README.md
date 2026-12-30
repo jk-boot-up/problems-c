@@ -30,6 +30,7 @@ All matchsticks must be used exactly once, without breaking, to form one square.
 |------|----------|
 | `src/matchstick_square.h` | Interface, with who frees what |
 | `src/matchstick_square.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_matchstick_square.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

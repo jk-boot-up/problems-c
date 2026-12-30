@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
@@ -11,7 +12,7 @@ typedef struct {
 } Project;
 
 int find_maximized_capital(int k, int w, const int *profits, const int *capital, int n) {
-    Project *projects = malloc((size_t)n * sizeof *projects);
+    Project *projects = xmalloc((size_t)n * sizeof *projects);
     for (int i = 0; i < n; i++) projects[i] = (Project){capital[i], profits[i]};
     qsort(projects, (size_t)n, sizeof *projects, cmp_first);
     Heap best = {0}; /* negated profits of the projects we can afford */

@@ -3,7 +3,7 @@
 int longest_palindrome(char *const *words, int n);
 //// v1
 int longest_palindrome(char *const *words, int n) {
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     int length = 0, middle = 0;
     for (int i = 0; i < n; i++) {
         if (used[i]) continue;

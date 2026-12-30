@@ -73,7 +73,7 @@ static void collapse(char *s) {
 static void push(Queue *q, const State *s) {
     if (q->tail == q->capacity) {
         q->capacity = 2 * q->capacity + 16;
-        q->data = realloc(q->data, (size_t)q->capacity * sizeof *q->data);
+        q->data = xrealloc(q->data, (size_t)q->capacity * sizeof *q->data);
     }
     q->data[q->tail++] = *s;
 }

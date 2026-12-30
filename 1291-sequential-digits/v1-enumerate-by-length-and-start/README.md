@@ -32,6 +32,7 @@ the numbers increase with the start, and longer numbers are bigger, so they come
 |------|----------|
 | `src/sequential_digits.h` | Interface, with who frees what |
 | `src/sequential_digits.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_sequential_digits.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

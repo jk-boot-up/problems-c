@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "util.h"
 #include "vec.h"
@@ -9,7 +10,7 @@
 Vec postorder_traversal(const TreeNode *root) {
     Vec out = {0};
     if (!root) return out;
-    const TreeNode **stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    const TreeNode **stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0;
     stack[size++] = root;
     while (size > 0) { /* visits node, right, left */

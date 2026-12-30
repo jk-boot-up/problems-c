@@ -30,6 +30,7 @@ Return the largest sum of a subarray whose elements are all different.
 |------|----------|
 | `src/maximum_erasure_value.h` | Interface, with who frees what |
 | `src/maximum_erasure_value.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_erasure_value.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

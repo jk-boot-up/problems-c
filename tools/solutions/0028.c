@@ -18,7 +18,7 @@ int str_str(const char *haystack, const char *needle) {
 //// v2
 int str_str(const char *haystack, const char *needle) {
     int n = (int)strlen(haystack), m = (int)strlen(needle);
-    int *lps = calloc((size_t)m, sizeof *lps); /* longest proper prefix of needle[0..i] that is also its suffix */
+    int *lps = xcalloc((size_t)m, sizeof *lps); /* longest proper prefix of needle[0..i] that is also its suffix */
     for (int i = 1, len = 0; i < m; ) {
         if (needle[i] == needle[len]) {
             lps[i++] = ++len;

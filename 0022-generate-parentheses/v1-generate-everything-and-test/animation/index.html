@@ -238,6 +238,7 @@ Output: [&quot;((()))&quot;,&quot;(()())&quot;,&quot;(())()&quot;,&quot;()(())&q
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -263,7 +264,7 @@ static void build(char *text, int length, int i, StrVec *out) {
 
 StrVec generate_parenthesis(int n) {
     StrVec out = {0};
-    char *text = malloc((size_t)(2 * n));
+    char *text = xmalloc((size_t)(2 * n));
     build(text, 2 * n, 0, &amp;out);
     free(text);
     return out;

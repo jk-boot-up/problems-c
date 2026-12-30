@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static const int DIRS[4][2] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
@@ -23,7 +24,7 @@ static void collect(State *s, int from, int keys, int steps) {
     if (keys == s->all) s->best = imin(s->best, steps);
     if (keys == s->all || steps >= s->best) return;
     int cells = s->m * s->n, n = s->n;
-    int *distance = malloc((size_t)cells * sizeof *distance), *queue = malloc((size_t)cells * sizeof *queue);
+    int *distance = xmalloc((size_t)cells * sizeof *distance), *queue = xmalloc((size_t)cells * sizeof *queue);
     int head = 0, tail = 0;
     for (int i = 0; i < cells; i++) distance[i] = -1;
     distance[from] = 0;

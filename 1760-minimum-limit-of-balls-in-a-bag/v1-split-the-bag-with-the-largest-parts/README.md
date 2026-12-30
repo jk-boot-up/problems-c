@@ -30,6 +30,7 @@ One operation divides a bag of balls into two non-empty bags. With at most `maxO
 |------|----------|
 | `src/minimum_bag_limit.h` | Interface, with who frees what |
 | `src/minimum_bag_limit.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_minimum_bag_limit.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

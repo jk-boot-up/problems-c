@@ -30,6 +30,7 @@ The beauty of a string is the count of its most frequent letter minus the count 
 |------|----------|
 | `src/substring_beauty.h` | Interface, with who frees what |
 | `src/substring_beauty.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_substring_beauty.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

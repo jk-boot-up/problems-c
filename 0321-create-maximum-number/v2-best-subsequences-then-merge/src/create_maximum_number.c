@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Writes the largest subsequence of the given size to out. */
@@ -30,7 +31,7 @@ static bool greater(const int *a, int m, const int *b, int n) {
 
 void max_number(const int *nums1, int m, const int *nums2, int n, int k, int *out) {
     size_t size = (size_t)k * sizeof(int);
-    int *a = malloc(size), *b = malloc(size), *merged = malloc(size);
+    int *a = xmalloc(size), *b = xmalloc(size), *merged = xmalloc(size);
     memset(out, 0, size);
     for (int from1 = imax(0, k - n); from1 <= imin(k, m); from1++) {
         int from2 = k - from1;

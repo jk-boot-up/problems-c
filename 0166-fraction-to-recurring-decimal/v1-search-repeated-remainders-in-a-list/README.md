@@ -34,6 +34,7 @@ part in parentheses.
 |------|----------|
 | `src/fraction_to_decimal.h` | Interface, with who frees what |
 | `src/fraction_to_decimal.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_fraction_to_decimal.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

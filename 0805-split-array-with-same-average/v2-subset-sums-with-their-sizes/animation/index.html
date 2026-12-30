@@ -238,10 +238,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool split_array_same_average(const int *nums, int n) {
     int total = 0;
     for (int i = 0; i &lt; n; i++) total += nums[i];
-    unsigned *sizes = calloc((size_t)total + 1, sizeof *sizes); /* bit k: k elements can have this sum */
+    unsigned *sizes = xcalloc((size_t)total + 1, sizeof *sizes); /* bit k: k elements can have this sum */
     sizes[0] = 1;
     for (int i = 0; i &lt; n; i++) {
         for (int s = total; s &gt;= nums[i]; s--) sizes[s] |= sizes[s - nums[i]] &lt;&lt; 1;

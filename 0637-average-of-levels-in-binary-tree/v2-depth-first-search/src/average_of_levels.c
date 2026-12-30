@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 typedef struct {
@@ -19,10 +20,10 @@ static void visit(const TreeNode *node, int depth, Level *levels, int *count) {
 }
 
 double *average_of_levels(const TreeNode *root, int *out_n) {
-    Level *levels = calloc((size_t)tree_size(root), sizeof *levels);
+    Level *levels = xcalloc((size_t)tree_size(root), sizeof *levels);
     int count = 0;
     visit(root, 0, levels, &count);
-    double *out = malloc((size_t)count * sizeof *out);
+    double *out = xmalloc((size_t)count * sizeof *out);
     for (int i = 0; i < count; i++) out[i] = levels[i].sum / levels[i].nodes;
     free(levels);
     *out_n = count;

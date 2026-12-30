@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static bool reaches(const int *a, const int *b) {
@@ -22,7 +23,7 @@ static int detonate(int (*bombs)[3], int n, int i, bool *gone) {
 }
 
 int maximum_detonation(int (*bombs)[3], int n) {
-    bool *gone = malloc((size_t)n * sizeof *gone);
+    bool *gone = xmalloc((size_t)n * sizeof *gone);
     int best = 0;
     for (int i = 0; i < n; i++) {
         memset(gone, 0, (size_t)n * sizeof *gone);

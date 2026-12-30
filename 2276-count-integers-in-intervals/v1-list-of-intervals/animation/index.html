@@ -237,6 +237,7 @@ add(5,8), count() → 8</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 struct CountIntervals {
@@ -244,7 +245,7 @@ struct CountIntervals {
     int size, capacity, count;
 };
 
-CountIntervals *count_intervals_create(void) { return calloc(1, sizeof(CountIntervals)); }
+CountIntervals *count_intervals_create(void) { return xcalloc(1, sizeof(CountIntervals)); }
 
 void count_intervals_add(CountIntervals *c, int left, int right) {
     int kept = 0, new_left = left, new_right = right;
@@ -261,7 +262,7 @@ void count_intervals_add(CountIntervals *c, int left, int right) {
     }
     if (kept == c-&gt;capacity) {
         c-&gt;capacity = 2 * c-&gt;capacity + 8;
-        c-&gt;intervals = realloc(c-&gt;intervals, (size_t)c-&gt;capacity * sizeof *c-&gt;intervals);
+        c-&gt;intervals = xrealloc(c-&gt;intervals, (size_t)c-&gt;capacity * sizeof *c-&gt;intervals);
     }
     c-&gt;intervals[kept][0] = new_left;
     c-&gt;intervals[kept][1] = new_right;

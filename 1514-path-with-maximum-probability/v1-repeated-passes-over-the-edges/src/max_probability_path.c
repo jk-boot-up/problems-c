@@ -3,8 +3,10 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 double max_probability(int n, int (*edges)[2], int count, const double *prob, int start, int end) {
-    double *best = calloc((size_t)n, sizeof *best);
+    double *best = xcalloc((size_t)n, sizeof *best);
     best[start] = 1;
     bool changed = true;
     while (changed) {

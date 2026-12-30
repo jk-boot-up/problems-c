@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 struct Bank {
     int n;
     long long balance[];
@@ -12,7 +14,7 @@ struct Bank {
 static bool exists(const Bank *bank, int account) { return account >= 1 && account <= bank->n; }
 
 Bank *bank_create(const long long *balance, int n) {
-    Bank *bank = malloc(sizeof *bank + (size_t)n * sizeof *balance);
+    Bank *bank = xmalloc(sizeof *bank + (size_t)n * sizeof *balance);
     bank->n = n;
     memcpy(bank->balance, balance, (size_t)n * sizeof *balance);
     return bank;

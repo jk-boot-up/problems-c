@@ -3,7 +3,7 @@
 int candy(const int *ratings, int n);
 //// v1
 int candy(const int *ratings, int n) {
-    int *candies = malloc((size_t)n * sizeof *candies);
+    int *candies = xmalloc((size_t)n * sizeof *candies);
     for (int i = 0; i < n; i++) candies[i] = 1;
     bool changed = true;
     while (changed) {
@@ -25,7 +25,7 @@ int candy(const int *ratings, int n) {
 }
 //// v2
 int candy(const int *ratings, int n) {
-    int *candies = malloc((size_t)n * sizeof *candies);
+    int *candies = xmalloc((size_t)n * sizeof *candies);
     for (int i = 0; i < n; i++) {
         candies[i] = i > 0 && ratings[i] > ratings[i - 1] ? candies[i - 1] + 1 : 1;
     }

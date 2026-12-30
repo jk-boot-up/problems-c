@@ -3,11 +3,12 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int two_city_sched_cost(int (*costs)[2], int n) {
     int half = n / 2;
-    int *best = malloc((size_t)(half + 1) * sizeof *best); /* best[a]: lowest total with a people in A so far */
+    int *best = xmalloc((size_t)(half + 1) * sizeof *best); /* best[a]: lowest total with a people in A so far */
     best[0] = 0;
     for (int a = 1; a <= half; a++) best[a] = INT_MAX / 2; /* not possible yet */
     for (int i = 0; i < n; i++) {

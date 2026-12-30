@@ -2,10 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 void solve(int m, int n, char board[m][n + 1]) {
-    int *stack = malloc((size_t)(m * n) * sizeof *stack), top = 0; /* cell (r, c) is stored as r * n + c */
+    int *stack = xmalloc((size_t)(m * n) * sizeof *stack), top = 0; /* cell (r, c) is stored as r * n + c */
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             if ((r == 0 || c == 0 || r == m - 1 || c == n - 1) && board[r][c] == 'O') {

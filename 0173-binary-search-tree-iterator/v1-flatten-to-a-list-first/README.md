@@ -35,6 +35,7 @@ next() → 3, next() → 7, hasNext() → true, next() → 9, next() → 15, nex
 |------|----------|
 | `src/bst_iterator.h` | Interface, with who frees what |
 | `src/bst_iterator.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_bst_iterator.c` | Tests |

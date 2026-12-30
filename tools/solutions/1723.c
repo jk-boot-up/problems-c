@@ -23,7 +23,7 @@ static void assign(const int *jobs, int i, int *time, int k, int max, int *best)
 }
 
 int minimum_time_required(const int *jobs, int n, int k) {
-    int *sorted = copy_ints(jobs, n), *time = calloc((size_t)k, sizeof *time), best = INT_MAX;
+    int *sorted = copy_ints(jobs, n), *time = xcalloc((size_t)k, sizeof *time), best = INT_MAX;
     sort_ints(sorted, n);
     assign(sorted, n - 1, time, k, 0, &best);
     free(sorted);
@@ -32,7 +32,7 @@ int minimum_time_required(const int *jobs, int n, int k) {
 }
 //// v2
 int minimum_time_required(const int *jobs, int n, int k) {
-    int all = 1 << n, *sum = calloc((size_t)all, sizeof *sum); /* total time of each set of jobs */
+    int all = 1 << n, *sum = xcalloc((size_t)all, sizeof *sum); /* total time of each set of jobs */
     for (int mask = 1; mask < all; mask++) sum[mask] = sum[mask & (mask - 1)] + jobs[__builtin_ctz((unsigned)mask)];
     int *time = copy_ints(sum, all); /* one worker does everything */
     for (int worker = 2; worker <= k; worker++) {

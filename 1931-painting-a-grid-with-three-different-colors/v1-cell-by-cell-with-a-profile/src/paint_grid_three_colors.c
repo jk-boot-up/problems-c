@@ -3,13 +3,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 #define MOD 1000000007
 
 int color_the_grid(int m, int n) {
     int size = 1;
     for (int i = 0; i < m; i++) size *= 3;
-    long long *ways = calloc((size_t)size, sizeof *ways); /* index: the last m colors in base 3, the newest digit last */
-    long long *next = malloc((size_t)size * sizeof *next), total = 0;
+    long long *ways = xcalloc((size_t)size, sizeof *ways); /* index: the last m colors in base 3, the newest digit last */
+    long long *next = xmalloc((size_t)size * sizeof *next), total = 0;
     ways[0] = 1;
     for (int cell = 0; cell < m * n; cell++) {
         memset(next, 0, (size_t)size * sizeof *next);

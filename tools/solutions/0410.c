@@ -3,9 +3,9 @@
 int split_array(const int *nums, int n, int k);
 //// v1
 int split_array(const int *nums, int n, int k) {
-    int *prefix = calloc((size_t)n + 1, sizeof *prefix);
+    int *prefix = xcalloc((size_t)n + 1, sizeof *prefix);
     for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + nums[i];
-    int (*best)[n + 1] = malloc(((size_t)k + 1) * sizeof *best); /* best[j][i]: the first i numbers in j parts */
+    int (*best)[n + 1] = xmalloc(((size_t)k + 1) * sizeof *best); /* best[j][i]: the first i numbers in j parts */
     for (int j = 0; j <= k; j++) {
         for (int i = 0; i <= n; i++) best[j][i] = INT_MAX; /* not possible */
     }

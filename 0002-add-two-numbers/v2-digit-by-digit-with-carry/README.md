@@ -38,6 +38,7 @@ either list has nodes or a carry remains. A dummy head keeps the code simple.
 |------|----------|
 | `src/add_two_numbers.h` | Interface, with who frees what |
 | `src/add_two_numbers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_add_two_numbers.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

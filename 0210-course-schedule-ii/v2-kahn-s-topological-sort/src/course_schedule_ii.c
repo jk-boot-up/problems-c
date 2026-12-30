@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 Vec find_order(int num_courses, int (*prerequisites)[2], int n) {
-    Vec *next = calloc((size_t)num_courses, sizeof *next), order = {0};
-    int *indegree = calloc((size_t)num_courses, sizeof *indegree);
+    Vec *next = xcalloc((size_t)num_courses, sizeof *next), order = {0};
+    int *indegree = xcalloc((size_t)num_courses, sizeof *indegree);
     for (int i = 0; i < n; i++) {
         vec_push(&next[prerequisites[i][1]], prerequisites[i][0]);
         indegree[prerequisites[i][0]]++;

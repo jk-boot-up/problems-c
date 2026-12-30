@@ -30,6 +30,7 @@ n = 1 → 1
 |------|----------|
 | `src/beautiful_arrangement.h` | Interface, with who frees what |
 | `src/beautiful_arrangement.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_beautiful_arrangement.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

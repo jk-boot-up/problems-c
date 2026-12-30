@@ -3,13 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static int by_end(const void *a, const void *b) { return cmp_int((const int *)a + 1, (const int *)b + 1); }
 
 int max_two_events(int (*events)[3], int n) {
     size_t size = (size_t)n * sizeof *events;
-    int (*starting)[3] = malloc(size), (*ending)[3] = malloc(size); /* sorted by start and by end */
+    int (*starting)[3] = xmalloc(size), (*ending)[3] = xmalloc(size); /* sorted by start and by end */
     memcpy(starting, events, size);
     memcpy(ending, events, size);
     qsort(starting, (size_t)n, sizeof *starting, cmp_first);

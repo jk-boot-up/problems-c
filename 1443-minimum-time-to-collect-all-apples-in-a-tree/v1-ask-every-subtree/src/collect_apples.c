@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 /* Returns the time needed inside the subtree of the node. */
@@ -18,7 +19,7 @@ static int subtree_time(const Vec *graph, const bool *has_apple, int node, int p
 }
 
 int min_time(int n, int (*edges)[2], const bool *has_apple) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);

@@ -31,6 +31,7 @@ n = 6, [[0,1],[0,2],[0,3],[1,2]]       → -1
 |------|----------|
 | `src/connect_network.h` | Interface, with who frees what |
 | `src/connect_network.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_connect_network.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

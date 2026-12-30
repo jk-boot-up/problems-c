@@ -238,6 +238,7 @@ cursorLeft(2) → &quot;&quot;, cursorRight(6) → &quot;practi&quot;</code></pr
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -255,7 +256,7 @@ static void write_tail(const TextEditor *e, char out[11]) {
     out[length] = &#x27;\0&#x27;;
 }
 
-TextEditor *text_editor_create(void) { return calloc(1, sizeof(TextEditor)); }
+TextEditor *text_editor_create(void) { return xcalloc(1, sizeof(TextEditor)); }
 
 void text_editor_add(TextEditor *e, const char *text) { sb_str(&amp;e-&gt;left, text); }
 

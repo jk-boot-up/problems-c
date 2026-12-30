@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -26,7 +27,7 @@ static void visit(State *s, int u, int parent) {
 
 Vec2 critical_connections(int n, int (*connections)[2], int count) {
     size_t size = (size_t)n;
-    State s = {.graph = calloc(size, sizeof(Vec)), .order = calloc(size, sizeof(int)), .low = calloc(size, sizeof(int))};
+    State s = {.graph = xcalloc(size, sizeof(Vec)), .order = xcalloc(size, sizeof(int)), .low = xcalloc(size, sizeof(int))};
     for (int i = 0; i < count; i++) {
         vec_push(&s.graph[connections[i][0]], connections[i][1]);
         vec_push(&s.graph[connections[i][1]], connections[i][0]);

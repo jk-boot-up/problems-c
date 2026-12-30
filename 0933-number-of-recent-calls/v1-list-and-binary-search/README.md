@@ -30,6 +30,7 @@ ping(1) → 1, ping(100) → 2, ping(3001) → 3, ping(3002) → 3
 |------|----------|
 | `src/recent_counter.h` | Interface, with who frees what |
 | `src/recent_counter.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_recent_counter.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

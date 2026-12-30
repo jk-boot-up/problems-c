@@ -238,11 +238,13 @@ Output: levels linked as  1 → null,  2 → 3 → null,  4 → 5 → 7 → NULL
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 static int count(const Node *n) { return n ? 1 + count(n-&gt;left) + count(n-&gt;right) : 0; }
 
 Node *connect(Node *root) {
     if (!root) return NULL;
-    Node **queue = malloc((size_t)count(root) * sizeof *queue);
+    Node **queue = xmalloc((size_t)count(root) * sizeof *queue);
     int head = 0, tail = 0;
     queue[tail++] = root;
     while (head &lt; tail) {

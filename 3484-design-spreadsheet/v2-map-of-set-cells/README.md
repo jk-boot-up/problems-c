@@ -32,6 +32,7 @@ resetCell("A1"), getValue("=A1+B2") → 15
 |------|----------|
 | `src/spreadsheet.h` | Interface, with who frees what |
 | `src/spreadsheet.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_spreadsheet.c` | Tests |

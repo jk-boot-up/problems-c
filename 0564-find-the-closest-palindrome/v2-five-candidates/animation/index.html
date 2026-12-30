@@ -240,6 +240,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef unsigned long long Number; /* one candidate for 18 digits has 20 digits */
 
 /* Returns the palindrome with so many digits that begins with the prefix. */
@@ -266,7 +268,7 @@ char *nearest_palindromic(const char *n) {
         best = c;
         distance = now;
     }
-    char *out = malloc(24);
+    char *out = xmalloc(24);
     snprintf(out, 24, &quot;%llu&quot;, best);
     return out;
 }</code></pre></details>

@@ -238,6 +238,7 @@ routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12  → 
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;vec.h&quot;
 
@@ -256,7 +257,7 @@ int num_buses_to_destination(const Vec *routes, int n, int source, int target) {
             vec_push(&amp;buses_at.data[map_get(&amp;index_of, stop, 0)], b);
         }
     }
-    bool *used = calloc((size_t)n + 1, sizeof *used);
+    bool *used = xcalloc((size_t)n + 1, sizeof *used);
     int result = -1;
     if (map_has(&amp;index_of, source)) vec_push(&amp;queue, source);
     map_add(&amp;seen, source);

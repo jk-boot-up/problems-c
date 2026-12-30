@@ -29,6 +29,7 @@ Return the middle node of a linked list; with two middle nodes, return the secon
 |------|----------|
 | `src/middle_of_linked_list.h` | Interface, with who frees what |
 | `src/middle_of_linked_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_middle_of_linked_list.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

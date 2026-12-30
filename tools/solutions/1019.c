@@ -7,7 +7,7 @@ int *next_larger_nodes(const ListNode *head, int *size);
 //// v1
 int *next_larger_nodes(const ListNode *head, int *size) {
     *size = list_length(head);
-    int *answer = calloc((size_t)*size + 1, sizeof *answer), i = 0;
+    int *answer = xcalloc((size_t)*size + 1, sizeof *answer), i = 0;
     for (const ListNode *a = head; a; a = a->next, i++) {
         const ListNode *b = a->next;
         while (b && b->val <= a->val) b = b->next;
@@ -19,7 +19,7 @@ int *next_larger_nodes(const ListNode *head, int *size) {
 int *next_larger_nodes(const ListNode *head, int *size) {
     Vec values = {0}, waiting = {0}; /* waiting: indices of the nodes without an answer */
     for (const ListNode *node = head; node; node = node->next) vec_push(&values, node->val);
-    int *answer = calloc((size_t)values.len + 1, sizeof *answer);
+    int *answer = xcalloc((size_t)values.len + 1, sizeof *answer);
     for (int i = 0; i < values.len; i++) {
         while (waiting.len > 0 && values.data[vec_top(&waiting)] < values.data[i]) {
             answer[vec_pop(&waiting)] = values.data[i];

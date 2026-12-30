@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 static int sum(const char *s) {
@@ -248,7 +249,7 @@ static int sum(const char *s) {
 
 int minimum_delete_sum(const char *s1, const char *s2) {
     int m = (int)strlen(s1), n = (int)strlen(s2);
-    int (*keep)[n + 1] = calloc((size_t)m + 1, sizeof *keep); /* most valuable common subsequence of the first i and j letters */
+    int (*keep)[n + 1] = xcalloc((size_t)m + 1, sizeof *keep); /* most valuable common subsequence of the first i and j letters */
     for (int i = 1; i &lt;= m; i++) {
         for (int j = 1; j &lt;= n; j++) {
             keep[i][j] = imax(keep[i - 1][j], keep[i][j - 1]);

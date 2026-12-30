@@ -30,6 +30,7 @@ next(100)=1, next(80)=1, next(60)=1, next(70)=2, next(60)=1, next(75)=4, next(85
 |------|----------|
 | `src/stock_spanner.h` | Interface, with who frees what |
 | `src/stock_spanner.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_stock_spanner.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

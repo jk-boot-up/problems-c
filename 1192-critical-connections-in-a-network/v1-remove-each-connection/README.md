@@ -30,6 +30,7 @@ n = 2, [[0,1]]                   → [[0,1]]
 |------|----------|
 | `src/critical_connections.h` | Interface, with who frees what |
 | `src/critical_connections.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_critical_connections.c` | Tests |

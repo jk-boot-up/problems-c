@@ -30,6 +30,7 @@ digit. Return the `n`-th term.
 |------|----------|
 | `src/count_and_say.h` | Interface, with who frees what |
 | `src/count_and_say.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_count_and_say.c` | Tests |

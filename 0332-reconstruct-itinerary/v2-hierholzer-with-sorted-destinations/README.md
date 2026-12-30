@@ -33,6 +33,7 @@ Dead ends are therefore placed last, which is why the greedy choice still uses e
 |------|----------|
 | `src/reconstruct_itinerary.h` | Interface, with who frees what |
 | `src/reconstruct_itinerary.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |

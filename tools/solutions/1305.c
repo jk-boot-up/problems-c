@@ -19,7 +19,7 @@ Vec get_all_elements(const TreeNode *root1, const TreeNode *root2) {
 //// v2
 static Vec inorder(const TreeNode *root) {
     Vec out = {0};
-    const TreeNode **stack = malloc((size_t)(tree_size(root) + 1) * sizeof *stack), *cur = root;
+    const TreeNode **stack = xmalloc((size_t)(tree_size(root) + 1) * sizeof *stack), *cur = root;
     int size = 0;
     while (cur || size > 0) {
         for (; cur; cur = cur->left) stack[size++] = cur;

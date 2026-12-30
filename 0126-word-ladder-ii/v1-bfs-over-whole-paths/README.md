@@ -31,6 +31,7 @@ word on the same level. Stop after the level in which `endWord` appears.
 |------|----------|
 | `src/word_ladder_ii.h` | Interface, with who frees what |
 | `src/word_ladder_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_word_ladder_ii.c` | Tests |

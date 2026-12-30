@@ -31,6 +31,7 @@ Output: an identical but separate graph
 |------|----------|
 | `src/clone_graph.h` | Interface, with who frees what |
 | `src/clone_graph.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_clone_graph.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

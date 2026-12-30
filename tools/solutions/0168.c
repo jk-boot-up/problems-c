@@ -9,7 +9,7 @@ char *convert_to_title(int column) {
         index -= size;
         size *= 26;
     }
-    char *title = malloc((size_t)length + 1);
+    char *title = xmalloc((size_t)length + 1);
     title[length] = '\0';
     for (int i = length - 1; i >= 0; i--) {
         title[i] = (char)('A' + index % 26);

@@ -29,6 +29,7 @@ ParkingSystem(1, 1, 0): addCar(1) → true, addCar(2) → true, addCar(3) → fa
 |------|----------|
 | `src/parking_system.h` | Interface, with who frees what |
 | `src/parking_system.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_parking_system.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

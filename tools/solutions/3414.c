@@ -57,13 +57,13 @@ static bool beats(const Choice *a, const Choice *b) {
 }
 
 Vec maximum_weight(int (*intervals)[3], int n) {
-    int (*order)[2] = malloc((size_t)n * sizeof *order); /* {right end, index} */
+    int (*order)[2] = xmalloc((size_t)n * sizeof *order); /* {right end, index} */
     for (int i = 0; i < n; i++) {
         order[i][0] = intervals[i][1];
         order[i][1] = i;
     }
     qsort(order, (size_t)n, sizeof *order, cmp_first);
-    Choice (*best)[5] = calloc((size_t)n + 1, sizeof *best); /* best[i][c]: up to c of the first i intervals */
+    Choice (*best)[5] = xcalloc((size_t)n + 1, sizeof *best); /* best[i][c]: up to c of the first i intervals */
     for (int i = 0; i < n; i++) {
         const int *interval = intervals[order[i][1]];
         int lo = 0, hi = i; /* number of intervals that end before this one starts */

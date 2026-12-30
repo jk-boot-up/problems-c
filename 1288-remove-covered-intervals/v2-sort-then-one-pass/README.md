@@ -30,6 +30,7 @@ Interval `[a,b)` is covered by `[c,d)` if `c <= a` and `b <= d`. Remove all cove
 |------|----------|
 | `src/covered_intervals.h` | Interface, with who frees what |
 | `src/covered_intervals.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_covered_intervals.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -30,6 +30,7 @@ Task `[actual, minimum]` can only be started with at least `minimum` energy and 
 |------|----------|
 | `src/minimum_effort.h` | Interface, with who frees what |
 | `src/minimum_effort.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_minimum_effort.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

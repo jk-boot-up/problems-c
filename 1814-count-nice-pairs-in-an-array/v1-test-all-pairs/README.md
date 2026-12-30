@@ -30,6 +30,7 @@
 |------|----------|
 | `src/nice_pairs.h` | Interface, with who frees what |
 | `src/nice_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_nice_pairs.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

@@ -30,6 +30,7 @@ All `words` have the same length. Build `target` from left to right: each letter
 |------|----------|
 | `src/ways_to_form_target.h` | Interface, with who frees what |
 | `src/ways_to_form_target.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_ways_to_form_target.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

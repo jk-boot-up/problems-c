@@ -3,13 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 Vec find_anagrams(const char *s, const char *p) {
     Vec out = {0};
     int n = (int)strlen(s), k = (int)strlen(p);
-    char *wanted = copy_str(p), *part = malloc((size_t)k);
+    char *wanted = copy_str(p), *part = xmalloc((size_t)k);
     qsort(wanted, (size_t)k, 1, cmp_char);
     for (int i = 0; i + k <= n; i++) {
         memcpy(part, s + i, (size_t)k);

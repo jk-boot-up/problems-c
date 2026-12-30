@@ -239,6 +239,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;tree_node.h&quot;
 
@@ -262,7 +263,7 @@ static int number_of(const TreeNode *node, State *s) {
 }
 
 const TreeNode **find_duplicate_subtrees(const TreeNode *root, int *count) {
-    State s = {.out = malloc(((size_t)tree_size(root) + 1) * sizeof *s.out)};
+    State s = {.out = xmalloc(((size_t)tree_size(root) + 1) * sizeof *s.out)};
     number_of(root, &amp;s);
     smap_free(&amp;s.numbers);
     map_free(&amp;s.seen);

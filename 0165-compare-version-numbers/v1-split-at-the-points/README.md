@@ -30,6 +30,7 @@ counts as 0. Return `-1`, `0` or `1`.
 |------|----------|
 | `src/compare_version_numbers.h` | Interface, with who frees what |
 | `src/compare_version_numbers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_compare_version_numbers.c` | Tests |

@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int shortest_subarray(const int *nums, int n, int k) {
-    long long *prefix = calloc((size_t)n + 1, sizeof *prefix);
-    int *starts = malloc(((size_t)n + 1) * sizeof *starts), head = 0, tail = 0, best = n + 1;
+    long long *prefix = xcalloc((size_t)n + 1, sizeof *prefix);
+    int *starts = xmalloc(((size_t)n + 1) * sizeof *starts), head = 0, tail = 0, best = n + 1;
     for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + nums[i];
     for (int j = 0; j <= n; j++) {
         while (head < tail && prefix[j] - prefix[starts[head]] >= k) best = imin(best, j - starts[head++]);

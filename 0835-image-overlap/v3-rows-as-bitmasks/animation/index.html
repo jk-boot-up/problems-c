@@ -237,11 +237,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 /* Returns each row as a number with one bit per cell. The caller frees them. */
 static unsigned *rows(int n, int image[n][n]) {
-    unsigned *rows = calloc((size_t)n, sizeof *rows);
+    unsigned *rows = xcalloc((size_t)n, sizeof *rows);
     for (int i = 0; i &lt; n * n; i++) rows[i / n] = rows[i / n] &lt;&lt; 1 | (unsigned)image[i / n][i % n];
     return rows;
 }

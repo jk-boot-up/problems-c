@@ -37,6 +37,7 @@ getAverageTime("Leyton","Waterloo") → 11.0
 |------|----------|
 | `src/underground_system.h` | Interface, with who frees what |
 | `src/underground_system.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

@@ -2,9 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 Node *copy_random_list(Node *head) {
     for (Node *n = head; n; n = n->next->next) { /* A -> A' -> B -> B' */
-        Node *copy = malloc(sizeof *copy);
+        Node *copy = xmalloc(sizeof *copy);
         *copy = (Node){n->val, n->next, NULL};
         n->next = copy;
     }

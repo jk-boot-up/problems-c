@@ -31,6 +31,7 @@ Remove the shortest subarray (possibly empty, but not the whole array) so that t
 |------|----------|
 | `src/sum_divisible_by_p.h` | Interface, with who frees what |
 | `src/sum_divisible_by_p.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_sum_divisible_by_p.c` | Tests |

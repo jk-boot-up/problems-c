@@ -30,6 +30,7 @@ n = 2, [[2,1],[1,8],[2,6]]                    → 2
 |------|----------|
 | `src/cinema_seats.h` | Interface, with who frees what |
 | `src/cinema_seats.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_cinema_seats.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

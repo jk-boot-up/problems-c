@@ -31,6 +31,7 @@ A subarray is good if its first and last element differ by exactly `k`. Return t
 |------|----------|
 | `src/good_subarray_sum.h` | Interface, with who frees what |
 | `src/good_subarray_sum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_good_subarray_sum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

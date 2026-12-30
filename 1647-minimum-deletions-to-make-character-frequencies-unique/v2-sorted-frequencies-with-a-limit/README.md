@@ -31,6 +31,7 @@ Delete as few characters as possible so that no two different letters have the s
 |------|----------|
 | `src/unique_frequencies.h` | Interface, with who frees what |
 | `src/unique_frequencies.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_unique_frequencies.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

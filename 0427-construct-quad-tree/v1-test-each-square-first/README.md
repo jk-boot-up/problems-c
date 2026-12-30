@@ -32,6 +32,7 @@ Output: an internal node with four leaves 0, 1, 1, 0
 |------|----------|
 | `src/construct_quad_tree.h` | Interface, with who frees what |
 | `src/construct_quad_tree.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_construct_quad_tree.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

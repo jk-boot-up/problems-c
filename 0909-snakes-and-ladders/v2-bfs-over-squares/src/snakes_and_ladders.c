@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int snakes_and_ladders(int n, int board[n][n]) {
     int target = n * n, head = 0, tail = 0;
-    int *dist = malloc((size_t)(target + 1) * sizeof *dist), *queue = malloc((size_t)target * sizeof *queue);
+    int *dist = xmalloc((size_t)(target + 1) * sizeof *dist), *queue = xmalloc((size_t)target * sizeof *queue);
     for (int s = 0; s <= target; s++) dist[s] = -1;
     dist[1] = 0;
     queue[tail++] = 1;

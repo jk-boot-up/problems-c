@@ -18,7 +18,7 @@ static int subtree_time(const Vec *graph, const bool *has_apple, int node, int p
 }
 
 int min_time(int n, int (*edges)[2], const bool *has_apple) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);
@@ -30,12 +30,12 @@ int min_time(int n, int (*edges)[2], const bool *has_apple) {
 }
 //// v2
 int min_time(int n, int (*edges)[2], const bool *has_apple) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);
     }
-    int *parent = calloc((size_t)n, sizeof *parent), *queue = malloc((size_t)n * sizeof *queue), tail = 0, total = 0;
+    int *parent = xcalloc((size_t)n, sizeof *parent), *queue = xmalloc((size_t)n * sizeof *queue), tail = 0, total = 0;
     queue[tail++] = 0;
     for (int head = 0; head < tail; head++) {
         int u = queue[head];
@@ -46,7 +46,7 @@ int min_time(int n, int (*edges)[2], const bool *has_apple) {
             queue[tail++] = v;
         }
     }
-    bool *marked = calloc((size_t)n, sizeof *marked);
+    bool *marked = xcalloc((size_t)n, sizeof *marked);
     marked[0] = true;
     for (int i = 0; i < n; i++) {
         for (int u = i; has_apple[i] && !marked[u]; u = parent[u]) {

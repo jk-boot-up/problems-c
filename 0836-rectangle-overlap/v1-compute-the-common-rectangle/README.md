@@ -31,6 +31,7 @@ A rectangle is `[x1, y1, x2, y2]` with the lower left and the upper right corner
 |------|----------|
 | `src/rectangle_overlap.h` | Interface, with who frees what |
 | `src/rectangle_overlap.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_rectangle_overlap.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

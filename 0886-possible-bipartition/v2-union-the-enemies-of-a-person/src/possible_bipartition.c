@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static int find(int *parent, int x) {
     while (parent[x] != x) x = parent[x] = parent[parent[x]];
     return x;
@@ -15,7 +17,7 @@ static void add_enemy(int *parent, int *enemy, int a, int b) {
 }
 
 bool possible_bipartition(int n, int (*dislikes)[2], int count) {
-    int *parent = malloc(((size_t)n + 1) * sizeof *parent), *enemy = calloc((size_t)n + 1, sizeof *enemy);
+    int *parent = xmalloc(((size_t)n + 1) * sizeof *parent), *enemy = xcalloc((size_t)n + 1, sizeof *enemy);
     bool possible = true;
     for (int i = 0; i <= n; i++) parent[i] = i;
     for (int i = 0; i < count && possible; i++) {

@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 /* Places the numbers from x down to 1 and keeps the largest complete sequence in best. */
 static void place(int *sequence, int *best, int size, int x) {
     if (x == 0) {
@@ -21,7 +23,7 @@ static void place(int *sequence, int *best, int size, int x) {
 }
 
 void construct_distanced_sequence(int n, int *out) {
-    int size = 2 * n - 1, *sequence = calloc((size_t)size, sizeof *sequence);
+    int size = 2 * n - 1, *sequence = xcalloc((size_t)size, sizeof *sequence);
     memset(out, 0, (size_t)size * sizeof *out);
     place(sequence, out, size, n);
     free(sequence);

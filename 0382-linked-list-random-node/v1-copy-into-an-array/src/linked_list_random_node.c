@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "list_node.h"
 #include "vec.h"
 
@@ -10,7 +11,7 @@ struct RandomNode {
 };
 
 RandomNode *random_node_create(const ListNode *head) {
-    RandomNode *r = calloc(1, sizeof *r);
+    RandomNode *r = xcalloc(1, sizeof *r);
     for (; head; head = head->next) vec_push(&r->values, head->val);
     return r;
 }

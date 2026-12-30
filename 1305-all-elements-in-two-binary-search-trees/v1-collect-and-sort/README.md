@@ -30,6 +30,7 @@ root1 = [1,null,8], root2 = [8,1]  → [1,1,8,8]
 |------|----------|
 | `src/all_elements_two_bst.h` | Interface, with who frees what |
 | `src/all_elements_two_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

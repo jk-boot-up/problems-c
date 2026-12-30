@@ -31,6 +31,7 @@ Given distinct integers `arr`, return every pair `[a, b]` with `a < b` whose dif
 |------|----------|
 | `src/minimum_abs_difference.h` | Interface, with who frees what |
 | `src/minimum_abs_difference.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_minimum_abs_difference.c` | Tests |

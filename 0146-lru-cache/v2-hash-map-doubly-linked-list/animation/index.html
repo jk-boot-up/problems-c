@@ -239,6 +239,7 @@ put(4,4) evicts 1; get(1) → -1; get(3) → 3; get(4) → 4</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 
 typedef struct Node {
@@ -270,7 +271,7 @@ static Node *find(const LRUCache *cache, int key) {
 }
 
 LRUCache *lru_cache_create(int capacity) {
-    LRUCache *cache = calloc(1, sizeof *cache);
+    LRUCache *cache = xcalloc(1, sizeof *cache);
     cache-&gt;capacity = capacity;
     cache-&gt;head.next = &amp;cache-&gt;tail;
     cache-&gt;tail.prev = &amp;cache-&gt;head;
@@ -290,7 +291,7 @@ void lru_cache_put(LRUCache *cache, int key, int value) {
     if (n) {
         unlink_node(n);
     } else {
-        n = malloc(sizeof *n);
+        n = xmalloc(sizeof *n);
         n-&gt;key = key;
         map_put(&amp;cache-&gt;nodes, key, (long long)(intptr_t)n);
     }

@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static int sum(const char *s) {
@@ -13,7 +14,7 @@ static int sum(const char *s) {
 
 int minimum_delete_sum(const char *s1, const char *s2) {
     int m = (int)strlen(s1), n = (int)strlen(s2);
-    int (*keep)[n + 1] = calloc((size_t)m + 1, sizeof *keep); /* most valuable common subsequence of the first i and j letters */
+    int (*keep)[n + 1] = xcalloc((size_t)m + 1, sizeof *keep); /* most valuable common subsequence of the first i and j letters */
     for (int i = 1; i <= m; i++) {
         for (int j = 1; j <= n; j++) {
             keep[i][j] = imax(keep[i - 1][j], keep[i][j - 1]);

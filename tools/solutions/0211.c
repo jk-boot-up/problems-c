@@ -13,7 +13,7 @@ struct WordDictionary {
     StrVec by_length[MAX_LENGTH + 1];
 };
 
-WordDictionary *word_dictionary_create(void) { return calloc(1, sizeof(WordDictionary)); }
+WordDictionary *word_dictionary_create(void) { return xcalloc(1, sizeof(WordDictionary)); }
 
 void word_dictionary_add_word(WordDictionary *d, const char *word) {
     strvec_push(&d->by_length[strlen(word)], copy_str(word));
@@ -46,7 +46,7 @@ struct WordDictionary { /* a node of the trie; the root is the dictionary itself
     bool end;
 };
 
-WordDictionary *word_dictionary_create(void) { return calloc(1, sizeof(WordDictionary)); }
+WordDictionary *word_dictionary_create(void) { return xcalloc(1, sizeof(WordDictionary)); }
 
 void word_dictionary_add_word(WordDictionary *d, const char *word) {
     for (; *word; word++) {

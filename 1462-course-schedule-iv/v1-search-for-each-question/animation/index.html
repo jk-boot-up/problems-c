@@ -239,6 +239,7 @@ numCourses = 3, prerequisites = [[1,2],[1,0],[2,0]], queries = [[1,0],[1,2]] →
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 static bool reaches(const Vec *later, int from, int to, bool *seen) {
@@ -252,8 +253,8 @@ static bool reaches(const Vec *later, int from, int to, bool *seen) {
 }
 
 void check_if_prerequisite(int n, int (*prerequisites)[2], int pre_count, int (*queries)[2], int query_count, bool *out) {
-    Vec *later = calloc((size_t)n, sizeof *later);
-    bool *seen = malloc((size_t)n * sizeof *seen);
+    Vec *later = xcalloc((size_t)n, sizeof *later);
+    bool *seen = xmalloc((size_t)n * sizeof *seen);
     for (int i = 0; i &lt; pre_count; i++) vec_push(&amp;later[prerequisites[i][0]], prerequisites[i][1]);
     for (int i = 0; i &lt; query_count; i++) {
         memset(seen, 0, (size_t)n * sizeof *seen);

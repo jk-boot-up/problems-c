@@ -33,6 +33,7 @@ result digit as a new head node, which builds the answer in the right order.
 |------|----------|
 | `src/add_two_numbers_ii.h` | Interface, with who frees what |
 | `src/add_two_numbers_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_add_two_numbers_ii.c` | Tests |

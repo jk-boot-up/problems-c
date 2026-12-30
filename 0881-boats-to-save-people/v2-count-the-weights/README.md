@@ -30,6 +30,7 @@ people = [1,2], limit = 3 → 1,   [3,2,2,1], limit = 3 → 3,   [3,5,3,4], limi
 |------|----------|
 | `src/boats_to_save_people.h` | Interface, with who frees what |
 | `src/boats_to_save_people.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_boats_to_save_people.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

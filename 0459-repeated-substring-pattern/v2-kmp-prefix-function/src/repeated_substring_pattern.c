@@ -4,9 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 bool repeated_substring_pattern(const char *s) {
     int n = (int)strlen(s);
-    int *lps = calloc((size_t)n, sizeof *lps); /* longest border of each beginning */
+    int *lps = xcalloc((size_t)n, sizeof *lps); /* longest border of each beginning */
     for (int i = 1, len = 0; i < n;) {
         if (s[i] == s[len]) lps[i++] = ++len;
         else if (len > 0) len = lps[len - 1];

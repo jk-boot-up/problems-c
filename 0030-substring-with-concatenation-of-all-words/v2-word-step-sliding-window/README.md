@@ -46,6 +46,7 @@ appears too often, drop words from the left until it doesn't. When the window ho
 |------|----------|
 | `src/substring_concatenation.h` | Interface, with who frees what |
 | `src/substring_concatenation.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

@@ -1,7 +1,6 @@
 #include "copy_random_list.h"
 
-#include <stdlib.h>
-
+#include "alloc.h"
 #include "hash_map.h"
 
 static Node *copy_of(const HashMap *copies, const Node *node) {
@@ -11,7 +10,7 @@ static Node *copy_of(const HashMap *copies, const Node *node) {
 Node *copy_random_list(Node *head) {
     HashMap copies = {0}; /* address of a node -> address of its copy */
     for (Node *n = head; n; n = n->next) {
-        Node *copy = malloc(sizeof *copy);
+        Node *copy = xmalloc(sizeof *copy);
         copy->val = n->val;
         map_put(&copies, (long long)(intptr_t)n, (long long)(intptr_t)copy);
     }

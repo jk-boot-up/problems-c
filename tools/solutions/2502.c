@@ -15,7 +15,7 @@ struct MemoryAllocator {
 };
 
 MemoryAllocator *memory_allocator_create(int n) {
-    MemoryAllocator *m = calloc(1, sizeof *m + (size_t)n * sizeof m->owner[0]);
+    MemoryAllocator *m = xcalloc(1, sizeof *m + (size_t)n * sizeof m->owner[0]);
     m->n = n;
     return m;
 }
@@ -78,8 +78,8 @@ static void insert_block(MemoryAllocator *m, Block block) {
 }
 
 MemoryAllocator *memory_allocator_create(int n) {
-    MemoryAllocator *m = calloc(1, sizeof *m);
-    m->blocks = malloc((size_t)(n / 2 + 1) * sizeof(Block));
+    MemoryAllocator *m = xcalloc(1, sizeof *m);
+    m->blocks = xmalloc((size_t)(n / 2 + 1) * sizeof(Block));
     m->blocks[m->size++] = (Block){0, n};
     return m;
 }

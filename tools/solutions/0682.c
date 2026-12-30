@@ -28,7 +28,7 @@ int cal_points(char *const *operations, int n) {
 }
 //// v2
 int cal_points(char *const *operations, int n) {
-    int *scores = malloc((size_t)n * sizeof *scores), size = 0, total = 0;
+    int *scores = xmalloc((size_t)n * sizeof *scores), size = 0, total = 0;
     for (int i = 0; i < n; i++) {
         const char *op = operations[i];
         if (*op == 'C') {

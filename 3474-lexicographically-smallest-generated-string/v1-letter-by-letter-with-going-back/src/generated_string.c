@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Completes the word, which has place letters; n and m are the lengths of both strings. */
@@ -24,7 +25,7 @@ static bool extend(char *word, int place, const char *str1, int n, const char *s
 
 char *generate_string(const char *str1, const char *str2) {
     int n = (int)strlen(str1), m = (int)strlen(str2);
-    char *word = calloc((size_t)(n + m), 1);
+    char *word = xcalloc((size_t)(n + m), 1);
     if (!extend(word, 0, str1, n, str2, m)) word[0] = '\0';
     return word;
 }

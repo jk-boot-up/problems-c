@@ -32,6 +32,7 @@ away those that have ended, and attend the one with the earliest end. When the h
 |------|----------|
 | `src/max_events_attended.h` | Interface, with who frees what |
 | `src/max_events_attended.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_max_events_attended.c` | Tests |

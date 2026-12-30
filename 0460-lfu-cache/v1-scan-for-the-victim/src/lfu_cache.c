@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 typedef struct {
@@ -15,7 +16,7 @@ struct LFUCache {
 };
 
 LFUCache *lfu_cache_create(int capacity) {
-    LFUCache *cache = calloc(1, sizeof *cache + (size_t)capacity * sizeof(Entry));
+    LFUCache *cache = xcalloc(1, sizeof *cache + (size_t)capacity * sizeof(Entry));
     cache->capacity = capacity;
     return cache;
 }

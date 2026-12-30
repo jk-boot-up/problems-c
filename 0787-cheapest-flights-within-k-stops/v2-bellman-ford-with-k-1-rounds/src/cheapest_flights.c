@@ -4,11 +4,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int find_cheapest_price(int n, int (*flights)[3], int count, int src, int dst, int k) {
     size_t bytes = (size_t)n * sizeof(int);
-    int *cost = malloc(bytes), *next = malloc(bytes);
+    int *cost = xmalloc(bytes), *next = xmalloc(bytes);
     for (int i = 0; i < n; i++) cost[i] = INT_MAX;
     cost[src] = 0;
     for (int round = 0; round <= k; round++) { /* every round allows one flight more */

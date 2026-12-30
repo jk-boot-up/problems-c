@@ -29,6 +29,7 @@ numRows = 5 → [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]
 |------|----------|
 | `src/pascals_triangle.h` | Interface, with who frees what |
 | `src/pascals_triangle.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_pascals_triangle.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

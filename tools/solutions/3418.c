@@ -20,7 +20,7 @@ static int profit(int m, int n, int coins[m][n], int memo[m][n][3], int r, int c
 }
 
 int maximum_amount(int m, int n, int coins[m][n]) {
-    int (*memo)[n][3] = malloc((size_t)m * sizeof *memo);
+    int (*memo)[n][3] = xmalloc((size_t)m * sizeof *memo);
     for (int i = 0; i < m * n * 3; i++) memo[i / 3 / n][i / 3 % n][i % 3] = INT_MIN;
     int result = profit(m, n, coins, memo, 0, 0, 2);
     free(memo);
@@ -28,7 +28,7 @@ int maximum_amount(int m, int n, int coins[m][n]) {
 }
 //// v2
 int maximum_amount(int m, int n, int coins[m][n]) {
-    int (*best)[3] = malloc(((size_t)n + 1) * sizeof *best); /* best[0]: border on the left */
+    int (*best)[3] = xmalloc(((size_t)n + 1) * sizeof *best); /* best[0]: border on the left */
     for (int c = 0; c <= n; c++) {
         for (int k = 0; k < 3; k++) best[c][k] = c == 1 ? 0 : INT_MIN / 2; /* the first cell needs a predecessor */
     }

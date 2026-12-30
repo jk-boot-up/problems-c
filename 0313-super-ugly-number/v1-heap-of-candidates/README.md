@@ -32,6 +32,7 @@ n = 1,  primes = [2,3,5]     → 1
 |------|----------|
 | `src/super_ugly_number.h` | Interface, with who frees what |
 | `src/super_ugly_number.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_super_ugly_number.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

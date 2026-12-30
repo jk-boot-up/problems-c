@@ -30,6 +30,7 @@ Split a linked list into `k` consecutive parts whose lengths differ by at most o
 |------|----------|
 | `src/split_list_to_parts.h` | Interface, with who frees what |
 | `src/split_list_to_parts.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_split_list_to_parts.c` | Tests |

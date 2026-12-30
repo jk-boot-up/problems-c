@@ -30,6 +30,7 @@ Return the smallest area of a rectangle with sides parallel to the axes whose fo
 |------|----------|
 | `src/minimum_area_rectangle.h` | Interface, with who frees what |
 | `src/minimum_area_rectangle.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_minimum_area_rectangle.c` | Tests |

@@ -3,12 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 /* Returns whether the last cell can be reached without a difference above limit. */
 static bool reaches(int m, int n, int h[m][n], int limit) {
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *stack = malloc((size_t)(m * n) * sizeof *stack), size = 0;
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *stack = xmalloc((size_t)(m * n) * sizeof *stack), size = 0;
     seen[0] = true;
     stack[size++] = 0;
     while (size > 0) {

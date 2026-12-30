@@ -236,8 +236,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int num_rescue_boats(const int *people, int n, int limit) {
-    int *count = calloc((size_t)limit + 1, sizeof *count);
+    int *count = xcalloc((size_t)limit + 1, sizeof *count);
     for (int i = 0; i &lt; n; i++) count[people[i]]++;
     int boats = 0, left = n, light = 1, heavy = limit;
     while (left &gt; 0) {

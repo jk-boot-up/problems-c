@@ -31,6 +31,7 @@ In an `n x n` grid, 1 marks a thief. The safeness of a path from the top-left to
 |------|----------|
 | `src/safest_path_in_grid.h` | Interface, with who frees what |
 | `src/safest_path_in_grid.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_safest_path_in_grid.c` | Tests |

@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Returns each row as a number with one bit per cell. The caller frees them. */
 static unsigned *rows(int n, int image[n][n]) {
-    unsigned *rows = calloc((size_t)n, sizeof *rows);
+    unsigned *rows = xcalloc((size_t)n, sizeof *rows);
     for (int i = 0; i < n * n; i++) rows[i / n] = rows[i / n] << 1 | (unsigned)image[i / n][i % n];
     return rows;
 }

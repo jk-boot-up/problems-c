@@ -241,12 +241,13 @@ Output: 5</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;list_node.h&quot;
 #include &quot;util.h&quot;
 
 ListNode *reverse_between(ListNode *head, int left, int right) {
     int n = list_length(head), k = 0;
-    ListNode **nodes = malloc((size_t)n * sizeof *nodes);
+    ListNode **nodes = xmalloc((size_t)n * sizeof *nodes);
     for (ListNode *node = head; node; node = node-&gt;next) nodes[k++] = node;
     for (int i = left - 1, j = right - 1; i &lt; j; i++, j--) swap_int(&amp;nodes[i]-&gt;val, &amp;nodes[j]-&gt;val);
     free(nodes);

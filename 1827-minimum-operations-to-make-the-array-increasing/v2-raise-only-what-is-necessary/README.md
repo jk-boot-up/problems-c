@@ -30,6 +30,7 @@ One operation adds 1 to an element. Return the smallest number of operations tha
 |------|----------|
 | `src/make_array_increasing.h` | Interface, with who frees what |
 | `src/make_array_increasing.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_make_array_increasing.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -3,10 +3,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 bool can_visit_all_rooms(const Vec *rooms, int n) {
-    bool *open = calloc((size_t)n, sizeof *open);
+    bool *open = xcalloc((size_t)n, sizeof *open);
     open[0] = true;
     int count = 1, before = 0;
     while (count > before) {

@@ -16,7 +16,7 @@ static int cost(const int *v, int i, int j) {
 int min_score_triangulation(const int *values, int n) { return cost(values, 0, n - 1); }
 //// v2
 int min_score_triangulation(const int *values, int n) {
-    int (*cost)[n] = calloc((size_t)n, sizeof *cost); /* cost[i][j]: for the part with the corners i to j */
+    int (*cost)[n] = xcalloc((size_t)n, sizeof *cost); /* cost[i][j]: for the part with the corners i to j */
     for (int i = n - 3; i >= 0; i--) {
         for (int j = i + 2; j < n; j++) {
             cost[i][j] = INT_MAX;

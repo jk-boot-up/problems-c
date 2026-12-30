@@ -32,6 +32,7 @@ climbs so far. When the bricks go negative, the walk ends.
 |------|----------|
 | `src/furthest_building.h` | Interface, with who frees what |
 | `src/furthest_building.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_furthest_building.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

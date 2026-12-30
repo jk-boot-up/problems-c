@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 typedef struct {
@@ -11,7 +12,7 @@ typedef struct {
 } Stack;
 
 static Stack start(const TreeNode *root) {
-    Stack s = {malloc((size_t)tree_size(root) * sizeof *s.nodes), 1};
+    Stack s = {xmalloc((size_t)tree_size(root) * sizeof *s.nodes), 1};
     s.nodes[0] = root;
     return s;
 }

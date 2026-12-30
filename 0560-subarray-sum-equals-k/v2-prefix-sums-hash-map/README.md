@@ -30,6 +30,7 @@ how many times each prefix sum occurred in a `HashMap` (starting with `0 → 1`)
 |------|----------|
 | `src/subarray_sum_equals_k.h` | Interface, with who frees what |
 | `src/subarray_sum_equals_k.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_subarray_sum_equals_k.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

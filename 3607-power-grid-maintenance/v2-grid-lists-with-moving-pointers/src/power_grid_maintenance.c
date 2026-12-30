@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 static int find(int *parent, int x) {
@@ -12,9 +13,9 @@ static int find(int *parent, int x) {
 
 Vec process_queries(int c, int (*connections)[2], int m, int (*queries)[2], int count) {
     size_t size = (size_t)c + 1;
-    int *parent = malloc(size * sizeof *parent), *next = calloc(size, sizeof *next);
-    Vec *members = calloc(size, sizeof *members), answers = {0}; /* the stations of each grid in ascending order */
-    bool *off = calloc(size, sizeof *off);
+    int *parent = xmalloc(size * sizeof *parent), *next = xcalloc(size, sizeof *next);
+    Vec *members = xcalloc(size, sizeof *members), answers = {0}; /* the stations of each grid in ascending order */
+    bool *off = xcalloc(size, sizeof *off);
     for (int i = 0; i <= c; i++) parent[i] = i;
     for (int i = 0; i < m; i++) parent[find(parent, connections[i][0])] = find(parent, connections[i][1]);
     for (int i = 1; i <= c; i++) vec_push(&members[find(parent, i)], i);

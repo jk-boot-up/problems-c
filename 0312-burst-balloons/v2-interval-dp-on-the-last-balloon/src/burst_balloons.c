@@ -3,14 +3,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_coins(const int *nums, int n) {
     int size = n + 2;
-    int *a = malloc((size_t)size * sizeof *a); /* nums with a 1 at both ends */
+    int *a = xmalloc((size_t)size * sizeof *a); /* nums with a 1 at both ends */
     a[0] = a[size - 1] = 1;
     memcpy(a + 1, nums, (size_t)n * sizeof *a);
-    int (*dp)[size] = calloc((size_t)size, sizeof *dp); /* dp[l][r] = most coins from the balloons between l and r */
+    int (*dp)[size] = xcalloc((size_t)size, sizeof *dp); /* dp[l][r] = most coins from the balloons between l and r */
     for (int gap = 2; gap < size; gap++) {
         for (int l = 0; l + gap < size; l++) {
             int r = l + gap;

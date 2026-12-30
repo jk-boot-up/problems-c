@@ -10,7 +10,7 @@ typedef struct {
 } Call;
 
 void exclusive_time(int n, char *const *logs, int count, int *time) {
-    Call *calls = malloc((size_t)count * sizeof *calls);
+    Call *calls = xmalloc((size_t)count * sizeof *calls);
     int size = 0;
     memset(time, 0, (size_t)n * sizeof *time);
     for (int i = 0; i < count; i++) {
@@ -29,7 +29,7 @@ void exclusive_time(int n, char *const *logs, int count, int *time) {
 }
 //// v2
 void exclusive_time(int n, char *const *logs, int count, int *time) {
-    int *stack = malloc((size_t)count * sizeof *stack), size = 0, from = 0;
+    int *stack = xmalloc((size_t)count * sizeof *stack), size = 0, from = 0;
     memset(time, 0, (size_t)n * sizeof *time);
     for (int i = 0; i < count; i++) {
         int id, t;

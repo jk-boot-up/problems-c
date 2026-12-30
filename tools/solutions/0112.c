@@ -9,7 +9,7 @@ typedef struct {
 
 bool has_path_sum(const TreeNode *root, int target_sum) {
     if (!root) return false;
-    Entry *stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    Entry *stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0;
     bool found = false;
     stack[size++] = (Entry){root, root->val};

@@ -239,6 +239,7 @@ allocate(1,1) → 6, freeMemory(1) → 3, allocate(10,2) → -1, freeMemory(7) �
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;vec.h&quot;
 
@@ -277,8 +278,8 @@ static void insert_block(MemoryAllocator *m, Block block) {
 }
 
 MemoryAllocator *memory_allocator_create(int n) {
-    MemoryAllocator *m = calloc(1, sizeof *m);
-    m-&gt;blocks = malloc((size_t)(n / 2 + 1) * sizeof(Block));
+    MemoryAllocator *m = xcalloc(1, sizeof *m);
+    m-&gt;blocks = xmalloc((size_t)(n / 2 + 1) * sizeof(Block));
     m-&gt;blocks[m-&gt;size++] = (Block){0, n};
     return m;
 }

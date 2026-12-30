@@ -4,11 +4,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 char *common_chars(char *const *words, int n) {
-    char **rest = malloc((size_t)n * sizeof *rest); /* copies; a crossed out letter becomes '-' */
+    char **rest = xmalloc((size_t)n * sizeof *rest); /* copies; a crossed out letter becomes '-' */
     for (int i = 0; i < n; i++) rest[i] = copy_str(words[i]);
     StrBuf out = {0};
     for (const char *c = words[0]; *c; c++) {

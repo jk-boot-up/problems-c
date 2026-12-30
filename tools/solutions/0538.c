@@ -11,7 +11,7 @@ static void collect(TreeNode *node, TreeNode **nodes, int *size) {
 
 TreeNode *convert_bst(TreeNode *root) {
     if (!root) return NULL;
-    TreeNode **nodes = malloc((size_t)tree_size(root) * sizeof *nodes);
+    TreeNode **nodes = xmalloc((size_t)tree_size(root) * sizeof *nodes);
     int size = 0;
     collect(root, nodes, &size);
     for (int i = size - 2; i >= 0; i--) nodes[i]->val += nodes[i + 1]->val;

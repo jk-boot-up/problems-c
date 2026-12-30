@@ -30,6 +30,7 @@ centres, expand `l--, r++` while `s[l] == s[r]` and keep the longest.
 |------|----------|
 | `src/longest_palindromic_substring.h` | Interface, with who frees what |
 | `src/longest_palindromic_substring.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_palindromic_substring.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

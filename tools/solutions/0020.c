@@ -21,7 +21,7 @@ bool is_valid(const char *s) {
 }
 //// v2
 bool is_valid(const char *s) {
-    char *stack = malloc(strlen(s) + 1); /* the closers we still expect */
+    char *stack = xmalloc(strlen(s) + 1); /* the closers we still expect */
     int top = 0;
     bool ok = true;
     for (; *s && ok; s++) {

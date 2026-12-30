@@ -29,6 +29,7 @@ Using each character of `text` at most once, how many times can you form the wor
 |------|----------|
 | `src/maximum_balloons.h` | Interface, with who frees what |
 | `src/maximum_balloons.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_balloons.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

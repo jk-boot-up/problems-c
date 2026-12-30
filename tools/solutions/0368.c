@@ -28,7 +28,7 @@ Vec largest_divisible_subset(const int *nums, int n) {
 //// v2
 Vec largest_divisible_subset(const int *nums, int n) {
     int *sorted = copy_ints(nums, n), last = 0;
-    int *size = calloc((size_t)n, sizeof *size), *before = malloc((size_t)n * sizeof *before); /* the chain up to each number */
+    int *size = xcalloc((size_t)n, sizeof *size), *before = xmalloc((size_t)n * sizeof *before); /* the chain up to each number */
     sort_ints(sorted, n);
     for (int i = 0; i < n; i++) {
         before[i] = -1;

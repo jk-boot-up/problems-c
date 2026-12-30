@@ -36,6 +36,7 @@ Output: 2
 |------|----------|
 | `src/maximum_depth.h` | Interface, with who frees what |
 | `src/maximum_depth.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_depth.c` | Tests |

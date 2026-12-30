@@ -4,7 +4,7 @@ int max_coins(const int *nums, int n);
 //// v1
 int max_coins(const int *nums, int n) {
     int most = 0;
-    int *rest = malloc((size_t)n * sizeof *rest);
+    int *rest = xmalloc((size_t)n * sizeof *rest);
     for (int i = 0; i < n; i++) { /* burst balloon i first */
         int coins = nums[i] * (i > 0 ? nums[i - 1] : 1) * (i + 1 < n ? nums[i + 1] : 1);
         int left = 0;
@@ -19,10 +19,10 @@ int max_coins(const int *nums, int n) {
 //// v2
 int max_coins(const int *nums, int n) {
     int size = n + 2;
-    int *a = malloc((size_t)size * sizeof *a); /* nums with a 1 at both ends */
+    int *a = xmalloc((size_t)size * sizeof *a); /* nums with a 1 at both ends */
     a[0] = a[size - 1] = 1;
     memcpy(a + 1, nums, (size_t)n * sizeof *a);
-    int (*dp)[size] = calloc((size_t)size, sizeof *dp); /* dp[l][r] = most coins from the balloons between l and r */
+    int (*dp)[size] = xcalloc((size_t)size, sizeof *dp); /* dp[l][r] = most coins from the balloons between l and r */
     for (int gap = 2; gap < size; gap++) {
         for (int l = 0; l + gap < size; l++) {
             int r = l + gap;

@@ -6,7 +6,7 @@
 int max_profit_assignment(const int *difficulty, const int *profit, int n, const int *worker, int m);
 //// v1
 int max_profit_assignment(const int *difficulty, const int *profit, int n, const int *worker, int m) {
-    int (*jobs)[2] = malloc((size_t)n * sizeof *jobs), *abilities = copy_ints(worker, m); /* {difficulty, profit} */
+    int (*jobs)[2] = xmalloc((size_t)n * sizeof *jobs), *abilities = copy_ints(worker, m); /* {difficulty, profit} */
     for (int i = 0; i < n; i++) {
         jobs[i][0] = difficulty[i];
         jobs[i][1] = profit[i];
@@ -26,7 +26,7 @@ int max_profit_assignment(const int *difficulty, const int *profit, int n, const
 int max_profit_assignment(const int *difficulty, const int *profit, int n, const int *worker, int m) {
     int max = 0, total = 0;
     for (int i = 0; i < m; i++) max = imax(max, worker[i]);
-    int *best = calloc((size_t)max + 1, sizeof *best); /* best profit up to each difficulty */
+    int *best = xcalloc((size_t)max + 1, sizeof *best); /* best profit up to each difficulty */
     for (int i = 0; i < n; i++) {
         if (difficulty[i] <= max) best[difficulty[i]] = imax(best[difficulty[i]], profit[i]);
     }

@@ -24,7 +24,7 @@ struct MyLinkedList {
     int size;
 };
 
-MyLinkedList *my_linked_list_create(void) { return calloc(1, sizeof(MyLinkedList)); }
+MyLinkedList *my_linked_list_create(void) { return xcalloc(1, sizeof(MyLinkedList)); }
 
 /* Returns the node in front of the index. */
 static Node *before(MyLinkedList *l, int index) {
@@ -42,7 +42,7 @@ int my_linked_list_get(const MyLinkedList *l, int index) {
 
 void my_linked_list_add_at_index(MyLinkedList *l, int index, int val) {
     if (index > l->size) return;
-    Node *b = before(l, index), *node = malloc(sizeof *node);
+    Node *b = before(l, index), *node = xmalloc(sizeof *node);
     *node = (Node){val, b->next};
     b->next = node;
     l->size++;
@@ -77,7 +77,7 @@ struct MyLinkedList {
 };
 
 MyLinkedList *my_linked_list_create(void) {
-    MyLinkedList *l = calloc(1, sizeof *l);
+    MyLinkedList *l = xcalloc(1, sizeof *l);
     l->first.next = &l->last;
     l->last.prev = &l->first;
     return l;
@@ -102,7 +102,7 @@ int my_linked_list_get(const MyLinkedList *l, int index) {
 
 void my_linked_list_add_at_index(MyLinkedList *l, int index, int val) {
     if (index > l->size) return;
-    Node *after = (Node *)node_at(l, imax(index, 0)), *node = malloc(sizeof *node);
+    Node *after = (Node *)node_at(l, imax(index, 0)), *node = xmalloc(sizeof *node);
     *node = (Node){val, after->prev, after};
     after->prev->next = node;
     after->prev = node;

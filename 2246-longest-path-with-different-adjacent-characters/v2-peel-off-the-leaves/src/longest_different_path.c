@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int longest_path(const int *parent, int n, const char *s) {
-    int *open = calloc((size_t)n, sizeof *open), *chain = malloc((size_t)n * sizeof *chain), best = 1;
+    int *open = xcalloc((size_t)n, sizeof *open), *chain = xmalloc((size_t)n * sizeof *chain), best = 1;
     for (int i = 1; i < n; i++) open[parent[i]]++;
     for (int i = 0; i < n; i++) chain[i] = 1;
     for (int leaf = 0; leaf < n; leaf++) {

@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_distance(int n, int grid[n][n]) {
     int far = 2 * n, best = 0;
-    int (*d)[n + 2] = malloc((size_t)(n + 2) * sizeof *d); /* with a border around the grid */
+    int (*d)[n + 2] = xmalloc((size_t)(n + 2) * sizeof *d); /* with a border around the grid */
     for (int r = 0; r < n + 2; r++) {
         for (int c = 0; c < n + 2; c++) d[r][c] = far;
     }

@@ -238,6 +238,7 @@ getNewsFeed(1) → [6,5]; unfollow(1,2); getNewsFeed(1) → [5]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;vec.h&quot;
 
@@ -250,7 +251,7 @@ static long long pair(int follower_id, int followee_id) {
     return (long long)follower_id &lt;&lt; 32 | followee_id;
 }
 
-Twitter *twitter_create(void) { return calloc(1, sizeof(Twitter)); }
+Twitter *twitter_create(void) { return xcalloc(1, sizeof(Twitter)); }
 
 void twitter_post_tweet(Twitter *t, int user_id, int tweet_id) {
     vec_push(&amp;t-&gt;users, user_id);

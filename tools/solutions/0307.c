@@ -14,7 +14,7 @@ struct NumArray {
 };
 
 NumArray *num_array_create(const int *nums, int n) {
-    NumArray *a = malloc(sizeof *a);
+    NumArray *a = xmalloc(sizeof *a);
     a->values = copy_ints(nums, n);
     return a;
 }
@@ -50,8 +50,8 @@ static int prefix(const NumArray *a, int i) {
 }
 
 NumArray *num_array_create(const int *nums, int n) {
-    NumArray *a = malloc(sizeof *a);
-    *a = (NumArray){n, copy_ints(nums, n), calloc((size_t)n + 1, sizeof(int))};
+    NumArray *a = xmalloc(sizeof *a);
+    *a = (NumArray){n, copy_ints(nums, n), xcalloc((size_t)n + 1, sizeof(int))};
     for (int i = 0; i < n; i++) add(a, i + 1, nums[i]);
     return a;
 }

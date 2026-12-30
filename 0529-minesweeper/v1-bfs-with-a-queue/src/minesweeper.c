@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 void update_board(int m, int n, char board[m][n + 1], int row, int col) {
@@ -9,7 +10,7 @@ void update_board(int m, int n, char board[m][n + 1], int row, int col) {
         board[row][col] = 'X';
         return;
     }
-    int *queue = malloc((size_t)(m * n) * sizeof *queue), head = 0, tail = 0;
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue), head = 0, tail = 0;
     queue[tail++] = row * n + col;
     board[row][col] = 'B';
     while (head < tail) {

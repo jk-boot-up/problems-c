@@ -8,8 +8,8 @@ int schedule_course(int (*courses)[2], int n);
 static int cmp_deadline(const void *a, const void *b) { return cmp_int((const int *)a + 1, (const int *)b + 1); }
 
 int schedule_course(int (*courses)[2], int n) {
-    int (*by_deadline)[2] = malloc((size_t)n * sizeof *by_deadline), most = 0;
-    int *finish = calloc((size_t)n + 1, sizeof *finish); /* shortest time for each number of courses */
+    int (*by_deadline)[2] = xmalloc((size_t)n * sizeof *by_deadline), most = 0;
+    int *finish = xcalloc((size_t)n + 1, sizeof *finish); /* shortest time for each number of courses */
     memcpy(by_deadline, courses, (size_t)n * sizeof *by_deadline);
     qsort(by_deadline, (size_t)n, sizeof *by_deadline, cmp_deadline);
     for (int i = 0; i < n; i++) {
@@ -28,7 +28,7 @@ int schedule_course(int (*courses)[2], int n) {
 static int cmp_deadline(const void *a, const void *b) { return cmp_int((const int *)a + 1, (const int *)b + 1); }
 
 int schedule_course(int (*courses)[2], int n) {
-    int (*by_deadline)[2] = malloc((size_t)n * sizeof *by_deadline);
+    int (*by_deadline)[2] = xmalloc((size_t)n * sizeof *by_deadline);
     memcpy(by_deadline, courses, (size_t)n * sizeof *by_deadline);
     qsort(by_deadline, (size_t)n, sizeof *by_deadline, cmp_deadline);
     Heap taken = {0}; /* negative durations, so that the longest is on top */

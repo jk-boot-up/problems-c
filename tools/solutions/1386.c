@@ -6,7 +6,7 @@
 int max_number_of_families(int n, int (*reserved)[2], int count);
 //// v1
 int max_number_of_families(int n, int (*reserved)[2], int count) {
-    int (*seats)[2] = malloc((size_t)count * sizeof *seats), families = 2 * n;
+    int (*seats)[2] = xmalloc((size_t)count * sizeof *seats), families = 2 * n;
     memcpy(seats, reserved, (size_t)count * sizeof *seats);
     qsort(seats, (size_t)count, sizeof *seats, cmp_first);
     for (int i = 0; i < count;) {

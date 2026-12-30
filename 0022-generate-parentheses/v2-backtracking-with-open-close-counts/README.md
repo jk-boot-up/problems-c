@@ -31,6 +31,7 @@ always valid, and every valid string is reached exactly once.
 |------|----------|
 | `src/generate_parentheses.h` | Interface, with who frees what |
 | `src/generate_parentheses.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_generate_parentheses.c` | Tests |

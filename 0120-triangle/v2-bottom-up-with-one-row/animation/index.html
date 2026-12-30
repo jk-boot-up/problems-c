@@ -241,10 +241,11 @@ Output: 11   (2 + 3 + 5 + 1)</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int minimum_total(int *const *triangle, int n) {
-    int *best = calloc((size_t)n + 1, sizeof *best);
+    int *best = xcalloc((size_t)n + 1, sizeof *best);
     for (int i = n - 1; i &gt;= 0; i--) {
         for (int j = 0; j &lt;= i; j++) {
             best[j] = triangle[i][j] + imin(best[j], best[j + 1]);

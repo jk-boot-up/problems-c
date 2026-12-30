@@ -5,8 +5,8 @@ int num_enclaves(int m, int n, int grid[m][n]);
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int num_enclaves(int m, int n, int grid[m][n]) {
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *stack = malloc((size_t)(m * n) * sizeof *stack), size = 0, count = 0;
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *stack = xmalloc((size_t)(m * n) * sizeof *stack), size = 0, count = 0;
     for (int i = 0; i < m * n; i++) {
         int r = i / n, c = i % n;
         count += grid[r][c];
@@ -38,7 +38,7 @@ static void join(int *parent, int a, int b) { parent[find(parent, a)] = find(par
 
 int num_enclaves(int m, int n, int grid[m][n]) {
     int outside = m * n, enclosed = 0; /* one more node, joined with all land at the border */
-    int *parent = malloc((size_t)(outside + 1) * sizeof *parent);
+    int *parent = xmalloc((size_t)(outside + 1) * sizeof *parent);
     for (int i = 0; i <= outside; i++) parent[i] = i;
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {

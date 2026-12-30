@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Returns the place of a cell in the endless spiral from its offset to the start. */
@@ -16,7 +17,7 @@ static int number(int dr, int dc) {
 }
 
 void spiral_matrix_iii(int rows, int cols, int r_start, int c_start, int (*out)[2]) {
-    int n = rows * cols, (*cells)[2] = malloc((size_t)n * sizeof *cells); /* {place, r * cols + c} */
+    int n = rows * cols, (*cells)[2] = xmalloc((size_t)n * sizeof *cells); /* {place, r * cols + c} */
     for (int i = 0; i < n; i++) {
         cells[i][0] = number(i / cols - r_start, i % cols - c_start);
         cells[i][1] = i;

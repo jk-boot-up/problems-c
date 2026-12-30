@@ -240,6 +240,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 typedef struct {
@@ -273,7 +274,7 @@ static void pick(Search *s, int i, int j, int size) {
 }
 
 void max_number(const int *nums1, int m, const int *nums2, int n, int k, int *out) {
-    Search s = {nums1, nums2, m, n, k, malloc((size_t)k * sizeof(int)), out};
+    Search s = {nums1, nums2, m, n, k, xmalloc((size_t)k * sizeof(int)), out};
     for (int i = 0; i &lt; k; i++) out[i] = -1; /* smaller than every number */
     pick(&amp;s, 0, 0, 0);
     free(s.digits);

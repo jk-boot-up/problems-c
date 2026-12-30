@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static int find(int *parent, int x) {
@@ -13,7 +14,7 @@ static int find(int *parent, int x) {
 }
 
 int find_redundant_connection(int (*edges)[2], int n) {
-    int *parent = malloc((size_t)(n + 1) * sizeof *parent), *size = malloc((size_t)(n + 1) * sizeof *size);
+    int *parent = xmalloc((size_t)(n + 1) * sizeof *parent), *size = xmalloc((size_t)(n + 1) * sizeof *size);
     for (int i = 0; i <= n; i++) {
         parent[i] = i;
         size[i] = 1;

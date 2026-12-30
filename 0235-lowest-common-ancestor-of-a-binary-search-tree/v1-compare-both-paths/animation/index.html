@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;util.h&quot;
 
@@ -252,7 +253,7 @@ static int path_to(TreeNode *node, int target, TreeNode **path) {
 
 TreeNode *lowest_common_ancestor(TreeNode *root, const TreeNode *p, const TreeNode *q) {
     size_t nodes = (size_t)tree_size(root);
-    TreeNode **a = malloc(nodes * sizeof *a), **b = malloc(nodes * sizeof *b);
+    TreeNode **a = xmalloc(nodes * sizeof *a), **b = xmalloc(nodes * sizeof *b);
     int shared = imin(path_to(root, p-&gt;val, a), path_to(root, q-&gt;val, b)), i = 0;
     while (i + 1 &lt; shared &amp;&amp; a[i + 1] == b[i + 1]) i++;
     TreeNode *result = a[i];

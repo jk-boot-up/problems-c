@@ -9,7 +9,7 @@ static bool fits(const TreeNode *t, int place, int size) {
 bool is_complete_tree(const TreeNode *root) { return fits(root, 1, tree_size(root)); }
 //// v2
 bool is_complete_tree(const TreeNode *root) {
-    const TreeNode **queue = malloc((2 * (size_t)tree_size(root) + 1) * sizeof *queue); /* also holds missing children */
+    const TreeNode **queue = xmalloc((2 * (size_t)tree_size(root) + 1) * sizeof *queue); /* also holds missing children */
     int head = 0, tail = 0;
     queue[tail++] = root;
     for (; queue[head]; head++) {

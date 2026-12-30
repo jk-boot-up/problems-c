@@ -30,6 +30,7 @@ Return the length of the longest substring in which each letter occurs at most t
 |------|----------|
 | `src/max_length_two_occurrences.h` | Interface, with who frees what |
 | `src/max_length_two_occurrences.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_max_length_two_occurrences.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

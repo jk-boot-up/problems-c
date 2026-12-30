@@ -31,6 +31,7 @@ then `ways[j] += ways[j-1]` (use `c` as the j-th character). Going right to left
 |------|----------|
 | `src/distinct_subsequences.h` | Interface, with who frees what |
 | `src/distinct_subsequences.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_distinct_subsequences.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

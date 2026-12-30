@@ -12,7 +12,7 @@ static int matches(const char *a, const char *b) {
 }
 
 void find_secret_word(char *const *words, int n, Guess guess) {
-    const char **left = malloc((size_t)n * sizeof *left); /* the words that fit all answers */
+    const char **left = xmalloc((size_t)n * sizeof *left); /* the words that fit all answers */
     for (int i = 0; i < n; i++) left[i] = words[i];
     while (n > 0) {
         const char *word = left[0];
@@ -48,7 +48,7 @@ static const char *best_guess(const char **left, int n) {
 }
 
 void find_secret_word(char *const *words, int n, Guess guess) {
-    const char **left = malloc((size_t)n * sizeof *left); /* the words that fit all answers */
+    const char **left = xmalloc((size_t)n * sizeof *left); /* the words that fit all answers */
     for (int i = 0; i < n; i++) left[i] = words[i];
     while (n > 0) {
         const char *word = best_guess(left, n);

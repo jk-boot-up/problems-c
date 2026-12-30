@@ -30,6 +30,7 @@ Count the pairs `i < j` with `nums[i] == nums[j]` for which `i · j` is divisibl
 |------|----------|
 | `src/equal_divisible_pairs.h` | Interface, with who frees what |
 | `src/equal_divisible_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_equal_divisible_pairs.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

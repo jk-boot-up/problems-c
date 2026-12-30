@@ -30,6 +30,7 @@ n = 2  → [1,2]
 |------|----------|
 | `src/lexicographical_numbers.h` | Interface, with who frees what |
 | `src/lexicographical_numbers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_lexicographical_numbers.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

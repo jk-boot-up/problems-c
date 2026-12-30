@@ -241,10 +241,12 @@ s1 = &quot;&quot;,      s2 = &quot;&quot;,      s3 = &quot;&quot;           → 
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool is_interleave(const char *s1, const char *s2, const char *s3) {
     int m = (int)strlen(s1), n = (int)strlen(s2);
     if (m + n != (int)strlen(s3)) return false;
-    bool *ok = calloc((size_t)n + 1, sizeof *ok);
+    bool *ok = xcalloc((size_t)n + 1, sizeof *ok);
     for (int i = 0; i &lt;= m; i++) {
         for (int j = 0; j &lt;= n; j++) {
             if (i == 0 &amp;&amp; j == 0) {

@@ -14,8 +14,8 @@ static long long address(const Node *n) { return (long long)(intptr_t)n; }
 static Node *clone(const Node *node, HashMap *copy_of) {
     long long *existing = map_find(copy_of, address(node));
     if (existing) return (Node *)(intptr_t)*existing;
-    Node *copy = malloc(sizeof *copy);
-    *copy = (Node){node->val, node->count, malloc((size_t)(node->count + 1) * sizeof(Node *))};
+    Node *copy = xmalloc(sizeof *copy);
+    *copy = (Node){node->val, node->count, xmalloc((size_t)(node->count + 1) * sizeof(Node *))};
     map_put(copy_of, address(node), address(copy)); /* before the recursion, so that cycles end */
     for (int i = 0; i < node->count; i++) copy->neighbors[i] = clone(node->neighbors[i], copy_of);
     return copy;
@@ -34,8 +34,8 @@ static long long address(const Node *n) { return (long long)(intptr_t)n; }
 static Node *find(const HashMap *copy_of, const Node *n) { return (Node *)(intptr_t)map_get(copy_of, address(n), 0); }
 
 static Node *new_copy(HashMap *copy_of, const Node *n) {
-    Node *copy = malloc(sizeof *copy);
-    *copy = (Node){n->val, n->count, malloc((size_t)(n->count + 1) * sizeof(Node *))};
+    Node *copy = xmalloc(sizeof *copy);
+    *copy = (Node){n->val, n->count, xmalloc((size_t)(n->count + 1) * sizeof(Node *))};
     map_put(copy_of, address(n), address(copy));
     return copy;
 }

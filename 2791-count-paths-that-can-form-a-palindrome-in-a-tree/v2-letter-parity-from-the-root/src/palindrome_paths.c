@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "vec.h"
 
 long long count_palindrome_paths(const int *parent, int n, const char *s) {
-    int *mask = malloc((size_t)n * sizeof *mask); /* parity of each letter on the way from the root, or -1 if not known */
+    int *mask = xmalloc((size_t)n * sizeof *mask); /* parity of each letter on the way from the root, or -1 if not known */
     for (int i = 0; i < n; i++) mask[i] = -1;
     mask[0] = 0;
     HashMap seen = {0}; /* mask -> number of nodes with it */

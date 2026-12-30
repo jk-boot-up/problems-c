@@ -2,13 +2,14 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 long long max_taxi_earnings(int n, int (*rides)[3], int count) {
-    Vec *ending = calloc((size_t)n + 1, sizeof *ending); /* the rides that end at each point */
+    Vec *ending = xcalloc((size_t)n + 1, sizeof *ending); /* the rides that end at each point */
     for (int i = 0; i < count; i++) vec_push(&ending[rides[i][1]], i);
-    long long *best = calloc((size_t)n + 1, sizeof *best);
+    long long *best = xcalloc((size_t)n + 1, sizeof *best);
     for (int p = 1; p <= n; p++) {
         best[p] = best[p - 1];
         for (int i = 0; i < ending[p].len; i++) {

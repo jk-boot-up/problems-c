@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 struct FindSumPairs {
@@ -9,7 +10,7 @@ struct FindSumPairs {
 };
 
 FindSumPairs *find_sum_pairs_create(const int *nums1, int m, const int *nums2, int n) {
-    FindSumPairs *p = malloc(sizeof *p);
+    FindSumPairs *p = xmalloc(sizeof *p);
     *p = (FindSumPairs){copy_ints(nums1, m), copy_ints(nums2, n), m, n};
     return p;
 }

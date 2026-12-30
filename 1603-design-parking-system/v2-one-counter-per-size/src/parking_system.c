@@ -3,12 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 struct ParkingSystem {
     int places[4]; /* free places per type */
 };
 
 ParkingSystem *parking_system_create(int big, int medium, int small) {
-    ParkingSystem *p = malloc(sizeof *p);
+    ParkingSystem *p = xmalloc(sizeof *p);
     *p = (ParkingSystem){{0, big, medium, small}};
     return p;
 }

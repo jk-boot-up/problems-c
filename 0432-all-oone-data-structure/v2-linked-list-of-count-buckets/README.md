@@ -32,6 +32,7 @@ the minimum and the maximum.
 |------|----------|
 | `src/all_one.h` | Interface, with who frees what |
 | `src/all_one.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_all_one.c` | Tests |

@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -14,7 +15,7 @@ static int height(const Vec *graph, int x, int parent) {
 }
 
 Vec find_min_height_trees(int n, int (*edges)[2]) {
-    Vec *graph = calloc((size_t)n, sizeof *graph), best = {0};
+    Vec *graph = xcalloc((size_t)n, sizeof *graph), best = {0};
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);

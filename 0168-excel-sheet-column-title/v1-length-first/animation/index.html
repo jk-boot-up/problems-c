@@ -238,6 +238,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 char *convert_to_title(int column) {
     long long index = column - 1LL, size = 26; /* index among the names of this length */
     int length = 1;
@@ -245,7 +247,7 @@ char *convert_to_title(int column) {
         index -= size;
         size *= 26;
     }
-    char *title = malloc((size_t)length + 1);
+    char *title = xmalloc((size_t)length + 1);
     title[length] = &#x27;\0&#x27;;
     for (int i = length - 1; i &gt;= 0; i--) {
         title[i] = (char)(&#x27;A&#x27; + index % 26);

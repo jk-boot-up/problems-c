@@ -3,10 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 void game_of_life(int m, int n, int board[m][n]) {
-    int (*old)[n] = malloc((size_t)m * sizeof *old);
+    int (*old)[n] = xmalloc((size_t)m * sizeof *old);
     memcpy(old, board, (size_t)m * sizeof *old);
     for (int i = 0; i < m; i++) {
         for (int j = 0; j < n; j++) {

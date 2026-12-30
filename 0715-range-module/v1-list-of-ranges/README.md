@@ -30,6 +30,7 @@ queryRange(10, 14) → true, queryRange(13, 15) → false, queryRange(16, 17) �
 |------|----------|
 | `src/range_module.h` | Interface, with who frees what |
 | `src/range_module.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_range_module.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

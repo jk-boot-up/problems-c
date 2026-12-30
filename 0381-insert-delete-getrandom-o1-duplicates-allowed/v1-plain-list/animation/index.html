@@ -239,6 +239,7 @@ getRandom() → 1 with probability 2/3, remove(1) → true, getRandom() → 1 or
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 struct RandomizedCollection {
@@ -252,7 +253,7 @@ static int index_of(const RandomizedCollection *c, int val) {
     return -1;
 }
 
-RandomizedCollection *randomized_collection_create(void) { return calloc(1, sizeof(RandomizedCollection)); }
+RandomizedCollection *randomized_collection_create(void) { return xcalloc(1, sizeof(RandomizedCollection)); }
 
 bool randomized_collection_insert(RandomizedCollection *c, int val) {
     bool is_new = index_of(c, val) &lt; 0;

@@ -31,6 +31,7 @@ poured = 100000009, row 33, glass 17 → 1.0
 |------|----------|
 | `src/champagne_tower.h` | Interface, with who frees what |
 | `src/champagne_tower.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_champagne_tower.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

@@ -237,12 +237,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int delete_and_earn(const int *nums, int n) {
     int max = 0;
     for (int i = 0; i &lt; n; i++) max = imax(max, nums[i]);
-    int *points = calloc((size_t)max + 1, sizeof *points);
+    int *points = xcalloc((size_t)max + 1, sizeof *points);
     for (int i = 0; i &lt; n; i++) points[nums[i]] += nums[i];
     int skip = 0, best = 0; /* best without the previous value, best overall */
     for (int x = 0; x &lt;= max; x++) {

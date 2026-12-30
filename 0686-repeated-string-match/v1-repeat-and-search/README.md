@@ -30,6 +30,7 @@ a = "a", b = "aa"          → 2
 |------|----------|
 | `src/repeated_string_match.h` | Interface, with who frees what |
 | `src/repeated_string_match.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_repeated_string_match.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

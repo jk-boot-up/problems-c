@@ -238,10 +238,11 @@ n = 6 → 5   (copy, paste → 2; copy, paste, paste → 6)</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int min_steps(int n) {
-    int *best = calloc((size_t)n + 1, sizeof *best);
+    int *best = xcalloc((size_t)n + 1, sizeof *best);
     for (int i = 2; i &lt;= n; i++) {
         best[i] = i;
         for (int d = 2; d &lt; i; d++) {

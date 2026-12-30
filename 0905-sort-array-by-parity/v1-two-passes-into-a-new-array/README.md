@@ -29,6 +29,7 @@ Move all even numbers of `nums` to the front, followed by all odd ones. Any orde
 |------|----------|
 | `src/sort_array_by_parity.h` | Interface, with who frees what |
 | `src/sort_array_by_parity.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_sort_array_by_parity.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

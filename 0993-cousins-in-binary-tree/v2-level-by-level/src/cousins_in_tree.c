@@ -3,10 +3,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 bool is_cousins(const TreeNode *root, int x, int y) {
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0, found = 0;
     bool siblings = false;
     queue[tail++] = root;

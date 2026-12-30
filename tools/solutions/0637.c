@@ -4,8 +4,8 @@ double *average_of_levels(const TreeNode *root, int *out_n);
 //// v1
 double *average_of_levels(const TreeNode *root, int *out_n) {
     int size = tree_size(root), head = 0, tail = 0, levels = 0;
-    const TreeNode **queue = malloc((size_t)size * sizeof *queue);
-    double *out = malloc((size_t)size * sizeof *out);
+    const TreeNode **queue = xmalloc((size_t)size * sizeof *queue);
+    double *out = xmalloc((size_t)size * sizeof *out);
     queue[tail++] = root;
     while (head < tail) {
         int width = tail - head;
@@ -38,10 +38,10 @@ static void visit(const TreeNode *node, int depth, Level *levels, int *count) {
 }
 
 double *average_of_levels(const TreeNode *root, int *out_n) {
-    Level *levels = calloc((size_t)tree_size(root), sizeof *levels);
+    Level *levels = xcalloc((size_t)tree_size(root), sizeof *levels);
     int count = 0;
     visit(root, 0, levels, &count);
-    double *out = malloc((size_t)count * sizeof *out);
+    double *out = xmalloc((size_t)count * sizeof *out);
     for (int i = 0; i < count; i++) out[i] = levels[i].sum / levels[i].nodes;
     free(levels);
     *out_n = count;

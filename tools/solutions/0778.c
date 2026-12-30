@@ -24,8 +24,8 @@ static bool reaches(int n, int grid[n][n], int time, bool *seen, int *stack) {
 }
 
 int swim_in_water(int n, int grid[n][n]) {
-    bool *seen = malloc((size_t)(n * n) * sizeof *seen);
-    int *stack = malloc((size_t)(n * n) * sizeof *stack);
+    bool *seen = xmalloc((size_t)(n * n) * sizeof *seen);
+    int *stack = xmalloc((size_t)(n * n) * sizeof *stack);
     int time = imax(grid[0][0], grid[n - 1][n - 1]);
     while (!reaches(n, grid, time, seen, stack)) time++;
     free(seen);
@@ -42,8 +42,8 @@ static int find(int *parent, int x) {
 
 int swim_in_water(int n, int grid[n][n]) {
     int cells = n * n, result = -1;
-    int *cell_at = malloc((size_t)cells * sizeof *cell_at); /* the cell with a certain height */
-    int *parent = malloc((size_t)cells * sizeof *parent);
+    int *cell_at = xmalloc((size_t)cells * sizeof *cell_at); /* the cell with a certain height */
+    int *parent = xmalloc((size_t)cells * sizeof *parent);
     for (int i = 0; i < cells; i++) {
         cell_at[grid[i / n][i % n]] = i;
         parent[i] = i;
@@ -65,7 +65,7 @@ int swim_in_water(int n, int grid[n][n]) {
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int swim_in_water(int n, int grid[n][n]) {
-    bool *seen = calloc((size_t)(n * n), sizeof *seen);
+    bool *seen = xcalloc((size_t)(n * n), sizeof *seen);
     Heap heap = {0}; /* highest cell on the way -> the cell reached, as r * n + c */
     heap_push(&heap, grid[0][0], 0, 0);
     seen[0] = true;

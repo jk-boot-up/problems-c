@@ -31,6 +31,7 @@ The neighbour joins the wall with level `max(h, height)`.
 |------|----------|
 | `src/trapping_rain_water_ii.h` | Interface, with who frees what |
 | `src/trapping_rain_water_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_trapping_rain_water_ii.c` | Tests |

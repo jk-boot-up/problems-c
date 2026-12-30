@@ -19,6 +19,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 typedef struct MapEntry {
     long long key;
     char *str; /* the key of a StrMap; NULL in a HashMap */
@@ -62,7 +64,7 @@ static inline MapEntry *map_find_hashed(const HashMap *m, uint32_t hash, long lo
 /* Doubles the bucket array and moves every entry to its bucket in the new array. */
 static inline void map_grow(HashMap *m) {
     int capacity = m->capacity ? m->capacity * 2 : 16;
-    MapEntry **buckets = calloc((size_t)capacity, sizeof *buckets);
+    MapEntry **buckets = xcalloc((size_t)capacity, sizeof *buckets);
     for (int i = 0; i < m->capacity; i++) {
         for (MapEntry *e = m->buckets[i], *next; e; e = next) {
             next = e->next;
@@ -81,11 +83,11 @@ static inline long long *map_slot_hashed(HashMap *m, uint32_t hash, long long ke
     MapEntry *e = map_find_hashed(m, hash, key, str);
     if (e) return &e->value;
     if (m->size + 1 > m->capacity / 4 * 3) map_grow(m);
-    e = calloc(1, sizeof *e);
+    e = xcalloc(1, sizeof *e);
     e->key = key;
     e->hash = hash;
     if (str) {
-        e->str = malloc(strlen(str) + 1);
+        e->str = xmalloc(strlen(str) + 1);
         strcpy(e->str, str);
     }
     uint32_t b = hash & (uint32_t)(m->capacity - 1);

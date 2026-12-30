@@ -238,6 +238,7 @@ secret &quot;hamada&quot;, words [&quot;hamada&quot;,&quot;khaled&quot;]        
 #include &lt;limits.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 static int matches(const char *a, const char *b) {
@@ -262,7 +263,7 @@ static const char *best_guess(const char **left, int n) {
 }
 
 void find_secret_word(char *const *words, int n, Guess guess) {
-    const char **left = malloc((size_t)n * sizeof *left); /* the words that fit all answers */
+    const char **left = xmalloc((size_t)n * sizeof *left); /* the words that fit all answers */
     for (int i = 0; i &lt; n; i++) left[i] = words[i];
     while (n &gt; 0) {
         const char *word = best_guess(left, n);

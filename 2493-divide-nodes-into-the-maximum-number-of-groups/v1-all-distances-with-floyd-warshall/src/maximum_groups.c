@@ -3,11 +3,12 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int magnificent_sets(int n, int (*edges)[2], int m) {
     const int far = 1000000;
-    int (*d)[n] = malloc((size_t)n * sizeof *d), total = 0;
+    int (*d)[n] = xmalloc((size_t)n * sizeof *d), total = 0;
     for (int i = 0; i < n * n; i++) d[i / n][i % n] = i / n == i % n ? 0 : far;
     for (int e = 0; e < m; e++) d[edges[e][0] - 1][edges[e][1] - 1] = d[edges[e][1] - 1][edges[e][0] - 1] = 1;
     for (int k = 0; k < n; k++) {
@@ -15,7 +16,7 @@ int magnificent_sets(int n, int (*edges)[2], int m) {
             for (int j = 0; j < n; j++) d[i][j] = imin(d[i][j], d[i][k] + d[k][j]);
         }
     }
-    bool *done = calloc((size_t)n, sizeof *done), possible = true;
+    bool *done = xcalloc((size_t)n, sizeof *done), possible = true;
     for (int i = 0; i < n && possible; i++) {
         for (int e = 0; e < m; e++) {
             int a = d[i][edges[e][0] - 1];

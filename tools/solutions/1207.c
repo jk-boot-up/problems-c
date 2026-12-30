@@ -3,7 +3,7 @@
 bool unique_occurrences(const int *arr, int n);
 //// v1
 bool unique_occurrences(const int *arr, int n) {
-    int *a = copy_ints(arr, n), *counts = calloc((size_t)n, sizeof *counts);
+    int *a = copy_ints(arr, n), *counts = xcalloc((size_t)n, sizeof *counts);
     sort_ints(a, n);
     int groups = 0;
     for (int i = 0; i < n; i++) {

@@ -6,7 +6,7 @@
 void find_missing_and_repeated_values(int n, int grid[n][n], int out[2]);
 //// v1
 void find_missing_and_repeated_values(int n, int grid[n][n], int out[2]) {
-    int *count = calloc((size_t)(n * n) + 1, sizeof *count);
+    int *count = xcalloc((size_t)(n * n) + 1, sizeof *count);
     for (int i = 0; i < n * n; i++) count[grid[i / n][i % n]]++;
     for (int x = 1; x <= n * n; x++) {
         if (count[x] == 2) out[0] = x;

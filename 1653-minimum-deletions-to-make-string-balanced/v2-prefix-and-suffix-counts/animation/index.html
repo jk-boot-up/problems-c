@@ -238,10 +238,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int minimum_deletions(const char *s) {
-    int n = (int)strlen(s), before = 0, *after = calloc((size_t)n + 1, sizeof *after); /* after[i]: a&#x27;s from i on */
+    int n = (int)strlen(s), before = 0, *after = xcalloc((size_t)n + 1, sizeof *after); /* after[i]: a&#x27;s from i on */
     for (int i = n - 1; i &gt;= 0; i--) after[i] = after[i + 1] + (s[i] == &#x27;a&#x27;);
     int best = after[0];
     for (int k = 1; k &lt;= n; k++) {

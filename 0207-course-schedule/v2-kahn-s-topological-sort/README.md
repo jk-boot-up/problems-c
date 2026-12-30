@@ -38,6 +38,7 @@ taken, decrement its dependants and queue any that reach 0. All courses are take
 |------|----------|
 | `src/course_schedule.h` | Interface, with who frees what |
 | `src/course_schedule.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_course_schedule.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

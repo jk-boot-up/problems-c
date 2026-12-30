@@ -32,6 +32,7 @@ Output: [[1,2],[1,4],[1,6]]
 |------|----------|
 | `src/k_smallest_pairs.h` | Interface, with who frees what |
 | `src/k_smallest_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

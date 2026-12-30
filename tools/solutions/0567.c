@@ -4,7 +4,7 @@ bool check_inclusion(const char *s1, const char *s2);
 //// v1
 bool check_inclusion(const char *s1, const char *s2) {
     int k = (int)strlen(s1), n = (int)strlen(s2);
-    char *rest = malloc((size_t)k + 1); /* the letters of s1 not found yet */
+    char *rest = xmalloc((size_t)k + 1); /* the letters of s1 not found yet */
     bool found = false;
     for (int start = 0; start + k <= n && !found; start++) {
         strcpy(rest, s1);

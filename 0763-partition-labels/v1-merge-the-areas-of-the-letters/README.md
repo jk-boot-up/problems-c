@@ -30,6 +30,7 @@ Split `s` into as many parts as possible so that each letter appears in at most 
 |------|----------|
 | `src/partition_labels.h` | Interface, with who frees what |
 | `src/partition_labels.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_partition_labels.c` | Tests |

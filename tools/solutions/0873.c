@@ -25,7 +25,7 @@ int len_longest_fib_subseq(const int *arr, int n) {
 }
 //// v2
 int len_longest_fib_subseq(const int *arr, int n) {
-    int (*length)[n] = calloc((size_t)n, sizeof *length), best = 0; /* length[j][k]: ending with arr[j] and arr[k] */
+    int (*length)[n] = xcalloc((size_t)n, sizeof *length), best = 0; /* length[j][k]: ending with arr[j] and arr[k] */
     for (int k = 2; k < n; k++) {
         for (int i = 0, j = k - 1; i < j;) {
             int sum = arr[i] + arr[j];

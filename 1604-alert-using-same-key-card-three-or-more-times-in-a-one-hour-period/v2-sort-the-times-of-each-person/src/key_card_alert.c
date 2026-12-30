@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -17,7 +18,7 @@ static bool three_within_an_hour(Vec *times) {
 
 StrVec alert_names(char *const *key_name, char *const *key_time, int n) {
     StrMap people = {0};                          /* name -> index in times */
-    Vec *times = calloc((size_t)n, sizeof *times); /* minutes since midnight */
+    Vec *times = xcalloc((size_t)n, sizeof *times); /* minutes since midnight */
     for (int i = 0; i < n; i++) {
         int next = people.map.size, person = (int)smap_get(&people, key_name[i], next);
         if (person == next) smap_put(&people, key_name[i], person);

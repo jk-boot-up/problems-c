@@ -30,6 +30,7 @@ A subarray is nice if the AND of any two of its elements is 0. Return the length
 |------|----------|
 | `src/longest_nice_subarray.h` | Interface, with who frees what |
 | `src/longest_nice_subarray.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_nice_subarray.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

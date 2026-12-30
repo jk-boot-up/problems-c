@@ -236,10 +236,11 @@ Output: an internal node with four leaves 0, 1, 1, 0</code></pre>
     <details class="code card"><summary>📄 C solution (v1)</summary><pre class="src"><code id="srccode">#include &quot;construct_quad_tree.h&quot;
 
 #include &lt;stdbool.h&gt;
-#include &lt;stdlib.h&gt;
+
+#include &quot;alloc.h&quot;
 
 static Node *new_node(Node content) {
-    Node *node = malloc(sizeof *node);
+    Node *node = xmalloc(sizeof *node);
     *node = content;
     return node;
 }

@@ -3,12 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 static int reach(int m, int n, int grid[m][n], int limit) {
     if (grid[0][0] >= limit) return 0;
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *queue = malloc((size_t)(m * n) * sizeof *queue), tail = 0; /* cells as r * n + c */
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue), tail = 0; /* cells as r * n + c */
     seen[0] = true;
     queue[tail++] = 0;
     for (int head = 0; head < tail; head++) {

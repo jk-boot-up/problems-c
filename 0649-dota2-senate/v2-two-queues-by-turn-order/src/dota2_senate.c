@@ -4,9 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 const char *predict_party_victory(const char *senate) {
     int n = (int)strlen(senate), r_head = 0, r_tail = 0, d_head = 0, d_tail = 0;
-    int *r = malloc(2 * (size_t)n * sizeof *r), *d = malloc(2 * (size_t)n * sizeof *d); /* queues of turns */
+    int *r = xmalloc(2 * (size_t)n * sizeof *r), *d = xmalloc(2 * (size_t)n * sizeof *d); /* queues of turns */
     for (int i = 0; i < n; i++) {
         if (senate[i] == 'R') r[r_tail++] = i; else d[d_tail++] = i;
     }

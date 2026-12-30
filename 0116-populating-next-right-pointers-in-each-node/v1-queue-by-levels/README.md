@@ -30,6 +30,7 @@ or `NULL` at the end of a level. Use O(1) extra space.
 |------|----------|
 | `src/populating_next_right_perfect.h` | Interface, with who frees what |
 | `src/populating_next_right_perfect.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_populating_next_right_perfect.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

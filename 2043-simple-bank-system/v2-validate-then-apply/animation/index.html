@@ -240,6 +240,8 @@ transfer(3,4,15) → false (only 10 left), withdraw(10,50) → false (no such ac
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 struct Bank {
     int n;
     long long balance[];
@@ -248,7 +250,7 @@ struct Bank {
 static bool exists(const Bank *bank, int account) { return account &gt;= 1 &amp;&amp; account &lt;= bank-&gt;n; }
 
 Bank *bank_create(const long long *balance, int n) {
-    Bank *bank = malloc(sizeof *bank + (size_t)n * sizeof *balance);
+    Bank *bank = xmalloc(sizeof *bank + (size_t)n * sizeof *balance);
     bank-&gt;n = n;
     memcpy(bank-&gt;balance, balance, (size_t)n * sizeof *balance);
     return bank;

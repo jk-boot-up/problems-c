@@ -9,10 +9,10 @@ static int by_end(const void *a, const void *b) { return cmp_int((const int *)a 
 
 long long max_taxi_earnings(int n, int (*rides)[3], int count) {
     (void)n;
-    int (*r)[3] = malloc((size_t)count * sizeof *r);
+    int (*r)[3] = xmalloc((size_t)count * sizeof *r);
     memcpy(r, rides, (size_t)count * sizeof *r);
     qsort(r, (size_t)count, sizeof *r, by_end);
-    long long *best = calloc((size_t)count + 1, sizeof *best); /* best[i]: with the first i rides */
+    long long *best = xcalloc((size_t)count + 1, sizeof *best); /* best[i]: with the first i rides */
     for (int i = 0; i < count; i++) {
         int lo = 0, hi = i; /* search the number of rides that end before this one starts */
         while (lo < hi) {
@@ -28,9 +28,9 @@ long long max_taxi_earnings(int n, int (*rides)[3], int count) {
 }
 //// v2
 long long max_taxi_earnings(int n, int (*rides)[3], int count) {
-    Vec *ending = calloc((size_t)n + 1, sizeof *ending); /* the rides that end at each point */
+    Vec *ending = xcalloc((size_t)n + 1, sizeof *ending); /* the rides that end at each point */
     for (int i = 0; i < count; i++) vec_push(&ending[rides[i][1]], i);
-    long long *best = calloc((size_t)n + 1, sizeof *best);
+    long long *best = xcalloc((size_t)n + 1, sizeof *best);
     for (int p = 1; p <= n; p++) {
         best[p] = best[p - 1];
         for (int i = 0; i < ending[p].len; i++) {

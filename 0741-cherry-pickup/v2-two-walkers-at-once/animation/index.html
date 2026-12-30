@@ -238,13 +238,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 enum { NONE = -1000000 };
 
 int cherry_pickup(int n, int grid[n][n]) {
     size_t size = (size_t)n * sizeof(int[n]);
-    int (*dp)[n] = malloc(size), (*next)[n] = malloc(size); /* by the rows a &lt;= b of both walkers */
+    int (*dp)[n] = xmalloc(size), (*next)[n] = xmalloc(size); /* by the rows a &lt;= b of both walkers */
     for (int i = 0; i &lt; n * n; i++) dp[i / n][i % n] = NONE;
     dp[0][0] = grid[0][0];
     for (int t = 1; t &lt;= 2 * n - 2; t++) {

@@ -30,6 +30,7 @@ elevations are both at most `t`. Return the least time to go from the top-left t
 |------|----------|
 | `src/swim_in_rising_water.h` | Interface, with who frees what |
 | `src/swim_in_rising_water.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_swim_in_rising_water.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

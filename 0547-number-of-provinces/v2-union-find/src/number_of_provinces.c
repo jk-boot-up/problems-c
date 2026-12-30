@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static int find(int *parent, int x) {
     while (parent[x] != x) {
         parent[x] = parent[parent[x]]; /* shorten the way for later */
@@ -12,7 +14,7 @@ static int find(int *parent, int x) {
 
 int find_circle_num(int n, int is_connected[n][n]) {
     int provinces = n;
-    int *parent = malloc((size_t)n * sizeof *parent);
+    int *parent = xmalloc((size_t)n * sizeof *parent);
     for (int i = 0; i < n; i++) parent[i] = i;
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {

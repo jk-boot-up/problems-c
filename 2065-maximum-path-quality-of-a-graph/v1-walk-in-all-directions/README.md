@@ -29,6 +29,7 @@ values = [0,32,10,43], [[0,1,10],[1,2,15],[0,3,10]], maxTime = 49 → 75
 |------|----------|
 | `src/maximum_path_quality.h` | Interface, with who frees what |
 | `src/maximum_path_quality.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_maximum_path_quality.c` | Tests |

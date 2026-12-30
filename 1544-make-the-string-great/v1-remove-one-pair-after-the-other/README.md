@@ -32,6 +32,7 @@ pairs and return the resulting string (possibly empty).
 |------|----------|
 | `src/make_string_great.h` | Interface, with who frees what |
 | `src/make_string_great.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_make_string_great.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

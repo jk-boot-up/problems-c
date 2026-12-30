@@ -30,6 +30,7 @@ Consonants keep their places. The vowels (`a e i o u`, in lower and upper case) 
 |------|----------|
 | `src/sort_vowels.h` | Interface, with who frees what |
 | `src/sort_vowels.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_sort_vowels.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

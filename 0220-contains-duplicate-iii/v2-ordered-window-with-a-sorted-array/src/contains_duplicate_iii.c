@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 /* Index of the first number that is at least x. */
 static int lower_bound(const int *a, int n, long long x) {
     int lo = 0, hi = n;
@@ -15,7 +17,7 @@ static int lower_bound(const int *a, int n, long long x) {
 }
 
 bool contains_nearby_almost_duplicate(const int *nums, int n, int index_diff, int value_diff) {
-    int *window = malloc(((size_t)n + 1) * sizeof *window), size = 0; /* sorted */
+    int *window = xmalloc(((size_t)n + 1) * sizeof *window), size = 0; /* sorted */
     bool found = false;
     for (int i = 0; i < n && !found; i++) {
         long long x = nums[i];

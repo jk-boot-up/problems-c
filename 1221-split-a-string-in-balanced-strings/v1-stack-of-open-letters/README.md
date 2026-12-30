@@ -31,6 +31,7 @@ The balanced string `s` has equally many `L` and `R`. Split it into as many bala
 |------|----------|
 | `src/balanced_split.h` | Interface, with who frees what |
 | `src/balanced_split.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_balanced_split.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

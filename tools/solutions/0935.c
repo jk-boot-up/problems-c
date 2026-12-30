@@ -20,7 +20,7 @@ static int count(int (*memo)[10], int digit, int jumps) {
 }
 
 int knight_dialer(int n) {
-    int (*memo)[10] = calloc((size_t)n, sizeof *memo); /* memo[jumps][digit]; 0 = not known yet */
+    int (*memo)[10] = xcalloc((size_t)n, sizeof *memo); /* memo[jumps][digit]; 0 = not known yet */
     long long total = 0;
     for (int digit = 0; digit < 10; digit++) total += count(memo, digit, n - 1);
     free(memo);

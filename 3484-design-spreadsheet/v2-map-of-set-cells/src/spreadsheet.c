@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 
@@ -13,7 +14,7 @@ struct Spreadsheet {
 
 Spreadsheet *spreadsheet_create(int rows) {
     (void)rows;
-    return calloc(1, sizeof(Spreadsheet));
+    return xcalloc(1, sizeof(Spreadsheet));
 }
 
 void spreadsheet_set_cell(Spreadsheet *s, const char *cell, int value) { smap_put(&s->cells, cell, value); }

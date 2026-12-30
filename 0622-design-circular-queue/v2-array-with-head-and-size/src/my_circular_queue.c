@@ -3,13 +3,15 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 struct MyCircularQueue {
     int capacity, head, size;
     int data[];
 };
 
 MyCircularQueue *my_circular_queue_create(int k) {
-    MyCircularQueue *q = malloc(sizeof *q + (size_t)k * sizeof q->data[0]);
+    MyCircularQueue *q = xmalloc(sizeof *q + (size_t)k * sizeof q->data[0]);
     q->capacity = k;
     q->head = q->size = 0;
     return q;

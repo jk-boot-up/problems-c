@@ -3,7 +3,7 @@
 Vec2 insert(int (*intervals)[2], int n, int start, int end);
 //// v1
 Vec2 insert(int (*intervals)[2], int n, int start, int end) {
-    int (*all)[2] = malloc((size_t)(n + 1) * sizeof *all);
+    int (*all)[2] = xmalloc((size_t)(n + 1) * sizeof *all);
     if (n > 0) memcpy(all, intervals, (size_t)n * sizeof *all);
     all[n][0] = start;
     all[n][1] = end;

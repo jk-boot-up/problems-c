@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 typedef struct {
     int key;
     int value;
@@ -15,8 +17,8 @@ struct LRUCache {
 };
 
 LRUCache *lru_cache_create(int capacity) {
-    LRUCache *cache = malloc(sizeof *cache);
-    *cache = (LRUCache){capacity, 0, malloc((size_t)capacity * sizeof(Entry))};
+    LRUCache *cache = xmalloc(sizeof *cache);
+    *cache = (LRUCache){capacity, 0, xmalloc((size_t)capacity * sizeof(Entry))};
     return cache;
 }
 

@@ -29,6 +29,7 @@ nums = [1,3,-1,-3,5,3,6,7], k = 3 → [3,3,5,5,6,7]
 |------|----------|
 | `src/sliding_window_maximum.h` | Interface, with who frees what |
 | `src/sliding_window_maximum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_sliding_window_maximum.c` | Tests |

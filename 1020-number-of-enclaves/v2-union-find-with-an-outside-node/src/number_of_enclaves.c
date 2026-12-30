@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static int find(int *parent, int x) {
     while (parent[x] != x) x = parent[x] = parent[parent[x]];
     return x;
@@ -11,7 +13,7 @@ static void join(int *parent, int a, int b) { parent[find(parent, a)] = find(par
 
 int num_enclaves(int m, int n, int grid[m][n]) {
     int outside = m * n, enclosed = 0; /* one more node, joined with all land at the border */
-    int *parent = malloc((size_t)(outside + 1) * sizeof *parent);
+    int *parent = xmalloc((size_t)(outside + 1) * sizeof *parent);
     for (int i = 0; i <= outside; i++) parent[i] = i;
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {

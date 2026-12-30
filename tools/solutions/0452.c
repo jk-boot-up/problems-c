@@ -3,7 +3,7 @@
 int find_min_arrow_shots(int (*points)[2], int n);
 //// v1
 int find_min_arrow_shots(int (*points)[2], int n) {
-    int (*p)[2] = malloc((size_t)n * sizeof *p);
+    int (*p)[2] = xmalloc((size_t)n * sizeof *p);
     memcpy(p, points, (size_t)n * sizeof *p);
     qsort(p, (size_t)n, sizeof *p, cmp_first);
     int arrows = 1, end = p[0][1]; /* end of the part shared by the current group */
@@ -24,7 +24,7 @@ static int by_end(const void *a, const void *b) {
 }
 
 int find_min_arrow_shots(int (*points)[2], int n) {
-    int (*p)[2] = malloc((size_t)n * sizeof *p);
+    int (*p)[2] = xmalloc((size_t)n * sizeof *p);
     memcpy(p, points, (size_t)n * sizeof *p);
     qsort(p, (size_t)n, sizeof *p, by_end);
     int arrows = 1, x = p[0][1];

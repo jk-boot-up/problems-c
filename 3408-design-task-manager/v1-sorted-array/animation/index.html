@@ -238,6 +238,7 @@ add(4,104,5), edit(102,8), execTop() â†’ 3, rmv(101), add(5,105,15), execTop() â
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 
 typedef struct {
@@ -262,7 +263,7 @@ static int place_of(const TaskManager *m, int priority, int id) {
 }
 
 TaskManager *task_manager_create(int (*tasks)[3], int n) {
-    TaskManager *m = calloc(1, sizeof *m);
+    TaskManager *m = xcalloc(1, sizeof *m);
     for (int i = 0; i &lt; n; i++) task_manager_add(m, tasks[i][0], tasks[i][1], tasks[i][2]);
     return m;
 }
@@ -270,7 +271,7 @@ TaskManager *task_manager_create(int (*tasks)[3], int n) {
 void task_manager_add(TaskManager *m, int user_id, int task_id, int priority) {
     if (m-&gt;size == m-&gt;capacity) {
         m-&gt;capacity = 2 * m-&gt;capacity + 8;
-        m-&gt;order = realloc(m-&gt;order, (size_t)m-&gt;capacity * sizeof(Task));
+        m-&gt;order = xrealloc(m-&gt;order, (size_t)m-&gt;capacity * sizeof(Task));
     }
     int at = place_of(m, priority, task_id);
     memmove(m-&gt;order + at + 1, m-&gt;order + at, (size_t)(m-&gt;size++ - at) * sizeof(Task));

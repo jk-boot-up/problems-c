@@ -4,12 +4,12 @@ bool possible_bipartition(int n, int (*dislikes)[2], int count);
 //// v1
 bool possible_bipartition(int n, int (*dislikes)[2], int count) {
     size_t size = (size_t)n + 1;
-    Vec *graph = calloc(size, sizeof *graph);
+    Vec *graph = xcalloc(size, sizeof *graph);
     for (int i = 0; i < count; i++) {
         vec_push(&graph[dislikes[i][0]], dislikes[i][1]);
         vec_push(&graph[dislikes[i][1]], dislikes[i][0]);
     }
-    int *color = calloc(size, sizeof *color), *queue = malloc(size * sizeof *queue), head = 0, tail = 0; /* 0, 1 or -1 */
+    int *color = xcalloc(size, sizeof *color), *queue = xmalloc(size * sizeof *queue), head = 0, tail = 0; /* 0, 1 or -1 */
     bool possible = true;
     for (int i = 1; i <= n && possible; i++) {
         if (color[i] != 0) continue;
@@ -45,7 +45,7 @@ static void add_enemy(int *parent, int *enemy, int a, int b) {
 }
 
 bool possible_bipartition(int n, int (*dislikes)[2], int count) {
-    int *parent = malloc(((size_t)n + 1) * sizeof *parent), *enemy = calloc((size_t)n + 1, sizeof *enemy);
+    int *parent = xmalloc(((size_t)n + 1) * sizeof *parent), *enemy = xcalloc((size_t)n + 1, sizeof *enemy);
     bool possible = true;
     for (int i = 0; i <= n; i++) parent[i] = i;
     for (int i = 0; i < count && possible; i++) {

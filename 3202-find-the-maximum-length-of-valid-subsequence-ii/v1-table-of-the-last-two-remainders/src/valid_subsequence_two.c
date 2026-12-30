@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int maximum_length(const int *nums, int n, int k) {
-    int (*length)[k] = calloc((size_t)k, sizeof *length), longest = 0; /* by the last two remainders */
+    int (*length)[k] = xcalloc((size_t)k, sizeof *length), longest = 0; /* by the last two remainders */
     for (int i = 0; i < n; i++) {
         int x = nums[i] % k;
         for (int a = 0; a < k; a++) {

@@ -31,6 +31,7 @@ a = 7, b = 1, c = 0 → "aabaa"     (length 5)
 |------|----------|
 | `src/longest_happy_string.h` | Interface, with who frees what |
 | `src/longest_happy_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_longest_happy_string.c` | Tests |

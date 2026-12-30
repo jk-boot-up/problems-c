@@ -4,7 +4,7 @@ void reorder_list(ListNode *head);
 //// v1
 void reorder_list(ListNode *head) {
     int i = 0, j = 0;
-    ListNode **nodes = malloc((size_t)list_length(head) * sizeof *nodes);
+    ListNode **nodes = xmalloc((size_t)list_length(head) * sizeof *nodes);
     for (ListNode *node = head; node; node = node->next) nodes[j++] = node;
     j--;
     while (i < j) {

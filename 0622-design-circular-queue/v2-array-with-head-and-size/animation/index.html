@@ -239,13 +239,15 @@ Rear() 3, isFull() true, deQueue() true, enQueue(4) true, Rear() 4</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 struct MyCircularQueue {
     int capacity, head, size;
     int data[];
 };
 
 MyCircularQueue *my_circular_queue_create(int k) {
-    MyCircularQueue *q = malloc(sizeof *q + (size_t)k * sizeof q-&gt;data[0]);
+    MyCircularQueue *q = xmalloc(sizeof *q + (size_t)k * sizeof q-&gt;data[0]);
     q-&gt;capacity = k;
     q-&gt;head = q-&gt;size = 0;
     return q;

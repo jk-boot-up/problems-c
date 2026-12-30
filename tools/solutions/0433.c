@@ -22,7 +22,7 @@ static int search(const char *gene, const char *goal, char *const *bank, int n, 
 }
 
 int min_mutation(const char *start_gene, const char *end_gene, char *const *bank, int n) {
-    bool *used = calloc((size_t)n + 1, sizeof *used);
+    bool *used = xcalloc((size_t)n + 1, sizeof *used);
     int steps = search(start_gene, end_gene, bank, n, used);
     free(used);
     return steps > n ? -1 : steps;

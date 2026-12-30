@@ -30,6 +30,7 @@ A node of a directed graph is safe if every path from it ends at a node without 
 |------|----------|
 | `src/eventual_safe_states.h` | Interface, with who frees what |
 | `src/eventual_safe_states.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_eventual_safe_states.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

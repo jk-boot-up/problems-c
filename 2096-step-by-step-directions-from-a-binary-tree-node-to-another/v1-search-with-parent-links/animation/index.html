@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;tree_node.h&quot;
 
@@ -251,7 +252,7 @@ static const TreeNode *link_parents(const TreeNode *node, const TreeNode *up, Ha
 char *get_directions(const TreeNode *root, int start_value, int dest_value) {
     HashMap parent = {0}, from = {0}; /* from: reached node -&gt; the node before it */
     const TreeNode *start = link_parents(root, NULL, &amp;parent, start_value);
-    const TreeNode **queue = malloc((size_t)parent.size * sizeof *queue), *node;
+    const TreeNode **queue = xmalloc((size_t)parent.size * sizeof *queue), *node;
     int head = 0, tail = 0;
     queue[tail++] = start;
     map_put(&amp;from, (intptr_t)start, 0);
@@ -265,7 +266,7 @@ char *get_directions(const TreeNode *root, int start_value, int dest_value) {
     }
     int length = 0;
     for (const TreeNode *n = node; n != start; n = (const TreeNode *)(intptr_t)map_get(&amp;from, (intptr_t)n, 0)) length++;
-    char *way = malloc((size_t)length + 1);
+    char *way = xmalloc((size_t)length + 1);
     way[length] = &#x27;\0&#x27;;
     while (node != start) { /* backwards */
         const TreeNode *before = (const TreeNode *)(intptr_t)map_get(&amp;from, (intptr_t)node, 0);

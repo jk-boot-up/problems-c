@@ -6,7 +6,7 @@
 bool are_similar(int m, int n, int mat[m][n], int k);
 //// v1
 bool are_similar(int m, int n, int mat[m][n], int k) {
-    int *row = malloc((size_t)n * sizeof *row);
+    int *row = xmalloc((size_t)n * sizeof *row);
     size_t size = (size_t)n * sizeof *row, moved = size - sizeof *row; /* bytes of the row, and without one number */
     bool similar = true;
     for (int r = 0; r < m && similar; r++) {

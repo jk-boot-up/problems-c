@@ -30,6 +30,7 @@ For every `2k` letters from the start, reverse the first `k`. At the end, if few
 |------|----------|
 | `src/reverse_string_two.h` | Interface, with who frees what |
 | `src/reverse_string_two.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_reverse_string_two.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -7,7 +7,7 @@ int min_cost(int max_time, int (*edges)[3], int m, const int *fees, int n);
 //// v1
 int min_cost(int max_time, int (*edges)[3], int m, const int *fees, int n) {
     const int none = 1000000000;
-    int (*cost)[n] = malloc(((size_t)max_time + 1) * sizeof *cost), best = none; /* cost[t][i]: at city i after t minutes */
+    int (*cost)[n] = xmalloc(((size_t)max_time + 1) * sizeof *cost), best = none; /* cost[t][i]: at city i after t minutes */
     for (int t = 0; t <= max_time; t++) {
         for (int i = 0; i < n; i++) cost[t][i] = none;
     }
@@ -26,12 +26,12 @@ int min_cost(int max_time, int (*edges)[3], int m, const int *fees, int n) {
 }
 //// v2
 int min_cost(int max_time, int (*edges)[3], int m, const int *fees, int n) {
-    Vec *roads = calloc((size_t)n, sizeof *roads); /* indices of the edges at each city */
+    Vec *roads = xcalloc((size_t)n, sizeof *roads); /* indices of the edges at each city */
     for (int e = 0; e < m; e++) {
         vec_push(&roads[edges[e][0]], e);
         vec_push(&roads[edges[e][1]], e);
     }
-    int *fastest = malloc((size_t)n * sizeof *fastest), result = -1;
+    int *fastest = xmalloc((size_t)n * sizeof *fastest), result = -1;
     for (int i = 0; i < n; i++) fastest[i] = INT_MAX;
     Heap heap = {0}; /* cost, time and city */
     heap_push(&heap, fees[0], 0, 0);

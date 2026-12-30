@@ -31,6 +31,7 @@ and return that distance. Return `-1` if there is no land or no water.
 |------|----------|
 | `src/as_far_from_land.h` | Interface, with who frees what |
 | `src/as_far_from_land.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_as_far_from_land.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

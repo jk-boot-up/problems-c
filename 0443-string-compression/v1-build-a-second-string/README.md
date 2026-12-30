@@ -32,6 +32,7 @@ Compress `chars` in place: each run of a repeated character becomes the characte
 |------|----------|
 | `src/string_compression.h` | Interface, with who frees what |
 | `src/string_compression.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_string_compression.c` | Tests |

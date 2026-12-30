@@ -239,6 +239,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 static bool palindrome(const char *s, int end) {
     for (int i = 0, j = end - 1; i &lt; j; i++, j--) {
         if (s[i] != s[j]) return false;
@@ -249,7 +251,7 @@ static bool palindrome(const char *s, int end) {
 char *shortest_palindrome(const char *s) {
     int n = (int)strlen(s), end = n;
     while (end &gt; 0 &amp;&amp; !palindrome(s, end)) end--;
-    char *result = malloc((size_t)(2 * n - end) + 1);
+    char *result = xmalloc((size_t)(2 * n - end) + 1);
     for (int i = 0; i &lt; n - end; i++) result[i] = s[n - 1 - i];
     strcpy(result + n - end, s);
     return result;

@@ -31,6 +31,7 @@ k = 3, n = 14 → 4
 |------|----------|
 | `src/super_egg_drop.h` | Interface, with who frees what |
 | `src/super_egg_drop.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_super_egg_drop.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

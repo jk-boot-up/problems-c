@@ -242,6 +242,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 static const int DIRS[4][2] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
@@ -259,7 +260,7 @@ static void collect(State *s, int from, int keys, int steps) {
     if (keys == s-&gt;all) s-&gt;best = imin(s-&gt;best, steps);
     if (keys == s-&gt;all || steps &gt;= s-&gt;best) return;
     int cells = s-&gt;m * s-&gt;n, n = s-&gt;n;
-    int *distance = malloc((size_t)cells * sizeof *distance), *queue = malloc((size_t)cells * sizeof *queue);
+    int *distance = xmalloc((size_t)cells * sizeof *distance), *queue = xmalloc((size_t)cells * sizeof *queue);
     int head = 0, tail = 0;
     for (int i = 0; i &lt; cells; i++) distance[i] = -1;
     distance[from] = 0;

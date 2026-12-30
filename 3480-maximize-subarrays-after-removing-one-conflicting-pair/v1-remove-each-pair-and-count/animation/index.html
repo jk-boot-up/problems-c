@@ -238,10 +238,11 @@ n = 5, [[1,2],[2,5],[3,5]] → 12</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 long long max_subarrays(int n, int (*conflicting_pairs)[2], int p) {
-    int *limit = malloc(((size_t)n + 1) * sizeof *limit); /* a part that ends here must start behind this number */
+    int *limit = xmalloc(((size_t)n + 1) * sizeof *limit); /* a part that ends here must start behind this number */
     long long best = 0;
     for (int removed = 0; removed &lt; p; removed++) {
         memset(limit, 0, ((size_t)n + 1) * sizeof *limit);

@@ -237,6 +237,7 @@ count(7) → 8, add(3,2), count(8) → 2, count(4) → 1</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 struct FindSumPairs {
@@ -244,7 +245,7 @@ struct FindSumPairs {
 };
 
 FindSumPairs *find_sum_pairs_create(const int *nums1, int m, const int *nums2, int n) {
-    FindSumPairs *p = malloc(sizeof *p);
+    FindSumPairs *p = xmalloc(sizeof *p);
     *p = (FindSumPairs){copy_ints(nums1, m), copy_ints(nums2, n), m, n};
     return p;
 }

@@ -6,8 +6,8 @@
 void loud_and_rich(int (*richer)[2], int count, const int *quiet, int n, int *answer);
 //// v1
 void loud_and_rich(int (*richer)[2], int count, const int *quiet, int n, int *answer) {
-    Vec *below = calloc((size_t)n, sizeof *below);
-    int *waiting = calloc((size_t)n, sizeof *waiting), *ready = malloc((size_t)n * sizeof *ready), head = 0, tail = 0;
+    Vec *below = xcalloc((size_t)n, sizeof *below);
+    int *waiting = xcalloc((size_t)n, sizeof *waiting), *ready = xmalloc((size_t)n * sizeof *ready), head = 0, tail = 0;
     for (int i = 0; i < count; i++) {
         vec_push(&below[richer[i][0]], richer[i][1]);
         waiting[richer[i][1]]++;
@@ -41,7 +41,7 @@ static int find(const Vec *above, const int *quiet, int *answer, int x) {
 }
 
 void loud_and_rich(int (*richer)[2], int count, const int *quiet, int n, int *answer) {
-    Vec *above = calloc((size_t)n, sizeof *above);
+    Vec *above = xcalloc((size_t)n, sizeof *above);
     for (int i = 0; i < count; i++) vec_push(&above[richer[i][1]], richer[i][0]);
     for (int i = 0; i < n; i++) answer[i] = -1;
     for (int i = 0; i < n; i++) find(above, quiet, answer, i);

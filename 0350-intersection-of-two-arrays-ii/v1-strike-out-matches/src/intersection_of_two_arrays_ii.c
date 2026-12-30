@@ -3,10 +3,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 Vec intersect(const int *nums1, int n1, const int *nums2, int n2) {
-    bool *used = calloc((size_t)n2, sizeof *used);
+    bool *used = xcalloc((size_t)n2, sizeof *used);
     Vec out = {0};
     for (int i = 0; i < n1; i++) {
         for (int j = 0; j < n2; j++) {

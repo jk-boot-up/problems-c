@@ -35,6 +35,7 @@ B: 5 → 6 → 1 ↗          → the node with value 8
 |------|----------|
 | `src/intersection_of_two_lists.h` | Interface, with who frees what |
 | `src/intersection_of_two_lists.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_intersection_of_two_lists.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

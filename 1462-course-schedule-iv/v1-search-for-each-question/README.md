@@ -31,6 +31,7 @@ numCourses = 3, prerequisites = [[1,2],[1,0],[2,0]], queries = [[1,0],[1,2]] →
 |------|----------|
 | `src/course_schedule_iv.h` | Interface, with who frees what |
 | `src/course_schedule_iv.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_course_schedule_iv.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

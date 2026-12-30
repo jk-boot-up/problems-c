@@ -31,6 +31,7 @@ s = ")", locked = "0"           → false
 |------|----------|
 | `src/parentheses_can_be_valid.h` | Interface, with who frees what |
 | `src/parentheses_can_be_valid.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_parentheses_can_be_valid.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

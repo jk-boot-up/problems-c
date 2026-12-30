@@ -31,6 +31,7 @@ An integer is lucky if it occurs exactly as often as its value. Return the large
 |------|----------|
 | `src/lucky_integer.h` | Interface, with who frees what |
 | `src/lucky_integer.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_lucky_integer.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

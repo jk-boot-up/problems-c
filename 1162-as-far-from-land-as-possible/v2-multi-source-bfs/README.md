@@ -32,6 +32,7 @@ BFS distance equals the Manhattan distance to the nearest land. The number of BF
 |------|----------|
 | `src/as_far_from_land.h` | Interface, with who frees what |
 | `src/as_far_from_land.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_as_far_from_land.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

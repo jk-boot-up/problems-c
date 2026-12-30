@@ -239,6 +239,7 @@ next() → 1, peek() → 2, next() → 2, next() → 3, hasNext() → false</cod
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 struct PeekingIterator {
@@ -247,7 +248,7 @@ struct PeekingIterator {
 };
 
 PeekingIterator *peeking_iterator_create(Iterator inner) {
-    PeekingIterator *it = calloc(1, sizeof *it);
+    PeekingIterator *it = xcalloc(1, sizeof *it);
     while (inner.has_next(inner.state)) vec_push(&amp;it-&gt;values, inner.next(inner.state));
     return it;
 }

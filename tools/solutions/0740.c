@@ -12,7 +12,7 @@ static int best_from(const int *values, const int *points, int d) {
 }
 
 int delete_and_earn(const int *nums, int n) {
-    int *values = copy_ints(nums, n), *points = calloc((size_t)n, sizeof *points), d = 0;
+    int *values = copy_ints(nums, n), *points = xcalloc((size_t)n, sizeof *points), d = 0;
     sort_ints(values, n);
     for (int i = 0; i < n; i++) {
         int x = values[i];
@@ -28,7 +28,7 @@ int delete_and_earn(const int *nums, int n) {
 int delete_and_earn(const int *nums, int n) {
     int max = 0;
     for (int i = 0; i < n; i++) max = imax(max, nums[i]);
-    int *points = calloc((size_t)max + 1, sizeof *points);
+    int *points = xcalloc((size_t)max + 1, sizeof *points);
     for (int i = 0; i < n; i++) points[nums[i]] += nums[i];
     int skip = 0, best = 0; /* best without the previous value, best overall */
     for (int x = 0; x <= max; x++) {

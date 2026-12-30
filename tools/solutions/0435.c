@@ -3,11 +3,11 @@
 int erase_overlap_intervals(int (*intervals)[2], int n);
 //// v1
 int erase_overlap_intervals(int (*intervals)[2], int n) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted);
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, intervals, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_first);
     int best = 0;
-    int *keep = malloc((size_t)n * sizeof *keep); /* most intervals of a chain that ends with this one */
+    int *keep = xmalloc((size_t)n * sizeof *keep); /* most intervals of a chain that ends with this one */
     for (int i = 0; i < n; i++) {
         keep[i] = 1;
         for (int j = 0; j < i; j++) {
@@ -26,7 +26,7 @@ static int by_end(const void *a, const void *b) {
 }
 
 int erase_overlap_intervals(int (*intervals)[2], int n) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted);
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, intervals, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, by_end);
     int removed = 0, end = INT_MIN;

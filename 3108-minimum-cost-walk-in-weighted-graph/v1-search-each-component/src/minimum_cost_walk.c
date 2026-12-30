@@ -2,15 +2,16 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 void minimum_cost(int n, int (*edges)[3], int m, int (*query)[2], int count, int *out) {
-    Vec *near = calloc((size_t)n, sizeof *near), cost = {0}; /* near: indices of the edges at each node */
+    Vec *near = xcalloc((size_t)n, sizeof *near), cost = {0}; /* near: indices of the edges at each node */
     for (int e = 0; e < m; e++) {
         vec_push(&near[edges[e][0]], e);
         vec_push(&near[edges[e][1]], e);
     }
-    int *label = malloc((size_t)n * sizeof *label), *queue = malloc((size_t)n * sizeof *queue);
+    int *label = xmalloc((size_t)n * sizeof *label), *queue = xmalloc((size_t)n * sizeof *queue);
     for (int i = 0; i < n; i++) label[i] = -1;
     for (int start = 0; start < n; start++) {
         if (label[start] >= 0) continue;

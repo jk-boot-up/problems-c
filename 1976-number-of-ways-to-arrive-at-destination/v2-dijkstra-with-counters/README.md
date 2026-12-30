@@ -30,6 +30,7 @@ n = 2, roads = [[1,0,10]] → 1
 |------|----------|
 | `src/count_shortest_paths.h` | Interface, with who frees what |
 | `src/count_shortest_paths.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_count_shortest_paths.c` | Tests |

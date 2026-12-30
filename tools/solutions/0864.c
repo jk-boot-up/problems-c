@@ -20,7 +20,7 @@ static void collect(State *s, int from, int keys, int steps) {
     if (keys == s->all) s->best = imin(s->best, steps);
     if (keys == s->all || steps >= s->best) return;
     int cells = s->m * s->n, n = s->n;
-    int *distance = malloc((size_t)cells * sizeof *distance), *queue = malloc((size_t)cells * sizeof *queue);
+    int *distance = xmalloc((size_t)cells * sizeof *distance), *queue = xmalloc((size_t)cells * sizeof *queue);
     int head = 0, tail = 0;
     for (int i = 0; i < cells; i++) distance[i] = -1;
     distance[from] = 0;
@@ -64,7 +64,7 @@ int shortest_path_all_keys(char *const *grid, int m) {
         if (islower((unsigned char)x)) all |= 1 << (x - 'a');
     }
     int sets = all + 1, states = m * n * sets; /* state: cell * sets + collected keys */
-    int *steps = malloc((size_t)states * sizeof *steps), *queue = malloc((size_t)states * sizeof *queue);
+    int *steps = xmalloc((size_t)states * sizeof *steps), *queue = xmalloc((size_t)states * sizeof *queue);
     int head = 0, tail = 0, result = -1;
     for (int i = 0; i < states; i++) steps[i] = -1; /* not seen */
     steps[start * sets] = 0;

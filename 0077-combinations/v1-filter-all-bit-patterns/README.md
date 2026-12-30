@@ -30,6 +30,7 @@ Output: [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]
 |------|----------|
 | `src/combinations.h` | Interface, with who frees what |
 | `src/combinations.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_combinations.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

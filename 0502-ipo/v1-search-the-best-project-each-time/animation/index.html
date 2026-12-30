@@ -238,8 +238,10 @@ Output: 4   (do project 0 → w = 1, then project 2 → w = 4)</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int find_maximized_capital(int k, int w, const int *profits, const int *capital, int n) {
-    bool *done = calloc((size_t)n, sizeof *done);
+    bool *done = xcalloc((size_t)n, sizeof *done);
     for (int round = 0; round &lt; k; round++) {
         int best = -1;
         for (int i = 0; i &lt; n; i++) {

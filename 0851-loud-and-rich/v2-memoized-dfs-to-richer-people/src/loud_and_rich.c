@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 static int find(const Vec *above, const int *quiet, int *answer, int x) {
@@ -15,7 +16,7 @@ static int find(const Vec *above, const int *quiet, int *answer, int x) {
 }
 
 void loud_and_rich(int (*richer)[2], int count, const int *quiet, int n, int *answer) {
-    Vec *above = calloc((size_t)n, sizeof *above);
+    Vec *above = xcalloc((size_t)n, sizeof *above);
     for (int i = 0; i < count; i++) vec_push(&above[richer[i][1]], richer[i][0]);
     for (int i = 0; i < n; i++) answer[i] = -1;
     for (int i = 0; i < n; i++) find(above, quiet, answer, i);

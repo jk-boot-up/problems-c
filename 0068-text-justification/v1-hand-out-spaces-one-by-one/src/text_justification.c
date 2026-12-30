@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -12,7 +13,7 @@ static void pad(StrBuf *sb, int spaces) {
 
 StrVec full_justify(char *const *words, int n, int max_width) {
     StrVec lines = {0};
-    int *spaces = calloc((size_t)n, sizeof *spaces); /* spaces after each word */
+    int *spaces = xcalloc((size_t)n, sizeof *spaces); /* spaces after each word */
     int first = 0, letters = 0;
     for (int i = 0; i <= n; i++) {
         int length = i < n ? (int)strlen(words[i]) : 0, count = i - first;

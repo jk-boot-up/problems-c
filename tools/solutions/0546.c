@@ -3,7 +3,7 @@
 int remove_boxes(const int *boxes, int n);
 //// v1
 int remove_boxes(const int *boxes, int n) {
-    int *rest = malloc((size_t)n * sizeof *rest), best = 0;
+    int *rest = xmalloc((size_t)n * sizeof *rest), best = 0;
     for (int i = 0, j; i < n; i = j) {
         for (j = i; j < n && boxes[j] == boxes[i];) j++;
         for (int k = 0; k < i; k++) rest[k] = boxes[k];
@@ -32,7 +32,7 @@ static int solve(const int *boxes, int n, int (*memo)[n][n], int l, int r, int k
 }
 
 int remove_boxes(const int *boxes, int n) {
-    int (*memo)[n][n] = calloc((size_t)n, sizeof *memo);
+    int (*memo)[n][n] = xcalloc((size_t)n, sizeof *memo);
     int result = solve(boxes, n, memo, 0, n - 1, 0);
     free(memo);
     return result;

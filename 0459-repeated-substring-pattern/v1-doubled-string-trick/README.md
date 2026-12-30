@@ -32,6 +32,7 @@ position other than `0` and `n`. Cutting off the first and last characters remov
 |------|----------|
 | `src/repeated_substring_pattern.h` | Interface, with who frees what |
 | `src/repeated_substring_pattern.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_repeated_substring_pattern.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

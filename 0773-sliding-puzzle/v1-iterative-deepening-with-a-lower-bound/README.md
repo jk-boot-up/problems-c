@@ -31,6 +31,7 @@ On a 2 × 3 board with the tiles 1 to 5 and the empty square 0, one move swaps 0
 |------|----------|
 | `src/sliding_puzzle.h` | Interface, with who frees what |
 | `src/sliding_puzzle.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_sliding_puzzle.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

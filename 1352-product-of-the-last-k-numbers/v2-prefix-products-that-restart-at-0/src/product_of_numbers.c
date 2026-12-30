@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 struct ProductOfNumbers {
@@ -9,7 +10,7 @@ struct ProductOfNumbers {
 };
 
 ProductOfNumbers *product_of_numbers_create(void) {
-    ProductOfNumbers *p = calloc(1, sizeof *p);
+    ProductOfNumbers *p = xcalloc(1, sizeof *p);
     vec_push(&p->prefix, 1);
     return p;
 }

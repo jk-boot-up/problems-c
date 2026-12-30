@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -11,8 +12,8 @@ typedef struct {
 } Run;
 
 int largest_submatrix(int m, int n, int matrix[m][n]) {
-    Run *runs = malloc((size_t)n * sizeof *runs); /* the columns with ones up to this row, the highest first */
-    bool *kept = malloc((size_t)n * sizeof *kept);
+    Run *runs = xmalloc((size_t)n * sizeof *runs); /* the columns with ones up to this row, the highest first */
+    bool *kept = xmalloc((size_t)n * sizeof *kept);
     int size = 0, best = 0;
     for (int r = 0; r < m; r++) {
         int count = 0;

@@ -30,6 +30,7 @@ n = 6, index = 1, maxSum = 10 → 3
 |------|----------|
 | `src/bounded_array_maximum.h` | Interface, with who frees what |
 | `src/bounded_array_maximum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_bounded_array_maximum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -22,10 +22,10 @@ int accounts_merge(const StrVec *accounts, int n, StrVec *merged) {
             vec_push(&graph.data[id], first);
         }
     }
-    const char **email_of = malloc((size_t)graph.len * sizeof *email_of);
+    const char **email_of = xmalloc((size_t)graph.len * sizeof *email_of);
     for (MapEntry *e = smap_next(&id_of, NULL); e; e = smap_next(&id_of, e)) email_of[e->value] = e->str;
-    bool *seen = calloc((size_t)graph.len, sizeof *seen);
-    int *stack = malloc((size_t)graph.len * sizeof *stack), count = 0;
+    bool *seen = xcalloc((size_t)graph.len, sizeof *seen);
+    int *stack = xmalloc((size_t)graph.len * sizeof *stack), count = 0;
     for (int i = 0; i < n; i++) {
         int start = (int)smap_get(&id_of, accounts[i].data[1], 0), size = 0;
         if (seen[start]) continue;
@@ -60,7 +60,7 @@ static int find(int *parent, int x) {
 }
 
 int accounts_merge(const StrVec *accounts, int n, StrVec *merged) {
-    int *parent = malloc((size_t)n * sizeof *parent), count = 0;
+    int *parent = xmalloc((size_t)n * sizeof *parent), count = 0;
     StrMap owner = {0}; /* email -> the first account with it */
     for (int i = 0; i < n; i++) {
         parent[i] = i;
@@ -70,7 +70,7 @@ int accounts_merge(const StrVec *accounts, int n, StrVec *merged) {
             else smap_put(&owner, accounts[i].data[k], i);
         }
     }
-    StrVec *groups = calloc((size_t)n, sizeof *groups);
+    StrVec *groups = xcalloc((size_t)n, sizeof *groups);
     for (MapEntry *e = smap_next(&owner, NULL); e; e = smap_next(&owner, e)) {
         int root = find(parent, (int)e->value);
         if (groups[root].len == 0) strvec_push(&groups[root], copy_str(accounts[root].data[0]));

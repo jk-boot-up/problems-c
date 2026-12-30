@@ -37,6 +37,7 @@ work and stores every integer before the first `next`.
 |------|----------|
 | `src/nested_iterator.h` | Interface, with who frees what |
 | `src/nested_iterator.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_nested_iterator.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

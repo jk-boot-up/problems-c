@@ -3,7 +3,7 @@
 int find_judge(int n, int (*trust)[2], int count);
 //// v1
 int find_judge(int n, int (*trust)[2], int count) {
-    bool (*trusts)[n + 1] = calloc((size_t)n + 1, sizeof *trusts);
+    bool (*trusts)[n + 1] = xcalloc((size_t)n + 1, sizeof *trusts);
     for (int i = 0; i < count; i++) trusts[trust[i][0]][trust[i][1]] = true;
     int result = -1;
     for (int judge = 1; judge <= n && result < 0; judge++) {
@@ -18,7 +18,7 @@ int find_judge(int n, int (*trust)[2], int count) {
 }
 //// v2
 int find_judge(int n, int (*trust)[2], int count) {
-    int *score = calloc((size_t)n + 1, sizeof *score), result = -1;
+    int *score = xcalloc((size_t)n + 1, sizeof *score), result = -1;
     for (int i = 0; i < count; i++) {
         score[trust[i][0]]--;
         score[trust[i][1]]++;

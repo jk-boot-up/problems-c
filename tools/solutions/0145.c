@@ -18,7 +18,7 @@ Vec postorder_traversal(const TreeNode *root) {
 Vec postorder_traversal(const TreeNode *root) {
     Vec out = {0};
     if (!root) return out;
-    const TreeNode **stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    const TreeNode **stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0;
     stack[size++] = root;
     while (size > 0) { /* visits node, right, left */
@@ -34,7 +34,7 @@ Vec postorder_traversal(const TreeNode *root) {
 //// v3
 Vec postorder_traversal(const TreeNode *root) {
     Vec out = {0};
-    const TreeNode **stack = malloc((size_t)(tree_size(root) + 1) * sizeof *stack), *node = root, *last = NULL;
+    const TreeNode **stack = xmalloc((size_t)(tree_size(root) + 1) * sizeof *stack), *node = root, *last = NULL;
     int size = 0;
     while (node || size > 0) {
         for (; node; node = node->left) stack[size++] = node;

@@ -30,6 +30,7 @@ Change elements of `nums1` by ±1 at most `k1` times and elements of `nums2` at 
 |------|----------|
 | `src/min_sum_squared_difference.h` | Interface, with who frees what |
 | `src/min_sum_squared_difference.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_sum_squared_difference.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

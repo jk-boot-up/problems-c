@@ -3,7 +3,7 @@
 int maximum_sum(const int *nums, int n);
 //// v1
 int maximum_sum(const int *nums, int n) {
-    int *sum = calloc((size_t)n, sizeof *sum), best = -1;
+    int *sum = xcalloc((size_t)n, sizeof *sum), best = -1;
     for (int i = 0; i < n; i++) {
         for (int rest = nums[i]; rest > 0; rest /= 10) sum[i] += rest % 10;
         for (int j = 0; j < i; j++) {

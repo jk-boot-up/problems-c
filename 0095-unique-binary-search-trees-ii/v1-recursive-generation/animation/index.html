@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 typedef struct {
@@ -246,7 +247,7 @@ typedef struct {
 static void add(Trees *trees, TreeNode *tree) {
     if (trees-&gt;len == trees-&gt;cap) {
         trees-&gt;cap = 2 * trees-&gt;cap + 1;
-        trees-&gt;data = realloc(trees-&gt;data, (size_t)trees-&gt;cap * sizeof *trees-&gt;data);
+        trees-&gt;data = xrealloc(trees-&gt;data, (size_t)trees-&gt;cap * sizeof *trees-&gt;data);
     }
     trees-&gt;data[trees-&gt;len++] = tree;
 }

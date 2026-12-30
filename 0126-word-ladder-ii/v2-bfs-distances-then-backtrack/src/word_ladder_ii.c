@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -53,13 +54,13 @@ static void walk_back(const Graph *g, Vec *path, StrVec *ladders) {
 
 StrVec find_ladders(const char *begin_word, const char *end_word, char *const *words, int n) {
     StrVec ladders = {0};
-    Graph g = {.words = malloc(((size_t)n + 1) * sizeof *g.words), .distance = malloc(((size_t)n + 1) * sizeof *g.distance)};
+    Graph g = {.words = xmalloc(((size_t)n + 1) * sizeof *g.words), .distance = xmalloc(((size_t)n + 1) * sizeof *g.distance)};
     for (int i = 0; i <= n; i++) {
         g.words[i] = i < n ? words[i] : begin_word;
         g.distance[i] = i < n ? -1 : 0;
         smap_put(&g.index, g.words[i], i);
     }
-    int end = (int)smap_get(&g.index, end_word, -1), tail = 0, *queue = malloc(((size_t)n + 1) * sizeof *queue);
+    int end = (int)smap_get(&g.index, end_word, -1), tail = 0, *queue = xmalloc(((size_t)n + 1) * sizeof *queue);
     queue[tail++] = n;
     for (int head = 0; end >= 0 && head < tail && g.distance[end] < 0; head++) {
         Vec near = neighbours(&g, queue[head]);

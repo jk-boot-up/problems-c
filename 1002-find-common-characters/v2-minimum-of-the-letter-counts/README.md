@@ -30,6 +30,7 @@ Return all letters that occur in every word, including repetitions, in any order
 |------|----------|
 | `src/common_characters.h` | Interface, with who frees what |
 | `src/common_characters.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_common_characters.c` | Tests |

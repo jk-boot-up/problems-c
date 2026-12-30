@@ -238,10 +238,11 @@ coins = [1],     amount = 0  → 0</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int coin_change(const int *coins, int n, int amount) {
-    int *dp = malloc((size_t)(amount + 1) * sizeof *dp);
+    int *dp = xmalloc((size_t)(amount + 1) * sizeof *dp);
     dp[0] = 0;
     for (int a = 1; a &lt;= amount; a++) {
         dp[a] = amount + 1; /* impossible so far */

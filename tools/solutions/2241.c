@@ -15,7 +15,7 @@ struct Atm {
     long long stock[5];
 };
 
-Atm *atm_create(void) { return calloc(1, sizeof(Atm)); }
+Atm *atm_create(void) { return xcalloc(1, sizeof(Atm)); }
 
 void atm_deposit(Atm *atm, const int banknotes_count[5]) {
     for (int i = 0; i < 5; i++) atm->stock[i] += banknotes_count[i];
@@ -41,7 +41,7 @@ struct Atm {
     long long stock[5];
 };
 
-Atm *atm_create(void) { return calloc(1, sizeof(Atm)); }
+Atm *atm_create(void) { return xcalloc(1, sizeof(Atm)); }
 
 void atm_deposit(Atm *atm, const int banknotes_count[5]) {
     for (int i = 0; i < 5; i++) atm->stock[i] += banknotes_count[i];

@@ -237,12 +237,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;list_node.h&quot;
 #include &quot;util.h&quot;
 
 void split_list_to_parts(ListNode *head, int k, ListNode **out) {
     int n = list_length(head);
-    ListNode **nodes = malloc(((size_t)n + 1) * sizeof *nodes);
+    ListNode **nodes = xmalloc(((size_t)n + 1) * sizeof *nodes);
     for (int i = 0; i &lt; n; i++, head = head-&gt;next) nodes[i] = head;
     for (int i = 0; i &lt; k; i++) {
         int start = i * (n / k) + imin(i, n % k);

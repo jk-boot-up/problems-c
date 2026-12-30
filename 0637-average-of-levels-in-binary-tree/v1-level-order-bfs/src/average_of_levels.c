@@ -2,12 +2,13 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 double *average_of_levels(const TreeNode *root, int *out_n) {
     int size = tree_size(root), head = 0, tail = 0, levels = 0;
-    const TreeNode **queue = malloc((size_t)size * sizeof *queue);
-    double *out = malloc((size_t)size * sizeof *out);
+    const TreeNode **queue = xmalloc((size_t)size * sizeof *queue);
+    double *out = xmalloc((size_t)size * sizeof *out);
     queue[tail++] = root;
     while (head < tail) {
         int width = tail - head;

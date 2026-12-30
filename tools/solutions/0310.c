@@ -11,7 +11,7 @@ static int height(const Vec *graph, int x, int parent) {
 }
 
 Vec find_min_height_trees(int n, int (*edges)[2]) {
-    Vec *graph = calloc((size_t)n, sizeof *graph), best = {0};
+    Vec *graph = xcalloc((size_t)n, sizeof *graph), best = {0};
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);
@@ -31,12 +31,12 @@ Vec find_min_height_trees(int n, int (*edges)[2]) {
 }
 //// v2
 Vec find_min_height_trees(int n, int (*edges)[2]) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);
     }
-    int *degree = malloc((size_t)n * sizeof *degree), *queue = malloc((size_t)n * sizeof *queue), head = 0, tail = 0;
+    int *degree = xmalloc((size_t)n * sizeof *degree), *queue = xmalloc((size_t)n * sizeof *queue), head = 0, tail = 0;
     for (int i = 0; i < n; i++) {
         degree[i] = graph[i].len;
         if (degree[i] <= 1) queue[tail++] = i;

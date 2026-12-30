@@ -30,6 +30,7 @@ In a complete binary tree, every level except possibly the last is full, and the
 |------|----------|
 | `src/complete_tree.h` | Interface, with who frees what |
 | `src/complete_tree.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_complete_tree.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

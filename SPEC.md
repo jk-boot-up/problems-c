@@ -14,6 +14,8 @@ the same 1,100 problems with the same versions, written in C.
 * C11, built with `make`, GCC or Clang. Only the standard library; 468 v1 also uses the POSIX header `regex.h`.
 * Hash tables, heaps, growable arrays and string buffers are written from scratch (`tools/helpers/`) and copied into the projects that use them.
 * Every header says what its functions do and who frees the memory.
+* Memory comes from `xmalloc`, `xcalloc` and `xrealloc` (`alloc.h`), which stop with a message when there is none left, so no result is used unchecked.
+* The middle of a range is `lo + (hi - lo) / 2`, which cannot overflow.
 * Tests cover the examples from the statement and edge cases, and all versions of a problem pass the same tests. They run with the
   address and undefined-behaviour sanitizers, and fail if memory leaks.
 * Every version states its time and space complexity.

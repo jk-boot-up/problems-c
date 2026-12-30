@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef enum { UNKNOWN, ALICE, BOB } Winner;
 
 /* left: stones by their remainder; memo has the size of the first call for each of them. */
@@ -25,7 +27,7 @@ bool stone_game_ix(const int *stones, int n) {
     int left[3] = {0};
     for (int i = 0; i < n; i++) left[stones[i] % 3]++;
     int a = left[0] + 1, b = left[1] + 1, c = left[2] + 1;
-    Winner (*memo)[b][c] = calloc((size_t)a, sizeof *memo);
+    Winner (*memo)[b][c] = xcalloc((size_t)a, sizeof *memo);
     bool result = alice_wins(a, b, c, memo, left, 0, true);
     free(memo);
     return result;

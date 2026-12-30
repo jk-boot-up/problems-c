@@ -30,6 +30,7 @@ Two different items form a good meal if the sum of their values is a power of tw
 |------|----------|
 | `src/good_meals.h` | Interface, with who frees what |
 | `src/good_meals.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_good_meals.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

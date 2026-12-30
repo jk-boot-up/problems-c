@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Returns how many of the sorted values are smaller than x. */
@@ -15,7 +16,7 @@ static int below(const int *sorted, int n, int x) {
 }
 
 void full_bloom_flowers(int (*flowers)[2], int n, const int *people, int count, int *answer) {
-    int *starts = malloc((size_t)n * sizeof *starts), *ends = malloc((size_t)n * sizeof *ends);
+    int *starts = xmalloc((size_t)n * sizeof *starts), *ends = xmalloc((size_t)n * sizeof *ends);
     for (int i = 0; i < n; i++) {
         starts[i] = flowers[i][0];
         ends[i] = flowers[i][1];

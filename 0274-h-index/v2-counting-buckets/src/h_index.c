@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int h_index(const int *citations, int n) {
-    int *buckets = calloc((size_t)n + 1, sizeof *buckets);
+    int *buckets = xcalloc((size_t)n + 1, sizeof *buckets);
     for (int i = 0; i < n; i++) {
         buckets[imin(citations[i], n)]++;
     }

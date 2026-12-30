@@ -238,6 +238,8 @@ n = 2, goal = 3, k = 1 → 2   ([1,2,1], [2,1,2])</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 #define MOD 1000000007LL
 
 static long long power(long long base, long long exponent) {
@@ -249,7 +251,7 @@ static long long power(long long base, long long exponent) {
 }
 
 int num_music_playlists(int n, int goal, int k) {
-    long long *factorial = malloc(((size_t)n + 1) * sizeof *factorial), sum = 0;
+    long long *factorial = xmalloc(((size_t)n + 1) * sizeof *factorial), sum = 0;
     factorial[0] = 1;
     for (int i = 1; i &lt;= n; i++) factorial[i] = factorial[i - 1] * i % MOD;
     for (int m = k + 1; m &lt;= n; m++) { /* playlists from only m songs */

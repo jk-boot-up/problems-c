@@ -238,11 +238,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int minimum_delete_sum(const char *s1, const char *s2) {
     int n = (int)strlen(s2);
-    int *dp = calloc((size_t)n + 1, sizeof *dp); /* cost for the first j letters of s2 */
+    int *dp = xcalloc((size_t)n + 1, sizeof *dp); /* cost for the first j letters of s2 */
     for (int j = 1; j &lt;= n; j++) dp[j] = dp[j - 1] + s2[j - 1];
     for (; *s1; s1++) {
         int diag = dp[0];

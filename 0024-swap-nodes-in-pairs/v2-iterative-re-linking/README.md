@@ -29,6 +29,7 @@ Swap every two adjacent nodes of a linked list and return its head. Change the l
 |------|----------|
 | `src/swap_nodes_in_pairs.h` | Interface, with who frees what |
 | `src/swap_nodes_in_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_swap_nodes_in_pairs.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

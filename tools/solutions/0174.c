@@ -6,7 +6,7 @@
 int calculate_minimum_hp(int m, int n, int dungeon[m][n]);
 //// v1
 static bool survives(int m, int n, int dungeon[m][n], int start) {
-    int *health = calloc((size_t)n, sizeof *health); /* most health in each room of a row; 0 = no way */
+    int *health = xcalloc((size_t)n, sizeof *health); /* most health in each room of a row; 0 = no way */
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             int before = r == 0 && c == 0 ? start : imax(health[c], c > 0 ? health[c - 1] : 0);
@@ -28,7 +28,7 @@ int calculate_minimum_hp(int m, int n, int dungeon[m][n]) {
 }
 //// v2
 int calculate_minimum_hp(int m, int n, int dungeon[m][n]) {
-    int *need = malloc((size_t)(n + 1) * sizeof *need); /* health needed before each room of a row */
+    int *need = xmalloc((size_t)(n + 1) * sizeof *need); /* health needed before each room of a row */
     for (int c = 0; c <= n; c++) need[c] = INT_MAX / 2;
     need[n - 1] = 1; /* after the last room */
     for (int r = m - 1; r >= 0; r--) {

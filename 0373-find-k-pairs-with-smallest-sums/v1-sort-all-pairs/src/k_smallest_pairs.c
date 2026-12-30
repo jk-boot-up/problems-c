@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -13,7 +14,7 @@ static int by_sum(const void *a, const void *b) {
 
 Vec2 k_smallest_pairs(const int *nums1, int n1, const int *nums2, int n2, int k) {
     int rows = imin(k, n1), columns = imin(k, n2), count = 0;
-    int (*pairs)[2] = malloc((size_t)rows * (size_t)columns * sizeof *pairs);
+    int (*pairs)[2] = xmalloc((size_t)rows * (size_t)columns * sizeof *pairs);
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < columns; j++) {
             pairs[count][0] = nums1[i];

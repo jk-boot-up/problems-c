@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "heap.h"
 
@@ -11,7 +12,7 @@ struct TaskManager {
 };
 
 TaskManager *task_manager_create(int (*tasks)[3], int n) {
-    TaskManager *m = calloc(1, sizeof *m);
+    TaskManager *m = xcalloc(1, sizeof *m);
     for (int i = 0; i < n; i++) task_manager_add(m, tasks[i][0], tasks[i][1], tasks[i][2]);
     return m;
 }

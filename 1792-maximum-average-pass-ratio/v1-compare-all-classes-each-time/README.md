@@ -30,6 +30,7 @@ Class `i` has `total` students, of whom `pass` will pass. Assign `extraStudents`
 |------|----------|
 | `src/average_pass_ratio.h` | Interface, with who frees what |
 | `src/average_pass_ratio.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_average_pass_ratio.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

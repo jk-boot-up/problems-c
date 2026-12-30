@@ -241,11 +241,12 @@ Output: [[1,2],[3,10],[12,16]]</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 Vec2 insert(int (*intervals)[2], int n, int start, int end) {
-    int (*all)[2] = malloc((size_t)(n + 1) * sizeof *all);
+    int (*all)[2] = xmalloc((size_t)(n + 1) * sizeof *all);
     if (n &gt; 0) memcpy(all, intervals, (size_t)n * sizeof *all);
     all[n][0] = start;
     all[n][1] = end;

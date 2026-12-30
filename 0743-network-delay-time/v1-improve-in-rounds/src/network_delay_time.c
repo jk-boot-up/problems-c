@@ -4,11 +4,12 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int network_delay_time(int (*times)[3], int count, int n, int k) {
     int unknown = INT_MAX / 2;
-    int *arrival = malloc((size_t)(n + 1) * sizeof *arrival);
+    int *arrival = xmalloc((size_t)(n + 1) * sizeof *arrival);
     for (int i = 0; i <= n; i++) arrival[i] = unknown;
     arrival[k] = 0;
     bool changed = true;

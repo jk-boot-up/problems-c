@@ -11,7 +11,7 @@ static int find(int *parent, int x) {
 }
 
 void path_existence_queries(int n, const int *nums, int max_diff, int (*queries)[2], int q, bool *out) {
-    int *parent = malloc((size_t)n * sizeof *parent);
+    int *parent = xmalloc((size_t)n * sizeof *parent);
     for (int i = 0; i < n; i++) parent[i] = i;
     for (int i = 1; i < n; i++) {
         if (nums[i] - nums[i - 1] <= max_diff) parent[find(parent, i)] = find(parent, i - 1);
@@ -21,7 +21,7 @@ void path_existence_queries(int n, const int *nums, int max_diff, int (*queries)
 }
 //// v2
 void path_existence_queries(int n, const int *nums, int max_diff, int (*queries)[2], int q, bool *out) {
-    int *group = calloc((size_t)n, sizeof *group);
+    int *group = xcalloc((size_t)n, sizeof *group);
     for (int i = 1; i < n; i++) group[i] = group[i - 1] + (nums[i] - nums[i - 1] > max_diff);
     for (int i = 0; i < q; i++) out[i] = group[queries[i][0]] == group[queries[i][1]];
     free(group);

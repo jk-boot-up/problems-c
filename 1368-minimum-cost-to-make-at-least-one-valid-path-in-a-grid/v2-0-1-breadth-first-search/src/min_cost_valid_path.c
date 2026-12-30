@@ -3,10 +3,12 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int min_cost(int m, int n, int grid[m][n]) {
     static const int MOVES[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
-    int cells = m * n, *cost = malloc((size_t)cells * sizeof *cost);
-    int *deque = malloc((4 * (size_t)cells + 2) * sizeof *deque); /* each cell enters at most twice; starts in the middle */
+    int cells = m * n, *cost = xmalloc((size_t)cells * sizeof *cost);
+    int *deque = xmalloc((4 * (size_t)cells + 2) * sizeof *deque); /* each cell enters at most twice; starts in the middle */
     int head = 2 * cells, tail = head;
     for (int i = 0; i < cells; i++) cost[i] = INT_MAX;
     cost[0] = 0;

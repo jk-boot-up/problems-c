@@ -39,8 +39,8 @@ static void place(int n, int row, int *column, bool *used, StrVec *out) {
 
 StrVec solve_n_queens(int n) {
     StrVec out = {0};
-    int *column = malloc((size_t)n * sizeof *column);
-    bool *used = calloc((size_t)n, sizeof *used);
+    int *column = xmalloc((size_t)n * sizeof *column);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     place(n, 0, column, used, &out);
     free(column);
     free(used);
@@ -79,8 +79,8 @@ static void place(Search *s, int r, StrVec *out) {
 
 StrVec solve_n_queens(int n) {
     StrVec out = {0};
-    int *queens = malloc((size_t)n * sizeof *queens);
-    bool *flags = calloc((size_t)(5 * n), sizeof *flags);
+    int *queens = xmalloc((size_t)n * sizeof *queens);
+    bool *flags = xcalloc((size_t)(5 * n), sizeof *flags);
     Search s = {n, queens, flags, flags + n, flags + 3 * n};
     place(&s, 0, &out);
     free(queens);

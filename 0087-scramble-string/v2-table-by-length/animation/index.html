@@ -238,9 +238,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool is_scramble(const char *s1, const char *s2) {
     int n = (int)strlen(s1);
-    bool (*ok)[n][n] = calloc((size_t)(n + 1), sizeof *ok); /* ok[length][start in s1][start in s2] */
+    bool (*ok)[n][n] = xcalloc((size_t)(n + 1), sizeof *ok); /* ok[length][start in s1][start in s2] */
     for (int length = 1; length &lt;= n; length++) {
         for (int i = 0; i + length &lt;= n; i++) {
             for (int j = 0; j + length &lt;= n; j++) {

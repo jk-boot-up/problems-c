@@ -12,7 +12,7 @@ static int cmp_interval(const void *a, const void *b) {
 }
 
 int intersection_size_two(int (*intervals)[2], int n) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted), *needed = malloc((size_t)n * sizeof *needed), size = 0;
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted), *needed = xmalloc((size_t)n * sizeof *needed), size = 0;
     memcpy(sorted, intervals, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_interval);
     for (int i = 0; i < n; i++) needed[i] = 2;
@@ -35,7 +35,7 @@ static int cmp_interval(const void *a, const void *b) {
 }
 
 int intersection_size_two(int (*intervals)[2], int n) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted), size = 0;
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted), size = 0;
     int second = -1, last = -1; /* the two largest chosen points */
     memcpy(sorted, intervals, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_interval);

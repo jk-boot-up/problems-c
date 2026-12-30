@@ -30,6 +30,7 @@ In a directed graph each node has at most one outgoing edge: to `edges[i]`, or n
 |------|----------|
 | `src/longest_cycle.h` | Interface, with who frees what |
 | `src/longest_cycle.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_cycle.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

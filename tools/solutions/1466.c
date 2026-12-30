@@ -6,7 +6,7 @@
 int min_reorder(int n, int (*connections)[2], int count);
 //// v1
 int min_reorder(int n, int (*connections)[2], int count) {
-    bool *reached = calloc((size_t)n, sizeof *reached);
+    bool *reached = xcalloc((size_t)n, sizeof *reached);
     reached[0] = true;
     int cities = 1, turned = 0;
     while (cities < n) {
@@ -23,13 +23,13 @@ int min_reorder(int n, int (*connections)[2], int count) {
 }
 //// v2
 int min_reorder(int n, int (*connections)[2], int count) {
-    Vec *roads = calloc((size_t)n, sizeof *roads); /* the roads at each city, by index */
+    Vec *roads = xcalloc((size_t)n, sizeof *roads); /* the roads at each city, by index */
     for (int i = 0; i < count; i++) {
         vec_push(&roads[connections[i][0]], i);
         vec_push(&roads[connections[i][1]], i);
     }
-    bool *seen = calloc((size_t)n, sizeof *seen);
-    int *stack = malloc((size_t)n * sizeof *stack), size = 0, flips = 0;
+    bool *seen = xcalloc((size_t)n, sizeof *seen);
+    int *stack = xmalloc((size_t)n * sizeof *stack), size = 0, flips = 0;
     seen[0] = true;
     stack[size++] = 0;
     while (size > 0) {

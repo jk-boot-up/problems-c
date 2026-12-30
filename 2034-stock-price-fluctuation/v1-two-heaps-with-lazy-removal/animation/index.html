@@ -237,6 +237,7 @@ update(1,3), maximum() → 5, update(4,2), minimum() → 2</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;heap.h&quot;
 #include &quot;util.h&quot;
@@ -247,7 +248,7 @@ struct StockPrice {
     int latest;
 };
 
-StockPrice *stock_price_create(void) { return calloc(1, sizeof(StockPrice)); }
+StockPrice *stock_price_create(void) { return xcalloc(1, sizeof(StockPrice)); }
 
 void stock_price_update(StockPrice *s, int timestamp, int price) {
     map_put(&amp;s-&gt;price_at, timestamp, price);

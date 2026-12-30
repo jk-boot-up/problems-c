@@ -31,6 +31,7 @@ then swap back. At `i == n`, record the array.
 |------|----------|
 | `src/permutations.h` | Interface, with who frees what |
 | `src/permutations.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_permutations.c` | Tests |

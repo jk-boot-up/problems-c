@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Index of the first number that is at least x. */
@@ -16,7 +17,7 @@ static int lower_bound(const int *a, int n, int x) {
 }
 
 int longest_subarray(const int *nums, int n, int limit) {
-    int *window = malloc((size_t)n * sizeof *window), size = 0, left = 0, best = 0; /* sorted */
+    int *window = xmalloc((size_t)n * sizeof *window), size = 0, left = 0, best = 0; /* sorted */
     for (int right = 0; right < n; right++) {
         int at = lower_bound(window, size, nums[right]);
         memmove(window + at + 1, window + at, (size_t)(size++ - at) * sizeof *window);

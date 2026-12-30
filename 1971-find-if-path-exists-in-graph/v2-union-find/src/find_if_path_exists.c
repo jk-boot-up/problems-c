@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static int find(int *parent, int x) {
@@ -20,7 +21,7 @@ static void join(int *parent, int *size, int a, int b) {
 }
 
 bool valid_path(int n, int (*edges)[2], int count, int source, int destination) {
-    int *parent = malloc((size_t)n * sizeof *parent), *size = malloc((size_t)n * sizeof *size);
+    int *parent = xmalloc((size_t)n * sizeof *parent), *size = xmalloc((size_t)n * sizeof *size);
     for (int i = 0; i < n; i++) {
         parent[i] = i;
         size[i] = 1;

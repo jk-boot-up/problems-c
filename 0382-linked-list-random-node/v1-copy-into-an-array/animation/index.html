@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;list_node.h&quot;
 #include &quot;vec.h&quot;
 
@@ -245,7 +246,7 @@ struct RandomNode {
 };
 
 RandomNode *random_node_create(const ListNode *head) {
-    RandomNode *r = calloc(1, sizeof *r);
+    RandomNode *r = xcalloc(1, sizeof *r);
     for (; head; head = head-&gt;next) vec_push(&amp;r-&gt;values, head-&gt;val);
     return r;
 }

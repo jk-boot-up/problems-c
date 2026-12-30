@@ -35,9 +35,9 @@ static void regions_around(Grid *g, int i, int around[4]) {
 
 int contain_virus(int m, int n, int is_infected[m][n]) {
     int size = m * n, total = 0;
-    Grid g = {m, n, copy_ints(is_infected[0], size), malloc((size_t)size * sizeof(int))};
-    int *next = malloc((size_t)size * sizeof *next), *threatened = malloc((size_t)size * sizeof *threatened);
-    int *walls = malloc((size_t)size * sizeof *walls), around[4];
+    Grid g = {m, n, copy_ints(is_infected[0], size), xmalloc((size_t)size * sizeof(int))};
+    int *next = xmalloc((size_t)size * sizeof *next), *threatened = xmalloc((size_t)size * sizeof *threatened);
+    int *walls = xmalloc((size_t)size * sizeof *walls), around[4];
     while (true) {
         join_regions(&g);
         memset(threatened, 0, (size_t)size * sizeof *threatened);
@@ -109,8 +109,8 @@ static void explore(Search *s, int r, int c, int id, Region *region) {
 
 int contain_virus(int m, int n, int is_infected[m][n]) {
     size_t size = (size_t)m * (size_t)n;
-    Search s = {m, n, copy_ints(is_infected[0], m * n), malloc(size * sizeof(bool)), malloc(size * sizeof(int))};
-    Region *regions = malloc(size * sizeof *regions);
+    Search s = {m, n, copy_ints(is_infected[0], m * n), xmalloc(size * sizeof(bool)), xmalloc(size * sizeof(int))};
+    Region *regions = xmalloc(size * sizeof *regions);
     int total = 0;
     bool spreads = true;
     while (spreads) {

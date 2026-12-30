@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 /* A heap of slots. Slot i % k holds number i, since number i - k has left the window by then. */
 typedef struct {
     int *slots, len;
@@ -45,8 +47,8 @@ static int take(Half *h, int i) {
 
 void median_sliding_window(const int *nums, int n, int k, double *medians) {
     size_t size = ((size_t)k + 1) * sizeof(int);
-    int *value = malloc(size), *place = malloc(size);
-    Half low = {malloc(size), 0, value, place, true}, high = {malloc(size), 0, value, place, false};
+    int *value = xmalloc(size), *place = xmalloc(size);
+    Half low = {xmalloc(size), 0, value, place, true}, high = {xmalloc(size), 0, value, place, false};
     for (int i = 0; i < n; i++) {
         int slot = i % k;
         if (i >= k) {

@@ -31,6 +31,7 @@ n = 1, ["0:start:0","0:start:2","0:end:5","0:start:6","0:end:6","0:end:7"] → [
 |------|----------|
 | `src/exclusive_time.h` | Interface, with who frees what |
 | `src/exclusive_time.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_exclusive_time.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

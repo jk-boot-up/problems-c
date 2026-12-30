@@ -22,7 +22,7 @@ typedef struct {
 StrVec string_matching(char *const *words, int n) {
     size_t most = 1; /* the root and at most one node per letter of each suffix */
     for (int i = 0; i < n; i++) most += strlen(words[i]) * (strlen(words[i]) + 1) / 2;
-    Node *nodes = calloc(most, sizeof *nodes);
+    Node *nodes = xcalloc(most, sizeof *nodes);
     int size = 1;
     for (int i = 0; i < n; i++) {
         for (const char *suffix = words[i]; *suffix; suffix++) {

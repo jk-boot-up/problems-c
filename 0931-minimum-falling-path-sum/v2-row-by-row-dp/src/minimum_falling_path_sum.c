@@ -3,10 +3,11 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int min_falling_path_sum(int n, int matrix[n][n]) {
-    int *best = copy_ints(matrix[0], n), *next = malloc((size_t)n * sizeof *next); /* best path to each cell of a row */
+    int *best = copy_ints(matrix[0], n), *next = xmalloc((size_t)n * sizeof *next); /* best path to each cell of a row */
     for (int r = 1; r < n; r++) {
         for (int c = 0; c < n; c++) {
             int above = best[c];

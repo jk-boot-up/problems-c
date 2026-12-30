@@ -19,7 +19,7 @@ Vec2 level_order(const TreeNode *root) {
 Vec2 level_order(const TreeNode *root) {
     Vec2 out = {0};
     if (!root) return out;
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     queue[tail++] = root;
     while (head < tail) {

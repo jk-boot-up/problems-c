@@ -2,10 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 #define MOD 1000000007
 
 int count_good_strings(int low, int high, int zero, int one) {
-    int *ways = calloc((size_t)high + 1, sizeof *ways), total = 0; /* texts per length */
+    int *ways = xcalloc((size_t)high + 1, sizeof *ways), total = 0; /* texts per length */
     ways[0] = 1;
     for (int length = 1; length <= high; length++) {
         if (length >= zero) ways[length] += ways[length - zero];

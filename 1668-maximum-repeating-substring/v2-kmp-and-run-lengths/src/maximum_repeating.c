@@ -3,12 +3,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_repeating(const char *sequence, const char *word) {
     int n = (int)strlen(sequence), m = (int)strlen(word), best = 0;
-    int *border = calloc((size_t)m, sizeof *border); /* longest start of the word that is also an end, up to each index */
-    int *run = calloc((size_t)n + 1, sizeof *run);   /* copies of the word that end after each number of characters */
+    int *border = xcalloc((size_t)m, sizeof *border); /* longest start of the word that is also an end, up to each index */
+    int *run = xcalloc((size_t)n + 1, sizeof *run);   /* copies of the word that end after each number of characters */
     for (int i = 1, k = 0; i < m; i++) {
         while (k > 0 && word[i] != word[k]) k = border[k - 1];
         if (word[i] == word[k]) k++;

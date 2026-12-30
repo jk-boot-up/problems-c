@@ -31,6 +31,7 @@ A good integer is a substring of three equal digits. Return the largest one as a
 |------|----------|
 | `src/largest_good_integer.h` | Interface, with who frees what |
 | `src/largest_good_integer.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_largest_good_integer.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

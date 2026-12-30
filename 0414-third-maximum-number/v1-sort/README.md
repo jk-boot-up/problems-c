@@ -31,6 +31,7 @@ Return the third largest *different* value of `nums`, or the largest one if ther
 |------|----------|
 | `src/third_maximum.h` | Interface, with who frees what |
 | `src/third_maximum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_third_maximum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

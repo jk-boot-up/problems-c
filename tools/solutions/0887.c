@@ -6,7 +6,7 @@
 int super_egg_drop(int k, int n);
 //// v1
 int super_egg_drop(int k, int n) {
-    int *moves = malloc(((size_t)n + 1) * sizeof *moves), *fewer = malloc(((size_t)n + 1) * sizeof *fewer);
+    int *moves = xmalloc(((size_t)n + 1) * sizeof *moves), *fewer = xmalloc(((size_t)n + 1) * sizeof *fewer);
     for (int f = 0; f <= n; f++) moves[f] = f; /* one egg: floor by floor */
     for (int e = 2; e <= k; e++) {
         int *old = fewer; /* fewer: the moves with one egg less */
@@ -31,7 +31,7 @@ int super_egg_drop(int k, int n) {
 }
 //// v2
 int super_egg_drop(int k, int n) {
-    int *floors = calloc((size_t)k + 1, sizeof *floors), moves = 0; /* floors that can be covered with e eggs */
+    int *floors = xcalloc((size_t)k + 1, sizeof *floors), moves = 0; /* floors that can be covered with e eggs */
     for (; floors[k] < n; moves++) {
         for (int e = k; e > 0; e--) floors[e] += floors[e - 1] + 1;
     }

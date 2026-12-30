@@ -31,6 +31,7 @@ extend right up to `i - 1` and left past the new top, so `width = i - newTop - 1
 |------|----------|
 | `src/largest_rectangle_histogram.h` | Interface, with who frees what |
 | `src/largest_rectangle_histogram.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_largest_rectangle_histogram.c` | Tests |

@@ -29,6 +29,7 @@ edges1 = [[0,1],[0,2],[0,3]], edges2 = [[0,1]] → 3
 |------|----------|
 | `src/merge_trees_diameter.h` | Interface, with who frees what |
 | `src/merge_trees_diameter.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_merge_trees_diameter.c` | Tests |

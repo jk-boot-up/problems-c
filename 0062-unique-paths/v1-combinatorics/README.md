@@ -29,6 +29,7 @@ m = 3, n = 7 → 28,   m = 3, n = 2 → 3
 |------|----------|
 | `src/unique_paths.h` | Interface, with who frees what |
 | `src/unique_paths.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_unique_paths.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

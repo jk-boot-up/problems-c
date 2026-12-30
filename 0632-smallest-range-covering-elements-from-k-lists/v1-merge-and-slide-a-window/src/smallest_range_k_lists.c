@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -17,8 +18,8 @@ static int by_value(const void *a, const void *b) {
 void smallest_range(const Vec *lists, int k, int range[2]) {
     int total = 0, size = 0, left = 0, missing = k;
     for (int i = 0; i < k; i++) total += lists[i].len;
-    Item *all = malloc((size_t)total * sizeof *all);
-    int *count = calloc((size_t)k, sizeof *count); /* numbers of each list in the window */
+    Item *all = xmalloc((size_t)total * sizeof *all);
+    int *count = xcalloc((size_t)k, sizeof *count); /* numbers of each list in the window */
     for (int i = 0; i < k; i++) {
         for (int j = 0; j < lists[i].len; j++) all[size++] = (Item){lists[i].data[j], i};
     }

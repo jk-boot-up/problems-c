@@ -29,6 +29,7 @@ n = 6, edges = [[0,1],[0,2],[2,3],[2,4],[2,5]] → [8,12,6,10,10,10]
 |------|----------|
 | `src/sum_of_distances.h` | Interface, with who frees what |
 | `src/sum_of_distances.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_sum_of_distances.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

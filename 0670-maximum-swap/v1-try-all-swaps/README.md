@@ -30,6 +30,7 @@ Swap two digits of `num` at most once to get the largest possible number.
 |------|----------|
 | `src/maximum_swap.h` | Interface, with who frees what |
 | `src/maximum_swap.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_swap.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

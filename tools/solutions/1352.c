@@ -12,7 +12,7 @@ struct ProductOfNumbers {
     Vec numbers;
 };
 
-ProductOfNumbers *product_of_numbers_create(void) { return calloc(1, sizeof(ProductOfNumbers)); }
+ProductOfNumbers *product_of_numbers_create(void) { return xcalloc(1, sizeof(ProductOfNumbers)); }
 
 void product_of_numbers_add(ProductOfNumbers *p, int num) { vec_push(&p->numbers, num); }
 
@@ -32,7 +32,7 @@ struct ProductOfNumbers {
 };
 
 ProductOfNumbers *product_of_numbers_create(void) {
-    ProductOfNumbers *p = calloc(1, sizeof *p);
+    ProductOfNumbers *p = xcalloc(1, sizeof *p);
     vec_push(&p->prefix, 1);
     return p;
 }

@@ -12,7 +12,7 @@ int minimum_total(int *const *triangle, int n) {
 }
 //// v2
 int minimum_total(int *const *triangle, int n) {
-    int *best = calloc((size_t)n + 1, sizeof *best);
+    int *best = xcalloc((size_t)n + 1, sizeof *best);
     for (int i = n - 1; i >= 0; i--) {
         for (int j = 0; j <= i; j++) {
             best[j] = triangle[i][j] + imin(best[j], best[j + 1]);

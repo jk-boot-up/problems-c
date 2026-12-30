@@ -34,7 +34,7 @@ static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int num_islands(int m, int n, char grid[m][n + 1]) {
     int islands = 0;
-    int *stack = malloc((size_t)(m * n) * sizeof *stack); /* cell (r, c) is stored as r * n + c */
+    int *stack = xmalloc((size_t)(m * n) * sizeof *stack); /* cell (r, c) is stored as r * n + c */
     for (int start = 0; start < m * n; start++) {
         if (grid[start / n][start % n] != '1') continue;
         islands++;

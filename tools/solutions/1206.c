@@ -18,7 +18,7 @@ struct Skiplist {
     Node *first;
 };
 
-Skiplist *skiplist_create(void) { return calloc(1, sizeof(Skiplist)); }
+Skiplist *skiplist_create(void) { return xcalloc(1, sizeof(Skiplist)); }
 
 /* Returns the link to the first node that is not smaller than num. */
 static Node **link_to(const Skiplist *list, int num) {
@@ -33,7 +33,7 @@ bool skiplist_search(const Skiplist *list, int target) {
 }
 
 void skiplist_add(Skiplist *list, int num) {
-    Node **link = link_to(list, num), *node = malloc(sizeof *node);
+    Node **link = link_to(list, num), *node = xmalloc(sizeof *node);
     *node = (Node){num, *link};
     *link = node;
 }
@@ -66,14 +66,14 @@ struct Skiplist {
 };
 
 static Node *create_node(int val, int height) {
-    Node *node = calloc(1, sizeof *node + (size_t)height * sizeof node->next[0]);
+    Node *node = xcalloc(1, sizeof *node + (size_t)height * sizeof node->next[0]);
     node->val = val;
     node->height = height;
     return node;
 }
 
 Skiplist *skiplist_create(void) {
-    Skiplist *list = malloc(sizeof *list);
+    Skiplist *list = xmalloc(sizeof *list);
     list->head = create_node(-1, LEVELS);
     return list;
 }

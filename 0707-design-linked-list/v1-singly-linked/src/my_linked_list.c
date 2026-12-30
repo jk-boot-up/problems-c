@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct Node Node;
 struct Node {
     int val;
@@ -13,7 +15,7 @@ struct MyLinkedList {
     int size;
 };
 
-MyLinkedList *my_linked_list_create(void) { return calloc(1, sizeof(MyLinkedList)); }
+MyLinkedList *my_linked_list_create(void) { return xcalloc(1, sizeof(MyLinkedList)); }
 
 /* Returns the node in front of the index. */
 static Node *before(MyLinkedList *l, int index) {
@@ -31,7 +33,7 @@ int my_linked_list_get(const MyLinkedList *l, int index) {
 
 void my_linked_list_add_at_index(MyLinkedList *l, int index, int val) {
     if (index > l->size) return;
-    Node *b = before(l, index), *node = malloc(sizeof *node);
+    Node *b = before(l, index), *node = xmalloc(sizeof *node);
     *node = (Node){val, b->next};
     b->next = node;
     l->size++;

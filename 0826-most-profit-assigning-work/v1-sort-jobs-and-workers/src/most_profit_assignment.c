@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_profit_assignment(const int *difficulty, const int *profit, int n, const int *worker, int m) {
-    int (*jobs)[2] = malloc((size_t)n * sizeof *jobs), *abilities = copy_ints(worker, m); /* {difficulty, profit} */
+    int (*jobs)[2] = xmalloc((size_t)n * sizeof *jobs), *abilities = copy_ints(worker, m); /* {difficulty, profit} */
     for (int i = 0; i < n; i++) {
         jobs[i][0] = difficulty[i];
         jobs[i][1] = profit[i];

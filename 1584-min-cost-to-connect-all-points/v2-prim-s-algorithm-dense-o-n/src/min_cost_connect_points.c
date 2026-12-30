@@ -4,12 +4,13 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int min_cost_connect_points(int (*points)[2], int n) {
     int total = 0;
-    int *best = malloc((size_t)n * sizeof *best); /* lowest cost of joining a point to the tree */
-    bool *in_tree = calloc((size_t)n, sizeof *in_tree);
+    int *best = xmalloc((size_t)n * sizeof *best); /* lowest cost of joining a point to the tree */
+    bool *in_tree = xcalloc((size_t)n, sizeof *in_tree);
     for (int i = 0; i < n; i++) best[i] = INT_MAX;
     best[0] = 0;
     for (int round = 0; round < n; round++) {

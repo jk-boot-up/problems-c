@@ -3,8 +3,10 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 bool can_jump(const int *nums, int n) {
-    bool *reachable = calloc((size_t)n, sizeof *reachable);
+    bool *reachable = xcalloc((size_t)n, sizeof *reachable);
     reachable[0] = true;
     for (int i = 0; i < n; i++) {
         if (!reachable[i]) continue;

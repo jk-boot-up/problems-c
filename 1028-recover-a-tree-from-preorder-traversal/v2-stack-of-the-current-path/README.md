@@ -30,6 +30,7 @@ The string lists the nodes of a binary tree in preorder; each value has as many 
 |------|----------|
 | `src/recover_tree.h` | Interface, with who frees what |
 | `src/recover_tree.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_recover_tree.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

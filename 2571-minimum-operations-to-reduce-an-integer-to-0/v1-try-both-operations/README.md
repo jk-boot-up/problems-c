@@ -30,6 +30,7 @@ In one operation, add or subtract a power of 2. Return the fewest operations tha
 |------|----------|
 | `src/reduce_integer_to_zero.h` | Interface, with who frees what |
 | `src/reduce_integer_to_zero.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_reduce_integer_to_zero.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

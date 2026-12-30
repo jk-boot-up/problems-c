@@ -2,10 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
 
 void update_matrix(int m, int n, int mat[m][n], int d[m][n]) {
-    int *queue = malloc((size_t)(m * n) * sizeof *queue), tail = 0;
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue), tail = 0;
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             d[r][c] = mat[r][c] == 0 ? 0 : -1; /* -1: not known yet */

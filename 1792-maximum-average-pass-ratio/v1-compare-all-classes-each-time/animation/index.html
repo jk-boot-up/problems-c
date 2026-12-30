@@ -237,6 +237,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef struct {
     double pass, total;
 } Class;
@@ -245,7 +247,7 @@ typedef struct {
 static double gain(const Class *c) { return (c-&gt;pass + 1) / (c-&gt;total + 1) - c-&gt;pass / c-&gt;total; }
 
 double max_average_ratio(int (*classes)[2], int n, int extra_students) {
-    Class *now = malloc((size_t)n * sizeof *now);
+    Class *now = xmalloc((size_t)n * sizeof *now);
     for (int i = 0; i &lt; n; i++) now[i] = (Class){classes[i][0], classes[i][1]};
     while (extra_students-- &gt; 0) {
         int best = 0;

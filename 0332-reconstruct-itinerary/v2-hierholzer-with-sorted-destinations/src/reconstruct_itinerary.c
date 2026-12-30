@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "heap.h"
 #include "util.h"
@@ -14,12 +15,12 @@ static int number_of(const char *code) {
 
 StrVec find_itinerary(char *(*tickets)[2], int n) {
     StrMap index = {0}; /* airport -> its place in next */
-    Heap *next = calloc((size_t)n, sizeof *next); /* the destinations that are left; the value is the ticket */
+    Heap *next = xcalloc((size_t)n, sizeof *next); /* the destinations that are left; the value is the ticket */
     for (int i = 0; i < n; i++) {
         if (!smap_has(&index, tickets[i][0])) smap_put(&index, tickets[i][0], index.map.size);
         heap_push(&next[smap_get(&index, tickets[i][0], 0)], number_of(tickets[i][1]), 0, i);
     }
-    char **stack = malloc((size_t)(n + 1) * sizeof *stack);
+    char **stack = xmalloc((size_t)(n + 1) * sizeof *stack);
     int size = 0;
     stack[size++] = "JFK";
     StrVec route = {0}; /* from the end to the beginning */

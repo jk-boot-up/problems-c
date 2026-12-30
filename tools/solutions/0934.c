@@ -14,8 +14,8 @@ static void collect(int n, int grid[n][n], bool *seen, int r, int c, int *cells,
 }
 
 int shortest_bridge(int n, int grid[n][n]) {
-    bool *seen = calloc((size_t)(n * n), sizeof *seen);
-    int *cells = malloc((size_t)(n * n) * sizeof *cells), size = 0, first = 0, best = INT_MAX;
+    bool *seen = xcalloc((size_t)(n * n), sizeof *seen);
+    int *cells = xmalloc((size_t)(n * n) * sizeof *cells), size = 0, first = 0, best = INT_MAX;
     for (int i = 0; i < n * n; i++) {
         collect(n, grid, seen, i / n, i % n, cells, &size);
         if (first == 0) first = size; /* the cells of the first island come first */
@@ -42,8 +42,8 @@ static void fill(int n, int grid[n][n], bool *seen, int r, int c, int *queue, in
 }
 
 int shortest_bridge(int n, int grid[n][n]) {
-    bool *seen = calloc((size_t)(n * n), sizeof *seen);
-    int *queue = malloc((size_t)(n * n) * sizeof *queue), head = 0, tail = 0, result = -1;
+    bool *seen = xcalloc((size_t)(n * n), sizeof *seen);
+    int *queue = xmalloc((size_t)(n * n) * sizeof *queue), head = 0, tail = 0, result = -1;
     for (int i = 0; i < n * n && tail == 0; i++) fill(n, grid, seen, i / n, i % n, queue, &tail);
     for (int flips = 0; head < tail && result < 0; flips++) {
         for (int level_end = tail; head < level_end && result < 0; head++) {

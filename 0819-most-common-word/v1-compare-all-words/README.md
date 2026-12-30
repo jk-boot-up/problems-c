@@ -30,6 +30,7 @@ Return the most frequent word of `paragraph` that is not in `banned`, in lower c
 |------|----------|
 | `src/most_common_word.h` | Interface, with who frees what |
 | `src/most_common_word.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_most_common_word.c` | Tests |

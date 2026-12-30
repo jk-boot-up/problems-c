@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 int max_depth(const TreeNode *root) {
     if (!root) return 0;
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0, depth = 0;
     queue[tail++] = root;
     while (head < tail) {

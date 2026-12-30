@@ -3,8 +3,10 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int min_reorder(int n, int (*connections)[2], int count) {
-    bool *reached = calloc((size_t)n, sizeof *reached);
+    bool *reached = xcalloc((size_t)n, sizeof *reached);
     reached[0] = true;
     int cities = 1, turned = 0;
     while (cities < n) {

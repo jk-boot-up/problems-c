@@ -39,6 +39,7 @@ Output: 0
 |------|----------|
 | `src/count_complete_tree_nodes.h` | Interface, with who frees what |
 | `src/count_complete_tree_nodes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_count_complete_tree_nodes.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

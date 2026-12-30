@@ -6,8 +6,8 @@
 void restore_array(int (*pairs)[2], int count, int *out);
 //// v1
 void restore_array(int (*pairs)[2], int count, int *out) {
-    int *chain = malloc((size_t)(2 * count + 2) * sizeof *chain), first = count, last = count + 1; /* grows from the middle */
-    bool *used = calloc((size_t)count, sizeof *used);
+    int *chain = xmalloc((size_t)(2 * count + 2) * sizeof *chain), first = count, last = count + 1; /* grows from the middle */
+    bool *used = xcalloc((size_t)count, sizeof *used);
     chain[first] = pairs[0][0];
     chain[last] = pairs[0][1];
     used[0] = true;
@@ -39,7 +39,7 @@ static Neighbours *neighbours_of(int number, HashMap *index_of, Neighbours *all)
 
 void restore_array(int (*pairs)[2], int count, int *out) {
     HashMap index_of = {0}; /* number -> index in all */
-    Neighbours *all = calloc((size_t)count + 1, sizeof *all);
+    Neighbours *all = xcalloc((size_t)count + 1, sizeof *all);
     for (int i = 0; i < count; i++) {
         for (int side = 0; side < 2; side++) {
             Neighbours *n = neighbours_of(pairs[i][side], &index_of, all);

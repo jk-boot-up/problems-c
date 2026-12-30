@@ -3,13 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 struct MedianFinder {
     Vec sorted;
 };
 
-MedianFinder *median_finder_create(void) { return calloc(1, sizeof(MedianFinder)); }
+MedianFinder *median_finder_create(void) { return xcalloc(1, sizeof(MedianFinder)); }
 
 void median_finder_add_num(MedianFinder *m, int num) {
     int lo = 0, hi = m->sorted.len;

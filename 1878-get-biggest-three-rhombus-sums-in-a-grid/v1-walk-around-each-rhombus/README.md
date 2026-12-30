@@ -30,6 +30,7 @@ A rhombus is a square turned by 45 degrees with its corners in cells of the grid
 |------|----------|
 | `src/biggest_rhombus_sums.h` | Interface, with who frees what |
 | `src/biggest_rhombus_sums.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_biggest_rhombus_sums.c` | Tests |

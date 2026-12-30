@@ -35,6 +35,7 @@ land in position `i`, and the rest is shuffled the same way, giving `n · (n-1) 
 |------|----------|
 | `src/shuffle_array.h` | Interface, with who frees what |
 | `src/shuffle_array.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_shuffle_array.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

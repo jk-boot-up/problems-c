@@ -4,10 +4,11 @@
 #include <math.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 double mincost_to_hire_workers(const int *quality, const int *wage, int n, int k) {
-    int *available = malloc((size_t)n * sizeof *available);
+    int *available = xmalloc((size_t)n * sizeof *available);
     double best = DBL_MAX;
     for (int i = 0; i < n; i++) { /* worker i gets exactly the own wage */
         int size = 0, sum = 0;

@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 
@@ -13,7 +14,7 @@ static int by_x_and_y(const void *a, const void *b) {
 }
 
 int min_area_rect(int (*points)[2], int n) {
-    int (*p)[2] = malloc((size_t)n * sizeof *p), best = INT_MAX;
+    int (*p)[2] = xmalloc((size_t)n * sizeof *p), best = INT_MAX;
     memcpy(p, points, (size_t)n * sizeof *p);
     qsort(p, (size_t)n, sizeof *p, by_x_and_y);
     HashMap last = {0}; /* pair of y values -> last x with points at both */

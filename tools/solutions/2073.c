@@ -6,7 +6,7 @@
 int time_required_to_buy(const int *tickets, int n, int k);
 //// v1
 int time_required_to_buy(const int *tickets, int n, int k) {
-    int *left = copy_ints(tickets, n), *queue = malloc((size_t)n * sizeof *queue); /* a ring of at most n people */
+    int *left = copy_ints(tickets, n), *queue = xmalloc((size_t)n * sizeof *queue); /* a ring of at most n people */
     int head = 0, size = n, time = 0;
     for (int i = 0; i < n; i++) queue[i] = i;
     while (left[k] > 0) {

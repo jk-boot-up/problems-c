@@ -32,6 +32,7 @@ yet visited joins the next level.
 |------|----------|
 | `src/minimum_genetic_mutation.h` | Interface, with who frees what |
 | `src/minimum_genetic_mutation.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

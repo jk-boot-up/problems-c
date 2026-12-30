@@ -238,6 +238,7 @@ addBack(1); popSmallest() → 1; popSmallest() → 4; popSmallest() → 5</code>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;heap.h&quot;
 
@@ -248,7 +249,7 @@ struct SmallestInfiniteSet {
 };
 
 SmallestInfiniteSet *smallest_infinite_set_create(void) {
-    SmallestInfiniteSet *s = calloc(1, sizeof *s);
+    SmallestInfiniteSet *s = xcalloc(1, sizeof *s);
     s-&gt;next = 1;
     return s;
 }

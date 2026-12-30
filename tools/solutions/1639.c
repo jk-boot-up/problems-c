@@ -26,8 +26,8 @@ static long long ways(State *s, int j, int column) {
 int num_ways(char *const *words, int count, const char *target) {
     State s = {.target = target, .size = (int)strlen(target), .columns = (int)strlen(words[0])};
     int cells = s.size * s.columns;
-    s.letters = calloc((size_t)s.columns, sizeof *s.letters);
-    s.memo = malloc((size_t)cells * sizeof *s.memo);
+    s.letters = xcalloc((size_t)s.columns, sizeof *s.letters);
+    s.memo = xmalloc((size_t)cells * sizeof *s.memo);
     for (int i = 0; i < cells; i++) s.memo[i] = -1;
     for (int w = 0; w < count; w++) {
         for (int c = 0; c < s.columns; c++) s.letters[c][words[w][c] - 'a']++;
@@ -40,7 +40,7 @@ int num_ways(char *const *words, int count, const char *target) {
 //// v2
 int num_ways(char *const *words, int count, const char *target) {
     int size = (int)strlen(target);
-    long long *ways = calloc((size_t)size + 1, sizeof *ways); /* ways[j]: for the first j letters */
+    long long *ways = xcalloc((size_t)size + 1, sizeof *ways); /* ways[j]: for the first j letters */
     ways[0] = 1;
     for (int column = 0; words[0][column]; column++) {
         int letters[26] = {0};

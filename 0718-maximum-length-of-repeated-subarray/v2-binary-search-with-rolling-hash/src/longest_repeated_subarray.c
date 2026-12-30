@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 
@@ -12,7 +13,7 @@
 
 /* Returns the hash values of all n - length + 1 windows. The caller frees them. */
 static long long *hashes(const int *a, int n, int length) {
-    long long *out = malloc((size_t)(n - length + 1) * sizeof *out), hash = 0, top = 1;
+    long long *out = xmalloc((size_t)(n - length + 1) * sizeof *out), hash = 0, top = 1;
     for (int i = 1; i < length; i++) top = top * BASE % MOD;
     for (int i = 0; i < n; i++) {
         if (i >= length) hash = (hash + MOD - (a[i - length] + 1) * top % MOD) % MOD;
@@ -40,7 +41,7 @@ static bool common(const int *a, int m, const int *b, int n, int length) {
 int find_length(const int *nums1, int m, const int *nums2, int n) {
     int lo = 0, hi = imin(m, n);
     while (lo < hi) {
-        int length = (lo + hi + 1) / 2;
+        int length = lo + (hi - lo + 1) / 2;
         if (common(nums1, m, nums2, n, length)) lo = length; else hi = length - 1;
     }
     return lo;

@@ -38,6 +38,7 @@ before the right. A `HashMap` from value to inorder index makes each split O(1).
 |------|----------|
 | `src/build_tree_pre_in.h` | Interface, with who frees what |
 | `src/build_tree_pre_in.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_build_tree_pre_in.c` | Tests |

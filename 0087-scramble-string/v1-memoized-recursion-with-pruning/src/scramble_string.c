@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 typedef struct {
     const char *s1, *s2;
     int n;
@@ -40,7 +42,7 @@ static bool check(const State *t, int i, int j, int length) {
 
 bool is_scramble(const char *s1, const char *s2) {
     int n = (int)strlen(s1);
-    State state = {s1, s2, n, calloc((size_t)(n * n * (n + 1)), 1)};
+    State state = {s1, s2, n, xcalloc((size_t)(n * n * (n + 1)), 1)};
     bool result = check(&state, 0, 0, n);
     free(state.memo);
     return result;

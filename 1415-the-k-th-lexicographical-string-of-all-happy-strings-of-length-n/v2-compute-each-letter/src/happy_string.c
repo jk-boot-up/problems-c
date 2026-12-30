@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 char *get_happy_string(int n, int k) {
-    char *out = calloc((size_t)n + 1, 1);
+    char *out = xcalloc((size_t)n + 1, 1);
     int block = 1 << (n - 1); /* number of strings with the same letters so far */
     k--;
     if (k >= 3 * block) return out;

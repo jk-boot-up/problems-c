@@ -31,6 +31,7 @@ times = [[1,2,1]], n = 2, k = 2                  → -1
 |------|----------|
 | `src/network_delay_time.h` | Interface, with who frees what |
 | `src/network_delay_time.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_network_delay_time.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

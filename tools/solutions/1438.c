@@ -27,7 +27,7 @@ static int lower_bound(const int *a, int n, int x) {
 }
 
 int longest_subarray(const int *nums, int n, int limit) {
-    int *window = malloc((size_t)n * sizeof *window), size = 0, left = 0, best = 0; /* sorted */
+    int *window = xmalloc((size_t)n * sizeof *window), size = 0, left = 0, best = 0; /* sorted */
     for (int right = 0; right < n; right++) {
         int at = lower_bound(window, size, nums[right]);
         memmove(window + at + 1, window + at, (size_t)(size++ - at) * sizeof *window);
@@ -44,7 +44,7 @@ int longest_subarray(const int *nums, int n, int limit) {
 //// v3
 int longest_subarray(const int *nums, int n, int limit) {
     size_t size = (size_t)n * sizeof(int);
-    int *max_queue = malloc(size), *min_queue = malloc(size); /* falling and rising numbers of the window */
+    int *max_queue = xmalloc(size), *min_queue = xmalloc(size); /* falling and rising numbers of the window */
     int max_head = 0, max_tail = 0, min_head = 0, min_tail = 0, lo = 0, best = 0;
     for (int hi = 0; hi < n; hi++) {
         while (max_tail > max_head && max_queue[max_tail - 1] < nums[hi]) max_tail--;

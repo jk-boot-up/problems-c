@@ -33,6 +33,7 @@ attach the result to the tail of the rebuilt list. No recursion, so the extra me
 |------|----------|
 | `src/sort_list.h` | Interface, with who frees what |
 | `src/sort_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_sort_list.c` | Tests |

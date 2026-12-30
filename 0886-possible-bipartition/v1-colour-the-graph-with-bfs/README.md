@@ -30,6 +30,7 @@ n = 3, dislikes = [[1,2],[1,3],[2,3]] → false
 |------|----------|
 | `src/possible_bipartition.h` | Interface, with who frees what |
 | `src/possible_bipartition.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_possible_bipartition.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

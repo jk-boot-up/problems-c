@@ -240,6 +240,7 @@ getMin() → -2</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -247,7 +248,7 @@ struct MinStack {
     Vec values;
 };
 
-MinStack *min_stack_create(void) { return calloc(1, sizeof(MinStack)); }
+MinStack *min_stack_create(void) { return xcalloc(1, sizeof(MinStack)); }
 
 void min_stack_push(MinStack *s, int val) { vec_push(&amp;s-&gt;values, val); }
 

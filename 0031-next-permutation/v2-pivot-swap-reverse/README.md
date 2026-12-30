@@ -31,6 +31,7 @@ into the smallest (ascending) one.
 |------|----------|
 | `src/next_permutation.h` | Interface, with who frees what |
 | `src/next_permutation.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_next_permutation.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

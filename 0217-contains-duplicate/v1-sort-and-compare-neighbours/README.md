@@ -29,6 +29,7 @@ Return `true` if any value appears **at least twice** in `nums`, and `false` if 
 |------|----------|
 | `src/contains_duplicate.h` | Interface, with who frees what |
 | `src/contains_duplicate.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_contains_duplicate.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

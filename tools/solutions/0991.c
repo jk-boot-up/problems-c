@@ -4,7 +4,7 @@ int broken_calc(int start_value, int target);
 //// v1
 int broken_calc(int start_value, int target) {
     int limit = imax(start_value, 2 * target);
-    int *steps = malloc(((size_t)limit + 1) * sizeof *steps), *queue = malloc(((size_t)limit + 1) * sizeof *queue);
+    int *steps = xmalloc(((size_t)limit + 1) * sizeof *steps), *queue = xmalloc(((size_t)limit + 1) * sizeof *queue);
     int head = 0, tail = 0;
     for (int i = 0; i <= limit; i++) steps[i] = -1; /* not visited */
     steps[start_value] = 0;

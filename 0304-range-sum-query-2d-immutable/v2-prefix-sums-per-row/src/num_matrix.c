@@ -2,14 +2,16 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 struct NumMatrix {
     int width;
     int *sums; /* sums[r * width + c] = sum of the first c numbers in row r */
 };
 
 NumMatrix *num_matrix_create(int m, int n, int matrix[m][n]) {
-    NumMatrix *a = malloc(sizeof *a);
-    *a = (NumMatrix){n + 1, calloc((size_t)(m * (n + 1)), sizeof(int))};
+    NumMatrix *a = xmalloc(sizeof *a);
+    *a = (NumMatrix){n + 1, xcalloc((size_t)(m * (n + 1)), sizeof(int))};
     for (int r = 0; r < m; r++) {
         int *row = a->sums + r * a->width;
         for (int c = 0; c < n; c++) row[c + 1] = row[c] + matrix[r][c];

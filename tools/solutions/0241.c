@@ -35,7 +35,7 @@ Vec diff_ways_to_compute(const char *expression) {
         else sb_char(&operators, *c++);
     }
     int n = numbers.len;
-    Vec (*ways)[n] = calloc((size_t)n, sizeof *ways); /* ways[i][j]: results of the numbers i to j */
+    Vec (*ways)[n] = xcalloc((size_t)n, sizeof *ways); /* ways[i][j]: results of the numbers i to j */
     for (int i = 0; i < n; i++) vec_push(&ways[i][i], numbers.data[i]);
     for (int width = 1; width < n; width++) {
         for (int i = 0; i + width < n; i++) {

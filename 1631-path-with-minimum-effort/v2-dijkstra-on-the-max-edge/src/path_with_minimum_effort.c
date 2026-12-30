@@ -3,13 +3,14 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int minimum_effort_path(int m, int n, int heights[m][n]) {
-    int *effort = malloc((size_t)(m * n) * sizeof *effort), result = 0;
+    int *effort = xmalloc((size_t)(m * n) * sizeof *effort), result = 0;
     for (int i = 0; i < m * n; i++) effort[i] = INT_MAX;
     effort[0] = 0;
     Heap heap = {0}; /* effort and cell */

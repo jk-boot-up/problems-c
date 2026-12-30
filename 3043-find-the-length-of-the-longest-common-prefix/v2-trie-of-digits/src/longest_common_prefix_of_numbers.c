@@ -3,10 +3,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int longest_common_prefix(const int *arr1, int m, const int *arr2, int n) {
-    int (*next)[10] = calloc(10 * (size_t)m + 1, sizeof *next), size = 1, best = 0; /* node 0 is the root, 0 no child */
+    int (*next)[10] = xcalloc(10 * (size_t)m + 1, sizeof *next), size = 1, best = 0; /* node 0 is the root, 0 no child */
     char digits[12];
     for (int i = 0; i < m; i++) {
         int at = 0;

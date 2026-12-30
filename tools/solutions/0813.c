@@ -18,8 +18,8 @@ double largest_sum_of_averages(const int *nums, int n, int k) {
 }
 //// v2
 double largest_sum_of_averages(const int *nums, int n, int k) {
-    int *prefix = calloc((size_t)n + 1, sizeof *prefix);
-    double *best = calloc((size_t)n + 1, sizeof *best); /* for the first numbers with the parts so far */
+    int *prefix = xcalloc((size_t)n + 1, sizeof *prefix);
+    double *best = xcalloc((size_t)n + 1, sizeof *best); /* for the first numbers with the parts so far */
     for (int i = 1; i <= n; i++) {
         prefix[i] = prefix[i - 1] + nums[i - 1];
         best[i] = (double)prefix[i] / i;

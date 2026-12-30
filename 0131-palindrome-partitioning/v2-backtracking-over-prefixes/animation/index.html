@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -266,7 +267,7 @@ static void backtrack(const char *s, int n, int start, char *path, int len, StrV
 StrVec partition(const char *s) {
     int n = (int)strlen(s);
     StrVec out = {0};
-    char *path = malloc((size_t)(2 * n));
+    char *path = xmalloc((size_t)(2 * n));
     backtrack(s, n, 0, path, 0, &amp;out);
     free(path);
     return out;

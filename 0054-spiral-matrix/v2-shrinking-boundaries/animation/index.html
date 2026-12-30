@@ -240,8 +240,10 @@ Output: [1,2,3,4,8,12,11,10,9,5,6,7]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int *spiral_order(int m, int n, int matrix[m][n]) {
-    int *out = malloc((size_t)(m * n) * sizeof *out), k = 0;
+    int *out = xmalloc((size_t)(m * n) * sizeof *out), k = 0;
     int top = 0, bottom = m - 1, left = 0, right = n - 1;
     while (top &lt;= bottom &amp;&amp; left &lt;= right) {
         for (int c = left; c &lt;= right; c++) out[k++] = matrix[top][c];

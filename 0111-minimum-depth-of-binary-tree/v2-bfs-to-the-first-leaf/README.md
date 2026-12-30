@@ -32,6 +32,7 @@ children).
 |------|----------|
 | `src/minimum_depth.h` | Interface, with who frees what |
 | `src/minimum_depth.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_minimum_depth.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -28,7 +29,7 @@ static void build(char *text, int length, int i, StrVec *out) {
 
 StrVec generate_parenthesis(int n) {
     StrVec out = {0};
-    char *text = malloc((size_t)(2 * n));
+    char *text = xmalloc((size_t)(2 * n));
     build(text, 2 * n, 0, &out);
     free(text);
     return out;

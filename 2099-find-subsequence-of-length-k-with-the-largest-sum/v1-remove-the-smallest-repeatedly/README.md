@@ -30,6 +30,7 @@ Return any subsequence of length `k` with the largest sum. The elements must kee
 |------|----------|
 | `src/largest_sum_subsequence.h` | Interface, with who frees what |
 | `src/largest_sum_subsequence.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_largest_sum_subsequence.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

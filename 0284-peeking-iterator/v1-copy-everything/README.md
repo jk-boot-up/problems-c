@@ -33,6 +33,7 @@ next() → 1, peek() → 2, next() → 2, next() → 3, hasNext() → false
 |------|----------|
 | `src/peeking_iterator.h` | Interface, with who frees what |
 | `src/peeking_iterator.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_peeking_iterator.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

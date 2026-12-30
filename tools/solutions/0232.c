@@ -15,7 +15,7 @@ struct MyQueue {
     Vec helper; /* only used during a push */
 };
 
-MyQueue *my_queue_create(void) { return calloc(1, sizeof(MyQueue)); }
+MyQueue *my_queue_create(void) { return xcalloc(1, sizeof(MyQueue)); }
 
 void my_queue_push(MyQueue *q, int x) {
     while (q->stack.len > 0) vec_push(&q->helper, vec_pop(&q->stack));
@@ -39,7 +39,7 @@ struct MyQueue {
     Vec in, out; /* two stacks: the newest number is on top of in, the oldest on top of out */
 };
 
-MyQueue *my_queue_create(void) { return calloc(1, sizeof(MyQueue)); }
+MyQueue *my_queue_create(void) { return xcalloc(1, sizeof(MyQueue)); }
 
 void my_queue_push(MyQueue *q, int x) { vec_push(&q->in, x); }
 

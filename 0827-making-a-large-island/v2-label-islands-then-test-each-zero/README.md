@@ -32,6 +32,7 @@ sizes of the *different* ids found, plus one for the flipped cell. If there is n
 |------|----------|
 | `src/making_a_large_island.h` | Interface, with who frees what |
 | `src/making_a_large_island.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_making_a_large_island.c` | Tests |

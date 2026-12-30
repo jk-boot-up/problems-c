@@ -240,6 +240,7 @@ s = &quot;catsandog&quot;, wordDict = [&quot;cats&quot;,&quot;dog&quot;,&quot;sa
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 
@@ -250,7 +251,7 @@ bool word_break(const char *s, char *const *word_dict, int n) {
         smap_add(&amp;words, word_dict[i]);
         max_len = imax(max_len, (int)strlen(word_dict[i]));
     }
-    bool *ok = calloc((size_t)length + 1, sizeof *ok);
+    bool *ok = xcalloc((size_t)length + 1, sizeof *ok);
     ok[0] = true;
     for (int i = 1; i &lt;= length; i++) {
         for (int j = i - 1; j &gt;= imax(0, i - max_len) &amp;&amp; !ok[i]; j--) {

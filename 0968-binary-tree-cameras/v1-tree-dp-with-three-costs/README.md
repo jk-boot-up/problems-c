@@ -32,6 +32,7 @@ itself covered or a camera. The answer is `min(cam, cov)` at the root.
 |------|----------|
 | `src/binary_tree_cameras.h` | Interface, with who frees what |
 | `src/binary_tree_cameras.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_binary_tree_cameras.c` | Tests |

@@ -35,6 +35,7 @@ Rear() 3, isFull() true, deQueue() true, enQueue(4) true, Rear() 4
 |------|----------|
 | `src/my_circular_queue.h` | Interface, with who frees what |
 | `src/my_circular_queue.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_my_circular_queue.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

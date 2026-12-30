@@ -31,6 +31,7 @@ Given non-negative integers `nums`, arrange them so they form the largest possib
 |------|----------|
 | `src/largest_number.h` | Interface, with who frees what |
 | `src/largest_number.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_largest_number.c` | Tests |

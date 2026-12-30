@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "util.h"
 
@@ -11,7 +12,7 @@ typedef struct {
 } Item;
 
 int width_of_binary_tree(const TreeNode *root) {
-    Item *queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    Item *queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     long long best = 0;
     queue[tail++] = (Item){root, 0};

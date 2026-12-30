@@ -29,6 +29,7 @@ Return the length of the longest strictly increasing path in an integer matrix, 
 |------|----------|
 | `src/longest_increasing_path.h` | Interface, with who frees what |
 | `src/longest_increasing_path.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_increasing_path.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

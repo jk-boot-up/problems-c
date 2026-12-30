@@ -238,13 +238,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;limits.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;heap.h&quot;
 #include &quot;util.h&quot;
 
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int minimum_effort_path(int m, int n, int heights[m][n]) {
-    int *effort = malloc((size_t)(m * n) * sizeof *effort), result = 0;
+    int *effort = xmalloc((size_t)(m * n) * sizeof *effort), result = 0;
     for (int i = 0; i &lt; m * n; i++) effort[i] = INT_MAX;
     effort[0] = 0;
     Heap heap = {0}; /* effort and cell */

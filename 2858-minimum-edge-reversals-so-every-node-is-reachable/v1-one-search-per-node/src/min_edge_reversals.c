@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 /* Each entry of the graph is 2 * node + cost; going against an edge costs one reversal. */
@@ -15,7 +16,7 @@ static int walk(const Vec *graph, int node, int parent) {
 }
 
 void min_edge_reversals(int n, int (*edges)[2], int *answer) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], 2 * edges[i][1]);
         vec_push(&graph[edges[i][1]], 2 * edges[i][0] + 1);

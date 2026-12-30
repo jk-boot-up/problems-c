@@ -238,13 +238,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 struct MyQueue {
     Vec in, out; /* two stacks: the newest number is on top of in, the oldest on top of out */
 };
 
-MyQueue *my_queue_create(void) { return calloc(1, sizeof(MyQueue)); }
+MyQueue *my_queue_create(void) { return xcalloc(1, sizeof(MyQueue)); }
 
 void my_queue_push(MyQueue *q, int x) { vec_push(&amp;q-&gt;in, x); }
 

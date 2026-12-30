@@ -33,6 +33,7 @@ for `?` or an equal letter, `dp[i][j] = dp[i-1][j-1]`.
 |------|----------|
 | `src/wildcard_matching.h` | Interface, with who frees what |
 | `src/wildcard_matching.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_wildcard_matching.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

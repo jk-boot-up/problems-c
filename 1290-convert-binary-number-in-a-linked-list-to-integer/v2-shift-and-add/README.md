@@ -30,6 +30,7 @@ A linked list of 0s and 1s is a binary number with the highest digit first. Retu
 |------|----------|
 | `src/binary_list_to_integer.h` | Interface, with who frees what |
 | `src/binary_list_to_integer.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_binary_list_to_integer.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

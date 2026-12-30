@@ -30,6 +30,7 @@ root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8 → 3
 |------|----------|
 | `src/path_sum_iii.h` | Interface, with who frees what |
 | `src/path_sum_iii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_path_sum_iii.c` | Tests |

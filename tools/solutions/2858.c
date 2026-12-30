@@ -16,7 +16,7 @@ static int walk(const Vec *graph, int node, int parent) {
 }
 
 void min_edge_reversals(int n, int (*edges)[2], int *answer) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], 2 * edges[i][1]);
         vec_push(&graph[edges[i][1]], 2 * edges[i][0] + 1);
@@ -27,13 +27,13 @@ void min_edge_reversals(int n, int (*edges)[2], int *answer) {
 }
 //// v2
 void min_edge_reversals(int n, int (*edges)[2], int *answer) {
-    Vec *graph = calloc((size_t)n, sizeof *graph); /* 2 * node + cost; going against an edge costs one reversal */
+    Vec *graph = xcalloc((size_t)n, sizeof *graph); /* 2 * node + cost; going against an edge costs one reversal */
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], 2 * edges[i][1]);
         vec_push(&graph[edges[i][1]], 2 * edges[i][0] + 1);
     }
     size_t size = (size_t)n * sizeof(int);
-    int *order = malloc(size), *parent = malloc(size), *cost = malloc(size), tail = 0;
+    int *order = xmalloc(size), *parent = xmalloc(size), *cost = xmalloc(size), tail = 0;
     answer[0] = 0;
     parent[0] = -1;
     order[tail++] = 0;

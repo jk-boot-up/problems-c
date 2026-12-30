@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Returns the largest profit from the cell on if left robbers can still be ignored; memo holds INT_MIN if unknown. */
@@ -21,7 +22,7 @@ static int profit(int m, int n, int coins[m][n], int memo[m][n][3], int r, int c
 }
 
 int maximum_amount(int m, int n, int coins[m][n]) {
-    int (*memo)[n][3] = malloc((size_t)m * sizeof *memo);
+    int (*memo)[n][3] = xmalloc((size_t)m * sizeof *memo);
     for (int i = 0; i < m * n * 3; i++) memo[i / 3 / n][i / 3 % n][i % 3] = INT_MIN;
     int result = profit(m, n, coins, memo, 0, 0, 2);
     free(memo);

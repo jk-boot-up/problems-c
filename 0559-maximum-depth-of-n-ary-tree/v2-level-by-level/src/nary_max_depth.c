@@ -2,9 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int max_depth(const Node *root) {
     if (!root) return 0;
-    const Node **queue = malloc(sizeof *queue);
+    const Node **queue = xmalloc(sizeof *queue);
     int head = 0, tail = 0, capacity = 1, depth = 0;
     queue[tail++] = root;
     while (head < tail) {
@@ -13,7 +15,7 @@ int max_depth(const Node *root) {
             const Node *n = queue[head];
             if (tail + n->count > capacity) {
                 capacity = 2 * (tail + n->count);
-                queue = realloc(queue, (size_t)capacity * sizeof *queue);
+                queue = xrealloc(queue, (size_t)capacity * sizeof *queue);
             }
             for (int i = 0; i < n->count; i++) queue[tail++] = &n->children[i];
         }

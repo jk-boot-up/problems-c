@@ -239,6 +239,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -272,7 +273,7 @@ int get_results(int (*queries)[3], int q, bool *out) {
     int max = 0, size = 1, answers = 0;
     for (int i = 0; i &lt; q; i++) max = imax(max, queries[i][1]);
     while (size &lt;= max) size *= 2;
-    int *tree = calloc(2 * (size_t)size, sizeof *tree);
+    int *tree = xcalloc(2 * (size_t)size, sizeof *tree);
     Vec obstacles = {0}; /* sorted, with 0 */
     vec_push(&amp;obstacles, 0);
     for (int i = 0; i &lt; q; i++) {

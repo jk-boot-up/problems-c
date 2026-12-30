@@ -29,6 +29,7 @@ root = [5,3,6,2,4,null,7], key = 3 → [5,4,6,2,null,null,7]  (or [5,2,6,null,4,
 |------|----------|
 | `src/delete_node_in_bst.h` | Interface, with who frees what |
 | `src/delete_node_in_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_delete_node_in_bst.c` | Tests |

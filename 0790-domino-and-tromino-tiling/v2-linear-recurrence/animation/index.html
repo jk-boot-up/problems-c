@@ -236,10 +236,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 #define MOD 1000000007
 
 int num_tilings(int n) {
-    long long *f = calloc((size_t)n + 3, sizeof *f);
+    long long *f = xcalloc((size_t)n + 3, sizeof *f);
     f[0] = f[1] = 1;
     f[2] = 2;
     for (int i = 3; i &lt;= n; i++) f[i] = (2 * f[i - 1] + f[i - 3]) % MOD;

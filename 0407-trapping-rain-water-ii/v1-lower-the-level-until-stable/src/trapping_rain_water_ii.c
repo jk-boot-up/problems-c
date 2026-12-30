@@ -4,10 +4,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int trap_rain_water(int m, int n, int height_map[m][n]) {
-    int (*level)[n] = malloc((size_t)m * sizeof *level), water = 0;
+    int (*level)[n] = xmalloc((size_t)m * sizeof *level), water = 0;
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             bool border = r == 0 || c == 0 || r == m - 1 || c == n - 1;

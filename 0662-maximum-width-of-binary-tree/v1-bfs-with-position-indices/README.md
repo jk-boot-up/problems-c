@@ -32,6 +32,7 @@ first position before expanding. Width = last − first + 1.
 |------|----------|
 | `src/maximum_width.h` | Interface, with who frees what |
 | `src/maximum_width.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_width.c` | Tests |

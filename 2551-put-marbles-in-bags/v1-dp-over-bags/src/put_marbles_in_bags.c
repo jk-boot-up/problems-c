@@ -3,13 +3,14 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Returns the largest cost with every weight multiplied by sign. */
 static long long best(const int *weights, int n, int k, int sign) {
     const long long none = LLONG_MIN / 2;
     size_t size = ((size_t)n + 1) * sizeof(long long);
-    long long *prev = malloc(size), *next = malloc(size); /* prev[j]: the first j marbles in b - 1 bags */
+    long long *prev = xmalloc(size), *next = xmalloc(size); /* prev[j]: the first j marbles in b - 1 bags */
     for (int j = 0; j <= n; j++) prev[j] = j == 0 ? 0 : none;
     for (int b = 1; b <= k; b++) {
         for (int j = 0; j <= n; j++) {

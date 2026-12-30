@@ -240,9 +240,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool repeated_substring_pattern(const char *s) {
     size_t n = strlen(s);
-    char *doubled = malloc(2 * n + 1);
+    char *doubled = xmalloc(2 * n + 1);
     memcpy(doubled, s, n);
     memcpy(doubled + n, s, n);
     doubled[2 * n - 1] = &#x27;\0&#x27;; /* without the last letter; the first one is skipped below */

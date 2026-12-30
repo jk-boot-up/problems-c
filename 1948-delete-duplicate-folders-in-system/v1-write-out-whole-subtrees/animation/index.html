@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -263,16 +264,16 @@ static int cmp_path(const void *a, const void *b) {
 
 /* Builds the tree of folders. In sorted order, a known folder is always the last one added to its parent. */
 static Folder *build(const StrVec *paths, int n) {
-    const StrVec **sorted = malloc((size_t)n * sizeof *sorted);
+    const StrVec **sorted = xmalloc((size_t)n * sizeof *sorted);
     for (int i = 0; i &lt; n; i++) sorted[i] = &amp;paths[i];
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_path);
-    Folder *root = calloc(1, sizeof *root);
+    Folder *root = xcalloc(1, sizeof *root);
     for (int i = 0; i &lt; n; i++) {
         Folder *folder = root;
         for (int k = 0; k &lt; sorted[i]-&gt;len; k++) {
             const char *name = sorted[i]-&gt;data[k];
             if (!folder-&gt;last || strcmp(folder-&gt;last-&gt;name, name) != 0) {
-                Folder *added = calloc(1, sizeof *added);
+                Folder *added = xcalloc(1, sizeof *added);
                 added-&gt;name = name;
                 if (folder-&gt;last) folder-&gt;last-&gt;next = added; else folder-&gt;first = added;
                 folder-&gt;last = added;

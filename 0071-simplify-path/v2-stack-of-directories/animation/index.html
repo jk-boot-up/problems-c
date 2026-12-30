@@ -245,12 +245,13 @@ Output: &quot;/.../b/d&quot;</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 char *simplify_path(const char *path) {
     char *copy = copy_str(path); /* strtok writes into its input */
-    char **stack = malloc((strlen(path) / 2 + 1) * sizeof *stack);
+    char **stack = xmalloc((strlen(path) / 2 + 1) * sizeof *stack);
     int top = 0;
     for (char *part = strtok(copy, &quot;/&quot;); part; part = strtok(NULL, &quot;/&quot;)) {
         if (strcmp(part, &quot;.&quot;) == 0) continue;

@@ -3,7 +3,7 @@
 char *reverse_only_letters(const char *s);
 //// v1
 char *reverse_only_letters(const char *s) {
-    char *letters = malloc(strlen(s) + 1); /* a stack */
+    char *letters = xmalloc(strlen(s) + 1); /* a stack */
     int size = 0;
     for (const char *c = s; *c; c++) {
         if (isalpha((unsigned char)*c)) letters[size++] = *c;

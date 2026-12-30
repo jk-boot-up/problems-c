@@ -6,7 +6,7 @@
 int find_smallest_integer(const int *nums, int n, int value);
 //// v1
 int find_smallest_integer(const int *nums, int n, int value) {
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     int mex = 0;
     for (;; mex++) {
         int i = 0;
@@ -19,7 +19,7 @@ int find_smallest_integer(const int *nums, int n, int value) {
 }
 //// v2
 int find_smallest_integer(const int *nums, int n, int value) {
-    int *supply = calloc((size_t)value, sizeof *supply), mex = 0;
+    int *supply = xcalloc((size_t)value, sizeof *supply), mex = 0;
     for (int i = 0; i < n; i++) supply[(nums[i] % value + value) % value]++;
     while (supply[mex % value]-- > 0) mex++;
     free(supply);

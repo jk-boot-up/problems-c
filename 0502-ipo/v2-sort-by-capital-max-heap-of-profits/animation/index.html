@@ -237,6 +237,7 @@ Output: 4   (do project 0 → w = 1, then project 2 → w = 4)</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;heap.h&quot;
 #include &quot;util.h&quot;
 
@@ -246,7 +247,7 @@ typedef struct {
 } Project;
 
 int find_maximized_capital(int k, int w, const int *profits, const int *capital, int n) {
-    Project *projects = malloc((size_t)n * sizeof *projects);
+    Project *projects = xmalloc((size_t)n * sizeof *projects);
     for (int i = 0; i &lt; n; i++) projects[i] = (Project){capital[i], profits[i]};
     qsort(projects, (size_t)n, sizeof *projects, cmp_first);
     Heap best = {0}; /* negated profits of the projects we can afford */

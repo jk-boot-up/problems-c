@@ -31,6 +31,7 @@ s = "pbbcggttciiippooaais", k = 2 → "ps"
 |------|----------|
 | `src/remove_adjacent_duplicates_ii.h` | Interface, with who frees what |
 | `src/remove_adjacent_duplicates_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_remove_adjacent_duplicates_ii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -31,6 +31,7 @@ neighbours whose distance is exactly one less, so every completed path is a shor
 |------|----------|
 | `src/word_ladder_ii.h` | Interface, with who frees what |
 | `src/word_ladder_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

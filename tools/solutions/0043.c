@@ -5,7 +5,7 @@ char *multiply(const char *num1, const char *num2);
 /* Returns a + b and frees a. */
 static char *add(char *a, const char *b) {
     int i = (int)strlen(a), j = (int)strlen(b), k = imax(i, j) + 1, carry = 0;
-    char *sum = malloc((size_t)k + 1);
+    char *sum = xmalloc((size_t)k + 1);
     sum[k] = '\0';
     while (i > 0 || j > 0 || carry > 0) {
         if (i > 0) carry += a[--i] - '0';
@@ -34,7 +34,7 @@ char *multiply(const char *num1, const char *num2) {
 //// v2
 char *multiply(const char *num1, const char *num2) {
     int m = (int)strlen(num1), n = (int)strlen(num2);
-    int *pos = calloc((size_t)(m + n), sizeof *pos);
+    int *pos = xcalloc((size_t)(m + n), sizeof *pos);
     for (int i = m - 1; i >= 0; i--) {
         for (int j = n - 1; j >= 0; j--) {
             int sum = (num1[i] - '0') * (num2[j] - '0') + pos[i + j + 1];

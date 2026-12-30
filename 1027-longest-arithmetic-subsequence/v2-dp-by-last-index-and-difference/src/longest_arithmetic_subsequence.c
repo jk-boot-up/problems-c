@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int longest_arith_seq_length(const int *nums, int n) {
-    int (*steps)[1001] = calloc((size_t)n, sizeof *steps), best = 0; /* steps[i][d + 500]: length minus 1 */
+    int (*steps)[1001] = xcalloc((size_t)n, sizeof *steps), best = 0; /* steps[i][d + 500]: length minus 1 */
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < i; j++) {
             int d = nums[i] - nums[j] + 500;

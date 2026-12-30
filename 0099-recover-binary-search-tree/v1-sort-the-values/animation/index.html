@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;util.h&quot;
 
@@ -250,8 +251,8 @@ static void collect(TreeNode *node, TreeNode **nodes, int *values, int *size) {
 
 void recover_tree(TreeNode *root) {
     size_t n = (size_t)tree_size(root);
-    TreeNode **nodes = malloc(n * sizeof *nodes);
-    int *values = malloc(n * sizeof *values), size = 0;
+    TreeNode **nodes = xmalloc(n * sizeof *nodes);
+    int *values = xmalloc(n * sizeof *values), size = 0;
     collect(root, nodes, values, &amp;size);
     sort_ints(values, size);
     for (int i = 0; i &lt; size; i++) nodes[i]-&gt;val = values[i];

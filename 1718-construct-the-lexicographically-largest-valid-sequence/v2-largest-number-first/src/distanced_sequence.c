@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 static bool fill(int *sequence, bool *used, int n, int place) {
     int size = 2 * n - 1;
     while (place < size && sequence[place] != 0) place++;
@@ -21,7 +23,7 @@ static bool fill(int *sequence, bool *used, int n, int place) {
 }
 
 void construct_distanced_sequence(int n, int *out) {
-    bool *used = calloc((size_t)n + 1, sizeof *used);
+    bool *used = xcalloc((size_t)n + 1, sizeof *used);
     memset(out, 0, (size_t)(2 * n - 1) * sizeof *out);
     fill(out, used, n, 0);
     free(used);

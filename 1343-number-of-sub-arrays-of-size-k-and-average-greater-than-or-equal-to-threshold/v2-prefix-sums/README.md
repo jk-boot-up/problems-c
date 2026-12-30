@@ -30,6 +30,7 @@ Return the number of subarrays of length `k` whose average is at least `threshol
 |------|----------|
 | `src/subarrays_above_average.h` | Interface, with who frees what |
 | `src/subarrays_above_average.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_subarrays_above_average.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

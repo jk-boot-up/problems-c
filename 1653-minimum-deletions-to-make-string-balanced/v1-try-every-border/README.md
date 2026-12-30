@@ -30,6 +30,7 @@ A string of `a` and `b` is balanced if no `b` stands before an `a`. Return the f
 |------|----------|
 | `src/min_deletions_balanced.h` | Interface, with who frees what |
 | `src/min_deletions_balanced.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_deletions_balanced.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 #define UNKNOWN (-2)
@@ -20,7 +21,7 @@ static int solve(const int *coins, int n, int a, int *memo) {
 }
 
 int coin_change(const int *coins, int n, int amount) {
-    int *memo = malloc((size_t)(amount + 1) * sizeof *memo);
+    int *memo = xmalloc((size_t)(amount + 1) * sizeof *memo);
     for (int a = 0; a <= amount; a++) memo[a] = UNKNOWN;
     int result = solve(coins, n, amount, memo);
     free(memo);

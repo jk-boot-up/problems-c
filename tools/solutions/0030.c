@@ -28,7 +28,7 @@ Vec find_substring(const char *s, char *const *words, int k) {
     int len = (int)strlen(words[0]), n = (int)strlen(s);
     StrMap need = {0};
     for (int i = 0; i < k; i++) ++*smap_at(&need, words[i]);
-    char *w = malloc((size_t)len + 1);
+    char *w = xmalloc((size_t)len + 1);
     w[len] = '\0';
     for (int offset = 0; offset < len; offset++) {
         StrMap have = {0};

@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int find_lucky(const int *arr, int n) {
-    int *count = calloc((size_t)n + 1, sizeof *count), lucky = n;
+    int *count = xcalloc((size_t)n + 1, sizeof *count), lucky = n;
     for (int i = 0; i < n; i++) {
         if (arr[i] <= n) count[arr[i]]++; /* larger numbers cannot be lucky */
     }

@@ -4,7 +4,7 @@ bool repeated_substring_pattern(const char *s);
 //// v1
 bool repeated_substring_pattern(const char *s) {
     size_t n = strlen(s);
-    char *doubled = malloc(2 * n + 1);
+    char *doubled = xmalloc(2 * n + 1);
     memcpy(doubled, s, n);
     memcpy(doubled + n, s, n);
     doubled[2 * n - 1] = '\0'; /* without the last letter; the first one is skipped below */
@@ -15,7 +15,7 @@ bool repeated_substring_pattern(const char *s) {
 //// v2
 bool repeated_substring_pattern(const char *s) {
     int n = (int)strlen(s);
-    int *lps = calloc((size_t)n, sizeof *lps); /* longest border of each beginning */
+    int *lps = xcalloc((size_t)n, sizeof *lps); /* longest border of each beginning */
     for (int i = 1, len = 0; i < n;) {
         if (s[i] == s[len]) lps[i++] = ++len;
         else if (len > 0) len = lps[len - 1];

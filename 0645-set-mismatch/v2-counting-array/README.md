@@ -29,6 +29,7 @@ A set held `1..n`, but one number was duplicated, replacing another. Given the r
 |------|----------|
 | `src/set_mismatch.h` | Interface, with who frees what |
 | `src/set_mismatch.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_set_mismatch.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

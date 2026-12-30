@@ -7,7 +7,7 @@ int visible_points(int (*points)[2], int n, int angle, int x, int y);
 //// v1
 int visible_points(int (*points)[2], int n, int angle, int x, int y) {
     const double pi = acos(-1);
-    double *direction = malloc((size_t)n * sizeof *direction); /* in degrees */
+    double *direction = xmalloc((size_t)n * sizeof *direction); /* in degrees */
     int size = 0, best = 0;
     for (int i = 0; i < n; i++) {
         int dx = points[i][0] - x, dy = points[i][1] - y;
@@ -29,7 +29,7 @@ static int cmp_double(const void *a, const void *b) {
 
 int visible_points(int (*points)[2], int n, int angle, int x, int y) {
     const double pi = acos(-1);
-    double *direction = malloc(2 * (size_t)n * sizeof *direction); /* in degrees, each one also plus 360 */
+    double *direction = xmalloc(2 * (size_t)n * sizeof *direction); /* in degrees, each one also plus 360 */
     int size = 0, best = 0;
     for (int i = 0; i < n; i++) {
         int dx = points[i][0] - x, dy = points[i][1] - y;

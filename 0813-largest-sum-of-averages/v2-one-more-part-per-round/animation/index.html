@@ -237,9 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 double largest_sum_of_averages(const int *nums, int n, int k) {
-    int *prefix = calloc((size_t)n + 1, sizeof *prefix);
-    double *best = calloc((size_t)n + 1, sizeof *best); /* for the first numbers with the parts so far */
+    int *prefix = xcalloc((size_t)n + 1, sizeof *prefix);
+    double *best = xcalloc((size_t)n + 1, sizeof *best); /* for the first numbers with the parts so far */
     for (int i = 1; i &lt;= n; i++) {
         prefix[i] = prefix[i - 1] + nums[i - 1];
         best[i] = (double)prefix[i] / i;

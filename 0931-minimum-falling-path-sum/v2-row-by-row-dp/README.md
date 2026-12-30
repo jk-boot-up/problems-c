@@ -32,6 +32,7 @@ or diagonally left/right. Return the minimum sum of a falling path.
 |------|----------|
 | `src/minimum_falling_path_sum.h` | Interface, with who frees what |
 | `src/minimum_falling_path_sum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_minimum_falling_path_sum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

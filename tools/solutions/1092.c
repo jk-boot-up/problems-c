@@ -5,7 +5,7 @@ char *shortest_common_supersequence(const char *str1, const char *str2);
 /* Returns a copy of the text with one more character. */
 static char *extended(const char *text, char c) {
     size_t length = strlen(text);
-    char *out = malloc(length + 2);
+    char *out = xmalloc(length + 2);
     memcpy(out, text, length);
     out[length] = c;
     out[length + 1] = '\0';
@@ -14,7 +14,7 @@ static char *extended(const char *text, char c) {
 
 char *shortest_common_supersequence(const char *str1, const char *str2) {
     int m = (int)strlen(str2);
-    char **row = malloc(((size_t)m + 1) * sizeof *row); /* the results for a prefix of str1 and each prefix of str2 */
+    char **row = xmalloc(((size_t)m + 1) * sizeof *row); /* the results for a prefix of str1 and each prefix of str2 */
     for (int j = 0; j <= m; j++) row[j] = copy_mem(str2, j);
     for (int i = 1; str1[i - 1]; i++) {
         char *diagonal = row[0], a = str1[i - 1];
@@ -36,14 +36,14 @@ char *shortest_common_supersequence(const char *str1, const char *str2) {
 //// v2
 char *shortest_common_supersequence(const char *str1, const char *str2) {
     int m = (int)strlen(str1), n = (int)strlen(str2);
-    int (*lcs)[n + 1] = calloc((size_t)m + 1, sizeof *lcs); /* longest common subsequence of each pair of prefixes */
+    int (*lcs)[n + 1] = xcalloc((size_t)m + 1, sizeof *lcs); /* longest common subsequence of each pair of prefixes */
     for (int i = 1; i <= m; i++) {
         for (int j = 1; j <= n; j++) {
             lcs[i][j] = str1[i - 1] == str2[j - 1] ? lcs[i - 1][j - 1] + 1 : imax(lcs[i - 1][j], lcs[i][j - 1]);
         }
     }
     int at = m + n - lcs[m][n]; /* the result is written from the end */
-    char *out = malloc((size_t)at + 1);
+    char *out = xmalloc((size_t)at + 1);
     out[at] = '\0';
     for (int i = m, j = n; at > 0;) {
         if (i > 0 && j > 0 && str1[i - 1] == str2[j - 1]) {

@@ -31,6 +31,7 @@ number of equal rows.
 |------|----------|
 | `src/equal_row_column_pairs.h` | Interface, with who frees what |
 | `src/equal_row_column_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_equal_row_column_pairs.c` | Tests |

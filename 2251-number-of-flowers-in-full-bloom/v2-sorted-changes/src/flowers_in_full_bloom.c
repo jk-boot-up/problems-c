@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 void full_bloom_flowers(int (*flowers)[2], int n, const int *people, int count, int *answer) {
-    int (*change)[2] = malloc(2 * (size_t)n * sizeof *change), open = 0; /* {day, difference} */
+    int (*change)[2] = xmalloc(2 * (size_t)n * sizeof *change), open = 0; /* {day, difference} */
     for (int i = 0; i < n; i++) {
         change[2 * i][0] = flowers[i][0];
         change[2 * i][1] = 1;

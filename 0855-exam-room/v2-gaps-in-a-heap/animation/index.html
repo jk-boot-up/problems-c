@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;heap.h&quot;
 
@@ -255,7 +256,7 @@ static void add_gap(ExamRoom *room, int left, int right) {
 }
 
 ExamRoom *exam_room_create(int n) {
-    ExamRoom *room = calloc(1, sizeof *room);
+    ExamRoom *room = xcalloc(1, sizeof *room);
     room-&gt;n = n;
     add_gap(room, -1, n);
     return room;

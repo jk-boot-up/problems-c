@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -23,8 +24,8 @@ static int best(State *s, int i, int zeros, int ones) {
 
 int find_max_form(char *const *strs, int count, int m, int n) {
     State s = {.count = count, .m = m, .n = n};
-    s.weight = calloc((size_t)count, sizeof *s.weight);
-    s.memo = calloc((size_t)(count * (m + 1) * (n + 1)), sizeof *s.memo);
+    s.weight = xcalloc((size_t)count, sizeof *s.weight);
+    s.memo = xcalloc((size_t)(count * (m + 1) * (n + 1)), sizeof *s.memo);
     for (int i = 0; i < count; i++) {
         for (const char *c = strs[i]; *c; c++) s.weight[i][*c - '0']++;
     }

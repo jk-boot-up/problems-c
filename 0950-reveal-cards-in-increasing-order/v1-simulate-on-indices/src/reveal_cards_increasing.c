@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 void deck_revealed_increasing(const int *deck, int n, int *out) {
-    int *sorted = copy_ints(deck, n), *queue = malloc((size_t)(2 * n) * sizeof *queue), head = 0, tail = 0;
+    int *sorted = copy_ints(deck, n), *queue = xmalloc((size_t)(2 * n) * sizeof *queue), head = 0, tail = 0;
     sort_ints(sorted, n);
     for (int i = 0; i < n; i++) queue[tail++] = i;
     for (int i = 0; i < n; i++) {

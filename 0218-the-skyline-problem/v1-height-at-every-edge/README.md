@@ -33,6 +33,7 @@ scanning all buildings, and keep the points where it changes.
 |------|----------|
 | `src/skyline.h` | Interface, with who frees what |
 | `src/skyline.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_skyline.c` | Tests |

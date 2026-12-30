@@ -31,6 +31,7 @@ Output: 4   (do project 0 → w = 1, then project 2 → w = 4)
 |------|----------|
 | `src/ipo.h` | Interface, with who frees what |
 | `src/ipo.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_ipo.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

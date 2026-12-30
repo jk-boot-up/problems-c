@@ -9,8 +9,8 @@ static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 /* Returns whether the last cell can be reached without a difference above limit. */
 static bool reaches(int m, int n, int h[m][n], int limit) {
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *stack = malloc((size_t)(m * n) * sizeof *stack), size = 0;
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *stack = xmalloc((size_t)(m * n) * sizeof *stack), size = 0;
     seen[0] = true;
     stack[size++] = 0;
     while (size > 0) {
@@ -41,7 +41,7 @@ int minimum_effort_path(int m, int n, int heights[m][n]) {
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int minimum_effort_path(int m, int n, int heights[m][n]) {
-    int *effort = malloc((size_t)(m * n) * sizeof *effort), result = 0;
+    int *effort = xmalloc((size_t)(m * n) * sizeof *effort), result = 0;
     for (int i = 0; i < m * n; i++) effort[i] = INT_MAX;
     effort[0] = 0;
     Heap heap = {0}; /* effort and cell */

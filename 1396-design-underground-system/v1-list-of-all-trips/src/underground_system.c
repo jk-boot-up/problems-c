@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -15,12 +16,12 @@ struct UndergroundSystem {
     int len, cap;
 };
 
-UndergroundSystem *underground_system_create(void) { return calloc(1, sizeof(UndergroundSystem)); }
+UndergroundSystem *underground_system_create(void) { return xcalloc(1, sizeof(UndergroundSystem)); }
 
 void underground_system_check_in(UndergroundSystem *u, int id, const char *station, int t) {
     if (u->len == u->cap) {
         u->cap = 2 * u->cap + 8;
-        u->trips = realloc(u->trips, (size_t)u->cap * sizeof *u->trips);
+        u->trips = xrealloc(u->trips, (size_t)u->cap * sizeof *u->trips);
     }
     u->trips[u->len++] = (Trip){.id = id, .begin = t, .from = copy_str(station)};
 }

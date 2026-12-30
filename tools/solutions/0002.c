@@ -5,7 +5,7 @@ ListNode *add_two_numbers(const ListNode *l1, const ListNode *l2);
 /* C has no big integers, so a number is a string of digits, the most significant one first. */
 static char *number(const ListNode *list) {
     int n = list_length(list);
-    char *digits = malloc((size_t)n + 1);
+    char *digits = xmalloc((size_t)n + 1);
     digits[n] = '\0';
     for (; list; list = list->next) digits[--n] = (char)('0' + list->val);
     return digits;
@@ -14,7 +14,7 @@ static char *number(const ListNode *list) {
 /* Adds two such numbers as on paper; the result has one digit more than the longer one, possibly a leading 0. */
 static char *add(const char *a, const char *b) {
     int i = (int)strlen(a), j = (int)strlen(b), k = imax(i, j) + 1, carry = 0;
-    char *sum = malloc((size_t)k + 1);
+    char *sum = xmalloc((size_t)k + 1);
     sum[k] = '\0';
     while (k > 0) {
         if (i > 0) carry += a[--i] - '0';

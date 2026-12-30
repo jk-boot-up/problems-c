@@ -38,6 +38,7 @@ Output: 7, nums = [0,0,1,1,2,3,3,_,_]
 |------|----------|
 | `src/remove_duplicates_ii.h` | Interface, with who frees what |
 | `src/remove_duplicates_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_remove_duplicates_ii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

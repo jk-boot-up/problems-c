@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 /* Start with Vec v = {0}; free with vec_free or hand v.data to the caller. */
 typedef struct {
     int *data;
@@ -15,7 +17,7 @@ typedef struct {
 static inline void vec_push(Vec *v, int x) {
     if (v->len == v->cap) {
         v->cap = v->cap ? v->cap * 2 : 8; /* doubling makes a push O(1) on average */
-        v->data = realloc(v->data, (size_t)v->cap * sizeof *v->data);
+        v->data = xrealloc(v->data, (size_t)v->cap * sizeof *v->data);
     }
     v->data[v->len++] = x;
 }
@@ -45,7 +47,7 @@ typedef struct {
 static inline void vec2_push(Vec2 *v, Vec row) {
     if (v->len == v->cap) {
         v->cap = v->cap ? v->cap * 2 : 8;
-        v->data = realloc(v->data, (size_t)v->cap * sizeof *v->data);
+        v->data = xrealloc(v->data, (size_t)v->cap * sizeof *v->data);
     }
     v->data[v->len++] = row;
 }
@@ -67,7 +69,7 @@ typedef struct {
 static inline void strvec_push(StrVec *v, char *s) {
     if (v->len == v->cap) {
         v->cap = v->cap ? v->cap * 2 : 8;
-        v->data = realloc(v->data, (size_t)v->cap * sizeof *v->data);
+        v->data = xrealloc(v->data, (size_t)v->cap * sizeof *v->data);
     }
     v->data[v->len++] = s;
 }
@@ -88,7 +90,7 @@ typedef struct {
 static inline void sb_reserve(StrBuf *b, int extra) {
     if (b->len + extra + 1 > b->cap) {
         b->cap = (b->len + extra + 1) * 2;
-        b->data = realloc(b->data, (size_t)b->cap);
+        b->data = xrealloc(b->data, (size_t)b->cap);
     }
 }
 

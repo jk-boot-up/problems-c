@@ -3,12 +3,13 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "tree_node.h"
 
 int del_nodes(TreeNode *root, const int *to_delete, int count, TreeNode **roots) {
     HashMap deleted = {0};
-    TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int size = 0, head = 0, tail = 0;
     for (int i = 0; i < count; i++) map_add(&deleted, to_delete[i]);
     if (!map_has(&deleted, root->val)) roots[size++] = root;

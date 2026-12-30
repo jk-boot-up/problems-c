@@ -238,19 +238,20 @@ Output: [[3],[20,9],[15,7]]</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;vec.h&quot;
 
 Vec2 zigzag_level_order(const TreeNode *root) {
     Vec2 out = {0};
     if (!root) return out;
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     bool left_to_right = true;
     queue[tail++] = root;
     while (head &lt; tail) {
         int width = tail - head;
-        Vec level = {malloc((size_t)width * sizeof(int)), width, width};
+        Vec level = {xmalloc((size_t)width * sizeof(int)), width, width};
         for (int i = 0; i &lt; width; i++) {
             const TreeNode *n = queue[head++];
             level.data[left_to_right ? i : width - 1 - i] = n-&gt;val;

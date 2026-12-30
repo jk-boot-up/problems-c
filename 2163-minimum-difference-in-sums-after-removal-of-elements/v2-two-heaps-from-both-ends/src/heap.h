@@ -11,6 +11,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct {
     long long key;
     long long key2;
@@ -29,7 +31,7 @@ static inline bool heap_less(HeapItem a, HeapItem b) { return a.key != b.key ? a
 static inline void heap_push(Heap *h, long long key, long long key2, long long value) {
     if (h->len == h->cap) {
         h->cap = h->cap ? h->cap * 2 : 8;
-        h->data = realloc(h->data, (size_t)h->cap * sizeof *h->data);
+        h->data = xrealloc(h->data, (size_t)h->cap * sizeof *h->data);
     }
     HeapItem item = {key, key2, value};
     int i = h->len++;

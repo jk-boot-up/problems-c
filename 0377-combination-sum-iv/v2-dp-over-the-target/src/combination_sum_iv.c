@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int combination_sum4(const int *nums, int n, int target) {
-    unsigned *ways = calloc((size_t)target + 1, sizeof *ways); /* unused values may be too large; unsigned ones wrap around */
+    unsigned *ways = xcalloc((size_t)target + 1, sizeof *ways); /* unused values may be too large; unsigned ones wrap around */
     ways[0] = 1;
     for (int t = 1; t <= target; t++) {
         for (int i = 0; i < n; i++) {

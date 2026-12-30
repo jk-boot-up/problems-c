@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 struct Bank {
@@ -10,7 +11,7 @@ struct Bank {
 };
 
 Bank *bank_create(const long long *balance, int n) {
-    Bank *bank = calloc(1, sizeof *bank);
+    Bank *bank = xcalloc(1, sizeof *bank);
     for (int i = 0; i < n; i++) map_put(&bank->accounts, i + 1, balance[i]);
     return bank;
 }

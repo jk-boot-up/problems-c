@@ -31,6 +31,7 @@ removing a letter changes one count and updates `diff` in O(1). A window with `d
 |------|----------|
 | `src/find_all_anagrams.h` | Interface, with who frees what |
 | `src/find_all_anagrams.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_find_all_anagrams.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

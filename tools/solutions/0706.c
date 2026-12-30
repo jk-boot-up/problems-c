@@ -16,7 +16,7 @@ struct DesignHashMap {
 };
 
 DesignHashMap *design_hash_map_create(void) {
-    DesignHashMap *m = malloc(sizeof *m);
+    DesignHashMap *m = xmalloc(sizeof *m);
     for (int key = 0; key < KEYS; key++) m->values[key] = -1;
     return m;
 }
@@ -41,8 +41,8 @@ struct DesignHashMap {
 };
 
 DesignHashMap *design_hash_map_create(void) {
-    DesignHashMap *m = malloc(sizeof *m);
-    *m = (DesignHashMap){calloc(16, sizeof(Node *)), 16, 0};
+    DesignHashMap *m = xmalloc(sizeof *m);
+    *m = (DesignHashMap){xcalloc(16, sizeof(Node *)), 16, 0};
     return m;
 }
 
@@ -54,7 +54,7 @@ static Node **link_to(const DesignHashMap *m, int key) {
 }
 
 static void resize(DesignHashMap *m) {
-    DesignHashMap larger = {calloc((size_t)m->capacity * 2, sizeof(Node *)), m->capacity * 2, m->size};
+    DesignHashMap larger = {xcalloc((size_t)m->capacity * 2, sizeof(Node *)), m->capacity * 2, m->size};
     for (int i = 0; i < m->capacity; i++) {
         for (Node *n = m->buckets[i], *next; n; n = next) {
             next = n->next;
@@ -72,7 +72,7 @@ void design_hash_map_put(DesignHashMap *m, int key, int value) {
         (*link)->value = value;
         return;
     }
-    *link = malloc(sizeof **link);
+    *link = xmalloc(sizeof **link);
     **link = (Node){key, value, NULL};
     if (++m->size > m->capacity * 3 / 4) resize(m);
 }

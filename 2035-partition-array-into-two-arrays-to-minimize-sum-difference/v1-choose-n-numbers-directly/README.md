@@ -31,6 +31,7 @@ Divide the `2n` integers of `nums` into two arrays of length `n` so that the abs
 |------|----------|
 | `src/minimum_partition_difference.h` | Interface, with who frees what |
 | `src/minimum_partition_difference.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_minimum_partition_difference.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

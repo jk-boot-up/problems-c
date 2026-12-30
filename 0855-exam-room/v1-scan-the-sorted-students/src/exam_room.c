@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 struct ExamRoom {
@@ -11,7 +12,7 @@ struct ExamRoom {
 };
 
 ExamRoom *exam_room_create(int n) {
-    ExamRoom *room = calloc(1, sizeof *room);
+    ExamRoom *room = xcalloc(1, sizeof *room);
     room->n = n;
     return room;
 }

@@ -30,6 +30,7 @@ For each node of a linked list, find the value of the first later node with a st
 |------|----------|
 | `src/next_larger_nodes.h` | Interface, with who frees what |
 | `src/next_larger_nodes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_next_larger_nodes.c` | Tests |

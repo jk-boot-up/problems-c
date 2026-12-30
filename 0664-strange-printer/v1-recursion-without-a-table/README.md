@@ -30,6 +30,7 @@ A printer can print a run of one character per turn, anywhere, over what is alre
 |------|----------|
 | `src/strange_printer.h` | Interface, with who frees what |
 | `src/strange_printer.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_strange_printer.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

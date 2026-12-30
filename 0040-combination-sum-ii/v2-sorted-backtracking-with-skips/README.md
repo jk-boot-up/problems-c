@@ -31,6 +31,7 @@ and recurse with `i + 1` (no reuse).
 |------|----------|
 | `src/combination_sum_ii.h` | Interface, with who frees what |
 | `src/combination_sum_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_combination_sum_ii.c` | Tests |

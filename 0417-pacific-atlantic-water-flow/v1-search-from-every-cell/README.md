@@ -31,6 +31,7 @@ heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]
 |------|----------|
 | `src/pacific_atlantic_water_flow.h` | Interface, with who frees what |
 | `src/pacific_atlantic_water_flow.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_pacific_atlantic_water_flow.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

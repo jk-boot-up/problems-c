@@ -8,7 +8,7 @@ int max_profit(const int *inventory, int n, int orders) {
     long long lo = 1, hi = 1; /* search the lowest price down to which all balls can be sold */
     for (int i = 0; i < n; i++) hi = lmax(hi, inventory[i] + 1LL);
     while (lo < hi) {
-        long long mid = (lo + hi) / 2, count = 0;
+        long long mid = lo + (hi - lo) / 2, count = 0;
         for (int i = 0; i < n; i++) count += lmax(0, inventory[i] - mid + 1);
         if (count <= orders) hi = mid; else lo = mid + 1;
     }

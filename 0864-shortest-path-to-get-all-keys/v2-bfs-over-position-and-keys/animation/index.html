@@ -240,6 +240,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int shortest_path_all_keys(char *const *grid, int m) {
     static const int DIRS[4][2] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
     int n = (int)strlen(grid[0]), all = 0, start = 0;
@@ -249,7 +251,7 @@ int shortest_path_all_keys(char *const *grid, int m) {
         if (islower((unsigned char)x)) all |= 1 &lt;&lt; (x - &#x27;a&#x27;);
     }
     int sets = all + 1, states = m * n * sets; /* state: cell * sets + collected keys */
-    int *steps = malloc((size_t)states * sizeof *steps), *queue = malloc((size_t)states * sizeof *queue);
+    int *steps = xmalloc((size_t)states * sizeof *steps), *queue = xmalloc((size_t)states * sizeof *queue);
     int head = 0, tail = 0, result = -1;
     for (int i = 0; i &lt; states; i++) steps[i] = -1; /* not seen */
     steps[start * sets] = 0;

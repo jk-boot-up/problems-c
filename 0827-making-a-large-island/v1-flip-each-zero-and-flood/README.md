@@ -31,6 +31,7 @@ In an `n x n` grid of 0s and 1s you may change at most one `0` to `1`. Return th
 |------|----------|
 | `src/making_a_large_island.h` | Interface, with who frees what |
 | `src/making_a_large_island.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_making_a_large_island.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -6,7 +6,7 @@ TreeNode *deserialize(const char *data);
 //// v1
 char *serialize(const TreeNode *root) {
     StrBuf out = {0};
-    const TreeNode **stack = malloc((size_t)(tree_size(root) + 1) * sizeof *stack);
+    const TreeNode **stack = xmalloc((size_t)(tree_size(root) + 1) * sizeof *stack);
     int size = 0;
     stack[size++] = root;
     while (size > 0) {
@@ -33,7 +33,7 @@ static TreeNode *next_node(const char **data) {
 }
 
 TreeNode *deserialize(const char *data) {
-    TreeNode **open = malloc((strlen(data) + 1) * sizeof *open); /* nodes without a right child yet */
+    TreeNode **open = xmalloc((strlen(data) + 1) * sizeof *open); /* nodes without a right child yet */
     int size = 0;
     TreeNode *root = next_node(&data);
     if (root) open[size++] = root;

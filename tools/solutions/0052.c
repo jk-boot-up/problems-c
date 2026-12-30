@@ -21,7 +21,7 @@ static int place(Board *b, int r) {
 }
 
 int total_n_queens(int n) {
-    bool *flags = calloc((size_t)(5 * n), sizeof *flags);
+    bool *flags = xcalloc((size_t)(5 * n), sizeof *flags);
     Board b = {n, flags, flags + n, flags + 3 * n};
     int count = place(&b, 0);
     free(flags);

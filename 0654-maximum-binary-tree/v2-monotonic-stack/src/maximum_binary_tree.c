@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 TreeNode *construct_maximum_binary_tree(const int *nums, int n) {
     if (n == 0) return NULL;
-    TreeNode **stack = malloc((size_t)n * sizeof *stack); /* values fall from bottom to top */
+    TreeNode **stack = xmalloc((size_t)n * sizeof *stack); /* values fall from bottom to top */
     int size = 0;
     for (int i = 0; i < n; i++) {
         TreeNode *node = tree_node(nums[i], NULL, NULL);

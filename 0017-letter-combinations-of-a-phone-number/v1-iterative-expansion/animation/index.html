@@ -238,6 +238,7 @@ Output: [&quot;ad&quot;,&quot;ae&quot;,&quot;af&quot;,&quot;bd&quot;,&quot;be&qu
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -251,7 +252,7 @@ StrVec letter_combinations(const char *digits) {
         StrVec next = {0};
         for (int i = 0; i &lt; partial.len; i++) {
             for (const char *c = KEYS[digits[length] - &#x27;0&#x27;]; *c; c++) {
-                char *longer = malloc((size_t)length + 2);
+                char *longer = xmalloc((size_t)length + 2);
                 memcpy(longer, partial.data[i], (size_t)length);
                 longer[length] = *c;
                 longer[length + 1] = &#x27;\0&#x27;;

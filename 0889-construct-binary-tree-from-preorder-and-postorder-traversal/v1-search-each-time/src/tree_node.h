@@ -5,6 +5,8 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct TreeNode {
     int val;
     struct TreeNode *left;
@@ -15,7 +17,7 @@ typedef struct TreeNode {
 #define NIL INT_MIN
 
 static inline TreeNode *tree_node(int val, TreeNode *left, TreeNode *right) {
-    TreeNode *node = malloc(sizeof *node);
+    TreeNode *node = xmalloc(sizeof *node);
     node->val = val;
     node->left = left;
     node->right = right;
@@ -29,7 +31,7 @@ static inline int tree_size(const TreeNode *root) {
 /* Builds a tree from LeetCode level-order notation, with NIL for a missing child. */
 static inline TreeNode *tree_from(const int *values, int n) {
     if (n == 0 || values[0] == NIL) return NULL;
-    TreeNode **queue = malloc((size_t)n * sizeof *queue);
+    TreeNode **queue = xmalloc((size_t)n * sizeof *queue);
     TreeNode *root = queue[0] = tree_node(values[0], NULL, NULL);
     int tail = 1;
     for (int head = 0, i = 1; i < n; head++) {
@@ -48,8 +50,8 @@ static inline TreeNode *tree_from(const int *values, int n) {
 /* Level-order notation of a tree with trailing NILs removed. The caller frees the array. */
 static inline int *tree_to_array(const TreeNode *root, int *out_n) {
     int cap = 2 * tree_size(root) + 1, head = 0, tail = 0, n = 0;
-    int *out = malloc((size_t)cap * sizeof *out);
-    const TreeNode **queue = malloc((size_t)cap * sizeof *queue);
+    int *out = xmalloc((size_t)cap * sizeof *out);
+    const TreeNode **queue = xmalloc((size_t)cap * sizeof *queue);
     queue[tail++] = root;
     while (head < tail) {
         const TreeNode *node = queue[head++];

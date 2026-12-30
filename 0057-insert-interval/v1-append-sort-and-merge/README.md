@@ -37,6 +37,7 @@ Output: [[1,2],[3,10],[12,16]]
 |------|----------|
 | `src/insert_interval.h` | Interface, with who frees what |
 | `src/insert_interval.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_insert_interval.c` | Tests |

@@ -240,11 +240,12 @@ Output: [0,1,2,3] or [0,2,1,3]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 Vec find_order(int num_courses, int (*prerequisites)[2], int n) {
-    Vec *next = calloc((size_t)num_courses, sizeof *next), order = {0};
-    int *indegree = calloc((size_t)num_courses, sizeof *indegree);
+    Vec *next = xcalloc((size_t)num_courses, sizeof *next), order = {0};
+    int *indegree = xcalloc((size_t)num_courses, sizeof *indegree);
     for (int i = 0; i &lt; n; i++) {
         vec_push(&amp;next[prerequisites[i][1]], prerequisites[i][0]);
         indegree[prerequisites[i][0]]++;

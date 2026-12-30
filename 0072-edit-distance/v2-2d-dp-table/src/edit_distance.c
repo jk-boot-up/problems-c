@@ -3,11 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int min_distance(const char *word1, const char *word2) {
     int m = (int)strlen(word1), n = (int)strlen(word2);
-    int (*d)[n + 1] = malloc((size_t)(m + 1) * sizeof *d);
+    int (*d)[n + 1] = xmalloc((size_t)(m + 1) * sizeof *d);
     for (int i = 0; i <= m; i++) d[i][0] = i;
     for (int j = 0; j <= n; j++) d[0][j] = j;
     for (int i = 1; i <= m; i++) {

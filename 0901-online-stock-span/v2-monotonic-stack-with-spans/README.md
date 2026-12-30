@@ -31,6 +31,7 @@ today's span; push the result.
 |------|----------|
 | `src/stock_spanner.h` | Interface, with who frees what |
 | `src/stock_spanner.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_stock_spanner.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

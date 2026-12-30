@@ -31,6 +31,7 @@ maze = [["+","+","+"],[".",".","."],["+","+","+"]], entrance = [1,0]            
 |------|----------|
 | `src/nearest_exit.h` | Interface, with who frees what |
 | `src/nearest_exit.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_nearest_exit.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

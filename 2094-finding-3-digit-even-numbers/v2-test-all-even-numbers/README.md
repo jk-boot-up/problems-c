@@ -31,6 +31,7 @@ Choose three of the given digits and join them in any order. Return all differen
 |------|----------|
 | `src/three_digit_even.h` | Interface, with who frees what |
 | `src/three_digit_even.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_three_digit_even.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

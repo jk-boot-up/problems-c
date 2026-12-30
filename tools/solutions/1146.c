@@ -17,9 +17,9 @@ struct SnapshotArray {
 };
 
 SnapshotArray *snapshot_array_create(int length) {
-    SnapshotArray *a = calloc(1, sizeof *a);
+    SnapshotArray *a = xcalloc(1, sizeof *a);
     a->length = length;
-    a->current = calloc((size_t)length, sizeof *a->current);
+    a->current = xcalloc((size_t)length, sizeof *a->current);
     return a;
 }
 
@@ -49,7 +49,7 @@ struct SnapshotArray {
 };
 
 SnapshotArray *snapshot_array_create(int length) {
-    SnapshotArray *a = calloc(1, sizeof *a + (size_t)length * sizeof(History));
+    SnapshotArray *a = xcalloc(1, sizeof *a + (size_t)length * sizeof(History));
     a->length = length;
     return a;
 }

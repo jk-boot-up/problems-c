@@ -20,7 +20,7 @@ int min_cut(const char *s) {
 //// v2
 int min_cut(const char *s) {
     int n = (int)strlen(s);
-    int *cuts = malloc((size_t)(n + 1) * sizeof *cuts); /* cuts[i]: fewest for the first i letters */
+    int *cuts = xmalloc((size_t)(n + 1) * sizeof *cuts); /* cuts[i]: fewest for the first i letters */
     for (int i = 0; i <= n; i++) cuts[i] = i - 1;
     for (int middle = 0; middle < n; middle++) {
         for (int even = 0; even <= 1; even++) { /* the middle is one letter or a pair */

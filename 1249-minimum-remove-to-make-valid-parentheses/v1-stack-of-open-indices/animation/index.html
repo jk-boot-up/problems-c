@@ -240,17 +240,19 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 char *min_remove_to_make_valid(const char *s) {
     int n = (int)strlen(s), size = 0, length = 0;
-    bool *drop = calloc((size_t)n + 1, sizeof *drop);
-    int *open = malloc((size_t)(n + 1) * sizeof *open); /* stack of the open brackets */
+    bool *drop = xcalloc((size_t)n + 1, sizeof *drop);
+    int *open = xmalloc((size_t)(n + 1) * sizeof *open); /* stack of the open brackets */
     for (int i = 0; i &lt; n; i++) {
         if (s[i] == &#x27;(&#x27;) open[size++] = i;
         else if (s[i] == &#x27;)&#x27; &amp;&amp; size == 0) drop[i] = true;
         else if (s[i] == &#x27;)&#x27;) size--;
     }
     while (size &gt; 0) drop[open[--size]] = true;
-    char *out = malloc((size_t)n + 1);
+    char *out = xmalloc((size_t)n + 1);
     for (int i = 0; i &lt; n; i++) {
         if (!drop[i]) out[length++] = s[i];
     }

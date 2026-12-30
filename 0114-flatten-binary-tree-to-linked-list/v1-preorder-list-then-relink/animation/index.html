@@ -238,6 +238,7 @@ Output: [1,null,2,null,3,null,4,null,5,null,6]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 static int preorder(TreeNode *n, TreeNode **out, int k) {
@@ -249,7 +250,7 @@ static int preorder(TreeNode *n, TreeNode **out, int k) {
 
 void flatten(TreeNode *root) {
     if (!root) return;
-    TreeNode **order = malloc((size_t)tree_size(root) * sizeof *order);
+    TreeNode **order = xmalloc((size_t)tree_size(root) * sizeof *order);
     int n = preorder(root, order, 0);
     for (int i = 0; i &lt; n; i++) {
         order[i]-&gt;left = NULL;

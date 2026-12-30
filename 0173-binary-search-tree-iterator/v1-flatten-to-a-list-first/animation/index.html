@@ -240,6 +240,7 @@ next() → 3, next() → 7, hasNext() → true, next() → 9, next() → 15, nex
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;vec.h&quot;
 
@@ -256,7 +257,7 @@ static void inorder(const TreeNode *n, Vec *out) {
 }
 
 BSTIterator *bst_iterator_create(const TreeNode *root) {
-    BSTIterator *it = calloc(1, sizeof *it);
+    BSTIterator *it = xcalloc(1, sizeof *it);
     inorder(root, &amp;it-&gt;values);
     return it;
 }

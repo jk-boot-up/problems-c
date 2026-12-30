@@ -30,6 +30,7 @@ Infected cells (1) spread every night to all neighbouring healthy cells (0) unle
 |------|----------|
 | `src/contain_virus.h` | Interface, with who frees what |
 | `src/contain_virus.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_contain_virus.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

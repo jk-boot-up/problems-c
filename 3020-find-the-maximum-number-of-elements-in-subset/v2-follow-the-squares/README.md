@@ -30,6 +30,7 @@ Choose a subset that can be arranged as `x, x², x⁴, …, x^k, …, x⁴, x²,
 |------|----------|
 | `src/square_pattern.h` | Interface, with who frees what |
 | `src/square_pattern.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_square_pattern.c` | Tests |

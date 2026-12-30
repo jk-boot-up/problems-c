@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -40,7 +41,7 @@ static const StrVec *sentences(State *state, int i) {
 
 StrVec word_break(const char *s, char *const *words, int count) {
     size_t n = strlen(s);
-    State state = {.s = s, .memo = calloc(n + 1, sizeof(StrVec)), .known = calloc(n + 1, sizeof(bool))};
+    State state = {.s = s, .memo = xcalloc(n + 1, sizeof(StrVec)), .known = xcalloc(n + 1, sizeof(bool))};
     for (int i = 0; i < count; i++) smap_add(&state.words, words[i]);
     sentences(&state, 0);
     StrVec result = state.memo[0];

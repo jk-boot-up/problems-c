@@ -20,7 +20,7 @@ int kth_smallest(const TreeNode *root, int k) {
 static int height(const TreeNode *n) { return n ? 1 + imax(height(n->left), height(n->right)) : 0; }
 
 int kth_smallest(const TreeNode *root, int k) {
-    const TreeNode **stack = malloc((size_t)height(root) * sizeof *stack), *n = root;
+    const TreeNode **stack = xmalloc((size_t)height(root) * sizeof *stack), *n = root;
     int top = 0;
     while (true) {
         for (; n; n = n->left) stack[top++] = n;

@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "vec.h"
 
@@ -10,7 +11,7 @@ struct DetectSquares {
     HashMap at; /* the same number -> how often */
 };
 
-DetectSquares *detect_squares_create(void) { return calloc(1, sizeof(DetectSquares)); }
+DetectSquares *detect_squares_create(void) { return xcalloc(1, sizeof(DetectSquares)); }
 
 void detect_squares_add(DetectSquares *d, const int point[2]) {
     int key = 1001 * point[0] + point[1];

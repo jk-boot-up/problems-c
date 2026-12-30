@@ -8,7 +8,7 @@ static int find(int *parent, int x) {
 }
 
 bool is_bipartite(const Vec *graph, int n) {
-    int *parent = malloc((size_t)n * sizeof *parent);
+    int *parent = xmalloc((size_t)n * sizeof *parent);
     for (int i = 0; i < n; i++) parent[i] = i;
     bool ok = true;
     for (int node = 0; node < n && ok; node++) {
@@ -23,8 +23,8 @@ bool is_bipartite(const Vec *graph, int n) {
 }
 //// v2
 bool is_bipartite(const Vec *graph, int n) {
-    int *color = calloc((size_t)n, sizeof *color); /* 0 = uncoloured, 1 / -1 = the two sides */
-    int *queue = malloc((size_t)n * sizeof *queue), head = 0, tail = 0;
+    int *color = xcalloc((size_t)n, sizeof *color); /* 0 = uncoloured, 1 / -1 = the two sides */
+    int *queue = xmalloc((size_t)n * sizeof *queue), head = 0, tail = 0;
     bool ok = true;
     for (int s = 0; s < n && ok; s++) {
         if (color[s] != 0) continue;

@@ -30,6 +30,7 @@ Multiply two non-negative integers given as strings and return the product as a 
 |------|----------|
 | `src/multiply_strings.h` | Interface, with who frees what |
 | `src/multiply_strings.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_multiply_strings.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

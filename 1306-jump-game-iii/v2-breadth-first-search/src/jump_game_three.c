@@ -3,9 +3,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 bool can_reach(int *arr, int n, int start) {
-    bool *seen = calloc((size_t)n, sizeof *seen), found = false;
-    int *queue = malloc((size_t)n * sizeof *queue), tail = 0;
+    bool *seen = xcalloc((size_t)n, sizeof *seen), found = false;
+    int *queue = xmalloc((size_t)n * sizeof *queue), tail = 0;
     queue[tail++] = start;
     seen[start] = true;
     for (int head = 0; head < tail && !found; head++) {

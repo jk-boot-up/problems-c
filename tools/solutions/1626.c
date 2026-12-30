@@ -11,7 +11,7 @@ static int cmp_player(const void *a, const void *b) {
 }
 
 int best_team_score(const int *scores, const int *ages, int n) {
-    int (*players)[2] = malloc((size_t)n * sizeof *players), *team = calloc((size_t)n, sizeof *team), best = 0;
+    int (*players)[2] = xmalloc((size_t)n * sizeof *players), *team = xcalloc((size_t)n, sizeof *team), best = 0;
     for (int i = 0; i < n; i++) {
         players[i][0] = ages[i];
         players[i][1] = scores[i];
@@ -45,8 +45,8 @@ static int rank_of(const int *sorted, int n, int x) {
 }
 
 int best_team_score(const int *scores, const int *ages, int n) {
-    int (*players)[2] = malloc((size_t)n * sizeof *players), *sorted = copy_ints(scores, n);
-    int *tree = calloc((size_t)n + 1, sizeof *tree), best = 0; /* largest teams by the rank of their highest score */
+    int (*players)[2] = xmalloc((size_t)n * sizeof *players), *sorted = copy_ints(scores, n);
+    int *tree = xcalloc((size_t)n + 1, sizeof *tree), best = 0; /* largest teams by the rank of their highest score */
     for (int i = 0; i < n; i++) {
         players[i][0] = ages[i];
         players[i][1] = scores[i];

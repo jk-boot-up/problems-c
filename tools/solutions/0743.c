@@ -7,7 +7,7 @@ int network_delay_time(int (*times)[3], int count, int n, int k);
 //// v1
 int network_delay_time(int (*times)[3], int count, int n, int k) {
     int unknown = INT_MAX / 2;
-    int *arrival = malloc((size_t)(n + 1) * sizeof *arrival);
+    int *arrival = xmalloc((size_t)(n + 1) * sizeof *arrival);
     for (int i = 0; i <= n; i++) arrival[i] = unknown;
     arrival[k] = 0;
     bool changed = true;
@@ -27,12 +27,12 @@ int network_delay_time(int (*times)[3], int count, int n, int k) {
 }
 //// v2
 int network_delay_time(int (*times)[3], int count, int n, int k) {
-    Vec *lines = calloc((size_t)n + 1, sizeof *lines); /* lines[u] = the rows that begin at u */
+    Vec *lines = xcalloc((size_t)n + 1, sizeof *lines); /* lines[u] = the rows that begin at u */
     for (int i = 0; i < count; i++) vec_push(&lines[times[i][0]], i);
-    int *dist = malloc((size_t)(n + 1) * sizeof *dist);
+    int *dist = xmalloc((size_t)(n + 1) * sizeof *dist);
     for (int i = 0; i <= n; i++) dist[i] = INT_MAX;
     dist[k] = 0;
-    bool *done = calloc((size_t)n + 1, sizeof *done);
+    bool *done = xcalloc((size_t)n + 1, sizeof *done);
     int settled = 0, latest = 0;
     Heap heap = {0}; /* arrival time -> node */
     heap_push(&heap, 0, 0, k);

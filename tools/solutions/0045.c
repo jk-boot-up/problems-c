@@ -3,7 +3,7 @@
 int jump(const int *nums, int n);
 //// v1
 int jump(const int *nums, int n) {
-    int *dp = malloc((size_t)n * sizeof *dp);
+    int *dp = xmalloc((size_t)n * sizeof *dp);
     for (int i = 0; i < n; i++) dp[i] = INT_MAX;
     dp[0] = 0;
     for (int i = 0; i < n; i++) {

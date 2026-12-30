@@ -2,12 +2,13 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 int shortest_path_binary_matrix(int n, int grid[n][n]) {
     if (grid[0][0] == 1 || grid[n - 1][n - 1] == 1) return -1;
-    int *length = calloc((size_t)(n * n), sizeof *length), result = -1; /* best way to each cell so far, or 0 */
+    int *length = xcalloc((size_t)(n * n), sizeof *length), result = -1; /* best way to each cell so far, or 0 */
     Heap heap = {0}; /* the length so far plus the fewest steps that are still needed; the length; the cell */
     length[0] = 1;
     heap_push(&heap, n, 1, 0);

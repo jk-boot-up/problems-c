@@ -30,6 +30,7 @@ An even number of piles stands in a row, with an odd total of stones. Alice and 
 |------|----------|
 | `src/stone_game.h` | Interface, with who frees what |
 | `src/stone_game.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_stone_game.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

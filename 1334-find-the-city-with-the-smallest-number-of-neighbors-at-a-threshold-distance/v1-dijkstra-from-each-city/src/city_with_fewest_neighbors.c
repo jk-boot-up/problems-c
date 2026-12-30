@@ -3,12 +3,13 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "vec.h"
 
 /* Returns how many other cities are within the limit; at holds the indices of the roads at each city. */
 static int reachable(const Vec *at, int (*edges)[3], int n, int start, int limit) {
-    bool *done = calloc((size_t)n, sizeof *done);
+    bool *done = xcalloc((size_t)n, sizeof *done);
     Heap queue = {0}; /* distance and city */
     int found = -1;   /* the start itself does not count */
     heap_push(&queue, 0, 0, start);
@@ -30,7 +31,7 @@ static int reachable(const Vec *at, int (*edges)[3], int n, int start, int limit
 }
 
 int find_the_city(int n, int (*edges)[3], int m, int distance_threshold) {
-    Vec *at = calloc((size_t)n, sizeof *at);
+    Vec *at = xcalloc((size_t)n, sizeof *at);
     for (int i = 0; i < m; i++) {
         vec_push(&at[edges[i][0]], i);
         vec_push(&at[edges[i][1]], i);

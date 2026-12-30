@@ -3,9 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 char *simplify_path(const char *path) {
     int end = (int)strlen(path), skip = 0;
-    char *out = malloc((size_t)end + 2), *front = out + end + 1; /* filled from the right */
+    char *out = xmalloc((size_t)end + 2), *front = out + end + 1; /* filled from the right */
     *front = '\0';
     while (end > 0) {
         int start = end;

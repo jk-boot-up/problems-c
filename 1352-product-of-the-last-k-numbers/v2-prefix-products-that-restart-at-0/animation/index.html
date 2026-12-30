@@ -237,6 +237,7 @@ add 8:             getProduct(2) → 32</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 struct ProductOfNumbers {
@@ -244,7 +245,7 @@ struct ProductOfNumbers {
 };
 
 ProductOfNumbers *product_of_numbers_create(void) {
-    ProductOfNumbers *p = calloc(1, sizeof *p);
+    ProductOfNumbers *p = xcalloc(1, sizeof *p);
     vec_push(&amp;p-&gt;prefix, 1);
     return p;
 }

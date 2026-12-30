@@ -31,6 +31,7 @@ minutes, with `d` measured from the child. At the start itself, the time is its 
 |------|----------|
 | `src/tree_infection_time.h` | Interface, with who frees what |
 | `src/tree_infection_time.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_tree_infection_time.c` | Tests |

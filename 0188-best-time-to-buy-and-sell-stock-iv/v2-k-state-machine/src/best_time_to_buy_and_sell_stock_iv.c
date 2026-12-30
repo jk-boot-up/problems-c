@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_profit(int k, const int *prices, int n) {
@@ -11,7 +12,7 @@ int max_profit(int k, const int *prices, int n) {
         for (int i = 1; i < n; i++) profit += imax(0, prices[i] - prices[i - 1]);
         return profit;
     }
-    int *buy = malloc((size_t)(k + 1) * sizeof *buy), *sell = calloc((size_t)k + 1, sizeof *sell);
+    int *buy = xmalloc((size_t)(k + 1) * sizeof *buy), *sell = xcalloc((size_t)k + 1, sizeof *sell);
     for (int t = 0; t <= k; t++) buy[t] = INT_MIN;
     for (int i = 0; i < n; i++) {
         for (int t = 1; t <= k; t++) {

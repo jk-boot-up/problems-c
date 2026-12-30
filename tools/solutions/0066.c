@@ -32,7 +32,7 @@ static uint32_t divide(Big *b, uint32_t divisor) {
 }
 
 Vec plus_one(const int *digits, int n) {
-    Big number = {malloc((size_t)(n / 8 + 2) * sizeof(uint32_t)), 0}; /* a word holds more than 8 digits */
+    Big number = {xmalloc((size_t)(n / 8 + 2) * sizeof(uint32_t)), 0}; /* a word holds more than 8 digits */
     for (int i = 0; i < n; i++) multiply_add(&number, 10, (uint32_t)digits[i]);
     multiply_add(&number, 1, 1);
     Vec out = {0};

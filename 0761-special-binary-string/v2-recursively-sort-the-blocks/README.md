@@ -32,6 +32,7 @@ descending order gives the largest string.
 |------|----------|
 | `src/special_binary_string.h` | Interface, with who frees what |
 | `src/special_binary_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_special_binary_string.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

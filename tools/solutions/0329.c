@@ -34,7 +34,7 @@ static int dfs(int m, int n, int g[m][n], int memo[m][n], int r, int c) {
 
 int longest_increasing_path(int m, int n, int matrix[m][n]) {
     int best = 0;
-    int (*memo)[n] = calloc((size_t)m, sizeof *memo);
+    int (*memo)[n] = xcalloc((size_t)m, sizeof *memo);
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) best = imax(best, dfs(m, n, matrix, memo, r, c));
     }

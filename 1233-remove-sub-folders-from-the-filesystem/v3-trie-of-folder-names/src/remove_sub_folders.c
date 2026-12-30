@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -14,7 +15,7 @@ typedef struct {
 
 static Node *child_of(Node *node, const char *name) {
     long long *child = smap_at(&node->children, name);
-    if (!*child) *child = (intptr_t)calloc(1, sizeof(Node));
+    if (!*child) *child = (intptr_t)xcalloc(1, sizeof(Node));
     return (Node *)(intptr_t)*child;
 }
 
@@ -34,7 +35,7 @@ static void free_node(Node *node) {
 }
 
 StrVec remove_subfolders(char *const *folders, int n) {
-    Node *root = calloc(1, sizeof *root);
+    Node *root = xcalloc(1, sizeof *root);
     for (int i = 0; i < n; i++) {
         Node *at = root;
         char *names = copy_str(folders[i]);

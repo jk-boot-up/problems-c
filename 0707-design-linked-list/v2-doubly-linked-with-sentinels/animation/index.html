@@ -237,6 +237,7 @@ get(1) → 2, deleteAtIndex(1), get(1) → 3</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 typedef struct Node Node;
@@ -251,7 +252,7 @@ struct MyLinkedList {
 };
 
 MyLinkedList *my_linked_list_create(void) {
-    MyLinkedList *l = calloc(1, sizeof *l);
+    MyLinkedList *l = xcalloc(1, sizeof *l);
     l-&gt;first.next = &amp;l-&gt;last;
     l-&gt;last.prev = &amp;l-&gt;first;
     return l;
@@ -276,7 +277,7 @@ int my_linked_list_get(const MyLinkedList *l, int index) {
 
 void my_linked_list_add_at_index(MyLinkedList *l, int index, int val) {
     if (index &gt; l-&gt;size) return;
-    Node *after = (Node *)node_at(l, imax(index, 0)), *node = malloc(sizeof *node);
+    Node *after = (Node *)node_at(l, imax(index, 0)), *node = xmalloc(sizeof *node);
     *node = (Node){val, after-&gt;prev, after};
     after-&gt;prev-&gt;next = node;
     after-&gt;prev = node;

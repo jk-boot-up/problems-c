@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 /* Returns the number of fitting servers from this one on; at holds the indices of the edges at each server. */
@@ -17,7 +18,7 @@ static int fitting(const Vec *at, int (*edges)[3], int speed, int node, int pare
 
 void count_pairs_of_connectable_servers(int (*edges)[3], int m, int signal_speed, int *out) {
     int n = m + 1;
-    Vec *at = calloc((size_t)n, sizeof *at);
+    Vec *at = xcalloc((size_t)n, sizeof *at);
     for (int i = 0; i < m; i++) {
         vec_push(&at[edges[i][0]], i);
         vec_push(&at[edges[i][1]], i);

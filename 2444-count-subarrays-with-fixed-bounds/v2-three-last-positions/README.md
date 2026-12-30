@@ -30,6 +30,7 @@ Return the number of contiguous subarrays of `nums` whose minimum is `minK` and 
 |------|----------|
 | `src/fixed_bound_subarrays.h` | Interface, with who frees what |
 | `src/fixed_bound_subarrays.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_fixed_bound_subarrays.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

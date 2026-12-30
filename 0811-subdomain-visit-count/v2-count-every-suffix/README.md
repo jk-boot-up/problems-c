@@ -29,6 +29,7 @@ Each entry is `"count domain"`. A visit to `discuss.leetcode.com` also counts fo
 |------|----------|
 | `src/subdomain_visits.h` | Interface, with who frees what |
 | `src/subdomain_visits.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_subdomain_visits.c` | Tests |

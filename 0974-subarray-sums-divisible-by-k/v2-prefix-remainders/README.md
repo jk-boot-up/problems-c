@@ -30,6 +30,7 @@ Return the number of non-empty contiguous subarrays whose sum is divisible by `k
 |------|----------|
 | `src/subarrays_divisible_by_k.h` | Interface, with who frees what |
 | `src/subarrays_divisible_by_k.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_subarrays_divisible_by_k.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

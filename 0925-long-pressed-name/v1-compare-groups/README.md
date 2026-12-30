@@ -30,6 +30,7 @@ name = "saeed", typed = "ssaaedd" → false
 |------|----------|
 | `src/long_pressed_name.h` | Interface, with who frees what |
 | `src/long_pressed_name.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_long_pressed_name.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

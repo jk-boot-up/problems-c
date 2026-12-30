@@ -3,13 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 enum { NONE = -1000000 };
 
 int cherry_pickup(int n, int grid[n][n]) {
     size_t size = (size_t)n * sizeof(int[n]);
-    int (*dp)[n] = malloc(size), (*next)[n] = malloc(size); /* by the rows a <= b of both walkers */
+    int (*dp)[n] = xmalloc(size), (*next)[n] = xmalloc(size); /* by the rows a <= b of both walkers */
     for (int i = 0; i < n * n; i++) dp[i / n][i % n] = NONE;
     dp[0][0] = grid[0][0];
     for (int t = 1; t <= 2 * n - 2; t++) {

@@ -3,14 +3,15 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 static const int DIRS[4][2] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
 
 int maximum_safeness_factor(int n, int grid[n][n]) {
-    int (*far)[n] = malloc((size_t)n * sizeof *far); /* distance to the next thief */
-    int *queue = malloc((size_t)(n * n) * sizeof *queue), tail = 0;
+    int (*far)[n] = xmalloc((size_t)n * sizeof *far); /* distance to the next thief */
+    int *queue = xmalloc((size_t)(n * n) * sizeof *queue), tail = 0;
     for (int r = 0; r < n; r++) {
         for (int c = 0; c < n; c++) {
             far[r][c] = grid[r][c] == 1 ? 0 : -1;
@@ -27,7 +28,7 @@ int maximum_safeness_factor(int n, int grid[n][n]) {
         }
     }
     Heap heap = {0}; /* the safest cell on top; its number is the value */
-    bool *seen = calloc((size_t)(n * n), sizeof *seen);
+    bool *seen = xcalloc((size_t)(n * n), sizeof *seen);
     heap_push(&heap, -far[0][0], 0, 0);
     seen[0] = true;
     int safeness;

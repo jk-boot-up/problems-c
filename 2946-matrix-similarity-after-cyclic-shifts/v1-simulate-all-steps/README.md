@@ -30,6 +30,7 @@ In each of `k` steps, every row with an even index is shifted cyclically to the 
 |------|----------|
 | `src/cyclic_shifts.h` | Interface, with who frees what |
 | `src/cyclic_shifts.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_cyclic_shifts.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

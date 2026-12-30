@@ -238,10 +238,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int min_path_sum(int m, int n, int grid[m][n]) {
-    int *dp = malloc((size_t)n * sizeof *dp);
+    int *dp = xmalloc((size_t)n * sizeof *dp);
     for (int i = 0; i &lt; m; i++) {
         for (int j = 0; j &lt; n; j++) {
             if (i == 0 &amp;&amp; j == 0) dp[j] = grid[0][0];

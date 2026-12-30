@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -11,7 +12,7 @@ char *convert(const char *s, int num_rows) {
     if (num_rows == 1 || num_rows >= n) {
         return copy_str(s);
     }
-    StrBuf *rows = calloc((size_t)num_rows, sizeof *rows);
+    StrBuf *rows = xcalloc((size_t)num_rows, sizeof *rows);
     int row = 0, step = 1;
     for (int i = 0; i < n; i++) {
         sb_char(&rows[row], s[i]);

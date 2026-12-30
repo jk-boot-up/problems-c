@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int min_jumps(const int *arr, int n) {
-    int *steps = malloc((size_t)n * sizeof *steps), *queue = malloc((size_t)n * sizeof *queue), head = 0, tail = 0;
+    int *steps = xmalloc((size_t)n * sizeof *steps), *queue = xmalloc((size_t)n * sizeof *queue), head = 0, tail = 0;
     for (int i = 0; i < n; i++) steps[i] = -1; /* not seen */
     steps[0] = 0;
     queue[tail++] = 0;

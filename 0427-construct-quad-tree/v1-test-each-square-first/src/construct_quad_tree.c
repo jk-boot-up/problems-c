@@ -1,10 +1,11 @@
 #include "construct_quad_tree.h"
 
 #include <stdbool.h>
-#include <stdlib.h>
+
+#include "alloc.h"
 
 static Node *new_node(Node content) {
-    Node *node = malloc(sizeof *node);
+    Node *node = xmalloc(sizeof *node);
     *node = content;
     return node;
 }

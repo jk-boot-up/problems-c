@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
@@ -12,7 +13,7 @@ static int by_start(const void *a, const void *b) {
 }
 
 bool car_pooling(int (*trips)[3], int n, int capacity) {
-    int (*sorted)[3] = malloc((size_t)n * sizeof *sorted), passengers = 0;
+    int (*sorted)[3] = xmalloc((size_t)n * sizeof *sorted), passengers = 0;
     Heap running = {0}; /* end and passengers of each running trip */
     memcpy(sorted, trips, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, by_start);

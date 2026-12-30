@@ -30,6 +30,7 @@ Piles of candies may be divided but not merged. Give each of `k` children the sa
 |------|----------|
 | `src/maximum_candies.h` | Interface, with who frees what |
 | `src/maximum_candies.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_candies.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

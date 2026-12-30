@@ -30,6 +30,7 @@ mat = [[1,2],[3,4]], r = 2, c = 4 → [[1,2],[3,4]]
 |------|----------|
 | `src/reshape_matrix.h` | Interface, with who frees what |
 | `src/reshape_matrix.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_reshape_matrix.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

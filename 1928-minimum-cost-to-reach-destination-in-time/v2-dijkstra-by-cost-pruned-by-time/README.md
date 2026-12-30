@@ -31,6 +31,7 @@ maxTime = 29, same map → 48   (0, 3, 4, 5)
 |------|----------|
 | `src/min_cost_in_time.h` | Interface, with who frees what |
 | `src/min_cost_in_time.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_min_cost_in_time.c` | Tests |

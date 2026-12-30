@@ -7,7 +7,7 @@ long long min_sum(const int *nums1, int m, const int *nums2, int n);
 //// v1
 /* Returns a copy with 1 instead of 0 and adds its numbers to sum. The caller frees it. */
 static long long *fill(const int *nums, int n, long long *sum) {
-    long long *filled = malloc((size_t)n * sizeof *filled);
+    long long *filled = xmalloc((size_t)n * sizeof *filled);
     for (int i = 0; i < n; i++) *sum += filled[i] = nums[i] == 0 ? 1 : nums[i];
     return filled;
 }

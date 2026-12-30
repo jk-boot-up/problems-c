@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -9,7 +10,7 @@ struct MinStack {
     Vec values;
 };
 
-MinStack *min_stack_create(void) { return calloc(1, sizeof(MinStack)); }
+MinStack *min_stack_create(void) { return xcalloc(1, sizeof(MinStack)); }
 
 void min_stack_push(MinStack *s, int val) { vec_push(&s->values, val); }
 

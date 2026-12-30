@@ -4,7 +4,7 @@ int num_steps(const char *s);
 //// v1
 int num_steps(const char *s) {
     int n = (int)strlen(s), steps = 0;
-    char *bits = malloc((size_t)n + 1); /* room for one more digit */
+    char *bits = xmalloc((size_t)n + 1); /* room for one more digit */
     memcpy(bits, s, (size_t)n);
     for (; n > 1; steps++) {
         if (bits[n - 1] == '0') {

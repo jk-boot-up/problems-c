@@ -238,12 +238,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int min_difficulty(const int *jobs, int n, int d) {
     if (n &lt; d) return -1;
     size_t size = (size_t)n * sizeof(int);
-    int *best = malloc(size), *next = malloc(size), *stack = malloc(size); /* best[j]: the jobs 0 to j */
+    int *best = xmalloc(size), *next = xmalloc(size), *stack = xmalloc(size); /* best[j]: the jobs 0 to j */
     best[0] = jobs[0];
     for (int j = 1; j &lt; n; j++) best[j] = imax(best[j - 1], jobs[j]);
     for (int day = 1; day &lt; d; day++) {

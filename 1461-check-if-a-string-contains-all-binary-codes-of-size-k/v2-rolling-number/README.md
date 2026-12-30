@@ -31,6 +31,7 @@ Return whether every binary code of length `k` is a substring of the binary stri
 |------|----------|
 | `src/all_binary_codes.h` | Interface, with who frees what |
 | `src/all_binary_codes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_all_binary_codes.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

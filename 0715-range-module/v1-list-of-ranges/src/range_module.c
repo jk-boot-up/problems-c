@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -14,7 +15,7 @@ struct RangeModule {
     int size;
 };
 
-RangeModule *range_module_create(void) { return calloc(1, sizeof(RangeModule)); }
+RangeModule *range_module_create(void) { return xcalloc(1, sizeof(RangeModule)); }
 
 /* Takes over the new array of ranges. */
 static void set_ranges(RangeModule *m, Range *ranges, int size) {
@@ -24,7 +25,7 @@ static void set_ranges(RangeModule *m, Range *ranges, int size) {
 }
 
 void range_module_add(RangeModule *m, int left, int right) {
-    Range *next = malloc(((size_t)m->size + 1) * sizeof *next);
+    Range *next = xmalloc(((size_t)m->size + 1) * sizeof *next);
     int size = 0;
     for (int i = 0; i < m->size; i++) {
         Range r = m->ranges[i];
@@ -47,7 +48,7 @@ bool range_module_query(const RangeModule *m, int left, int right) {
 }
 
 void range_module_remove(RangeModule *m, int left, int right) {
-    Range *next = malloc((2 * (size_t)m->size + 1) * sizeof *next);
+    Range *next = xmalloc((2 * (size_t)m->size + 1) * sizeof *next);
     int size = 0;
     for (int i = 0; i < m->size; i++) {
         Range r = m->ranges[i];

@@ -240,6 +240,7 @@ startsWith(&quot;app&quot;) → true; insert(&quot;app&quot;); search(&quot;app&
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -247,7 +248,7 @@ struct Trie {
     StrVec words; /* always sorted */
 };
 
-Trie *trie_create(void) { return calloc(1, sizeof(Trie)); }
+Trie *trie_create(void) { return xcalloc(1, sizeof(Trie)); }
 
 /* Index of the first word that is not smaller than s. */
 static int ceiling(const Trie *t, const char *s) {

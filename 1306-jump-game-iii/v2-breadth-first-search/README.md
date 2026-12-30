@@ -31,6 +31,7 @@ From index `i`, you can jump to `i + arr[i]` or `i - arr[i]` inside the array. R
 |------|----------|
 | `src/jump_game_three.h` | Interface, with who frees what |
 | `src/jump_game_three.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_jump_game_three.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

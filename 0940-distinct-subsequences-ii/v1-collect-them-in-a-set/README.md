@@ -31,6 +31,7 @@ Return the number of different non-empty subsequences of `s`, modulo `10^9 + 7`.
 |------|----------|
 | `src/distinct_subsequences.h` | Interface, with who frees what |
 | `src/distinct_subsequences.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_distinct_subsequences.c` | Tests |

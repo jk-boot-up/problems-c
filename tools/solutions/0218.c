@@ -6,7 +6,7 @@
 Vec2 get_skyline(int (*buildings)[3], int n);
 //// v1
 Vec2 get_skyline(int (*buildings)[3], int n) {
-    int *xs = malloc((size_t)(2 * n) * sizeof *xs);
+    int *xs = xmalloc((size_t)(2 * n) * sizeof *xs);
     for (int i = 0; i < n; i++) {
         xs[2 * i] = buildings[i][0];
         xs[2 * i + 1] = buildings[i][1];
@@ -25,7 +25,7 @@ Vec2 get_skyline(int (*buildings)[3], int n) {
 }
 //// v2
 Vec2 get_skyline(int (*buildings)[3], int n) {
-    int *xs = malloc((size_t)(2 * n) * sizeof *xs);
+    int *xs = xmalloc((size_t)(2 * n) * sizeof *xs);
     for (int i = 0; i < n; i++) {
         xs[2 * i] = buildings[i][0];
         xs[2 * i + 1] = buildings[i][1];

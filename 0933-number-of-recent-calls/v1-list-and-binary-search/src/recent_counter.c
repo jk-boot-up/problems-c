@@ -2,13 +2,14 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 struct RecentCounter {
     Vec times;
 };
 
-RecentCounter *recent_counter_create(void) { return calloc(1, sizeof(RecentCounter)); }
+RecentCounter *recent_counter_create(void) { return xcalloc(1, sizeof(RecentCounter)); }
 
 int recent_counter_ping(RecentCounter *r, int t) {
     vec_push(&r->times, t);

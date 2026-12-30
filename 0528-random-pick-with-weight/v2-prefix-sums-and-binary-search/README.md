@@ -31,6 +31,7 @@ uniform number in `1..total` and find the first prefix that is at least that num
 |------|----------|
 | `src/random_pick_with_weight.h` | Interface, with who frees what |
 | `src/random_pick_with_weight.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_random_pick_with_weight.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

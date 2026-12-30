@@ -5,7 +5,7 @@ int min_pair_sum(const int *nums, int n);
 int min_pair_sum(const int *nums, int n) {
     int max = 0, worst = 0;
     for (int i = 0; i < n; i++) max = imax(max, nums[i]);
-    int *count = calloc((size_t)max + 1, sizeof *count);
+    int *count = xcalloc((size_t)max + 1, sizeof *count);
     for (int i = 0; i < n; i++) count[nums[i]]++;
     for (int lo = 0, hi = max; lo <= hi;) {
         if (count[lo] == 0) {

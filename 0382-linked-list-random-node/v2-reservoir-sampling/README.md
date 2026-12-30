@@ -36,6 +36,7 @@ picked at step `i` with probability `1/i` and then survives every later step `j`
 |------|----------|
 | `src/linked_list_random_node.h` | Interface, with who frees what |
 | `src/linked_list_random_node.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_linked_list_random_node.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

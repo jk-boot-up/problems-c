@@ -3,11 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 Vec survived_robots_healths(const int *positions, const int *healths, const char *directions, int n) {
-    int (*line)[2] = malloc((size_t)n * sizeof *line), size = n; /* {position, index} of the robots that are left */
+    int (*line)[2] = xmalloc((size_t)n * sizeof *line), size = n; /* {position, index} of the robots that are left */
     int *health = copy_ints(healths, n);
     for (int i = 0; i < n; i++) {
         line[i][0] = positions[i];

@@ -239,10 +239,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 char *reverse_parentheses(const char *s) {
     size_t n = strlen(s);
-    char *out = malloc(n + 1);
-    int *starts = malloc((n + 1) * sizeof *starts), open = 0, size = 0; /* size of out at each open &#x27;(&#x27; */
+    char *out = xmalloc(n + 1);
+    int *starts = xmalloc((n + 1) * sizeof *starts), open = 0, size = 0; /* size of out at each open &#x27;(&#x27; */
     for (; *s; s++) {
         if (*s == &#x27;(&#x27;) {
             starts[open++] = size;

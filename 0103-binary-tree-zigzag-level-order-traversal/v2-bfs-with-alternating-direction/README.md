@@ -31,6 +31,7 @@ add them at the front. Flip the direction after each level.
 |------|----------|
 | `src/zigzag_level_order.h` | Interface, with who frees what |
 | `src/zigzag_level_order.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_zigzag_level_order.c` | Tests |

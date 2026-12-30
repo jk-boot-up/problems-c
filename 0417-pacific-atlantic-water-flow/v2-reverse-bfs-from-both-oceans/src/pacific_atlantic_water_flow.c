@@ -3,14 +3,15 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 /* Marks the cells from which water reaches one ocean, walking uphill from its shore: one row and one column. */
 static bool *reach(int m, int n, int h[m][n], int shore_row, int shore_column) {
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *queue = malloc((size_t)(m * n) * sizeof *queue); /* cells as r * n + c */
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue); /* cells as r * n + c */
     int head = 0, tail = 0;
     for (int i = 0; i < m * n; i++) {
         if (i / n != shore_row && i % n != shore_column) continue;

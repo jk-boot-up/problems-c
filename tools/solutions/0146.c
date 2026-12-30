@@ -20,8 +20,8 @@ struct LRUCache {
 };
 
 LRUCache *lru_cache_create(int capacity) {
-    LRUCache *cache = malloc(sizeof *cache);
-    *cache = (LRUCache){capacity, 0, malloc((size_t)capacity * sizeof(Entry))};
+    LRUCache *cache = xmalloc(sizeof *cache);
+    *cache = (LRUCache){capacity, 0, xmalloc((size_t)capacity * sizeof(Entry))};
     return cache;
 }
 
@@ -86,7 +86,7 @@ static Node *find(const LRUCache *cache, int key) {
 }
 
 LRUCache *lru_cache_create(int capacity) {
-    LRUCache *cache = calloc(1, sizeof *cache);
+    LRUCache *cache = xcalloc(1, sizeof *cache);
     cache->capacity = capacity;
     cache->head.next = &cache->tail;
     cache->tail.prev = &cache->head;
@@ -106,7 +106,7 @@ void lru_cache_put(LRUCache *cache, int key, int value) {
     if (n) {
         unlink_node(n);
     } else {
-        n = malloc(sizeof *n);
+        n = xmalloc(sizeof *n);
         n->key = key;
         map_put(&cache->nodes, key, (long long)(intptr_t)n);
     }

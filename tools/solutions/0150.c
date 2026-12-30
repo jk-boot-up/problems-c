@@ -8,7 +8,7 @@ typedef struct {
 } Token;
 
 int eval_rpn(char *const *tokens, int n) {
-    Token *list = malloc((size_t)n * sizeof *list);
+    Token *list = xmalloc((size_t)n * sizeof *list);
     for (int i = 0; i < n; i++) {
         bool is_op = strchr("+-*/", tokens[i][0]) && tokens[i][1] == '\0';
         list[i] = (Token){is_op ? tokens[i][0] : 0, is_op ? 0 : atoi(tokens[i])};
@@ -34,7 +34,7 @@ int eval_rpn(char *const *tokens, int n) {
 }
 //// v2
 int eval_rpn(char *const *tokens, int n) {
-    int *stack = malloc((size_t)n * sizeof *stack), top = 0;
+    int *stack = xmalloc((size_t)n * sizeof *stack), top = 0;
     for (int i = 0; i < n; i++) {
         const char *t = tokens[i];
         if (t[1] != '\0' || !strchr("+-*/", t[0])) { /* a number */

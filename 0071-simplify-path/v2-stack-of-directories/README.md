@@ -46,6 +46,7 @@ to top with `/`.
 |------|----------|
 | `src/simplify_path.h` | Interface, with who frees what |
 | `src/simplify_path.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_simplify_path.c` | Tests |

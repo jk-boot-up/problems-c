@@ -31,6 +31,7 @@ You may swap any two characters, also between different `words`, any number of t
 |------|----------|
 | `src/maximum_palindromes.h` | Interface, with who frees what |
 | `src/maximum_palindromes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_palindromes.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

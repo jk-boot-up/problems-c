@@ -241,6 +241,7 @@ Output: false   (a cycle)</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 enum { UNVISITED, ON_PATH, DONE };
@@ -257,9 +258,9 @@ static bool has_cycle(const Vec *next, int *state, int c) {
 }
 
 bool can_finish(int num_courses, int (*prerequisites)[2], int n) {
-    Vec *next = calloc((size_t)num_courses, sizeof *next);
+    Vec *next = xcalloc((size_t)num_courses, sizeof *next);
     for (int i = 0; i &lt; n; i++) vec_push(&amp;next[prerequisites[i][1]], prerequisites[i][0]);
-    int *state = calloc((size_t)num_courses, sizeof *state);
+    int *state = xcalloc((size_t)num_courses, sizeof *state);
     bool ok = true;
     for (int c = 0; c &lt; num_courses &amp;&amp; ok; c++) ok = !has_cycle(next, state, c);
     for (int c = 0; c &lt; num_courses; c++) vec_free(&amp;next[c]);

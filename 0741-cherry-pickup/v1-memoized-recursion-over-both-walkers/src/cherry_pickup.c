@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 enum { NONE = -1000000 };
@@ -20,7 +21,7 @@ static int collect(int n, int grid[n][n], int cache[n][n][n], int r1, int c1, in
 }
 
 int cherry_pickup(int n, int grid[n][n]) {
-    int (*cache)[n][n] = malloc((size_t)n * sizeof *cache);
+    int (*cache)[n][n] = xmalloc((size_t)n * sizeof *cache);
     for (int i = 0; i < n * n * n; i++) cache[i / n / n][i / n % n][i % n] = INT_MIN;
     int cherries = collect(n, grid, cache, 0, 0, 0);
     free(cache);

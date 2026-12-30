@@ -30,6 +30,7 @@ Put `m` balls into baskets at different `position`s so that the smallest distanc
 |------|----------|
 | `src/magnetic_force.h` | Interface, with who frees what |
 | `src/magnetic_force.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_magnetic_force.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

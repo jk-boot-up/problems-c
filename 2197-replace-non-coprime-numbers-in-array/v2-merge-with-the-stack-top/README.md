@@ -30,6 +30,7 @@ As long as two neighbours have a common divisor greater than 1, replace them by 
 |------|----------|
 | `src/replace_non_coprimes.h` | Interface, with who frees what |
 | `src/replace_non_coprimes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_replace_non_coprimes.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

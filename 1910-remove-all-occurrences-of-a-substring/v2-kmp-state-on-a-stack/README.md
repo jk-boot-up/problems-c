@@ -30,6 +30,7 @@ s = "axxxxyyyyb",   part = "xy"  → "ab"
 |------|----------|
 | `src/remove_occurrences.h` | Interface, with who frees what |
 | `src/remove_occurrences.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_remove_occurrences.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

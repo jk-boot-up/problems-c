@@ -238,6 +238,7 @@ composition = [[1,1,1],[1,1,10]], stock = [0,0,100], cost = [1,2,3], budget = 15
 #include &lt;limits.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 typedef struct {
@@ -249,7 +250,7 @@ typedef struct {
 static int by_lasts(const void *a, const void *b) { return cmp_ll(&amp;((const Metal *)a)-&gt;lasts, &amp;((const Metal *)b)-&gt;lasts); }
 
 int max_number_of_alloys(int n, int k, int budget, int composition[k][n], const int *stock, const int *cost) {
-    Metal *metals = malloc((size_t)n * sizeof *metals);
+    Metal *metals = xmalloc((size_t)n * sizeof *metals);
     long long best = 0;
     for (int m = 0; m &lt; k; m++) {
         for (int j = 0; j &lt; n; j++) {

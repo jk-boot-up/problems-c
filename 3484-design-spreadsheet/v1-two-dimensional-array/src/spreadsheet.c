@@ -4,13 +4,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 struct Spreadsheet {
     int (*cells)[26];
 };
 
 Spreadsheet *spreadsheet_create(int rows) {
-    Spreadsheet *s = malloc(sizeof *s);
-    s->cells = calloc((size_t)rows + 1, sizeof *s->cells);
+    Spreadsheet *s = xmalloc(sizeof *s);
+    s->cells = xcalloc((size_t)rows + 1, sizeof *s->cells);
     return s;
 }
 

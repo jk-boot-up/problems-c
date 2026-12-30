@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 #define MOD 1000000007
 
 static int count(int k, int target, int dice, int rest, int memo[][target + 1]) {
@@ -14,7 +16,7 @@ static int count(int k, int target, int dice, int rest, int memo[][target + 1]) 
 }
 
 int num_rolls_to_target(int n, int k, int target) {
-    int (*memo)[target + 1] = malloc((size_t)(n + 1) * sizeof *memo);
+    int (*memo)[target + 1] = xmalloc((size_t)(n + 1) * sizeof *memo);
     for (int d = 0; d <= n; d++) {
         for (int s = 0; s <= target; s++) memo[d][s] = -1; /* not computed yet */
     }

@@ -237,6 +237,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 #define KEYS 1000001
 
 struct DesignHashMap {
@@ -244,7 +246,7 @@ struct DesignHashMap {
 };
 
 DesignHashMap *design_hash_map_create(void) {
-    DesignHashMap *m = malloc(sizeof *m);
+    DesignHashMap *m = xmalloc(sizeof *m);
     for (int key = 0; key &lt; KEYS; key++) m-&gt;values[key] = -1;
     return m;
 }

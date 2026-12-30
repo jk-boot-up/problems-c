@@ -238,6 +238,7 @@ coins = [0,0,0,1,1,0,0,1], edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[5,6],[5,7]] â
 #include &lt;limits.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -255,7 +256,7 @@ static int deepest_coin(const Vec *graph, const int *coins, int x, int parent, i
 }
 
 int collect_the_coins(const int *coins, int n, int (*edges)[2]) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i &lt; n - 1; i++) {
         vec_push(&amp;graph[edges[i][0]], edges[i][1]);
         vec_push(&amp;graph[edges[i][1]], edges[i][0]);

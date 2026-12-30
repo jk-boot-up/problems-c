@@ -239,9 +239,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int num_steps(const char *s) {
     int n = (int)strlen(s), steps = 0;
-    char *bits = malloc((size_t)n + 1); /* room for one more digit */
+    char *bits = xmalloc((size_t)n + 1); /* room for one more digit */
     memcpy(bits, s, (size_t)n);
     for (; n &gt; 1; steps++) {
         if (bits[n - 1] == &#x27;0&#x27;) {

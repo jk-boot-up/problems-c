@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 static const int DIRS[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
@@ -23,7 +24,7 @@ static int flow(int m, int n, int h[m][n], int r, int c, bool seen[m][n]) {
 
 Vec2 pacific_atlantic(int m, int n, int heights[m][n]) {
     Vec2 out = {0};
-    bool (*seen)[n] = malloc((size_t)m * sizeof *seen);
+    bool (*seen)[n] = xmalloc((size_t)m * sizeof *seen);
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             memset(seen, 0, (size_t)m * sizeof *seen);

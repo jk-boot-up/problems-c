@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 typedef struct {
@@ -27,7 +28,7 @@ static int place_of(const TaskManager *m, int priority, int id) {
 }
 
 TaskManager *task_manager_create(int (*tasks)[3], int n) {
-    TaskManager *m = calloc(1, sizeof *m);
+    TaskManager *m = xcalloc(1, sizeof *m);
     for (int i = 0; i < n; i++) task_manager_add(m, tasks[i][0], tasks[i][1], tasks[i][2]);
     return m;
 }
@@ -35,7 +36,7 @@ TaskManager *task_manager_create(int (*tasks)[3], int n) {
 void task_manager_add(TaskManager *m, int user_id, int task_id, int priority) {
     if (m->size == m->capacity) {
         m->capacity = 2 * m->capacity + 8;
-        m->order = realloc(m->order, (size_t)m->capacity * sizeof(Task));
+        m->order = xrealloc(m->order, (size_t)m->capacity * sizeof(Task));
     }
     int at = place_of(m, priority, task_id);
     memmove(m->order + at + 1, m->order + at, (size_t)(m->size++ - at) * sizeof(Task));

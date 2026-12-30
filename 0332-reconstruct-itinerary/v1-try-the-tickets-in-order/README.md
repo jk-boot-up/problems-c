@@ -31,6 +31,7 @@ return the lexicographically smallest. At least one valid itinerary exists.
 |------|----------|
 | `src/reconstruct_itinerary.h` | Interface, with who frees what |
 | `src/reconstruct_itinerary.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_reconstruct_itinerary.c` | Tests |

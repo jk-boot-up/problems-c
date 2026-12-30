@@ -31,6 +31,7 @@
 |------|----------|
 | `src/smallest_string_with_swaps.h` | Interface, with who frees what |
 | `src/smallest_string_with_swaps.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_smallest_string_with_swaps.c` | Tests |

@@ -33,6 +33,7 @@ this word is one more than the best found.
 |------|----------|
 | `src/longest_string_chain.h` | Interface, with who frees what |
 | `src/longest_string_chain.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_string_chain.c` | Tests |

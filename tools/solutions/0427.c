@@ -10,7 +10,7 @@ typedef struct Node {
 Node *construct(int n, int grid[n][n]);
 //// v1
 static Node *new_node(Node content) {
-    Node *node = malloc(sizeof *node);
+    Node *node = xmalloc(sizeof *node);
     *node = content;
     return node;
 }
@@ -37,7 +37,7 @@ Node *construct(int n, int grid[n][n]) {
 }
 //// v2
 static Node *new_node(Node content) {
-    Node *node = malloc(sizeof *node);
+    Node *node = xmalloc(sizeof *node);
     *node = content;
     return node;
 }

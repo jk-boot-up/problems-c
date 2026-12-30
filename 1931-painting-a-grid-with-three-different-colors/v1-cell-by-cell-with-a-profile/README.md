@@ -31,6 +31,7 @@ m = 5, n = 5 → 580986
 |------|----------|
 | `src/paint_grid_three_colors.h` | Interface, with who frees what |
 | `src/paint_grid_three_colors.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_paint_grid_three_colors.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

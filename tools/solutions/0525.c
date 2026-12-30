@@ -15,7 +15,7 @@ int find_max_length(const int *nums, int n) {
 }
 //// v2
 int find_max_length(const int *nums, int n) {
-    int *first = malloc((size_t)(2 * n + 1) * sizeof *first); /* where each balance occurred first; n stands for 0 */
+    int *first = xmalloc((size_t)(2 * n + 1) * sizeof *first); /* where each balance occurred first; n stands for 0 */
     for (int i = 0; i <= 2 * n; i++) first[i] = -2;           /* not yet */
     first[n] = -1;
     int balance = n, best = 0;

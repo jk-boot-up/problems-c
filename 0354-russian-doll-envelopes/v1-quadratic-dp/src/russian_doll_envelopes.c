@@ -3,10 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_envelopes(int (*envelopes)[2], int n) {
-    int (*e)[2] = malloc((size_t)n * sizeof *e), *dp = calloc((size_t)n, sizeof *dp), best = 0;
+    int (*e)[2] = xmalloc((size_t)n * sizeof *e), *dp = xcalloc((size_t)n, sizeof *dp), best = 0;
     memcpy(e, envelopes, (size_t)n * sizeof *e);
     qsort(e, (size_t)n, sizeof *e, cmp_first);
     for (int i = 0; i < n; i++) {

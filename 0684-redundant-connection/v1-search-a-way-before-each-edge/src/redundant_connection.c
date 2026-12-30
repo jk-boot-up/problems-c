@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 static bool connected(const Vec *graph, int node, int goal, bool *seen) {
@@ -17,8 +18,8 @@ static bool connected(const Vec *graph, int node, int goal, bool *seen) {
 }
 
 int find_redundant_connection(int (*edges)[2], int n) {
-    Vec *graph = calloc((size_t)n + 1, sizeof *graph); /* the neighbours of each node */
-    bool *seen = malloc((size_t)(n + 1) * sizeof *seen);
+    Vec *graph = xcalloc((size_t)n + 1, sizeof *graph); /* the neighbours of each node */
+    bool *seen = xmalloc((size_t)(n + 1) * sizeof *seen);
     int redundant = -1;
     for (int i = 0; i < n && redundant < 0; i++) {
         int a = edges[i][0], b = edges[i][1];

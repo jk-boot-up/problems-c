@@ -4,9 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 /* Returns the groups {character, length} of the text and stores their number. The caller frees them. */
 static int (*groups(const char *s, int *count))[2] {
-    int (*out)[2] = malloc((strlen(s) + 1) * sizeof *out);
+    int (*out)[2] = xmalloc((strlen(s) + 1) * sizeof *out);
     *count = 0;
     for (int i = 0; s[i]; i++) {
         if (i == 0 || s[i] != s[i - 1]) {

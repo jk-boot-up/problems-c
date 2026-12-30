@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "tree_node.h"
 #include "vec.h"
@@ -16,7 +17,7 @@ static void store_parents(const TreeNode *node, const TreeNode *above, HashMap *
 Vec distance_k(const TreeNode *root, const TreeNode *target, int k) {
     HashMap parent = {0}, seen = {0};
     store_parents(root, NULL, &parent);
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     queue[tail++] = target;
     map_add(&seen, (intptr_t)target);

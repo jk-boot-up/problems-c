@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static int best(int (*events)[3], int n, int busy_until, int k) {
@@ -13,7 +14,7 @@ static int best(int (*events)[3], int n, int busy_until, int k) {
 }
 
 int max_value(int (*events)[3], int n, int k) {
-    int (*sorted)[3] = malloc((size_t)n * sizeof *sorted);
+    int (*sorted)[3] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, events, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_first);
     int result = best(sorted, n, 0, k);

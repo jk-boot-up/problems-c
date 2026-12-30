@@ -3,17 +3,18 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 int make_connected(int n, int (*connections)[2], int count) {
     if (count < n - 1) return -1;
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < count; i++) {
         vec_push(&graph[connections[i][0]], connections[i][1]);
         vec_push(&graph[connections[i][1]], connections[i][0]);
     }
-    bool *seen = calloc((size_t)n, sizeof *seen);
-    int *stack = malloc((size_t)n * sizeof *stack), size = 0, parts = 0;
+    bool *seen = xcalloc((size_t)n, sizeof *seen);
+    int *stack = xmalloc((size_t)n * sizeof *stack), size = 0, parts = 0;
     for (int i = 0; i < n; i++) {
         if (seen[i]) continue;
         parts++;

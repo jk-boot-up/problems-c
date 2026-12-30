@@ -239,6 +239,8 @@ n = 3, k = 9 → &quot;cab&quot;</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 /* Completes the text, which has length letters; left counts down to the wanted string. */
 static bool build(char *out, int length, int n, int *left) {
     if (length == n) return --*left == 0;
@@ -251,7 +253,7 @@ static bool build(char *out, int length, int n, int *left) {
 }
 
 char *get_happy_string(int n, int k) {
-    char *out = calloc((size_t)n + 1, 1);
+    char *out = xcalloc((size_t)n + 1, 1);
     if (!build(out, 0, n, &amp;k)) out[0] = &#x27;\0&#x27;;
     return out;
 }</code></pre></details>

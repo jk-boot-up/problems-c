@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int longest_subarray(const int *nums, int n, int limit) {
     size_t size = (size_t)n * sizeof(int);
-    int *max_queue = malloc(size), *min_queue = malloc(size); /* falling and rising numbers of the window */
+    int *max_queue = xmalloc(size), *min_queue = xmalloc(size); /* falling and rising numbers of the window */
     int max_head = 0, max_tail = 0, min_head = 0, min_tail = 0, lo = 0, best = 0;
     for (int hi = 0; hi < n; hi++) {
         while (max_tail > max_head && max_queue[max_tail - 1] < nums[hi]) max_tail--;

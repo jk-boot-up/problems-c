@@ -4,8 +4,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 void exclusive_time(int n, char *const *logs, int count, int *time) {
-    int *stack = malloc((size_t)count * sizeof *stack), size = 0, from = 0;
+    int *stack = xmalloc((size_t)count * sizeof *stack), size = 0, from = 0;
     memset(time, 0, (size_t)n * sizeof *time);
     for (int i = 0; i < count; i++) {
         int id, t;

@@ -237,10 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 int sum_of_left_leaves(const TreeNode *root) {
-    const TreeNode **stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    const TreeNode **stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0, sum = 0;
     stack[size++] = root;
     while (size &gt; 0) {

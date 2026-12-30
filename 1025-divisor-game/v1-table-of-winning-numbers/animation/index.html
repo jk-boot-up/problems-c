@@ -238,8 +238,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool divisor_game(int n) {
-    bool *wins = calloc((size_t)n + 1, sizeof *wins);
+    bool *wins = xcalloc((size_t)n + 1, sizeof *wins);
     for (int m = 2; m &lt;= n; m++) {
         for (int x = 1; x &lt; m &amp;&amp; !wins[m]; x++) wins[m] = m % x == 0 &amp;&amp; !wins[m - x];
     }

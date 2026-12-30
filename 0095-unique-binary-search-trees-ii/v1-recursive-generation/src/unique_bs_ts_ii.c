@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 typedef struct {
@@ -12,7 +13,7 @@ typedef struct {
 static void add(Trees *trees, TreeNode *tree) {
     if (trees->len == trees->cap) {
         trees->cap = 2 * trees->cap + 1;
-        trees->data = realloc(trees->data, (size_t)trees->cap * sizeof *trees->data);
+        trees->data = xrealloc(trees->data, (size_t)trees->cap * sizeof *trees->data);
     }
     trees->data[trees->len++] = tree;
 }

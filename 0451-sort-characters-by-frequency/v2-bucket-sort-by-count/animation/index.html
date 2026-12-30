@@ -239,12 +239,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 char *frequency_sort(const char *s) {
     int count[128] = {0}, n = (int)strlen(s);
     for (int i = 0; i &lt; n; i++) count[(int)s[i]]++;
-    Vec *buckets = calloc((size_t)n + 1, sizeof *buckets); /* buckets[f] = letters that occur f times */
+    Vec *buckets = xcalloc((size_t)n + 1, sizeof *buckets); /* buckets[f] = letters that occur f times */
     for (int c = 0; c &lt; 128; c++) {
         if (count[c] &gt; 0) vec_push(&amp;buckets[count[c]], c);
     }

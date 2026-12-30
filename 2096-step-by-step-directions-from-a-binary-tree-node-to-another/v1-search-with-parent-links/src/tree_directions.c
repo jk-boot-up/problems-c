@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "tree_node.h"
 
@@ -16,7 +17,7 @@ static const TreeNode *link_parents(const TreeNode *node, const TreeNode *up, Ha
 char *get_directions(const TreeNode *root, int start_value, int dest_value) {
     HashMap parent = {0}, from = {0}; /* from: reached node -> the node before it */
     const TreeNode *start = link_parents(root, NULL, &parent, start_value);
-    const TreeNode **queue = malloc((size_t)parent.size * sizeof *queue), *node;
+    const TreeNode **queue = xmalloc((size_t)parent.size * sizeof *queue), *node;
     int head = 0, tail = 0;
     queue[tail++] = start;
     map_put(&from, (intptr_t)start, 0);
@@ -30,7 +31,7 @@ char *get_directions(const TreeNode *root, int start_value, int dest_value) {
     }
     int length = 0;
     for (const TreeNode *n = node; n != start; n = (const TreeNode *)(intptr_t)map_get(&from, (intptr_t)n, 0)) length++;
-    char *way = malloc((size_t)length + 1);
+    char *way = xmalloc((size_t)length + 1);
     way[length] = '\0';
     while (node != start) { /* backwards */
         const TreeNode *before = (const TreeNode *)(intptr_t)map_get(&from, (intptr_t)node, 0);

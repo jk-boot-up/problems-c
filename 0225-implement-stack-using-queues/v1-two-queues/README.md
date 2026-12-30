@@ -29,6 +29,7 @@ push(1); push(2); top() → 2; pop() → 2; empty() → false
 |------|----------|
 | `src/my_stack.h` | Interface, with who frees what |
 | `src/my_stack.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_my_stack.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

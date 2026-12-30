@@ -239,6 +239,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -250,7 +251,7 @@ typedef struct {
 
 static Node *child_of(Node *node, const char *name) {
     long long *child = smap_at(&amp;node-&gt;children, name);
-    if (!*child) *child = (intptr_t)calloc(1, sizeof(Node));
+    if (!*child) *child = (intptr_t)xcalloc(1, sizeof(Node));
     return (Node *)(intptr_t)*child;
 }
 
@@ -270,7 +271,7 @@ static void free_node(Node *node) {
 }
 
 StrVec remove_subfolders(char *const *folders, int n) {
-    Node *root = calloc(1, sizeof *root);
+    Node *root = xcalloc(1, sizeof *root);
     for (int i = 0; i &lt; n; i++) {
         Node *at = root;
         char *names = copy_str(folders[i]);

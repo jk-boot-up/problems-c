@@ -27,7 +27,7 @@ static int sum(const int *tree, int i) {
 }
 
 int reverse_pairs(const int *nums, int n) {
-    int *sorted = copy_ints(nums, n), *tree = calloc((size_t)n + 1, sizeof *tree), pairs = 0;
+    int *sorted = copy_ints(nums, n), *tree = xcalloc((size_t)n + 1, sizeof *tree), pairs = 0;
     sort_ints(sorted, n);
     for (int j = 0; j < n; j++) {
         pairs += j - sum(tree, count_up_to(sorted, n, 2LL * nums[j]));
@@ -53,7 +53,7 @@ static int sort(int *a, int *buffer, int from, int to) {
 }
 
 int reverse_pairs(const int *nums, int n) {
-    int *a = copy_ints(nums, n), *buffer = malloc((size_t)n * sizeof *buffer);
+    int *a = copy_ints(nums, n), *buffer = xmalloc((size_t)n * sizeof *buffer);
     int pairs = sort(a, buffer, 0, n);
     free(a);
     free(buffer);

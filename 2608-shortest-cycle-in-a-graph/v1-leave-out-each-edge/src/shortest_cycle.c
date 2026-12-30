@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -24,8 +25,8 @@ static int distance(const Vec *graph, int n, int a, int b, int *dist, int *queue
 }
 
 int find_shortest_cycle(int n, int (*edges)[2], int m) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
-    int *dist = malloc((size_t)n * sizeof *dist), *queue = malloc((size_t)n * sizeof *queue), best = INT_MAX;
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
+    int *dist = xmalloc((size_t)n * sizeof *dist), *queue = xmalloc((size_t)n * sizeof *queue), best = INT_MAX;
     for (int i = 0; i < m; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);

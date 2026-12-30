@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 #define WINDOW 3001 /* so many calls fit between t - 3000 and t */
 
 struct RecentCounter { /* a queue in a ring: after the last place comes place 0 */
@@ -9,7 +11,7 @@ struct RecentCounter { /* a queue in a ring: after the last place comes place 0 
     int head, size;
 };
 
-RecentCounter *recent_counter_create(void) { return calloc(1, sizeof(RecentCounter)); }
+RecentCounter *recent_counter_create(void) { return xcalloc(1, sizeof(RecentCounter)); }
 
 int recent_counter_ping(RecentCounter *r, int t) {
     r->pings[(r->head + r->size++) % (WINDOW + 1)] = t;

@@ -3,7 +3,7 @@
 int subarrays_with_k_distinct(const int *nums, int n, int k);
 //// v1
 int subarrays_with_k_distinct(const int *nums, int n, int k) {
-    int *seen = calloc((size_t)n + 1, sizeof *seen), total = 0; /* the last start, from 1 on, that has seen each number */
+    int *seen = xcalloc((size_t)n + 1, sizeof *seen), total = 0; /* the last start, from 1 on, that has seen each number */
     for (int i = 0; i < n; i++) {
         int distinct = 0;
         for (int j = i; j < n; j++) {
@@ -19,7 +19,7 @@ int subarrays_with_k_distinct(const int *nums, int n, int k) {
 //// v2
 /* Returns the number of contiguous parts with at most k different numbers. */
 static int at_most(const int *nums, int n, int k) {
-    int *count = calloc((size_t)n + 1, sizeof *count), left = 0, distinct = 0, total = 0;
+    int *count = xcalloc((size_t)n + 1, sizeof *count), left = 0, distinct = 0, total = 0;
     for (int right = 0; right < n; right++) {
         distinct += count[nums[right]]++ == 0;
         while (distinct > k) distinct -= --count[nums[left++]] == 0;

@@ -30,6 +30,7 @@ n = 9, cuts = [5,6,1,4,2] → 22
 |------|----------|
 | `src/min_cost_to_cut_stick.h` | Interface, with who frees what |
 | `src/min_cost_to_cut_stick.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_cost_to_cut_stick.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

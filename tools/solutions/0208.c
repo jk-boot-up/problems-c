@@ -12,7 +12,7 @@ struct Trie {
     StrVec words; /* always sorted */
 };
 
-Trie *trie_create(void) { return calloc(1, sizeof(Trie)); }
+Trie *trie_create(void) { return xcalloc(1, sizeof(Trie)); }
 
 /* Index of the first word that is not smaller than s. */
 static int ceiling(const Trie *t, const char *s) {
@@ -53,7 +53,7 @@ struct Trie { /* a node; the root is the trie itself */
     bool end;
 };
 
-Trie *trie_create(void) { return calloc(1, sizeof(Trie)); }
+Trie *trie_create(void) { return xcalloc(1, sizeof(Trie)); }
 
 void trie_insert(Trie *t, const char *word) {
     for (; *word; word++) {

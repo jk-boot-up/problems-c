@@ -30,6 +30,7 @@ Rearrange `nums` into `perm`. The greatness is the number of indices with `perm[
 |------|----------|
 | `src/maximize_greatness.h` | Interface, with who frees what |
 | `src/maximize_greatness.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximize_greatness.c` | Tests |

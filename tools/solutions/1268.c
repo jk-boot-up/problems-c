@@ -6,7 +6,7 @@
 void suggested_products(char *const *products, int n, const char *search_word, StrVec *out);
 //// v1
 void suggested_products(char *const *products, int n, const char *search_word, StrVec *out) {
-    char **sorted = malloc((size_t)n * sizeof *sorted);
+    char **sorted = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, products, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_str);
     for (int length = 1; search_word[length - 1]; length++) {
@@ -20,7 +20,7 @@ void suggested_products(char *const *products, int n, const char *search_word, S
 }
 //// v2
 void suggested_products(char *const *products, int n, const char *search_word, StrVec *out) {
-    char **sorted = malloc((size_t)n * sizeof *sorted);
+    char **sorted = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, products, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_str);
     for (size_t length = 1; search_word[length - 1]; length++) {

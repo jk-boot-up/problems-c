@@ -29,6 +29,7 @@ nums = [2,5,1,3,4,7], n = 3 → [2,3,5,4,1,7]
 |------|----------|
 | `src/shuffle_the_array.h` | Interface, with who frees what |
 | `src/shuffle_the_array.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_shuffle_the_array.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

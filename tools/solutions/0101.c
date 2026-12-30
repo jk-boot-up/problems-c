@@ -5,7 +5,7 @@ bool is_symmetric(const TreeNode *root);
 bool is_symmetric(const TreeNode *root) {
     if (!root) return true;
     /* every node adds at most two pointers to the queue */
-    const TreeNode **queue = malloc((size_t)(2 * tree_size(root) + 2) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)(2 * tree_size(root) + 2) * sizeof *queue);
     int head = 0, tail = 0;
     bool symmetric = true;
     queue[tail++] = root->left;

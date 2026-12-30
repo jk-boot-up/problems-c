@@ -6,7 +6,7 @@
 int max_building(int n, int (*restrictions)[2], int count);
 //// v1
 int max_building(int n, int (*restrictions)[2], int count) {
-    int r = count + 1, (*limits)[2] = malloc((size_t)r * sizeof *limits);
+    int r = count + 1, (*limits)[2] = xmalloc((size_t)r * sizeof *limits);
     limits[0][0] = 1;
     limits[0][1] = 0;
     if (count > 0) memcpy(limits + 1, restrictions, (size_t)count * sizeof *limits);
@@ -24,7 +24,7 @@ int max_building(int n, int (*restrictions)[2], int count) {
 }
 //// v2
 int max_building(int n, int (*restrictions)[2], int count) {
-    int r = count + 1, (*limit)[2] = malloc((size_t)r * sizeof *limit);
+    int r = count + 1, (*limit)[2] = xmalloc((size_t)r * sizeof *limit);
     limit[0][0] = 1;
     limit[0][1] = 0;
     if (count > 0) memcpy(limit + 1, restrictions, (size_t)count * sizeof *limit);

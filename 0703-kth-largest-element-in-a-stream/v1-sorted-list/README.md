@@ -29,6 +29,7 @@ KthLargest(3, [4,5,8,2]); add(3) → 4; add(5) → 5; add(10) → 5; add(9) → 
 |------|----------|
 | `src/kth_largest_in_stream.h` | Interface, with who frees what |
 | `src/kth_largest_in_stream.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_kth_largest_in_stream.c` | Tests |

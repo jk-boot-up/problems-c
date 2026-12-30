@@ -17,7 +17,7 @@ static int by_rank_and_value(const void *a, const void *b) {
 void relative_sort_array(int *arr1, int n, const int *arr2, int k) {
     HashMap rank = {0}; /* value -> index in arr2 */
     for (int i = 0; i < k; i++) map_put(&rank, arr2[i], i);
-    Item *items = malloc((size_t)n * sizeof *items);
+    Item *items = xmalloc((size_t)n * sizeof *items);
     for (int i = 0; i < n; i++) items[i] = (Item){(int)map_get(&rank, arr1[i], k), arr1[i]};
     qsort(items, (size_t)n, sizeof *items, by_rank_and_value);
     for (int i = 0; i < n; i++) arr1[i] = items[i].value;

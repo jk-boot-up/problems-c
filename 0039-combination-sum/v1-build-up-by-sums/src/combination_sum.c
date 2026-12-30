@@ -2,13 +2,14 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 Vec2 combination_sum(const int *candidates, int n, int target) {
     int *sorted = copy_ints(candidates, n);
     sort_ints(sorted, n);
-    Vec2 *ways = calloc((size_t)target + 1, sizeof *ways); /* ways[s] holds the combinations with sum s */
+    Vec2 *ways = xcalloc((size_t)target + 1, sizeof *ways); /* ways[s] holds the combinations with sum s */
     vec2_push(&ways[0], (Vec){0});
     for (int i = 0; i < n; i++) {
         for (int s = sorted[i]; s <= target; s++) {

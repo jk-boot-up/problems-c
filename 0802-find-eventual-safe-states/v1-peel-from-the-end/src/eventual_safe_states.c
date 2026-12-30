@@ -2,12 +2,13 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 Vec eventual_safe_nodes(const Vec *graph, int n) {
-    Vec *before = calloc((size_t)n, sizeof *before), out = {0};
-    int *open = malloc((size_t)n * sizeof *open); /* edges to nodes that are not known to be safe */
-    int *safe = malloc((size_t)n * sizeof *safe), tail = 0;
+    Vec *before = xcalloc((size_t)n, sizeof *before), out = {0};
+    int *open = xmalloc((size_t)n * sizeof *open); /* edges to nodes that are not known to be safe */
+    int *safe = xmalloc((size_t)n * sizeof *safe), tail = 0;
     for (int i = 0; i < n; i++) {
         open[i] = graph[i].len;
         for (int k = 0; k < graph[i].len; k++) vec_push(&before[graph[i].data[k]], i);

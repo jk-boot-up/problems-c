@@ -25,7 +25,7 @@ int count_arrangement(int n) {
 }
 //// v2
 int count_arrangement(int n) {
-    int size = 1 << n, *ways = calloc((size_t)size, sizeof *ways); /* for the set of numbers on the first places */
+    int size = 1 << n, *ways = xcalloc((size_t)size, sizeof *ways); /* for the set of numbers on the first places */
     ways[0] = 1;
     for (int set = 0; set < size; set++) {
         if (ways[set] == 0) continue;

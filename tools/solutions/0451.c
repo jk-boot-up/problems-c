@@ -15,7 +15,7 @@ static int by_count(const void *a, const void *b) {
 char *frequency_sort(const char *s) {
     int count[128] = {0};
     size_t n = strlen(s);
-    Item *items = malloc((n + 1) * sizeof *items);
+    Item *items = xmalloc((n + 1) * sizeof *items);
     char *out = copy_str(s);
     for (size_t i = 0; i < n; i++) count[(int)s[i]]++;
     for (size_t i = 0; i < n; i++) items[i] = (Item){count[(int)s[i]], s[i]};
@@ -28,7 +28,7 @@ char *frequency_sort(const char *s) {
 char *frequency_sort(const char *s) {
     int count[128] = {0}, n = (int)strlen(s);
     for (int i = 0; i < n; i++) count[(int)s[i]]++;
-    Vec *buckets = calloc((size_t)n + 1, sizeof *buckets); /* buckets[f] = letters that occur f times */
+    Vec *buckets = xcalloc((size_t)n + 1, sizeof *buckets); /* buckets[f] = letters that occur f times */
     for (int c = 0; c < 128; c++) {
         if (count[c] > 0) vec_push(&buckets[count[c]], c);
     }

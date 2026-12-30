@@ -15,7 +15,7 @@ static void fill(const TreeNode *t, int row, int col, Heap *columns) {
 
 Vec2 vertical_traversal(const TreeNode *root) {
     int n = tree_size(root);
-    Heap *heaps = calloc(2 * (size_t)n + 1, sizeof *heaps);
+    Heap *heaps = xcalloc(2 * (size_t)n + 1, sizeof *heaps);
     fill(root, 0, 0, heaps + n);
     Vec2 out = {0};
     for (int i = 0; i <= 2 * n; i++) {
@@ -49,7 +49,7 @@ static Cell *collect(const TreeNode *t, int row, int col, Cell *cells) {
 
 Vec2 vertical_traversal(const TreeNode *root) {
     int n = tree_size(root);
-    Cell *cells = malloc((size_t)n * sizeof *cells);
+    Cell *cells = xmalloc((size_t)n * sizeof *cells);
     collect(root, 0, 0, cells);
     qsort(cells, (size_t)n, sizeof *cells, cmp_cell);
     Vec2 out = {0};

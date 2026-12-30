@@ -30,6 +30,7 @@ One move adds or subtracts 1 from an element. Return the fewest moves that make 
 |------|----------|
 | `src/equal_elements_by_steps.h` | Interface, with who frees what |
 | `src/equal_elements_by_steps.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_equal_elements_by_steps.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -29,6 +29,7 @@ Return `true` if `s` can be a palindrome after deleting **at most one** characte
 |------|----------|
 | `src/valid_palindrome_ii.h` | Interface, with who frees what |
 | `src/valid_palindrome_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_valid_palindrome_ii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

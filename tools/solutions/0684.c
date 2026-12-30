@@ -13,8 +13,8 @@ static bool connected(const Vec *graph, int node, int goal, bool *seen) {
 }
 
 int find_redundant_connection(int (*edges)[2], int n) {
-    Vec *graph = calloc((size_t)n + 1, sizeof *graph); /* the neighbours of each node */
-    bool *seen = malloc((size_t)(n + 1) * sizeof *seen);
+    Vec *graph = xcalloc((size_t)n + 1, sizeof *graph); /* the neighbours of each node */
+    bool *seen = xmalloc((size_t)(n + 1) * sizeof *seen);
     int redundant = -1;
     for (int i = 0; i < n && redundant < 0; i++) {
         int a = edges[i][0], b = edges[i][1];
@@ -38,7 +38,7 @@ static int find(int *parent, int x) {
 }
 
 int find_redundant_connection(int (*edges)[2], int n) {
-    int *parent = malloc((size_t)(n + 1) * sizeof *parent), *size = malloc((size_t)(n + 1) * sizeof *size);
+    int *parent = xmalloc((size_t)(n + 1) * sizeof *parent), *size = xmalloc((size_t)(n + 1) * sizeof *size);
     for (int i = 0; i <= n; i++) {
         parent[i] = i;
         size[i] = 1;

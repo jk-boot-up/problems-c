@@ -3,6 +3,8 @@
 #include <math.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 /* Returns how much arrives at the glass; memo holds the known amounts, or -1. */
 static double amount(double *memo, int poured, int row, int glass) {
     if (glass < 0 || glass > row) return 0;
@@ -17,7 +19,7 @@ static double amount(double *memo, int poured, int row, int glass) {
 
 double champagne_tower(int poured, int query_row, int query_glass) {
     int glasses = (query_row + 1) * (query_row + 2) / 2;
-    double *memo = malloc((size_t)glasses * sizeof *memo);
+    double *memo = xmalloc((size_t)glasses * sizeof *memo);
     for (int i = 0; i < glasses; i++) memo[i] = -1;
     double result = fmin(1, amount(memo, poured, query_row, query_glass));
     free(memo);

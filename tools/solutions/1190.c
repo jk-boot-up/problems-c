@@ -4,8 +4,8 @@ char *reverse_parentheses(const char *s);
 //// v1
 char *reverse_parentheses(const char *s) {
     size_t n = strlen(s);
-    char *out = malloc(n + 1);
-    int *starts = malloc((n + 1) * sizeof *starts), open = 0, size = 0; /* size of out at each open '(' */
+    char *out = xmalloc(n + 1);
+    int *starts = xmalloc((n + 1) * sizeof *starts), open = 0, size = 0; /* size of out at each open '(' */
     for (; *s; s++) {
         if (*s == '(') {
             starts[open++] = size;
@@ -26,8 +26,8 @@ char *reverse_parentheses(const char *s) {
 //// v2
 char *reverse_parentheses(const char *s) {
     int n = (int)strlen(s), size = 0;
-    int *partner = malloc(((size_t)n + 1) * sizeof *partner), *open = malloc(((size_t)n + 1) * sizeof *open), depth = 0;
-    char *out = malloc((size_t)n + 1);
+    int *partner = xmalloc(((size_t)n + 1) * sizeof *partner), *open = xmalloc(((size_t)n + 1) * sizeof *open), depth = 0;
+    char *out = xmalloc((size_t)n + 1);
     for (int i = 0; i < n; i++) {
         if (s[i] == '(') open[depth++] = i;
         if (s[i] == ')') {

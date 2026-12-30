@@ -14,14 +14,14 @@ static int find(int *parent, int x) {
 
 int min_cost_connect_points(int (*points)[2], int n) {
     int count = 0, total = 0;
-    Pair *pairs = malloc((size_t)n * (size_t)n / 2 * sizeof *pairs);
+    Pair *pairs = xmalloc((size_t)n * (size_t)n / 2 * sizeof *pairs);
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {
             pairs[count++] = (Pair){abs(points[i][0] - points[j][0]) + abs(points[i][1] - points[j][1]), i, j};
         }
     }
     qsort(pairs, (size_t)count, sizeof *pairs, cmp_first);
-    int *parent = malloc((size_t)n * sizeof *parent);
+    int *parent = xmalloc((size_t)n * sizeof *parent);
     for (int i = 0; i < n; i++) parent[i] = i;
     for (int i = 0; i < count; i++) {
         int a = find(parent, pairs[i].a), b = find(parent, pairs[i].b);
@@ -36,8 +36,8 @@ int min_cost_connect_points(int (*points)[2], int n) {
 //// v2
 int min_cost_connect_points(int (*points)[2], int n) {
     int total = 0;
-    int *best = malloc((size_t)n * sizeof *best); /* lowest cost of joining a point to the tree */
-    bool *in_tree = calloc((size_t)n, sizeof *in_tree);
+    int *best = xmalloc((size_t)n * sizeof *best); /* lowest cost of joining a point to the tree */
+    bool *in_tree = xcalloc((size_t)n, sizeof *in_tree);
     for (int i = 0; i < n; i++) best[i] = INT_MAX;
     best[0] = 0;
     for (int round = 0; round < n; round++) {

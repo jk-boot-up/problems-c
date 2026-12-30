@@ -3,11 +3,13 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int num_enclaves(int m, int n, int grid[m][n]) {
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *stack = malloc((size_t)(m * n) * sizeof *stack), size = 0, count = 0;
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *stack = xmalloc((size_t)(m * n) * sizeof *stack), size = 0, count = 0;
     for (int i = 0; i < m * n; i++) {
         int r = i / n, c = i % n;
         count += grid[r][c];

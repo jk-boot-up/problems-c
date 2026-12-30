@@ -6,7 +6,7 @@
 int max_distance(int n, int grid[n][n]);
 //// v1
 int max_distance(int n, int grid[n][n]) {
-    int *land = malloc((size_t)(n * n) * sizeof *land), size = 0, best = -1;
+    int *land = xmalloc((size_t)(n * n) * sizeof *land), size = 0, best = -1;
     for (int i = 0; i < n * n; i++) {
         if (grid[i / n][i % n] == 1) land[size++] = i;
     }
@@ -25,7 +25,7 @@ int max_distance(int n, int grid[n][n]) {
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int max_distance(int n, int grid[n][n]) {
-    int *dist = malloc((size_t)(n * n) * sizeof *dist), *queue = malloc((size_t)(n * n) * sizeof *queue);
+    int *dist = xmalloc((size_t)(n * n) * sizeof *dist), *queue = xmalloc((size_t)(n * n) * sizeof *queue);
     int head = 0, tail = 0, best = 0;
     for (int i = 0; i < n * n; i++) {
         bool land = grid[i / n][i % n] == 1;
@@ -49,7 +49,7 @@ int max_distance(int n, int grid[n][n]) {
 //// v3
 int max_distance(int n, int grid[n][n]) {
     int far = 2 * n, best = 0;
-    int (*d)[n + 2] = malloc((size_t)(n + 2) * sizeof *d); /* with a border around the grid */
+    int (*d)[n + 2] = xmalloc((size_t)(n + 2) * sizeof *d); /* with a border around the grid */
     for (int r = 0; r < n + 2; r++) {
         for (int c = 0; c < n + 2; c++) d[r][c] = far;
     }

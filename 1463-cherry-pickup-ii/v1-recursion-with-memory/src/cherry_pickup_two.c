@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Returns the most cherries from row r on with the robots in columns a and b; memo holds known results plus 1. */
@@ -19,7 +20,7 @@ static int collect(int m, int n, int grid[m][n], int memo[m][n][n], int r, int a
 }
 
 int cherry_pickup(int m, int n, int grid[m][n]) {
-    int (*memo)[n][n] = calloc((size_t)m, sizeof *memo);
+    int (*memo)[n][n] = xcalloc((size_t)m, sizeof *memo);
     int result = collect(m, n, grid, memo, 0, 0, n - 1);
     free(memo);
     return result;

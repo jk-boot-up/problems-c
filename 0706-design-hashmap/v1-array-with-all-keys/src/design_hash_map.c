@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 #define KEYS 1000001
 
 struct DesignHashMap {
@@ -9,7 +11,7 @@ struct DesignHashMap {
 };
 
 DesignHashMap *design_hash_map_create(void) {
-    DesignHashMap *m = malloc(sizeof *m);
+    DesignHashMap *m = xmalloc(sizeof *m);
     for (int key = 0; key < KEYS; key++) m->values[key] = -1;
     return m;
 }

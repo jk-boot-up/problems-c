@@ -4,13 +4,15 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct ListNode {
     int val;
     struct ListNode *next;
 } ListNode;
 
 static inline ListNode *list_node(int val, ListNode *next) {
-    ListNode *node = malloc(sizeof *node);
+    ListNode *node = xmalloc(sizeof *node);
     node->val = val;
     node->next = next;
     return node;

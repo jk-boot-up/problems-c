@@ -30,6 +30,7 @@ Let `arr_k` be `nums` rotated by `k` positions clockwise, and `F(k) = 0 * arr_k[
 |------|----------|
 | `src/rotate_function.h` | Interface, with who frees what |
 | `src/rotate_function.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_rotate_function.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

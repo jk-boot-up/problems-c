@@ -31,6 +31,7 @@ The nodes are divided into groups of 1, 2, 3, … nodes; the last group may be i
 |------|----------|
 | `src/reverse_even_length_groups.h` | Interface, with who frees what |
 | `src/reverse_even_length_groups.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

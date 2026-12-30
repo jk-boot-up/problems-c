@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -25,11 +26,11 @@ static bool travel(char *(*tickets)[2], int n, bool *used, char **way, int len) 
 }
 
 StrVec find_itinerary(char *(*tickets)[2], int n) {
-    char *(*sorted)[2] = malloc((size_t)n * sizeof *sorted);
+    char *(*sorted)[2] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, tickets, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, by_destination);
-    bool *used = calloc((size_t)n, sizeof *used);
-    char **way = malloc((size_t)(n + 1) * sizeof *way);
+    bool *used = xcalloc((size_t)n, sizeof *used);
+    char **way = xmalloc((size_t)(n + 1) * sizeof *way);
     way[0] = "JFK";
     StrVec out = {0};
     if (travel(sorted, n, used, way, 1)) {

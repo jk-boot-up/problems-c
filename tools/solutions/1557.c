@@ -16,7 +16,7 @@ Vec find_smallest_set_of_vertices(int n, int (*edges)[2], int m) {
 }
 //// v2
 Vec find_smallest_set_of_vertices(int n, int (*edges)[2], int m) {
-    bool *reached = calloc((size_t)n, sizeof *reached);
+    bool *reached = xcalloc((size_t)n, sizeof *reached);
     for (int i = 0; i < m; i++) reached[edges[i][1]] = true;
     Vec out = {0};
     for (int v = 0; v < n; v++) {

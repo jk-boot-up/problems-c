@@ -239,6 +239,7 @@ put(4,4) evicts 1,  get(1) → -1, get(3) → 3, get(4) → 4</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 
 typedef struct Node {
@@ -256,7 +257,7 @@ struct LFUCache {
 static Node *list_for(LFUCache *cache, int freq) {
     Node *list = (Node *)(intptr_t)map_get(&amp;cache-&gt;lists, freq, 0);
     if (!list) {
-        list = calloc(1, sizeof *list);
+        list = xcalloc(1, sizeof *list);
         list-&gt;prev = list-&gt;next = list;
         map_put(&amp;cache-&gt;lists, freq, (intptr_t)list);
     }
@@ -287,7 +288,7 @@ static Node *use(LFUCache *cache, int key) {
 }
 
 LFUCache *lfu_cache_create(int capacity) {
-    LFUCache *cache = calloc(1, sizeof *cache);
+    LFUCache *cache = xcalloc(1, sizeof *cache);
     cache-&gt;capacity = capacity;
     return cache;
 }
@@ -309,7 +310,7 @@ void lfu_cache_put(LFUCache *cache, int key, int value) {
         map_remove(&amp;cache-&gt;nodes, victim-&gt;key);
         free(victim);
     }
-    n = malloc(sizeof *n);
+    n = xmalloc(sizeof *n);
     *n = (Node){.key = key, .value = value, .freq = 1};
     map_put(&amp;cache-&gt;nodes, key, (intptr_t)n);
     add_front(list_for(cache, 1), n);

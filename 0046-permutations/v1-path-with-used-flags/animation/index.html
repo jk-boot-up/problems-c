@@ -238,6 +238,7 @@ Output: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,2,1],[3,1,2]]</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 static void backtrack(const int *nums, int n, bool *used, Vec *path, Vec2 *out) {
@@ -258,7 +259,7 @@ static void backtrack(const int *nums, int n, bool *used, Vec *path, Vec2 *out) 
 Vec2 permute(const int *nums, int n) {
     Vec2 out = {0};
     Vec path = {0};
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     backtrack(nums, n, used, &amp;path, &amp;out);
     vec_free(&amp;path);
     free(used);

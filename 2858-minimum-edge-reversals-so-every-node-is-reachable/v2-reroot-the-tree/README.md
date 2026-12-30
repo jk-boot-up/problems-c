@@ -31,6 +31,7 @@ now right (−1).
 |------|----------|
 | `src/min_edge_reversals.h` | Interface, with who frees what |
 | `src/min_edge_reversals.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_min_edge_reversals.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

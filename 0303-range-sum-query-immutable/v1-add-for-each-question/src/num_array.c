@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 struct NumArray {
@@ -9,7 +10,7 @@ struct NumArray {
 };
 
 NumArray *num_array_create(const int *nums, int n) {
-    NumArray *a = malloc(sizeof *a);
+    NumArray *a = xmalloc(sizeof *a);
     a->nums = copy_ints(nums, n);
     return a;
 }

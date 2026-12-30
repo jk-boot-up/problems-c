@@ -30,6 +30,7 @@ k = 3, arrival = [1,2,3], load = [10,12,11]      → [0,1,2]
 |------|----------|
 | `src/busiest_servers.h` | Interface, with who frees what |
 | `src/busiest_servers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

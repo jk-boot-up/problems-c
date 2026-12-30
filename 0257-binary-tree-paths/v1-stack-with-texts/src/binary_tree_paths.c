@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "vec.h"
 
@@ -21,7 +22,7 @@ static Entry child_entry(const TreeNode *child, const char *before) {
 
 StrVec binary_tree_paths(const TreeNode *root) {
     StrVec out = {0};
-    Entry *stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    Entry *stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0;
     StrBuf first = {0};
     sb_int(&first, root->val);

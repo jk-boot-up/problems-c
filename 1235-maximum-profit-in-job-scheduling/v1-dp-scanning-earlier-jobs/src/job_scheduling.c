@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -13,8 +14,8 @@ static int by_start(const void *a, const void *b) {
 }
 
 int job_scheduling(const int *start, const int *end, const int *profit, int n) {
-    Job *jobs = malloc((size_t)n * sizeof *jobs);
-    int *best = malloc((size_t)(n + 1) * sizeof *best); /* best[i]: with the jobs from i on */
+    Job *jobs = xmalloc((size_t)n * sizeof *jobs);
+    int *best = xmalloc((size_t)(n + 1) * sizeof *best); /* best[i]: with the jobs from i on */
     for (int i = 0; i < n; i++) jobs[i] = (Job){start[i], end[i], profit[i]};
     qsort(jobs, (size_t)n, sizeof *jobs, by_start);
     best[n] = 0;

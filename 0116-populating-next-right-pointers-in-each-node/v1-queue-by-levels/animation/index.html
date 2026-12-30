@@ -236,11 +236,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 void connect(Node *root) {
     if (!root) return;
     int width = 1, head = 0, tail = 0; /* width of the lowest level */
     for (const Node *n = root; n-&gt;left; n = n-&gt;left) width *= 2;
-    Node **queue = malloc((size_t)(2 * width) * sizeof *queue);
+    Node **queue = xmalloc((size_t)(2 * width) * sizeof *queue);
     queue[tail++] = root;
     while (head &lt; tail) {
         for (int level_end = tail; head &lt; level_end; head++) {

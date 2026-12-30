@@ -32,6 +32,7 @@ is simply `m + n - 2`.
 |------|----------|
 | `src/shortest_path_obstacles.h` | Interface, with who frees what |
 | `src/shortest_path_obstacles.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_shortest_path_obstacles.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

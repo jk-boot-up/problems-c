@@ -10,7 +10,7 @@ static int sum(const char *s) {
 
 int minimum_delete_sum(const char *s1, const char *s2) {
     int m = (int)strlen(s1), n = (int)strlen(s2);
-    int (*keep)[n + 1] = calloc((size_t)m + 1, sizeof *keep); /* most valuable common subsequence of the first i and j letters */
+    int (*keep)[n + 1] = xcalloc((size_t)m + 1, sizeof *keep); /* most valuable common subsequence of the first i and j letters */
     for (int i = 1; i <= m; i++) {
         for (int j = 1; j <= n; j++) {
             keep[i][j] = imax(keep[i - 1][j], keep[i][j - 1]);
@@ -24,7 +24,7 @@ int minimum_delete_sum(const char *s1, const char *s2) {
 //// v2
 int minimum_delete_sum(const char *s1, const char *s2) {
     int n = (int)strlen(s2);
-    int *dp = calloc((size_t)n + 1, sizeof *dp); /* cost for the first j letters of s2 */
+    int *dp = xcalloc((size_t)n + 1, sizeof *dp); /* cost for the first j letters of s2 */
     for (int j = 1; j <= n; j++) dp[j] = dp[j - 1] + s2[j - 1];
     for (; *s1; s1++) {
         int diag = dp[0];

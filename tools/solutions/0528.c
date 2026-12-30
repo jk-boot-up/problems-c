@@ -14,7 +14,7 @@ struct WeightedPicker {
 };
 
 WeightedPicker *weighted_picker_create(const int *weights, int n) {
-    WeightedPicker *picker = malloc(sizeof *picker);
+    WeightedPicker *picker = xmalloc(sizeof *picker);
     picker->total = 0;
     picker->weights = copy_ints(weights, n);
     for (int i = 0; i < n; i++) picker->total += weights[i];
@@ -38,7 +38,7 @@ struct WeightedPicker {
 };
 
 WeightedPicker *weighted_picker_create(const int *weights, int n) {
-    WeightedPicker *picker = malloc(sizeof *picker + (size_t)n * sizeof picker->prefix[0]);
+    WeightedPicker *picker = xmalloc(sizeof *picker + (size_t)n * sizeof picker->prefix[0]);
     picker->n = n;
     int sum = 0;
     for (int i = 0; i < n; i++) picker->prefix[i] = sum += weights[i];

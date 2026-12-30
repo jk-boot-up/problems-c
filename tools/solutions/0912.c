@@ -35,7 +35,7 @@ static void sort(int *a, int *buf, int lo, int hi) {
 }
 
 void sort_array(int *nums, int n) {
-    int *buf = malloc((size_t)n * sizeof *buf);
+    int *buf = xmalloc((size_t)n * sizeof *buf);
     sort(nums, buf, 0, n - 1);
     free(buf);
 }

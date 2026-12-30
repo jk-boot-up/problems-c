@@ -237,11 +237,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;util.h&quot;
 
 void recover_tree(TreeNode *root) {
-    TreeNode **stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    TreeNode **stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     TreeNode *first = NULL, *second = NULL, *before = NULL, *cur = root;
     int size = 0;
     while (cur || size &gt; 0) {

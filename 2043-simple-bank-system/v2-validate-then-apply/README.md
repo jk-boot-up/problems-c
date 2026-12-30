@@ -33,6 +33,7 @@ followed by a deposit, but the target must be validated first, so that no money 
 |------|----------|
 | `src/simple_bank_system.h` | Interface, with who frees what |
 | `src/simple_bank_system.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_simple_bank_system.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

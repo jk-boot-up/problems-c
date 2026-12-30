@@ -31,6 +31,7 @@ A robot holds an empty string `t`. It can take the first character of `s` and ap
 |------|----------|
 | `src/robot_with_string.h` | Interface, with who frees what |
 | `src/robot_with_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_robot_with_string.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

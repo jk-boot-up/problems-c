@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -28,16 +29,16 @@ static int cmp_path(const void *a, const void *b) {
 
 /* Builds the tree of folders. In sorted order, a known folder is always the last one added to its parent. */
 static Folder *build(const StrVec *paths, int n) {
-    const StrVec **sorted = malloc((size_t)n * sizeof *sorted);
+    const StrVec **sorted = xmalloc((size_t)n * sizeof *sorted);
     for (int i = 0; i < n; i++) sorted[i] = &paths[i];
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_path);
-    Folder *root = calloc(1, sizeof *root);
+    Folder *root = xcalloc(1, sizeof *root);
     for (int i = 0; i < n; i++) {
         Folder *folder = root;
         for (int k = 0; k < sorted[i]->len; k++) {
             const char *name = sorted[i]->data[k];
             if (!folder->last || strcmp(folder->last->name, name) != 0) {
-                Folder *added = calloc(1, sizeof *added);
+                Folder *added = xcalloc(1, sizeof *added);
                 added->name = name;
                 if (folder->last) folder->last->next = added; else folder->first = added;
                 folder->last = added;

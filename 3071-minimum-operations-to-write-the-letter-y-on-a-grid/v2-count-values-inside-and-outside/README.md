@@ -30,6 +30,7 @@ In an `n × n` grid (`n` odd) with values 0, 1, 2, the letter Y consists of the 
 |------|----------|
 | `src/write_letter_y.h` | Interface, with who frees what |
 | `src/write_letter_y.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_write_letter_y.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

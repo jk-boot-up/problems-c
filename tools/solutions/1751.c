@@ -13,7 +13,7 @@ static int best(int (*events)[3], int n, int busy_until, int k) {
 }
 
 int max_value(int (*events)[3], int n, int k) {
-    int (*sorted)[3] = malloc((size_t)n * sizeof *sorted);
+    int (*sorted)[3] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, events, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_first);
     int result = best(sorted, n, 0, k);
@@ -24,10 +24,10 @@ int max_value(int (*events)[3], int n, int k) {
 static int by_end(const void *a, const void *b) { return cmp_int((const int *)a + 1, (const int *)b + 1); }
 
 int max_value(int (*events)[3], int n, int k) {
-    int (*sorted)[3] = malloc((size_t)n * sizeof *sorted);
+    int (*sorted)[3] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, events, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, by_end);
-    int *earlier = malloc((size_t)n * sizeof *earlier); /* number of events that end before each one starts */
+    int *earlier = xmalloc((size_t)n * sizeof *earlier); /* number of events that end before each one starts */
     for (int i = 0; i < n; i++) {
         int lo = 0, hi = i;
         while (lo < hi) {
@@ -36,7 +36,7 @@ int max_value(int (*events)[3], int n, int k) {
         }
         earlier[i] = lo;
     }
-    int *row = calloc((size_t)n + 1, sizeof *row), *next = calloc((size_t)n + 1, sizeof *next); /* for the first i events */
+    int *row = xcalloc((size_t)n + 1, sizeof *row), *next = xcalloc((size_t)n + 1, sizeof *next); /* for the first i events */
     for (int j = 1; j <= k; j++) {
         for (int i = 0; i < n; i++) next[i + 1] = imax(next[i], sorted[i][2] + row[earlier[i]]);
         int *t = row;

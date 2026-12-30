@@ -238,8 +238,10 @@ pushed = [1,2,3,4,5], popped = [4,3,5,1,2] → false</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool validate_stack_sequences(int *pushed, const int *popped, int n) {
-    int *stack = malloc((size_t)n * sizeof *stack), size = 0, next = 0;
+    int *stack = xmalloc((size_t)n * sizeof *stack), size = 0, next = 0;
     for (int i = 0; i &lt; n; i++) {
         stack[size++] = pushed[i];
         while (size &gt; 0 &amp;&amp; stack[size - 1] == popped[next]) {

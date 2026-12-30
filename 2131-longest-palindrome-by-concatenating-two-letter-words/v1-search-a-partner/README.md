@@ -31,6 +31,7 @@ All words have two letters. Choose some of them and join them in any order to ge
 |------|----------|
 | `src/palindrome_from_words.h` | Interface, with who frees what |
 | `src/palindrome_from_words.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_palindrome_from_words.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

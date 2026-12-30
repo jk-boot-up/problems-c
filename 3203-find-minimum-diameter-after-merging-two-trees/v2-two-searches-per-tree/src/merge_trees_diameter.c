@@ -2,12 +2,13 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 /* Returns a node with the largest distance from start and stores this distance. */
 static int farthest(const Vec *near, int n, int start, int *far) {
-    int *distance = malloc((size_t)n * sizeof *distance), *queue = malloc((size_t)n * sizeof *queue), tail = 0;
+    int *distance = xmalloc((size_t)n * sizeof *distance), *queue = xmalloc((size_t)n * sizeof *queue), tail = 0;
     for (int i = 0; i < n; i++) distance[i] = -1;
     distance[start] = 0;
     queue[tail++] = start;
@@ -29,7 +30,7 @@ static int farthest(const Vec *near, int n, int start, int *far) {
 
 static int diameter(int (*edges)[2], int edge_count) {
     int n = edge_count + 1, length;
-    Vec *near = calloc((size_t)n, sizeof *near);
+    Vec *near = xcalloc((size_t)n, sizeof *near);
     for (int i = 0; i < edge_count; i++) {
         vec_push(&near[edges[i][0]], edges[i][1]);
         vec_push(&near[edges[i][1]], edges[i][0]);

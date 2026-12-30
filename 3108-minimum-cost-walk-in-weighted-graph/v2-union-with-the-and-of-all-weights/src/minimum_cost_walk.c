@@ -2,13 +2,15 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static int find(int *parent, int x) {
     while (parent[x] != x) x = parent[x] = parent[parent[x]];
     return x;
 }
 
 void minimum_cost(int n, int (*edges)[3], int m, int (*query)[2], int count, int *out) {
-    int *parent = malloc((size_t)n * sizeof *parent), *cost = malloc((size_t)n * sizeof *cost);
+    int *parent = xmalloc((size_t)n * sizeof *parent), *cost = xmalloc((size_t)n * sizeof *cost);
     for (int i = 0; i < n; i++) {
         parent[i] = i;
         cost[i] = -1; /* all bits set */

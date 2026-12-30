@@ -239,8 +239,10 @@ n = 3, trust = [[1,3],[2,3],[3,1]] → -1</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int find_judge(int n, int (*trust)[2], int count) {
-    bool (*trusts)[n + 1] = calloc((size_t)n + 1, sizeof *trusts);
+    bool (*trusts)[n + 1] = xcalloc((size_t)n + 1, sizeof *trusts);
     for (int i = 0; i &lt; count; i++) trusts[trust[i][0]][trust[i][1]] = true;
     int result = -1;
     for (int judge = 1; judge &lt;= n &amp;&amp; result &lt; 0; judge++) {

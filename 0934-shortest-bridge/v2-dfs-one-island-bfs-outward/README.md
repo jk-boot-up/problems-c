@@ -32,6 +32,7 @@ level steps onto one more ring of water. The first time a step reaches a `1`, th
 |------|----------|
 | `src/shortest_bridge.h` | Interface, with who frees what |
 | `src/shortest_bridge.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_shortest_bridge.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

@@ -45,6 +45,7 @@ Output: "/.../b/d"
 |------|----------|
 | `src/simplify_path.h` | Interface, with who frees what |
 | `src/simplify_path.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_simplify_path.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

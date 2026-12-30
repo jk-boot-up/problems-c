@@ -236,11 +236,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 #define MOD 1000000007
 
 int num_tilings(int n) {
     /* full[i]: ways to cover i columns; part[i]: the same, but one cell of the next column is covered, too */
-    long long *full = calloc((size_t)n + 1, sizeof *full), *part = calloc((size_t)n + 1, sizeof *part);
+    long long *full = xcalloc((size_t)n + 1, sizeof *full), *part = xcalloc((size_t)n + 1, sizeof *part);
     full[0] = full[1] = part[1] = 1;
     for (int i = 2; i &lt;= n; i++) {
         full[i] = (full[i - 1] + full[i - 2] + 2 * part[i - 2]) % MOD;

@@ -31,6 +31,7 @@ root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2] → false
 |------|----------|
 | `src/subtree_of_another_tree.h` | Interface, with who frees what |
 | `src/subtree_of_another_tree.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_subtree_of_another_tree.c` | Tests |

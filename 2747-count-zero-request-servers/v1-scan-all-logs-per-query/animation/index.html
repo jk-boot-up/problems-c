@@ -239,8 +239,10 @@ n = 3, logs = [[2,4],[2,1],[1,2],[3,1]], x = 2, queries = [3,4]  → [0,1]</code
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 void count_servers(int n, int (*logs)[2], int m, int x, const int *queries, int count, int *out) {
-    bool *active = malloc(((size_t)n + 1) * sizeof *active);
+    bool *active = xmalloc(((size_t)n + 1) * sizeof *active);
     for (int i = 0; i &lt; count; i++) {
         memset(active, 0, ((size_t)n + 1) * sizeof *active);
         out[i] = n;

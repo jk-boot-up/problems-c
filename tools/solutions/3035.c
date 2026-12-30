@@ -8,7 +8,7 @@ int max_palindromes_after_operations(char *const *words, int n) {
         for (const char *c = words[i]; *c; c++) count[*c - 'a']++;
     }
     for (int i = 0; i < 26; i++) pairs += count[i] / 2;
-    int *most = calloc((size_t)pairs + 1, sizeof *most); /* most[p]: palindromes with p pairs of equal letters */
+    int *most = xcalloc((size_t)pairs + 1, sizeof *most); /* most[p]: palindromes with p pairs of equal letters */
     for (int i = 0; i < n; i++) {
         int need = (int)strlen(words[i]) / 2;
         for (int p = pairs; p >= need; p--) most[p] = imax(most[p], most[p - need] + 1);
@@ -19,7 +19,7 @@ int max_palindromes_after_operations(char *const *words, int n) {
 }
 //// v2
 int max_palindromes_after_operations(char *const *words, int n) {
-    int count[26] = {0}, pairs = 0, made = 0, *need = malloc((size_t)n * sizeof *need);
+    int count[26] = {0}, pairs = 0, made = 0, *need = xmalloc((size_t)n * sizeof *need);
     for (int i = 0; i < n; i++) {
         need[i] = (int)strlen(words[i]) / 2;
         for (const char *c = words[i]; *c; c++) count[*c - 'a']++;

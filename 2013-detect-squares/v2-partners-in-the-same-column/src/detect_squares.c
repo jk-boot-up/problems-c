@@ -2,13 +2,15 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 enum { SIZE = 1001 };
 
 struct DetectSquares {
     int at[SIZE][SIZE]; /* how often each point was added */
 };
 
-DetectSquares *detect_squares_create(void) { return calloc(1, sizeof(DetectSquares)); }
+DetectSquares *detect_squares_create(void) { return xcalloc(1, sizeof(DetectSquares)); }
 
 void detect_squares_add(DetectSquares *d, const int point[2]) { d->at[point[0]][point[1]]++; }
 

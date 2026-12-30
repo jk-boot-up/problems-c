@@ -31,6 +31,7 @@ addNum(1), addNum(2) → findMedian() = 1.5; addNum(3) → findMedian() = 2.0
 |------|----------|
 | `src/median_finder.h` | Interface, with who frees what |
 | `src/median_finder.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_median_finder.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

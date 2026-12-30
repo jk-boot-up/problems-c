@@ -59,7 +59,7 @@ int get_results(int (*queries)[3], int q, bool *out) {
     int max = 0, size = 1, answers = 0;
     for (int i = 0; i < q; i++) max = imax(max, queries[i][1]);
     while (size <= max) size *= 2;
-    int *tree = calloc(2 * (size_t)size, sizeof *tree);
+    int *tree = xcalloc(2 * (size_t)size, sizeof *tree);
     Vec obstacles = {0}; /* sorted, with 0 */
     vec_push(&obstacles, 0);
     for (int i = 0; i < q; i++) {

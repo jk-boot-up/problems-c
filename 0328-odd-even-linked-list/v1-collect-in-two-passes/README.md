@@ -31,6 +31,7 @@ Use O(1) extra space and O(n) time.
 |------|----------|
 | `src/odd_even_linked_list.h` | Interface, with who frees what |
 | `src/odd_even_linked_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_odd_even_linked_list.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

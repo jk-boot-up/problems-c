@@ -32,6 +32,7 @@ and the right from `mid+1..hi`. Halving keeps the tree balanced.
 |------|----------|
 | `src/sorted_array_to_bst.h` | Interface, with who frees what |
 | `src/sorted_array_to_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_sorted_array_to_bst.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

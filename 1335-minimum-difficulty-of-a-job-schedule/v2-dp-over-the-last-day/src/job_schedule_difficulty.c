@@ -2,12 +2,13 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int min_difficulty(const int *jobs, int n, int d) {
     const int none = 1000000;
     if (n < d) return -1;
-    int *best = malloc(((size_t)n + 1) * sizeof *best); /* best[j]: the first j jobs */
+    int *best = xmalloc(((size_t)n + 1) * sizeof *best); /* best[j]: the first j jobs */
     for (int j = 0; j <= n; j++) best[j] = j == 0 ? 0 : none;
     for (int day = 1; day <= d; day++) {
         for (int j = n; j >= 0; j--) {

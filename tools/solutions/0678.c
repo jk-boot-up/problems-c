@@ -5,7 +5,7 @@ bool check_valid_string(const char *s);
 bool check_valid_string(const char *s) {
     size_t bytes = (strlen(s) + 2) * sizeof(bool);
     int n = (int)strlen(s);
-    bool *possible = malloc(bytes), *next = malloc(bytes); /* possible[k]: k brackets can be open */
+    bool *possible = xmalloc(bytes), *next = xmalloc(bytes); /* possible[k]: k brackets can be open */
     memset(possible, 0, bytes);
     possible[0] = true;
     for (; *s; s++) {

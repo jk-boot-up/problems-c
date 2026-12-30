@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 /* An unbalanced binary search tree would degrade on sorted input, so the set is a treap: random priorities balance it. */
 typedef struct Node {
     int val;
@@ -11,7 +13,7 @@ typedef struct Node {
 
 static Node *insert(Node *t, int val) {
     if (!t) {
-        t = calloc(1, sizeof *t);
+        t = xcalloc(1, sizeof *t);
         t->val = val;
         t->priority = rand();
     } else if (val < t->val) {

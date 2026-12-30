@@ -31,6 +31,7 @@ and every node takes part in one merge per round.
 |------|----------|
 | `src/merge_k_sorted_lists.h` | Interface, with who frees what |
 | `src/merge_k_sorted_lists.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_merge_k_sorted_lists.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

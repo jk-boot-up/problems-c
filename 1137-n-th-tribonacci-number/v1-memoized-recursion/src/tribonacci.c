@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static int value(int n, int *memo) {
     if (n < 2) return n;
     if (n == 2) return 1;
@@ -10,7 +12,7 @@ static int value(int n, int *memo) {
 }
 
 int tribonacci(int n) {
-    int *memo = calloc((size_t)n + 1, sizeof *memo);
+    int *memo = xcalloc((size_t)n + 1, sizeof *memo);
     int result = value(n, memo);
     free(memo);
     return result;

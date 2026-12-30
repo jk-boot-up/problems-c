@@ -13,7 +13,7 @@ int max_ice_cream(const int *costs, int n, int coins) {
 int max_ice_cream(const int *costs, int n, int coins) {
     int highest = 0, bars = 0;
     for (int i = 0; i < n; i++) highest = imax(highest, costs[i]);
-    int *count = calloc((size_t)highest + 1, sizeof *count);
+    int *count = xcalloc((size_t)highest + 1, sizeof *count);
     for (int i = 0; i < n; i++) count[costs[i]]++;
     for (int price = 1; price <= highest && price <= coins; price++) {
         int buy = imin(count[price], coins / price);

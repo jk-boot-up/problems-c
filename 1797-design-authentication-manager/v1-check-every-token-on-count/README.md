@@ -33,6 +33,7 @@ created.
 |------|----------|
 | `src/authentication_manager.h` | Interface, with who frees what |
 | `src/authentication_manager.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_authentication_manager.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -31,6 +31,7 @@ Return row `rowIndex` (0-based) of Pascal's triangle.
 |------|----------|
 | `src/pascals_triangle_ii.h` | Interface, with who frees what |
 | `src/pascals_triangle_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_pascals_triangle_ii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

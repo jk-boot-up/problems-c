@@ -30,6 +30,7 @@ k = 2, prices = [3,2,6,5,0,3]   → 7
 |------|----------|
 | `src/best_time_to_buy_and_sell_stock_iv.h` | Interface, with who frees what |
 | `src/best_time_to_buy_and_sell_stock_iv.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_best_time_to_buy_and_sell_stock_iv.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -12,9 +12,9 @@ int maximum_gap(const int *nums, int n) {
 //// v2
 int maximum_gap(const int *nums, int n) {
     enum { SIZE = 1 << 16 };
-    int *a = copy_ints(nums, n), *out = malloc((size_t)n * sizeof *out), gap = 0;
+    int *a = copy_ints(nums, n), *out = xmalloc((size_t)n * sizeof *out), gap = 0;
     for (int shift = 0; shift < 32; shift += 16) {
-        int *start = calloc(SIZE + 1, sizeof *start); /* where the numbers with each digit begin */
+        int *start = xcalloc(SIZE + 1, sizeof *start); /* where the numbers with each digit begin */
         for (int i = 0; i < n; i++) start[(a[i] >> shift & 0xffff) + 1]++;
         for (int d = 1; d <= SIZE; d++) start[d] += start[d - 1];
         for (int i = 0; i < n; i++) out[start[a[i] >> shift & 0xffff]++] = a[i];
@@ -37,7 +37,7 @@ int maximum_gap(const int *nums, int n) {
     }
     if (min == max) return 0;
     int width = imax(1, (max - min) / (n - 1)), buckets = (max - min) / width + 1;
-    int *low = malloc((size_t)buckets * sizeof *low), *high = calloc((size_t)buckets, sizeof *high);
+    int *low = xmalloc((size_t)buckets * sizeof *low), *high = xcalloc((size_t)buckets, sizeof *high);
     for (int b = 0; b < buckets; b++) low[b] = -1; /* empty */
     for (int i = 0; i < n; i++) {
         int b = (nums[i] - min) / width;

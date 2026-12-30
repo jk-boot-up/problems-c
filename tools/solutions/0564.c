@@ -48,7 +48,7 @@ char *nearest_palindromic(const char *n) {
         best = c;
         distance = now;
     }
-    char *out = malloc(24);
+    char *out = xmalloc(24);
     snprintf(out, 24, "%llu", best);
     return out;
 }

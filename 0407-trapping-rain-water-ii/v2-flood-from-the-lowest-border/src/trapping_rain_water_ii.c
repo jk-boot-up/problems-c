@@ -3,13 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 int trap_rain_water(int m, int n, int height_map[m][n]) {
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
     int water = 0;
     Heap wall = {0}; /* level and cell r * n + c */
     for (int r = 0; r < m; r++) {

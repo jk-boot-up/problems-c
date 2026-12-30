@@ -237,13 +237,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;heap.h&quot;
 #include &quot;util.h&quot;
 
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int swim_in_water(int n, int grid[n][n]) {
-    bool *seen = calloc((size_t)(n * n), sizeof *seen);
+    bool *seen = xcalloc((size_t)(n * n), sizeof *seen);
     Heap heap = {0}; /* highest cell on the way -&gt; the cell reached, as r * n + c */
     heap_push(&amp;heap, grid[0][0], 0, 0);
     seen[0] = true;

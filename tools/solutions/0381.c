@@ -22,7 +22,7 @@ static int index_of(const RandomizedCollection *c, int val) {
     return -1;
 }
 
-RandomizedCollection *randomized_collection_create(void) { return calloc(1, sizeof(RandomizedCollection)); }
+RandomizedCollection *randomized_collection_create(void) { return xcalloc(1, sizeof(RandomizedCollection)); }
 
 bool randomized_collection_insert(RandomizedCollection *c, int val) {
     bool is_new = index_of(c, val) < 0;
@@ -51,7 +51,7 @@ struct RandomizedCollection {
     Vec2 lists;      /* the indices of all elements with this value */
 };
 
-RandomizedCollection *randomized_collection_create(void) { return calloc(1, sizeof(RandomizedCollection)); }
+RandomizedCollection *randomized_collection_create(void) { return xcalloc(1, sizeof(RandomizedCollection)); }
 
 bool randomized_collection_insert(RandomizedCollection *c, int val) {
     if (!map_has(&c->list_of, val)) {

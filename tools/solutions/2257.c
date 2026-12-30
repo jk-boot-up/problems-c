@@ -9,7 +9,7 @@ enum { EMPTY, SEEN, GUARD, WALL };
 
 int count_unguarded(int m, int n, int (*guards)[2], int guard_count, int (*walls)[2], int wall_count) {
     static const int DIRS[4][2] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
-    char (*grid)[n] = calloc((size_t)m, sizeof *grid);
+    char (*grid)[n] = xcalloc((size_t)m, sizeof *grid);
     int unseen = m * n - guard_count - wall_count;
     for (int i = 0; i < guard_count; i++) grid[guards[i][0]][guards[i][1]] = GUARD;
     for (int i = 0; i < wall_count; i++) grid[walls[i][0]][walls[i][1]] = WALL;
@@ -36,7 +36,7 @@ static void sweep(int m, int n, char grid[m][n], int r, int c, int dr, int dc) {
 }
 
 int count_unguarded(int m, int n, int (*guards)[2], int guard_count, int (*walls)[2], int wall_count) {
-    char (*grid)[n] = calloc((size_t)m, sizeof *grid);
+    char (*grid)[n] = xcalloc((size_t)m, sizeof *grid);
     for (int i = 0; i < guard_count; i++) grid[guards[i][0]][guards[i][1]] = GUARD;
     for (int i = 0; i < wall_count; i++) grid[walls[i][0]][walls[i][1]] = WALL;
     for (int r = 0; r < m; r++) {

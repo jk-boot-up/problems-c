@@ -3,11 +3,12 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 bool is_bipartite(const Vec *graph, int n) {
-    int *color = calloc((size_t)n, sizeof *color); /* 0 = uncoloured, 1 / -1 = the two sides */
-    int *queue = malloc((size_t)n * sizeof *queue), head = 0, tail = 0;
+    int *color = xcalloc((size_t)n, sizeof *color); /* 0 = uncoloured, 1 / -1 = the two sides */
+    int *queue = xmalloc((size_t)n * sizeof *queue), head = 0, tail = 0;
     bool ok = true;
     for (int s = 0; s < n && ok; s++) {
         if (color[s] != 0) continue;

@@ -21,7 +21,7 @@ static int lower_bound(const int *sorted, int n, int v) {
 }
 
 int min_absolute_difference(const int *nums, int n, int x) {
-    int *allowed = malloc((size_t)n * sizeof *allowed), size = 0, best = INT_MAX;
+    int *allowed = xmalloc((size_t)n * sizeof *allowed), size = 0, best = INT_MAX;
     for (int i = x; i < n; i++) {
         int *at = allowed + lower_bound(allowed, size, nums[i - x]);
         memmove(at + 1, at, (size_t)(allowed + size++ - at) * sizeof *at);

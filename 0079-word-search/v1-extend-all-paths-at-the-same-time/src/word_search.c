@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct {
     int cell;           /* r * n + c */
     uint64_t visited;   /* one bit per cell */
@@ -13,12 +15,12 @@ static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 bool exist(int m, int n, char board[m][n + 1], const char *word) {
     int size = 0;
-    Path *paths = malloc((size_t)(m * n) * sizeof *paths);
+    Path *paths = xmalloc((size_t)(m * n) * sizeof *paths);
     for (int i = 0; i < m * n; i++) {
         if (board[i / n][i % n] == word[0]) paths[size++] = (Path){i, (uint64_t)1 << i};
     }
     for (int k = 1; word[k] && size > 0; k++) {
-        Path *longer = malloc((size_t)(4 * size) * sizeof *longer);
+        Path *longer = xmalloc((size_t)(4 * size) * sizeof *longer);
         int count = 0;
         for (int i = 0; i < size; i++) {
             for (int d = 0; d < 4; d++) {

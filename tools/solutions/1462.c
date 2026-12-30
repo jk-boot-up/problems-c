@@ -16,8 +16,8 @@ static bool reaches(const Vec *later, int from, int to, bool *seen) {
 }
 
 void check_if_prerequisite(int n, int (*prerequisites)[2], int pre_count, int (*queries)[2], int query_count, bool *out) {
-    Vec *later = calloc((size_t)n, sizeof *later);
-    bool *seen = malloc((size_t)n * sizeof *seen);
+    Vec *later = xcalloc((size_t)n, sizeof *later);
+    bool *seen = xmalloc((size_t)n * sizeof *seen);
     for (int i = 0; i < pre_count; i++) vec_push(&later[prerequisites[i][0]], prerequisites[i][1]);
     for (int i = 0; i < query_count; i++) {
         memset(seen, 0, (size_t)n * sizeof *seen);
@@ -29,7 +29,7 @@ void check_if_prerequisite(int n, int (*prerequisites)[2], int pre_count, int (*
 }
 //// v2
 void check_if_prerequisite(int n, int (*prerequisites)[2], int pre_count, int (*queries)[2], int query_count, bool *out) {
-    bool (*reach)[n] = calloc((size_t)n, sizeof *reach);
+    bool (*reach)[n] = xcalloc((size_t)n, sizeof *reach);
     for (int i = 0; i < pre_count; i++) reach[prerequisites[i][0]][prerequisites[i][1]] = true;
     for (int k = 0; k < n; k++) { /* allow k as a stop in between */
         for (int a = 0; a < n; a++) {

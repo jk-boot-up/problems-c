@@ -30,6 +30,7 @@ There are `n` locked rooms except room 0. `rooms[i]` lists the keys found in roo
 |------|----------|
 | `src/keys_and_rooms.h` | Interface, with who frees what |
 | `src/keys_and_rooms.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_keys_and_rooms.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

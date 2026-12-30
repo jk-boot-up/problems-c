@@ -30,6 +30,7 @@ money = 16, children = 2 → 2
 |------|----------|
 | `src/distribute_money.h` | Interface, with who frees what |
 | `src/distribute_money.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_distribute_money.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -32,6 +32,7 @@ smaller top (left on ties, since it has the smaller index) and refill that heap 
 |------|----------|
 | `src/total_cost_to_hire.h` | Interface, with who frees what |
 | `src/total_cost_to_hire.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_total_cost_to_hire.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

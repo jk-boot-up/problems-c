@@ -239,6 +239,8 @@ erase(0) → false, erase(1) → true, search(1) → false</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 #define LEVELS 16
 
 typedef struct Node {
@@ -251,14 +253,14 @@ struct Skiplist {
 };
 
 static Node *create_node(int val, int height) {
-    Node *node = calloc(1, sizeof *node + (size_t)height * sizeof node-&gt;next[0]);
+    Node *node = xcalloc(1, sizeof *node + (size_t)height * sizeof node-&gt;next[0]);
     node-&gt;val = val;
     node-&gt;height = height;
     return node;
 }
 
 Skiplist *skiplist_create(void) {
-    Skiplist *list = malloc(sizeof *list);
+    Skiplist *list = xmalloc(sizeof *list);
     list-&gt;head = create_node(-1, LEVELS);
     return list;
 }

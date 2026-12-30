@@ -11,8 +11,8 @@ int num_of_strings(char *const *patterns, int n, const char *word) {
 int num_of_strings(char *const *patterns, int n, const char *word) {
     size_t room = 1;
     for (int p = 0; p < n; p++) room += strlen(patterns[p]);
-    int (*next)[26] = calloc(room, sizeof *next), size = 1; /* the trie; node 0 is the root, 0 means no child */
-    int *end = malloc((size_t)n * sizeof *end);             /* the node of each pattern */
+    int (*next)[26] = xcalloc(room, sizeof *next), size = 1; /* the trie; node 0 is the root, 0 means no child */
+    int *end = xmalloc((size_t)n * sizeof *end);             /* the node of each pattern */
     for (int p = 0; p < n; p++) {
         int node = 0;
         for (const char *c = patterns[p]; *c; c++) {
@@ -22,7 +22,7 @@ int num_of_strings(char *const *patterns, int n, const char *word) {
         }
         end[p] = node;
     }
-    int *fail = calloc(room, sizeof *fail), *order = calloc(room, sizeof *order), found = 1; /* order: root first, by depth */
+    int *fail = xcalloc(room, sizeof *fail), *order = xcalloc(room, sizeof *order), found = 1; /* order: root first, by depth */
     for (int i = 0; i < found; i++) {
         int node = order[i];
         for (int c = 0; c < 26; c++) {
@@ -35,7 +35,7 @@ int num_of_strings(char *const *patterns, int n, const char *word) {
             }
         }
     }
-    bool *reached = calloc(room, sizeof *reached);
+    bool *reached = xcalloc(room, sizeof *reached);
     for (int state = 0; *word; word++) {
         state = next[state][*word - 'a'];
         reached[state] = true;

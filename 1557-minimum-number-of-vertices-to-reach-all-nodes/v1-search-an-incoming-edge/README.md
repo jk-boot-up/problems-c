@@ -30,6 +30,7 @@ n = 5, [[0,1],[2,1],[3,1],[1,4],[2,4]] → [0,2,3]
 |------|----------|
 | `src/vertices_to_reach_all.h` | Interface, with who frees what |
 | `src/vertices_to_reach_all.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_vertices_to_reach_all.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

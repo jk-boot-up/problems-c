@@ -30,6 +30,7 @@ boxTypes = [[5,10],[2,5],[4,7],[3,9]], truckSize = 10 → 91
 |------|----------|
 | `src/maximum_units_on_truck.h` | Interface, with who frees what |
 | `src/maximum_units_on_truck.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_units_on_truck.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

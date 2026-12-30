@@ -23,8 +23,8 @@ int amount_of_time(const TreeNode *root, int start) {
     HashMap number_of = {0}; /* value -> number of its node */
     Vec2 graph = {0};
     build(root, -1, &number_of, &graph);
-    bool *sick = calloc((size_t)graph.len, sizeof *sick);
-    int *queue = malloc((size_t)graph.len * sizeof *queue), head = 0, tail = 0, minutes = -1;
+    bool *sick = xcalloc((size_t)graph.len, sizeof *sick);
+    int *queue = xmalloc((size_t)graph.len * sizeof *queue), head = 0, tail = 0, minutes = -1;
     queue[tail++] = (int)map_get(&number_of, start, 0);
     sick[queue[0]] = true;
     while (head < tail) {

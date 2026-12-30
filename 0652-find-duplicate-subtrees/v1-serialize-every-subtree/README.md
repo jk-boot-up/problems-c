@@ -31,6 +31,7 @@ Return one root for each kind of subtree that occurs at least twice (same struct
 |------|----------|
 | `src/duplicate_subtrees.h` | Interface, with who frees what |
 | `src/duplicate_subtrees.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |

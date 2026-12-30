@@ -30,6 +30,7 @@ Only push indices during the first pass.
 |------|----------|
 | `src/next_greater_element_ii.h` | Interface, with who frees what |
 | `src/next_greater_element_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_next_greater_element_ii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

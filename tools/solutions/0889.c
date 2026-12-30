@@ -28,7 +28,7 @@ static TreeNode *build(const int *preorder, const int *place, int pre, int post,
 }
 
 TreeNode *construct_from_pre_post(const int *preorder, const int *postorder, int n) {
-    int *place = malloc(((size_t)n + 1) * sizeof *place);
+    int *place = xmalloc(((size_t)n + 1) * sizeof *place);
     for (int i = 0; i < n; i++) place[postorder[i]] = i;
     TreeNode *root = build(preorder, place, 0, 0, n);
     free(place);

@@ -238,8 +238,10 @@ n = 21, k = 17, maxPts = 10 → 0.73278</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 double new_21_game(int n, int k, int max_pts) {
-    double *win = calloc((size_t)(k + max_pts), sizeof *win); /* probability of a good end from each number of points */
+    double *win = xcalloc((size_t)(k + max_pts), sizeof *win); /* probability of a good end from each number of points */
     for (int p = k; p &lt; k + max_pts; p++) win[p] = p &lt;= n;
     for (int p = k - 1; p &gt;= 0; p--) {
         for (int draw = 1; draw &lt;= max_pts; draw++) win[p] += win[p + draw];

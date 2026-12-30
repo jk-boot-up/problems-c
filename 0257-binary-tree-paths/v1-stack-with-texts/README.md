@@ -30,6 +30,7 @@ Return all root-to-leaf paths of a binary tree, in any order, written as `"a->b-
 |------|----------|
 | `src/binary_tree_paths.h` | Interface, with who frees what |
 | `src/binary_tree_paths.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_binary_tree_paths.c` | Tests |

@@ -34,6 +34,7 @@ modulo `2^32`, so the guaranteed-small final answer is still correct.
 |------|----------|
 | `src/combination_sum_iv.h` | Interface, with who frees what |
 | `src/combination_sum_iv.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_combination_sum_iv.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

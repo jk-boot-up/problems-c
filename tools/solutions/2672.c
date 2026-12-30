@@ -6,7 +6,7 @@
 void color_the_array(int n, int (*queries)[2], int count, int *out);
 //// v1
 void color_the_array(int n, int (*queries)[2], int count, int *out) {
-    int *color = calloc((size_t)n, sizeof *color);
+    int *color = xcalloc((size_t)n, sizeof *color);
     for (int q = 0; q < count; q++) {
         color[queries[q][0]] = queries[q][1];
         out[q] = 0;
@@ -21,7 +21,7 @@ static int matches(const int *color, int i) {
 }
 
 void color_the_array(int n, int (*queries)[2], int count, int *out) {
-    int *color = calloc((size_t)n + 2, sizeof *color), same = 0; /* a 0 on both sides */
+    int *color = xcalloc((size_t)n + 2, sizeof *color), same = 0; /* a 0 on both sides */
     for (int q = 0; q < count; q++) {
         int i = queries[q][0] + 1;
         same -= matches(color, i);

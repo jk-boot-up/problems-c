@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int min_zero_array(const int *nums, int n, int (*queries)[3], int q) {
-    long long *change = calloc((size_t)n + 1, sizeof *change), active = 0;
+    long long *change = xcalloc((size_t)n + 1, sizeof *change), active = 0;
     int used = 0;
     for (int i = 0; i < n && used >= 0; i++) {
         active += change[i];

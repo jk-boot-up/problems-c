@@ -21,7 +21,7 @@ static TreeNode *read_tree(const char **at, int depth) {
 TreeNode *recover_from_preorder(const char *traversal) { return read_tree(&traversal, 0); }
 //// v2
 TreeNode *recover_from_preorder(const char *traversal) {
-    TreeNode **path = malloc((strlen(traversal) + 1) * sizeof *path); /* path[d]: the current node at depth d */
+    TreeNode **path = xmalloc((strlen(traversal) + 1) * sizeof *path); /* path[d]: the current node at depth d */
     path[0] = NULL;
     while (*traversal) {
         int depth = 0, value = 0;

@@ -14,7 +14,7 @@ struct KthLargest {
 };
 
 KthLargest *kth_largest_create(int k, const int *nums, int n) {
-    KthLargest *s = malloc(sizeof *s);
+    KthLargest *s = xmalloc(sizeof *s);
     *s = (KthLargest){k, vec_copy(nums, n)};
     sort_ints(s->sorted.data, n);
     return s;
@@ -44,7 +44,7 @@ struct KthLargest {
 };
 
 KthLargest *kth_largest_create(int k, const int *nums, int n) {
-    KthLargest *s = calloc(1, sizeof *s);
+    KthLargest *s = xcalloc(1, sizeof *s);
     s->k = k;
     for (int i = 0; i < n; i++) kth_largest_add(s, nums[i]);
     return s;

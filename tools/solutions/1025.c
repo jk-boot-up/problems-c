@@ -6,7 +6,7 @@
 bool divisor_game(int n);
 //// v1
 bool divisor_game(int n) {
-    bool *wins = calloc((size_t)n + 1, sizeof *wins);
+    bool *wins = xcalloc((size_t)n + 1, sizeof *wins);
     for (int m = 2; m <= n; m++) {
         for (int x = 1; x < m && !wins[m]; x++) wins[m] = m % x == 0 && !wins[m - x];
     }

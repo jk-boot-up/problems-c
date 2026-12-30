@@ -32,6 +32,7 @@ do the same for the Atlantic. Return the cells marked by both searches.
 |------|----------|
 | `src/pacific_atlantic_water_flow.h` | Interface, with who frees what |
 | `src/pacific_atlantic_water_flow.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_pacific_atlantic_water_flow.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

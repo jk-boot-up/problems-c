@@ -237,11 +237,12 @@ parent = [-1,0,0,0,0], s = &quot;aaaaa&quot;    → 10</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;vec.h&quot;
 
 long long count_palindrome_paths(const int *parent, int n, const char *s) {
-    int *mask = malloc((size_t)n * sizeof *mask); /* parity of each letter on the way from the root, or -1 if not known */
+    int *mask = xmalloc((size_t)n * sizeof *mask); /* parity of each letter on the way from the root, or -1 if not known */
     for (int i = 0; i &lt; n; i++) mask[i] = -1;
     mask[0] = 0;
     HashMap seen = {0}; /* mask -&gt; number of nodes with it */

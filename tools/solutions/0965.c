@@ -3,7 +3,7 @@
 bool is_unival_tree(const TreeNode *root);
 //// v1
 bool is_unival_tree(const TreeNode *root) {
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     bool same = true;
     queue[tail++] = root;

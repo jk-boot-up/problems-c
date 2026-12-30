@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static const int DIRS[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
@@ -28,8 +29,8 @@ static bool reaches(int n, int grid[n][n], int time, bool *seen, int *stack) {
 }
 
 int swim_in_water(int n, int grid[n][n]) {
-    bool *seen = malloc((size_t)(n * n) * sizeof *seen);
-    int *stack = malloc((size_t)(n * n) * sizeof *stack);
+    bool *seen = xmalloc((size_t)(n * n) * sizeof *seen);
+    int *stack = xmalloc((size_t)(n * n) * sizeof *stack);
     int time = imax(grid[0][0], grid[n - 1][n - 1]);
     while (!reaches(n, grid, time, seen, stack)) time++;
     free(seen);

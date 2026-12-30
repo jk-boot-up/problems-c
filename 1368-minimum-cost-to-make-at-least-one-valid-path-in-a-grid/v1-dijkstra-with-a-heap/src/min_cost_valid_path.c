@@ -3,11 +3,12 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 
 int min_cost(int m, int n, int grid[m][n]) {
     static const int MOVES[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
-    bool *done = calloc((size_t)(m * n), sizeof *done);
+    bool *done = xcalloc((size_t)(m * n), sizeof *done);
     Heap heap = {0}; /* cost and cell */
     HeapItem item = {0};
     heap_push(&heap, 0, 0, 0);

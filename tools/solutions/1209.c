@@ -28,7 +28,7 @@ typedef struct {
 } Run;
 
 char *remove_duplicates(const char *s, int k) {
-    Run *stack = malloc((strlen(s) + 1) * sizeof *stack);
+    Run *stack = xmalloc((strlen(s) + 1) * sizeof *stack);
     int size = 0;
     for (; *s; s++) {
         if (size == 0 || stack[size - 1].letter != *s) stack[size++] = (Run){*s, 1};

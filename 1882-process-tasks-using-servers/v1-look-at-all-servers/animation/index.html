@@ -238,10 +238,11 @@ servers = [5,1,4,3,2], tasks = [2,1,2,4,5,2,1] → [1,4,1,4,1,3,2]</code></pre>
 #include &lt;limits.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 void assign_tasks(const int *servers, int n, const int *tasks, int m, int *out) {
-    long long *free_at = calloc((size_t)n, sizeof *free_at), time = 0;
+    long long *free_at = xcalloc((size_t)n, sizeof *free_at), time = 0;
     for (int j = 0; j &lt; m; j++) {
         long long earliest = LLONG_MAX;
         for (int i = 0; i &lt; n; i++) earliest = lmin(earliest, free_at[i]);

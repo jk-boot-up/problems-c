@@ -20,8 +20,8 @@ void lexicographically_smallest_array(const int *nums, int n, int limit, int *ou
 }
 //// v2
 void lexicographically_smallest_array(const int *nums, int n, int limit, int *out) {
-    int (*by_value)[2] = malloc((size_t)n * sizeof *by_value); /* {value, index} */
-    int *places = malloc((size_t)n * sizeof *places);
+    int (*by_value)[2] = xmalloc((size_t)n * sizeof *by_value); /* {value, index} */
+    int *places = xmalloc((size_t)n * sizeof *places);
     for (int i = 0; i < n; i++) {
         by_value[i][0] = nums[i];
         by_value[i][1] = i;

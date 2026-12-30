@@ -10,7 +10,7 @@ static void visit(int n, int is_connected[n][n], int city, bool *seen) {
 }
 
 int find_circle_num(int n, int is_connected[n][n]) {
-    bool *seen = calloc((size_t)n, sizeof *seen);
+    bool *seen = xcalloc((size_t)n, sizeof *seen);
     int provinces = 0;
     for (int city = 0; city < n; city++) {
         if (seen[city]) continue;
@@ -31,7 +31,7 @@ static int find(int *parent, int x) {
 
 int find_circle_num(int n, int is_connected[n][n]) {
     int provinces = n;
-    int *parent = malloc((size_t)n * sizeof *parent);
+    int *parent = xmalloc((size_t)n * sizeof *parent);
     for (int i = 0; i < n; i++) parent[i] = i;
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {

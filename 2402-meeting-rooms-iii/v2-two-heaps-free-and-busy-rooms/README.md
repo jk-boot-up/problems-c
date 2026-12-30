@@ -32,6 +32,7 @@ the earliest `(end, room)` and book it again until `end + duration`. Delayed end
 |------|----------|
 | `src/meeting_rooms_iii.h` | Interface, with who frees what |
 | `src/meeting_rooms_iii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_meeting_rooms_iii.c` | Tests |

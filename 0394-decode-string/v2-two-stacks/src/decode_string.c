@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 typedef struct {
@@ -11,7 +12,7 @@ typedef struct {
 } Level;
 
 char *decode_string(const char *s) {
-    Level *stack = malloc((strlen(s) + 1) * sizeof *stack);
+    Level *stack = xmalloc((strlen(s) + 1) * sizeof *stack);
     int size = 0, k = 0;
     StrBuf cur = {0};
     for (; *s; s++) {

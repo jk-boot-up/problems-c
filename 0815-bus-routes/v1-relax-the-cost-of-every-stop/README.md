@@ -32,6 +32,7 @@ route costs at most one bus more. Repeat full rounds until no cost drops. There 
 |------|----------|
 | `src/bus_routes.h` | Interface, with who frees what |
 | `src/bus_routes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

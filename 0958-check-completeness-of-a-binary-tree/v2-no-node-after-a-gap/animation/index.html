@@ -238,10 +238,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 bool is_complete_tree(const TreeNode *root) {
-    const TreeNode **queue = malloc((2 * (size_t)tree_size(root) + 1) * sizeof *queue); /* also holds missing children */
+    const TreeNode **queue = xmalloc((2 * (size_t)tree_size(root) + 1) * sizeof *queue); /* also holds missing children */
     int head = 0, tail = 0;
     queue[tail++] = root;
     for (; queue[head]; head++) {

@@ -237,10 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;limits.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 int max_level_sum(const TreeNode *root) {
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0, best = INT_MIN, best_level = 0;
     queue[tail++] = root;
     for (int level = 1; head &lt; tail; level++) {

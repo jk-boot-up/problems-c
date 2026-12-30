@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 /* Positions are unsigned: in a very deep tree they wrap around, but the differences on a level stay correct. */
@@ -21,7 +22,7 @@ static void visit(const TreeNode *node, int depth, unsigned long long position, 
 }
 
 int width_of_binary_tree(const TreeNode *root) {
-    Search s = {.first = malloc((size_t)tree_size(root) * sizeof *s.first)};
+    Search s = {.first = xmalloc((size_t)tree_size(root) * sizeof *s.first)};
     visit(root, 0, 0, &s);
     free(s.first);
     return (int)s.widest;

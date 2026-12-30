@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 /* A large number: 32-bit words, the least significant one first; words beyond len are 0. */
@@ -14,7 +15,7 @@ typedef struct {
 
 /* Reads a number in base 2; the words array has room for `room` words. */
 static Big parse(const char *s, int room) {
-    Big b = {calloc((size_t)room, sizeof(uint32_t)), 0};
+    Big b = {xcalloc((size_t)room, sizeof(uint32_t)), 0};
     for (; *s; s++) { /* number = number * 2 + digit */
         uint32_t carry = (uint32_t)(*s - '0');
         for (int i = 0; i < b.len; i++) {

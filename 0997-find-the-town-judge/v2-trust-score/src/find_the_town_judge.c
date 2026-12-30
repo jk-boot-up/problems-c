@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int find_judge(int n, int (*trust)[2], int count) {
-    int *score = calloc((size_t)n + 1, sizeof *score), result = -1;
+    int *score = xcalloc((size_t)n + 1, sizeof *score), result = -1;
     for (int i = 0; i < count; i++) {
         score[trust[i][0]]--;
         score[trust[i][1]]++;

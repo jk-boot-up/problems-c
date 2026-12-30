@@ -240,6 +240,7 @@ next() → 3, next() → 7, hasNext() → true, next() → 9, next() → 15, nex
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;util.h&quot;
 
@@ -255,8 +256,8 @@ static void push_left(BSTIterator *it, const TreeNode *n) {
 }
 
 BSTIterator *bst_iterator_create(const TreeNode *root) {
-    BSTIterator *it = malloc(sizeof *it);
-    it-&gt;stack = malloc((size_t)(height(root) + 1) * sizeof *it-&gt;stack); /* never holds more than one path */
+    BSTIterator *it = xmalloc(sizeof *it);
+    it-&gt;stack = xmalloc((size_t)(height(root) + 1) * sizeof *it-&gt;stack); /* never holds more than one path */
     it-&gt;top = 0;
     push_left(it, root);
     return it;

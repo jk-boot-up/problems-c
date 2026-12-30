@@ -238,8 +238,10 @@ g = [1,2],   s = [1,2,3] → 2</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int find_content_children(const int *g, int children, const int *s, int cookies) {
-    bool *used = calloc((size_t)cookies + 1, sizeof *used);
+    bool *used = xcalloc((size_t)cookies + 1, sizeof *used);
     int content = 0;
     for (int i = 0; i &lt; children; i++) {
         int best = -1;

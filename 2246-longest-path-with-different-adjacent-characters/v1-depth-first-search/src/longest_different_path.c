@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -23,7 +24,7 @@ static int chain(const Vec *children, const char *s, int u, int *best) {
 }
 
 int longest_path(const int *parent, int n, const char *s) {
-    Vec *children = calloc((size_t)n, sizeof *children);
+    Vec *children = xcalloc((size_t)n, sizeof *children);
     int best = 0;
     for (int i = 1; i < n; i++) vec_push(&children[parent[i]], i);
     chain(children, s, 0, &best);

@@ -34,7 +34,7 @@ static int find(Forest *f, int x) {
 }
 
 double *calc_equation(char *const (*equations)[2], const double *values, int n, char *const (*queries)[2], int q) {
-    Forest f = {{{0}}, malloc((size_t)(2 * n) * sizeof(int)), malloc((size_t)(2 * n) * sizeof(double))};
+    Forest f = {{{0}}, xmalloc((size_t)(2 * n) * sizeof(int)), xmalloc((size_t)(2 * n) * sizeof(double))};
     for (int i = 0; i < n; i++) {
         int a = add(&f, equations[i][0]), b = add(&f, equations[i][1]), ra = find(&f, a), rb = find(&f, b);
         if (ra != rb) {
@@ -42,7 +42,7 @@ double *calc_equation(char *const (*equations)[2], const double *values, int n, 
             f.weight[ra] = values[i] * f.weight[b] / f.weight[a];
         }
     }
-    double *out = malloc((size_t)q * sizeof *out);
+    double *out = xmalloc((size_t)q * sizeof *out);
     for (int i = 0; i < q; i++) {
         int c = (int)smap_get(&f.ids, queries[i][0], -1), d = (int)smap_get(&f.ids, queries[i][1], -1);
         out[i] = c < 0 || d < 0 || find(&f, c) != find(&f, d) ? -1.0 : f.weight[c] / f.weight[d];
@@ -83,8 +83,8 @@ static double dfs(const Edge *edges, const int *first, int cur, int target, bool
 
 double *calc_equation(char *const (*equations)[2], const double *values, int n, char *const (*queries)[2], int q) {
     StrMap ids = {0};
-    int *first = malloc((size_t)(2 * n) * sizeof *first);
-    Edge *edges = malloc((size_t)(2 * n) * sizeof *edges);
+    int *first = xmalloc((size_t)(2 * n) * sizeof *first);
+    Edge *edges = xmalloc((size_t)(2 * n) * sizeof *edges);
     for (int i = 0; i < n; i++) {
         int a = add(&ids, first, equations[i][0]), b = add(&ids, first, equations[i][1]);
         edges[2 * i] = (Edge){b, values[i], first[a]};
@@ -92,10 +92,10 @@ double *calc_equation(char *const (*equations)[2], const double *values, int n, 
         edges[2 * i + 1] = (Edge){a, 1.0 / values[i], first[b]};
         first[b] = 2 * i + 1;
     }
-    double *out = malloc((size_t)q * sizeof *out);
+    double *out = xmalloc((size_t)q * sizeof *out);
     for (int i = 0; i < q; i++) {
         int c = (int)smap_get(&ids, queries[i][0], -1), d = (int)smap_get(&ids, queries[i][1], -1);
-        bool *seen = calloc((size_t)(2 * n), sizeof *seen);
+        bool *seen = xcalloc((size_t)(2 * n), sizeof *seen);
         out[i] = c < 0 || d < 0 ? -1.0 : dfs(edges, first, c, d, seen);
         free(seen);
     }

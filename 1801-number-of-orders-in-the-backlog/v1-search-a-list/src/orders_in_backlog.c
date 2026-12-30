@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Returns the index of the waiting order with the best price for this one, or -1. */
@@ -16,7 +17,7 @@ static int best_partner(int (*waiting)[3], int size, const int *order) {
 }
 
 int get_number_of_backlog_orders(int (*orders)[3], int n) {
-    int (*waiting)[3] = malloc((size_t)n * sizeof *waiting), size = 0;
+    int (*waiting)[3] = xmalloc((size_t)n * sizeof *waiting), size = 0;
     for (int i = 0; i < n; i++) {
         int order[] = {orders[i][0], orders[i][1], orders[i][2]}, best;
         while (order[1] > 0 && (best = best_partner(waiting, size, order)) >= 0) {

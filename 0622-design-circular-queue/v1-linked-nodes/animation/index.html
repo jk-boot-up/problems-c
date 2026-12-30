@@ -239,6 +239,8 @@ Rear() 3, isFull() true, deQueue() true, enQueue(4) true, Rear() 4</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef struct Node {
     int value;
     struct Node *next;
@@ -250,14 +252,14 @@ struct MyCircularQueue {
 };
 
 MyCircularQueue *my_circular_queue_create(int k) {
-    MyCircularQueue *q = calloc(1, sizeof *q);
+    MyCircularQueue *q = xcalloc(1, sizeof *q);
     q-&gt;capacity = k;
     return q;
 }
 
 bool my_circular_queue_enqueue(MyCircularQueue *q, int value) {
     if (my_circular_queue_is_full(q)) return false;
-    Node *node = malloc(sizeof *node);
+    Node *node = xmalloc(sizeof *node);
     *node = (Node){value, NULL};
     if (q-&gt;size++ == 0) q-&gt;head = node;
     else q-&gt;tail-&gt;next = node;

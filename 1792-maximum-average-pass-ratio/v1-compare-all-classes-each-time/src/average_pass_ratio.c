@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct {
     double pass, total;
 } Class;
@@ -10,7 +12,7 @@ typedef struct {
 static double gain(const Class *c) { return (c->pass + 1) / (c->total + 1) - c->pass / c->total; }
 
 double max_average_ratio(int (*classes)[2], int n, int extra_students) {
-    Class *now = malloc((size_t)n * sizeof *now);
+    Class *now = xmalloc((size_t)n * sizeof *now);
     for (int i = 0; i < n; i++) now[i] = (Class){classes[i][0], classes[i][1]};
     while (extra_students-- > 0) {
         int best = 0;

@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static const int DR[] = {1, 1, -1, -1}, DC[] = {1, -1, -1, 1}; /* clockwise */
@@ -19,7 +20,7 @@ static int go(int m, int n, int grid[m][n], int memo[m][n][8], int r, int c, int
 }
 
 int len_of_v_diagonal(int m, int n, int grid[m][n]) {
-    int (*memo)[n][8] = calloc((size_t)m, sizeof *memo), best = 0;
+    int (*memo)[n][8] = xcalloc((size_t)m, sizeof *memo), best = 0;
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             for (int d = 0; d < 4 && grid[r][c] == 1; d++) {

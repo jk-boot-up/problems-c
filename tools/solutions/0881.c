@@ -14,7 +14,7 @@ int num_rescue_boats(const int *people, int n, int limit) {
 }
 //// v2
 int num_rescue_boats(const int *people, int n, int limit) {
-    int *count = calloc((size_t)limit + 1, sizeof *count);
+    int *count = xcalloc((size_t)limit + 1, sizeof *count);
     for (int i = 0; i < n; i++) count[people[i]]++;
     int boats = 0, left = n, light = 1, heavy = limit;
     while (left > 0) {

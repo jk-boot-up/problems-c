@@ -238,8 +238,10 @@ k = 3, n = 14 → 4</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int super_egg_drop(int k, int n) {
-    int *floors = calloc((size_t)k + 1, sizeof *floors), moves = 0; /* floors that can be covered with e eggs */
+    int *floors = xcalloc((size_t)k + 1, sizeof *floors), moves = 0; /* floors that can be covered with e eggs */
     for (; floors[k] &lt; n; moves++) {
         for (int e = k; e &gt; 0; e--) floors[e] += floors[e - 1] + 1;
     }

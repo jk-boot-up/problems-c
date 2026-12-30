@@ -237,9 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 /* Returns the number of contiguous parts with at most k different numbers. */
 static int at_most(const int *nums, int n, int k) {
-    int *count = calloc((size_t)n + 1, sizeof *count), left = 0, distinct = 0, total = 0;
+    int *count = xcalloc((size_t)n + 1, sizeof *count), left = 0, distinct = 0, total = 0;
     for (int right = 0; right &lt; n; right++) {
         distinct += count[nums[right]]++ == 0;
         while (distinct &gt; k) distinct -= --count[nums[left++]] == 0;

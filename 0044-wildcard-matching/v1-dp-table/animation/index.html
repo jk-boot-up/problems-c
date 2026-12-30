@@ -241,9 +241,11 @@ s = &quot;adceb&quot;, p = &quot;*a*b&quot; → true</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool is_match(const char *s, const char *p) {
     int m = (int)strlen(s), n = (int)strlen(p);
-    bool (*dp)[n + 1] = calloc((size_t)m + 1, sizeof *dp); /* dp[i][j]: the first j of p match the first i of s */
+    bool (*dp)[n + 1] = xcalloc((size_t)m + 1, sizeof *dp); /* dp[i][j]: the first j of p match the first i of s */
     dp[0][0] = true;
     for (int j = 1; j &lt;= n &amp;&amp; p[j - 1] == &#x27;*&#x27;; j++) dp[0][j] = true;
     for (int i = 1; i &lt;= m; i++) {

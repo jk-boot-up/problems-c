@@ -3,12 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 struct WordDictionary { /* a node of the trie; the root is the dictionary itself */
     WordDictionary *children[26];
     bool end;
 };
 
-WordDictionary *word_dictionary_create(void) { return calloc(1, sizeof(WordDictionary)); }
+WordDictionary *word_dictionary_create(void) { return xcalloc(1, sizeof(WordDictionary)); }
 
 void word_dictionary_add_word(WordDictionary *d, const char *word) {
     for (; *word; word++) {

@@ -241,13 +241,15 @@ resetCell(&quot;A1&quot;), getValue(&quot;=A1+B2&quot;) → 15</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 struct Spreadsheet {
     int (*cells)[26];
 };
 
 Spreadsheet *spreadsheet_create(int rows) {
-    Spreadsheet *s = malloc(sizeof *s);
-    s-&gt;cells = calloc((size_t)rows + 1, sizeof *s-&gt;cells);
+    Spreadsheet *s = xmalloc(sizeof *s);
+    s-&gt;cells = xcalloc((size_t)rows + 1, sizeof *s-&gt;cells);
     return s;
 }
 

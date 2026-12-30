@@ -3,6 +3,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -37,7 +38,7 @@ static StrMap parse(const char **at) {
 
 /* Writes all names in order with their counts. */
 static char *write_counts(StrMap *count) {
-    const char **names = malloc(((size_t)count->map.size + 1) * sizeof *names);
+    const char **names = xmalloc(((size_t)count->map.size + 1) * sizeof *names);
     int size = 0;
     for (MapEntry *e = NULL; (e = smap_next(count, e));) names[size++] = e->str;
     qsort(names, (size_t)size, sizeof *names, cmp_str);

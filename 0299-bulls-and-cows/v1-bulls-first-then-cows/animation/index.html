@@ -240,11 +240,12 @@ secret = &quot;1123&quot;, guess = &quot;0111&quot; → &quot;1A1B&quot;</code><
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 char *get_hint(const char *secret, const char *guess) {
     int n = (int)strlen(secret), bulls = 0, cows = 0;
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     for (int i = 0; i &lt; n; i++) {
         used[i] = secret[i] == guess[i];
         bulls += used[i];

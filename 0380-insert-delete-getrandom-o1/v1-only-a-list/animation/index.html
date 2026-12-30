@@ -241,6 +241,7 @@ remove(1) → true, insert(2) → false, getRandom() → 2</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 struct RandomizedSet {
@@ -255,7 +256,7 @@ static int index_of(const RandomizedSet *set, int val) {
 }
 
 RandomizedSet *randomized_set_create(void) {
-    return calloc(1, sizeof(RandomizedSet));
+    return xcalloc(1, sizeof(RandomizedSet));
 }
 
 bool randomized_set_insert(RandomizedSet *set, int val) {

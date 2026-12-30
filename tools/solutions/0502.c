@@ -3,7 +3,7 @@
 int find_maximized_capital(int k, int w, const int *profits, const int *capital, int n);
 //// v1
 int find_maximized_capital(int k, int w, const int *profits, const int *capital, int n) {
-    bool *done = calloc((size_t)n, sizeof *done);
+    bool *done = xcalloc((size_t)n, sizeof *done);
     for (int round = 0; round < k; round++) {
         int best = -1;
         for (int i = 0; i < n; i++) {
@@ -23,7 +23,7 @@ typedef struct {
 } Project;
 
 int find_maximized_capital(int k, int w, const int *profits, const int *capital, int n) {
-    Project *projects = malloc((size_t)n * sizeof *projects);
+    Project *projects = xmalloc((size_t)n * sizeof *projects);
     for (int i = 0; i < n; i++) projects[i] = (Project){capital[i], profits[i]};
     qsort(projects, (size_t)n, sizeof *projects, cmp_first);
     Heap best = {0}; /* negated profits of the projects we can afford */

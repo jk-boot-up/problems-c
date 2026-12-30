@@ -31,6 +31,7 @@ hour = 3,  minutes = 15 → 7.5
 |------|----------|
 | `src/clock_angle.h` | Interface, with who frees what |
 | `src/clock_angle.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_clock_angle.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

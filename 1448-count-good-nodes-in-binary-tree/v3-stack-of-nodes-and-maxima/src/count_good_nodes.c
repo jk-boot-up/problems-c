@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "util.h"
 
@@ -11,7 +12,7 @@ typedef struct {
 } Entry;
 
 int good_nodes(const TreeNode *root) {
-    Entry *stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    Entry *stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0, good = 0;
     stack[size++] = (Entry){root, root->val};
     while (size > 0) {

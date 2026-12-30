@@ -31,6 +31,7 @@ n = 6, edges = [[0,1],[0,2],[3,5],[5,4],[4,3]], source = 0, destination = 5 → 
 |------|----------|
 | `src/find_if_path_exists.h` | Interface, with who frees what |
 | `src/find_if_path_exists.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_find_if_path_exists.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

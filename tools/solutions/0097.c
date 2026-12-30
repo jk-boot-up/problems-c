@@ -5,7 +5,7 @@ bool is_interleave(const char *s1, const char *s2, const char *s3);
 bool is_interleave(const char *s1, const char *s2, const char *s3) {
     int m = (int)strlen(s1), n = (int)strlen(s2);
     if (m + n != (int)strlen(s3)) return false;
-    bool (*ok)[n + 1] = calloc((size_t)m + 1, sizeof *ok); /* ok[i][j]: the first i and j letters make i + j of s3 */
+    bool (*ok)[n + 1] = xcalloc((size_t)m + 1, sizeof *ok); /* ok[i][j]: the first i and j letters make i + j of s3 */
     ok[0][0] = true;
     for (int i = 0; i <= m; i++) {
         for (int j = 0; j <= n; j++) {
@@ -21,7 +21,7 @@ bool is_interleave(const char *s1, const char *s2, const char *s3) {
 bool is_interleave(const char *s1, const char *s2, const char *s3) {
     int m = (int)strlen(s1), n = (int)strlen(s2);
     if (m + n != (int)strlen(s3)) return false;
-    bool *ok = calloc((size_t)n + 1, sizeof *ok);
+    bool *ok = xcalloc((size_t)n + 1, sizeof *ok);
     for (int i = 0; i <= m; i++) {
         for (int j = 0; j <= n; j++) {
             if (i == 0 && j == 0) {

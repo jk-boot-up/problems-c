@@ -31,6 +31,7 @@ n = 3, ranges = [0,0,0,0]     → -1
 |------|----------|
 | `src/min_taps_to_water_garden.h` | Interface, with who frees what |
 | `src/min_taps_to_water_garden.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_taps_to_water_garden.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -30,6 +30,7 @@ Given a **DAG** of `n` nodes where `graph[i]` lists the nodes reachable from `i`
 |------|----------|
 | `src/all_paths_source_target.h` | Interface, with who frees what |
 | `src/all_paths_source_target.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_all_paths_source_target.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

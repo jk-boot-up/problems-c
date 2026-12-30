@@ -237,10 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int minimum_time_required(const int *jobs, int n, int k) {
-    int all = 1 &lt;&lt; n, *sum = calloc((size_t)all, sizeof *sum); /* total time of each set of jobs */
+    int all = 1 &lt;&lt; n, *sum = xcalloc((size_t)all, sizeof *sum); /* total time of each set of jobs */
     for (int mask = 1; mask &lt; all; mask++) sum[mask] = sum[mask &amp; (mask - 1)] + jobs[__builtin_ctz((unsigned)mask)];
     int *time = copy_ints(sum, all); /* one worker does everything */
     for (int worker = 2; worker &lt;= k; worker++) {

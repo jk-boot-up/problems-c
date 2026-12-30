@@ -238,6 +238,7 @@ set(&quot;foo&quot;,&quot;bar2&quot;,4); get(&quot;foo&quot;,4) → &quot;bar2&q
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -251,7 +252,7 @@ struct TimeMap {
     StrMap entries; /* key -&gt; pointer to its Entries */
 };
 
-TimeMap *time_map_create(void) { return calloc(1, sizeof(TimeMap)); }
+TimeMap *time_map_create(void) { return xcalloc(1, sizeof(TimeMap)); }
 
 static Entries *entries_of(const TimeMap *m, const char *key) {
     return (Entries *)(intptr_t)smap_get(&amp;m-&gt;entries, key, 0);
@@ -260,7 +261,7 @@ static Entries *entries_of(const TimeMap *m, const char *key) {
 void time_map_set(TimeMap *m, const char *key, const char *value, int timestamp) {
     Entries *list = entries_of(m, key);
     if (!list) {
-        list = calloc(1, sizeof *list);
+        list = xcalloc(1, sizeof *list);
         smap_put(&amp;m-&gt;entries, key, (long long)(intptr_t)list);
     }
     vec_push(&amp;list-&gt;times, timestamp);

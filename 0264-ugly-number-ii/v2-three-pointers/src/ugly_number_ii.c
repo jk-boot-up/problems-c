@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int nth_ugly_number(int n) {
-    long long *ugly = malloc((size_t)n * sizeof *ugly);
+    long long *ugly = xmalloc((size_t)n * sizeof *ugly);
     int i2 = 0, i3 = 0, i5 = 0;
     ugly[0] = 1;
     for (int k = 1; k < n; k++) {

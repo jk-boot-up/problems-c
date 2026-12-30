@@ -29,6 +29,7 @@ For each cell of a binary matrix, return the distance to the nearest 0 (moving i
 |------|----------|
 | `src/zero_one_matrix.h` | Interface, with who frees what |
 | `src/zero_one_matrix.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_zero_one_matrix.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

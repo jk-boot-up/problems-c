@@ -3,17 +3,18 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "vec.h"
 
 int count_paths(int n, int (*roads)[3], int m) {
-    Vec *near = calloc((size_t)n, sizeof *near); /* indices of the roads at each place */
+    Vec *near = xcalloc((size_t)n, sizeof *near); /* indices of the roads at each place */
     for (int i = 0; i < m; i++) {
         vec_push(&near[roads[i][0]], i);
         vec_push(&near[roads[i][1]], i);
     }
-    long long *time = malloc((size_t)n * sizeof *time);
-    int *ways = calloc((size_t)n, sizeof *ways);
+    long long *time = xmalloc((size_t)n * sizeof *time);
+    int *ways = xcalloc((size_t)n, sizeof *ways);
     for (int i = 0; i < n; i++) time[i] = LLONG_MAX;
     time[0] = 0;
     ways[0] = 1;

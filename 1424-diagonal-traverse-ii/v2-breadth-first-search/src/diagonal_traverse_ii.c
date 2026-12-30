@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 typedef struct {
@@ -11,7 +12,7 @@ typedef struct {
 Vec find_diagonal_order(const Vec *rows, int m) {
     int total = 0, head = 0, tail = 0;
     for (int i = 0; i < m; i++) total += rows[i].len;
-    Cell *queue = malloc((size_t)total * sizeof *queue);
+    Cell *queue = xmalloc((size_t)total * sizeof *queue);
     Vec out = {0};
     queue[tail++] = (Cell){0, 0};
     while (head < tail) {

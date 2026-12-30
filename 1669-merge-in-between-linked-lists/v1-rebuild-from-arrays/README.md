@@ -29,6 +29,7 @@ Remove the nodes from position `a` to `b` (0-based) of `list1` and put `list2` i
 |------|----------|
 | `src/merge_in_between.h` | Interface, with who frees what |
 | `src/merge_in_between.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_merge_in_between.c` | Tests |

@@ -31,6 +31,7 @@ Pieces with the colors `A` and `B` lie in a line. Alice may only remove an `A` w
 |------|----------|
 | `src/colored_pieces.h` | Interface, with who frees what |
 | `src/colored_pieces.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_colored_pieces.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

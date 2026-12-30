@@ -30,6 +30,7 @@
 |------|----------|
 | `src/course_schedule.h` | Interface, with who frees what |
 | `src/course_schedule.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_course_schedule.c` | Tests |

@@ -237,6 +237,7 @@ Output: an identical but separate graph</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 
 static long long address(const Node *n) { return (long long)(intptr_t)n; }
@@ -244,8 +245,8 @@ static long long address(const Node *n) { return (long long)(intptr_t)n; }
 static Node *clone(const Node *node, HashMap *copy_of) {
     long long *existing = map_find(copy_of, address(node));
     if (existing) return (Node *)(intptr_t)*existing;
-    Node *copy = malloc(sizeof *copy);
-    *copy = (Node){node-&gt;val, node-&gt;count, malloc((size_t)(node-&gt;count + 1) * sizeof(Node *))};
+    Node *copy = xmalloc(sizeof *copy);
+    *copy = (Node){node-&gt;val, node-&gt;count, xmalloc((size_t)(node-&gt;count + 1) * sizeof(Node *))};
     map_put(copy_of, address(node), address(copy)); /* before the recursion, so that cycles end */
     for (int i = 0; i &lt; node-&gt;count; i++) copy-&gt;neighbors[i] = clone(node-&gt;neighbors[i], copy_of);
     return copy;

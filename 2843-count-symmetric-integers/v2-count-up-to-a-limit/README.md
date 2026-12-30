@@ -30,6 +30,7 @@ A number with `2n` digits is symmetric if the sum of its first `n` digits equals
 |------|----------|
 | `src/symmetric_integers.h` | Interface, with who frees what |
 | `src/symmetric_integers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_symmetric_integers.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

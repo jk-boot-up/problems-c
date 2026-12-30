@@ -45,7 +45,7 @@ char *most_common_word(const char *paragraph, char *const *banned, int count) {
     StrMap skip = {0}, seen = {0};
     for (int i = 0; i < count; i++) smap_add(&skip, banned[i]);
     size_t size = strlen(paragraph) + 1;
-    char *word = malloc(size), *best = calloc(size, 1);
+    char *word = xmalloc(size), *best = xcalloc(size, 1);
     int length = 0;
     long long most = 0;
     for (size_t i = 0; i < size; i++) { /* the '\0' ends the last word */

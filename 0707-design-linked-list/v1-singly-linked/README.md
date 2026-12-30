@@ -30,6 +30,7 @@ get(1) → 2, deleteAtIndex(1), get(1) → 3
 |------|----------|
 | `src/my_linked_list.h` | Interface, with who frees what |
 | `src/my_linked_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_my_linked_list.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

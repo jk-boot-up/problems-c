@@ -31,6 +31,7 @@ alphabetically later); pop when the size exceeds `k`. Pop all and reverse.
 |------|----------|
 | `src/top_k_frequent_words.h` | Interface, with who frees what |
 | `src/top_k_frequent_words.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

@@ -237,6 +237,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef struct Node {
     int key, value;
     struct Node *next;
@@ -249,8 +251,8 @@ struct DesignHashMap {
 };
 
 DesignHashMap *design_hash_map_create(void) {
-    DesignHashMap *m = malloc(sizeof *m);
-    *m = (DesignHashMap){calloc(16, sizeof(Node *)), 16, 0};
+    DesignHashMap *m = xmalloc(sizeof *m);
+    *m = (DesignHashMap){xcalloc(16, sizeof(Node *)), 16, 0};
     return m;
 }
 
@@ -262,7 +264,7 @@ static Node **link_to(const DesignHashMap *m, int key) {
 }
 
 static void resize(DesignHashMap *m) {
-    DesignHashMap larger = {calloc((size_t)m-&gt;capacity * 2, sizeof(Node *)), m-&gt;capacity * 2, m-&gt;size};
+    DesignHashMap larger = {xcalloc((size_t)m-&gt;capacity * 2, sizeof(Node *)), m-&gt;capacity * 2, m-&gt;size};
     for (int i = 0; i &lt; m-&gt;capacity; i++) {
         for (Node *n = m-&gt;buckets[i], *next; n; n = next) {
             next = n-&gt;next;
@@ -280,7 +282,7 @@ void design_hash_map_put(DesignHashMap *m, int key, int value) {
         (*link)-&gt;value = value;
         return;
     }
-    *link = malloc(sizeof **link);
+    *link = xmalloc(sizeof **link);
     **link = (Node){key, value, NULL};
     if (++m-&gt;size &gt; m-&gt;capacity * 3 / 4) resize(m);
 }

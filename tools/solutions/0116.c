@@ -12,7 +12,7 @@ void connect(Node *root) {
     if (!root) return;
     int width = 1, head = 0, tail = 0; /* width of the lowest level */
     for (const Node *n = root; n->left; n = n->left) width *= 2;
-    Node **queue = malloc((size_t)(2 * width) * sizeof *queue);
+    Node **queue = xmalloc((size_t)(2 * width) * sizeof *queue);
     queue[tail++] = root;
     while (head < tail) {
         for (int level_end = tail; head < level_end; head++) {

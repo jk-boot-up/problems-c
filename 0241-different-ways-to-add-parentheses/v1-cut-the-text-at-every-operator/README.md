@@ -30,6 +30,7 @@ An expression consists of numbers and the operators `+`, `-`, `*`. Return the re
 |------|----------|
 | `src/ways_to_compute.h` | Interface, with who frees what |
 | `src/ways_to_compute.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_ways_to_compute.c` | Tests |

@@ -29,6 +29,7 @@ Convert a sorted singly linked list into a height-balanced BST.
 |------|----------|
 | `src/sorted_list_to_bst.h` | Interface, with who frees what |
 | `src/sorted_list_to_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |

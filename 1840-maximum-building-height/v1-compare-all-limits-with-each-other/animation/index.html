@@ -239,10 +239,11 @@ n = 10, restrictions = [[5,3],[2,5],[7,4],[10,3]]   → 5</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int max_building(int n, int (*restrictions)[2], int count) {
-    int r = count + 1, (*limits)[2] = malloc((size_t)r * sizeof *limits);
+    int r = count + 1, (*limits)[2] = xmalloc((size_t)r * sizeof *limits);
     limits[0][0] = 1;
     limits[0][1] = 0;
     if (count &gt; 0) memcpy(limits + 1, restrictions, (size_t)count * sizeof *limits);

@@ -31,6 +31,7 @@ Return the largest positive `k` for which both `k` and `-k` are in `nums`, or `-
 |------|----------|
 | `src/largest_with_negative.h` | Interface, with who frees what |
 | `src/largest_with_negative.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_largest_with_negative.c` | Tests |

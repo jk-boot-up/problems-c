@@ -30,6 +30,7 @@ Return the number of contiguous subarrays of `nums` that contain **exactly** `k`
 |------|----------|
 | `src/subarrays_k_distinct.h` | Interface, with who frees what |
 | `src/subarrays_k_distinct.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_subarrays_k_distinct.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

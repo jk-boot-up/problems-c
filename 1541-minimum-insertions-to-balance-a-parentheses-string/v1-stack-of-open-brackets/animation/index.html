@@ -239,8 +239,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int min_insertions(const char *s) {
-    char *open = malloc(strlen(s) + 1); /* the stack */
+    char *open = xmalloc(strlen(s) + 1); /* the stack */
     int size = 0, inserted = 0;
     for (int i = 0; s[i]; i++) {
         if (s[i] == &#x27;(&#x27;) {

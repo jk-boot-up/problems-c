@@ -25,14 +25,14 @@ struct MyCircularQueue {
 };
 
 MyCircularQueue *my_circular_queue_create(int k) {
-    MyCircularQueue *q = calloc(1, sizeof *q);
+    MyCircularQueue *q = xcalloc(1, sizeof *q);
     q->capacity = k;
     return q;
 }
 
 bool my_circular_queue_enqueue(MyCircularQueue *q, int value) {
     if (my_circular_queue_is_full(q)) return false;
-    Node *node = malloc(sizeof *node);
+    Node *node = xmalloc(sizeof *node);
     *node = (Node){value, NULL};
     if (q->size++ == 0) q->head = node;
     else q->tail->next = node;
@@ -69,7 +69,7 @@ struct MyCircularQueue {
 };
 
 MyCircularQueue *my_circular_queue_create(int k) {
-    MyCircularQueue *q = malloc(sizeof *q + (size_t)k * sizeof q->data[0]);
+    MyCircularQueue *q = xmalloc(sizeof *q + (size_t)k * sizeof q->data[0]);
     q->capacity = k;
     q->head = q->size = 0;
     return q;

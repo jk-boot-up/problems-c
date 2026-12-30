@@ -3,10 +3,11 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_distance(int n, int grid[n][n]) {
-    int *land = malloc((size_t)(n * n) * sizeof *land), size = 0, best = -1;
+    int *land = xmalloc((size_t)(n * n) * sizeof *land), size = 0, best = -1;
     for (int i = 0; i < n * n; i++) {
         if (grid[i / n][i % n] == 1) land[size++] = i;
     }

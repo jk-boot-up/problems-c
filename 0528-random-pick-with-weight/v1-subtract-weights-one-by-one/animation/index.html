@@ -237,6 +237,7 @@ w = [1,3]  → 0 about 25% of the time, 1 about 75%</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 struct WeightedPicker {
@@ -245,7 +246,7 @@ struct WeightedPicker {
 };
 
 WeightedPicker *weighted_picker_create(const int *weights, int n) {
-    WeightedPicker *picker = malloc(sizeof *picker);
+    WeightedPicker *picker = xmalloc(sizeof *picker);
     picker-&gt;total = 0;
     picker-&gt;weights = copy_ints(weights, n);
     for (int i = 0; i &lt; n; i++) picker-&gt;total += weights[i];

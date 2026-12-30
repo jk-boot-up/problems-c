@@ -3,12 +3,13 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 long long minimum_difference(const int *nums, int count) {
     int n = count / 3;
-    long long *left = malloc(((size_t)n + 1) * sizeof *left); /* sum of the smallest n of the first n + i numbers */
+    long long *left = xmalloc(((size_t)n + 1) * sizeof *left); /* sum of the smallest n of the first n + i numbers */
     long long sum = 0, best = LLONG_MAX;
     Heap chosen = {0}; /* the largest on top */
     for (int i = 0; i < 2 * n; i++) {

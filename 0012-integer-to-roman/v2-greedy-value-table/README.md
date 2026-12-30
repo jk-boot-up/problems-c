@@ -38,6 +38,7 @@ While `num` is at least the current value, append its symbol and subtract.
 |------|----------|
 | `src/integer_to_roman.h` | Interface, with who frees what |
 | `src/integer_to_roman.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_integer_to_roman.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

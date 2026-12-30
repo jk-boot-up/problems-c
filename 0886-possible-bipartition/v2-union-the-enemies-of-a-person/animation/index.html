@@ -238,6 +238,8 @@ n = 3, dislikes = [[1,2],[1,3],[2,3]] → false</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 static int find(int *parent, int x) {
     while (parent[x] != x) x = parent[x] = parent[parent[x]];
     return x;
@@ -250,7 +252,7 @@ static void add_enemy(int *parent, int *enemy, int a, int b) {
 }
 
 bool possible_bipartition(int n, int (*dislikes)[2], int count) {
-    int *parent = malloc(((size_t)n + 1) * sizeof *parent), *enemy = calloc((size_t)n + 1, sizeof *enemy);
+    int *parent = xmalloc(((size_t)n + 1) * sizeof *parent), *enemy = xcalloc((size_t)n + 1, sizeof *enemy);
     bool possible = true;
     for (int i = 0; i &lt;= n; i++) parent[i] = i;
     for (int i = 0; i &lt; count &amp;&amp; possible; i++) {

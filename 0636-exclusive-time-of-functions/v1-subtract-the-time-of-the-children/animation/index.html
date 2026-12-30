@@ -239,12 +239,14 @@ n = 1, [&quot;0:start:0&quot;,&quot;0:start:2&quot;,&quot;0:end:5&quot;,&quot;0:
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef struct {
     int id, start;
 } Call;
 
 void exclusive_time(int n, char *const *logs, int count, int *time) {
-    Call *calls = malloc((size_t)count * sizeof *calls);
+    Call *calls = xmalloc((size_t)count * sizeof *calls);
     int size = 0;
     memset(time, 0, (size_t)n * sizeof *time);
     for (int i = 0; i &lt; count; i++) {

@@ -30,6 +30,7 @@ All numbers of the matrix are different. A lucky number is the smallest in its r
 |------|----------|
 | `src/lucky_numbers.h` | Interface, with who frees what |
 | `src/lucky_numbers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_lucky_numbers.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

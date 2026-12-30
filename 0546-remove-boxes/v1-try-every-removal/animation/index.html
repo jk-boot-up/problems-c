@@ -237,10 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int remove_boxes(const int *boxes, int n) {
-    int *rest = malloc((size_t)n * sizeof *rest), best = 0;
+    int *rest = xmalloc((size_t)n * sizeof *rest), best = 0;
     for (int i = 0, j; i &lt; n; i = j) {
         for (j = i; j &lt; n &amp;&amp; boxes[j] == boxes[i];) j++;
         for (int k = 0; k &lt; i; k++) rest[k] = boxes[k];

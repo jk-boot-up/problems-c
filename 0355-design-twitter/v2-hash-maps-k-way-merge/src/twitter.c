@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "heap.h"
 #include "vec.h"
@@ -16,12 +17,12 @@ struct Twitter {
     int clock;
 };
 
-Twitter *twitter_create(void) { return calloc(1, sizeof(Twitter)); }
+Twitter *twitter_create(void) { return xcalloc(1, sizeof(Twitter)); }
 
 static User *user_of(Twitter *t, int id) {
     User *user = (User *)(intptr_t)map_get(&t->users, id, 0);
     if (!user) {
-        user = calloc(1, sizeof *user);
+        user = xcalloc(1, sizeof *user);
         map_put(&t->users, id, (long long)(intptr_t)user);
     }
     return user;

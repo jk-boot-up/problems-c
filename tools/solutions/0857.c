@@ -6,7 +6,7 @@
 double mincost_to_hire_workers(const int *quality, const int *wage, int n, int k);
 //// v1
 double mincost_to_hire_workers(const int *quality, const int *wage, int n, int k) {
-    int *available = malloc((size_t)n * sizeof *available);
+    int *available = xmalloc((size_t)n * sizeof *available);
     double best = DBL_MAX;
     for (int i = 0; i < n; i++) { /* worker i gets exactly the own wage */
         int size = 0, sum = 0;
@@ -33,7 +33,7 @@ static int by_ratio(const void *a, const void *b) {
 }
 
 double mincost_to_hire_workers(const int *quality, const int *wage, int n, int k) {
-    Worker *workers = malloc((size_t)n * sizeof *workers);
+    Worker *workers = xmalloc((size_t)n * sizeof *workers);
     for (int i = 0; i < n; i++) workers[i] = (Worker){(double)wage[i] / quality[i], quality[i]};
     qsort(workers, (size_t)n, sizeof *workers, by_ratio);
     Heap hired = {0}; /* the largest quality on top */

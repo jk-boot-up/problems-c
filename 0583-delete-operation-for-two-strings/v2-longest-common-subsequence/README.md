@@ -32,6 +32,7 @@ length with the standard table (`dp[i][j] = dp[i-1][j-1] + 1` on a match, else t
 |------|----------|
 | `src/delete_operation_two_strings.h` | Interface, with who frees what |
 | `src/delete_operation_two_strings.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_delete_operation_two_strings.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

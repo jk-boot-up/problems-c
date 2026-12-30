@@ -30,6 +30,7 @@ The numbers from 1 to `n` are grouped by their digit sum. Return how many groups
 |------|----------|
 | `src/largest_digit_sum_groups.h` | Interface, with who frees what |
 | `src/largest_digit_sum_groups.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_largest_digit_sum_groups.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

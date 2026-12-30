@@ -237,11 +237,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;list_node.h&quot;
 
 int *next_larger_nodes(const ListNode *head, int *size) {
     *size = list_length(head);
-    int *answer = calloc((size_t)*size + 1, sizeof *answer), i = 0;
+    int *answer = xcalloc((size_t)*size + 1, sizeof *answer), i = 0;
     for (const ListNode *a = head; a; a = a-&gt;next, i++) {
         const ListNode *b = a-&gt;next;
         while (b &amp;&amp; b-&gt;val &lt;= a-&gt;val) b = b-&gt;next;

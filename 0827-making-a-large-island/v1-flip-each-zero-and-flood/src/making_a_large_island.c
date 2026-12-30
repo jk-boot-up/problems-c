@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static int count(int n, int g[n][n], int r, int c, bool seen[n][n]) {
@@ -14,7 +15,7 @@ static int count(int n, int g[n][n], int r, int c, bool seen[n][n]) {
 }
 
 int largest_island(int n, int grid[n][n]) {
-    bool (*seen)[n] = malloc((size_t)n * sizeof *seen);
+    bool (*seen)[n] = xmalloc((size_t)n * sizeof *seen);
     int best = 0;
     for (int r = 0; r < n; r++) {
         for (int c = 0; c < n; c++) {

@@ -30,6 +30,7 @@
 |------|----------|
 | `src/brick_wall.h` | Interface, with who frees what |
 | `src/brick_wall.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_brick_wall.c` | Tests |

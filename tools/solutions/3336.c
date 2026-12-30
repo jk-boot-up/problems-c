@@ -24,8 +24,8 @@ int subsequence_pair_count(const int *nums, int n) {
     int max = 0;
     for (int i = 0; i < n; i++) max = imax(max, nums[i]);
     size_t size = (size_t)max + 1;
-    int (*ways)[max + 1] = calloc(size, sizeof *ways), (*next)[max + 1] = malloc(size * sizeof *next);
-    int *g = malloc(size * sizeof *g); /* gcd of each number and the current one */
+    int (*ways)[max + 1] = xcalloc(size, sizeof *ways), (*next)[max + 1] = xmalloc(size * sizeof *next);
+    int *g = xmalloc(size * sizeof *g); /* gcd of each number and the current one */
     ways[0][0] = 1;
     for (int i = 0; i < n; i++) {
         for (int a = 0; a <= max; a++) g[a] = gcd(a, nums[i]);

@@ -3,11 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int num_ways(char *const *words, int count, const char *target) {
     int size = (int)strlen(target);
-    long long *ways = calloc((size_t)size + 1, sizeof *ways); /* ways[j]: for the first j letters */
+    long long *ways = xcalloc((size_t)size + 1, sizeof *ways); /* ways[j]: for the first j letters */
     ways[0] = 1;
     for (int column = 0; words[0][column]; column++) {
         int letters[26] = {0};

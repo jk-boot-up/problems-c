@@ -13,7 +13,7 @@ struct ParkingSystem {
 };
 
 ParkingSystem *parking_system_create(int big, int medium, int small) {
-    ParkingSystem *p = malloc(sizeof *p);
+    ParkingSystem *p = xmalloc(sizeof *p);
     *p = (ParkingSystem){.capacity = {0, big, medium, small}};
     return p;
 }
@@ -36,7 +36,7 @@ struct ParkingSystem {
 };
 
 ParkingSystem *parking_system_create(int big, int medium, int small) {
-    ParkingSystem *p = malloc(sizeof *p);
+    ParkingSystem *p = xmalloc(sizeof *p);
     *p = (ParkingSystem){{0, big, medium, small}};
     return p;
 }

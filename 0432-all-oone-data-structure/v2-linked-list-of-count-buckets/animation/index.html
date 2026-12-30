@@ -238,6 +238,7 @@ inc(&quot;leet&quot;), getMaxKey() → &quot;hello&quot;, getMinKey() → &quot;
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 
@@ -262,13 +263,13 @@ struct AllOne {
 };
 
 AllOne *all_one_create(void) {
-    AllOne *a = calloc(1, sizeof *a);
+    AllOne *a = xcalloc(1, sizeof *a);
     a-&gt;ends.prev = a-&gt;ends.next = &amp;a-&gt;ends;
     return a;
 }
 
 static Bucket *insert_after(Bucket *left, int count) {
-    Bucket *b = malloc(sizeof *b);
+    Bucket *b = xmalloc(sizeof *b);
     *b = (Bucket){count, NULL, left, left-&gt;next};
     left-&gt;next-&gt;prev = b;
     left-&gt;next = b;
@@ -298,7 +299,7 @@ void all_one_inc(AllOne *a, const char *key) {
     Key *k = (Key *)(intptr_t)smap_get(&amp;a-&gt;where, key, 0);
     bool is_new = !k;
     if (is_new) {
-        k = malloc(sizeof *k);
+        k = xmalloc(sizeof *k);
         k-&gt;text = copy_str(key);
         smap_put(&amp;a-&gt;where, key, (intptr_t)k);
     }

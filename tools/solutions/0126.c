@@ -15,7 +15,7 @@ static bool one_apart(const char *a, const char *b) {
 StrVec find_ladders(const char *begin_word, const char *end_word, char *const *words, int n) {
     size_t length = strlen(begin_word);
     StrVec level = {0}, ladders = {0};
-    int *used = calloc((size_t)n, sizeof *used); /* the level in which each word was used, or 0 */
+    int *used = xcalloc((size_t)n, sizeof *used); /* the level in which each word was used, or 0 */
     for (int i = 0; i < n; i++) used[i] = strcmp(words[i], begin_word) == 0 ? -1 : 0;
     strvec_push(&level, copy_str(begin_word));
     for (int depth = 1; level.len > 0 && ladders.len == 0; depth++) {
@@ -87,13 +87,13 @@ static void walk_back(const Graph *g, Vec *path, StrVec *ladders) {
 
 StrVec find_ladders(const char *begin_word, const char *end_word, char *const *words, int n) {
     StrVec ladders = {0};
-    Graph g = {.words = malloc(((size_t)n + 1) * sizeof *g.words), .distance = malloc(((size_t)n + 1) * sizeof *g.distance)};
+    Graph g = {.words = xmalloc(((size_t)n + 1) * sizeof *g.words), .distance = xmalloc(((size_t)n + 1) * sizeof *g.distance)};
     for (int i = 0; i <= n; i++) {
         g.words[i] = i < n ? words[i] : begin_word;
         g.distance[i] = i < n ? -1 : 0;
         smap_put(&g.index, g.words[i], i);
     }
-    int end = (int)smap_get(&g.index, end_word, -1), tail = 0, *queue = malloc(((size_t)n + 1) * sizeof *queue);
+    int end = (int)smap_get(&g.index, end_word, -1), tail = 0, *queue = xmalloc(((size_t)n + 1) * sizeof *queue);
     queue[tail++] = n;
     for (int head = 0; end >= 0 && head < tail && g.distance[end] < 0; head++) {
         Vec near = neighbours(&g, queue[head]);

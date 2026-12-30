@@ -30,6 +30,7 @@ Given `k` sorted lists, return the smallest range `[a, b]` containing at least o
 |------|----------|
 | `src/smallest_range_k_lists.h` | Interface, with who frees what |
 | `src/smallest_range_k_lists.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_smallest_range_k_lists.c` | Tests |

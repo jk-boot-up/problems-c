@@ -19,7 +19,7 @@ static int deepest_coin(const Vec *graph, const int *coins, int x, int parent, i
 }
 
 int collect_the_coins(const int *coins, int n, int (*edges)[2]) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < n - 1; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);
@@ -36,8 +36,8 @@ int collect_the_coins(const int *coins, int n, int (*edges)[2]) {
 }
 //// v2
 int collect_the_coins(const int *coins, int n, int (*edges)[2]) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
-    int *degree = calloc((size_t)n, sizeof *degree), left = n - 1; /* left: number of edges */
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
+    int *degree = xcalloc((size_t)n, sizeof *degree), left = n - 1; /* left: number of edges */
     for (int i = 0; i < n - 1; i++) {
         int a = edges[i][0], b = edges[i][1];
         vec_push(&graph[a], b);
@@ -45,7 +45,7 @@ int collect_the_coins(const int *coins, int n, int (*edges)[2]) {
         degree[a]++;
         degree[b]++;
     }
-    int *leaves = malloc((size_t)n * sizeof *leaves), size = 0;
+    int *leaves = xmalloc((size_t)n * sizeof *leaves), size = 0;
     for (int i = 0; i < n; i++) {
         if (degree[i] == 1 && coins[i] == 0) leaves[size++] = i;
     }

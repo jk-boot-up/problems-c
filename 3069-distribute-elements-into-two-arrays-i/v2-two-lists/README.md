@@ -30,6 +30,7 @@ The first number goes to `arr1`, the second to `arr2`. Every further number goes
 |------|----------|
 | `src/distribute_elements.h` | Interface, with who frees what |
 | `src/distribute_elements.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_distribute_elements.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

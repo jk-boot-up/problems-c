@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 typedef struct {
@@ -258,8 +259,8 @@ static int best(State *s, int i, int zeros, int ones) {
 
 int find_max_form(char *const *strs, int count, int m, int n) {
     State s = {.count = count, .m = m, .n = n};
-    s.weight = calloc((size_t)count, sizeof *s.weight);
-    s.memo = calloc((size_t)(count * (m + 1) * (n + 1)), sizeof *s.memo);
+    s.weight = xcalloc((size_t)count, sizeof *s.weight);
+    s.memo = xcalloc((size_t)(count * (m + 1) * (n + 1)), sizeof *s.memo);
     for (int i = 0; i &lt; count; i++) {
         for (const char *c = strs[i]; *c; c++) s.weight[i][*c - &#x27;0&#x27;]++;
     }

@@ -6,7 +6,7 @@
 bool validate_stack_sequences(int *pushed, const int *popped, int n);
 //// v1
 bool validate_stack_sequences(int *pushed, const int *popped, int n) {
-    int *stack = malloc((size_t)n * sizeof *stack), size = 0, next = 0;
+    int *stack = xmalloc((size_t)n * sizeof *stack), size = 0, next = 0;
     for (int i = 0; i < n; i++) {
         stack[size++] = pushed[i];
         while (size > 0 && stack[size - 1] == popped[next]) {

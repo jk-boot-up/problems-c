@@ -32,6 +32,7 @@ bottom-right moving in any of the 8 directions through open cells, or `-1`.
 |------|----------|
 | `src/shortest_path_binary_matrix.h` | Interface, with who frees what |
 | `src/shortest_path_binary_matrix.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_shortest_path_binary_matrix.c` | Tests |

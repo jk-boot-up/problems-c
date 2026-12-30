@@ -13,7 +13,7 @@ void full_bloom_flowers(int (*flowers)[2], int n, const int *people, int count, 
 }
 //// v2
 void full_bloom_flowers(int (*flowers)[2], int n, const int *people, int count, int *answer) {
-    int (*change)[2] = malloc(2 * (size_t)n * sizeof *change), open = 0; /* {day, difference} */
+    int (*change)[2] = xmalloc(2 * (size_t)n * sizeof *change), open = 0; /* {day, difference} */
     for (int i = 0; i < n; i++) {
         change[2 * i][0] = flowers[i][0];
         change[2 * i][1] = 1;
@@ -44,7 +44,7 @@ static int below(const int *sorted, int n, int x) {
 }
 
 void full_bloom_flowers(int (*flowers)[2], int n, const int *people, int count, int *answer) {
-    int *starts = malloc((size_t)n * sizeof *starts), *ends = malloc((size_t)n * sizeof *ends);
+    int *starts = xmalloc((size_t)n * sizeof *starts), *ends = xmalloc((size_t)n * sizeof *ends);
     for (int i = 0; i < n; i++) {
         starts[i] = flowers[i][0];
         ends[i] = flowers[i][1];

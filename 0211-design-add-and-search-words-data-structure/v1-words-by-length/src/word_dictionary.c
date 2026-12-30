@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -13,7 +14,7 @@ struct WordDictionary {
     StrVec by_length[MAX_LENGTH + 1];
 };
 
-WordDictionary *word_dictionary_create(void) { return calloc(1, sizeof(WordDictionary)); }
+WordDictionary *word_dictionary_create(void) { return xcalloc(1, sizeof(WordDictionary)); }
 
 void word_dictionary_add_word(WordDictionary *d, const char *word) {
     strvec_push(&d->by_length[strlen(word)], copy_str(word));

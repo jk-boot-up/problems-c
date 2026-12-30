@@ -30,6 +30,7 @@ from `e + 1`. Reaching the end records the path.
 |------|----------|
 | `src/palindrome_partitioning.h` | Interface, with who frees what |
 | `src/palindrome_partitioning.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_palindrome_partitioning.c` | Tests |

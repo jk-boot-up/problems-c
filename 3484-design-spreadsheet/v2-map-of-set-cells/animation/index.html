@@ -241,6 +241,7 @@ resetCell(&quot;A1&quot;), getValue(&quot;=A1+B2&quot;) → 15</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 
@@ -250,7 +251,7 @@ struct Spreadsheet {
 
 Spreadsheet *spreadsheet_create(int rows) {
     (void)rows;
-    return calloc(1, sizeof(Spreadsheet));
+    return xcalloc(1, sizeof(Spreadsheet));
 }
 
 void spreadsheet_set_cell(Spreadsheet *s, const char *cell, int value) { smap_put(&amp;s-&gt;cells, cell, value); }

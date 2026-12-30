@@ -3,8 +3,10 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int max_operations(const int *nums, int n, int k) {
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     int pairs = 0;
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n && !used[i]; j++) {

@@ -236,6 +236,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 static int ways(int n, int *memo) {
     if (n &lt;= 1) return 1;
     if (memo[n] == 0) memo[n] = ways(n - 1, memo) + ways(n - 2, memo);
@@ -243,7 +245,7 @@ static int ways(int n, int *memo) {
 }
 
 int climb_stairs(int n) {
-    int *memo = calloc((size_t)n + 1, sizeof *memo);
+    int *memo = xcalloc((size_t)n + 1, sizeof *memo);
     int result = ways(n, memo);
     free(memo);
     return result;

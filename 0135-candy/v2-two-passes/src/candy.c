@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int candy(const int *ratings, int n) {
-    int *candies = malloc((size_t)n * sizeof *candies);
+    int *candies = xmalloc((size_t)n * sizeof *candies);
     for (int i = 0; i < n; i++) {
         candies[i] = i > 0 && ratings[i] > ratings[i - 1] ? candies[i - 1] + 1 : 1;
     }

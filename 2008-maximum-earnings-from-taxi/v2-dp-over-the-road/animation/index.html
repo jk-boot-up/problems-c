@@ -237,13 +237,14 @@ n = 20, [[1,6,1],[3,10,2],[10,12,3],[11,12,2],[12,15,2],[13,18,1]] → 20</code>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 long long max_taxi_earnings(int n, int (*rides)[3], int count) {
-    Vec *ending = calloc((size_t)n + 1, sizeof *ending); /* the rides that end at each point */
+    Vec *ending = xcalloc((size_t)n + 1, sizeof *ending); /* the rides that end at each point */
     for (int i = 0; i &lt; count; i++) vec_push(&amp;ending[rides[i][1]], i);
-    long long *best = calloc((size_t)n + 1, sizeof *best);
+    long long *best = xcalloc((size_t)n + 1, sizeof *best);
     for (int p = 1; p &lt;= n; p++) {
         best[p] = best[p - 1];
         for (int i = 0; i &lt; ending[p].len; i++) {

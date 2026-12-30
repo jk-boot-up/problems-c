@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 void get_order(int (*tasks)[2], int n, int *order) {
-    int (*arrivals)[2] = malloc((size_t)n * sizeof *arrivals), next = 0; /* {time, index} */
+    int (*arrivals)[2] = xmalloc((size_t)n * sizeof *arrivals), next = 0; /* {time, index} */
     for (int i = 0; i < n; i++) {
         arrivals[i][0] = tasks[i][0];
         arrivals[i][1] = i;

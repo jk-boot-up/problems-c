@@ -22,7 +22,7 @@ int count_squares(int m, int n, int matrix[m][n]) {
 }
 //// v2
 int count_squares(int m, int n, int matrix[m][n]) {
-    int *side = calloc((size_t)n + 1, sizeof *side), total = 0; /* largest square that ends in each cell of a row */
+    int *side = xcalloc((size_t)n + 1, sizeof *side), total = 0; /* largest square that ends in each cell of a row */
     for (int r = 0; r < m; r++) {
         int diagonal = 0;
         for (int c = 1; c <= n; c++) {

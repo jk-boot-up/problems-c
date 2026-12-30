@@ -4,7 +4,7 @@ ListNode *odd_even_list(ListNode *head);
 //// v1
 ListNode *odd_even_list(ListNode *head) {
     int n = list_length(head), k = 0;
-    ListNode **nodes = malloc((size_t)n * sizeof *nodes);
+    ListNode **nodes = xmalloc((size_t)n * sizeof *nodes);
     for (ListNode *node = head; node; node = node->next) nodes[k++] = node;
     ListNode dummy = {0, NULL}, *tail = &dummy;
     for (int start = 0; start < 2; start++) {

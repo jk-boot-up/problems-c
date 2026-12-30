@@ -33,6 +33,7 @@ distance. So the node with the highest known probability is final when it is pop
 |------|----------|
 | `src/max_probability_path.h` | Interface, with who frees what |
 | `src/max_probability_path.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_max_probability_path.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

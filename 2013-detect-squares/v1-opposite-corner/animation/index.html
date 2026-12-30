@@ -237,6 +237,7 @@ add (11,2): count(11,10) → 2</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;vec.h&quot;
 
@@ -245,7 +246,7 @@ struct DetectSquares {
     HashMap at; /* the same number -&gt; how often */
 };
 
-DetectSquares *detect_squares_create(void) { return calloc(1, sizeof(DetectSquares)); }
+DetectSquares *detect_squares_create(void) { return xcalloc(1, sizeof(DetectSquares)); }
 
 void detect_squares_add(DetectSquares *d, const int point[2]) {
     int key = 1001 * point[0] + point[1];

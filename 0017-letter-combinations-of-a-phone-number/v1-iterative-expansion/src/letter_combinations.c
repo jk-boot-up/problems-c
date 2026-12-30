@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -16,7 +17,7 @@ StrVec letter_combinations(const char *digits) {
         StrVec next = {0};
         for (int i = 0; i < partial.len; i++) {
             for (const char *c = KEYS[digits[length] - '0']; *c; c++) {
-                char *longer = malloc((size_t)length + 2);
+                char *longer = xmalloc((size_t)length + 2);
                 memcpy(longer, partial.data[i], (size_t)length);
                 longer[length] = *c;
                 longer[length + 1] = '\0';

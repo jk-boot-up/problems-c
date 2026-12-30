@@ -31,6 +31,7 @@ Return the sum of all divisors of those numbers in `nums` that have exactly four
 |------|----------|
 | `src/four_divisors.h` | Interface, with who frees what |
 | `src/four_divisors.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_four_divisors.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

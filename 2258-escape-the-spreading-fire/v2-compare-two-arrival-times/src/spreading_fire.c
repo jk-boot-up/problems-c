@@ -3,11 +3,13 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 /* Writes the minute at which the fire, or the person, reaches each cell to time, or -1. */
 static void measure(int m, int n, int grid[m][n], bool fire, int time[m][n]) {
-    int *queue = malloc((size_t)(m * n) * sizeof *queue), tail = 0; /* cells as r * n + c */
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue), tail = 0; /* cells as r * n + c */
     for (int i = 0; i < m * n; i++) {
         bool start = fire ? grid[i / n][i % n] == 1 : i == 0;
         time[i / n][i % n] = start ? 0 : -1;
@@ -37,7 +39,7 @@ static int waiting_time(int m, int n, int fire[m][n], int person[m][n]) {
 }
 
 int maximum_minutes(int m, int n, int grid[m][n]) {
-    int (*fire)[n] = malloc((size_t)m * sizeof *fire), (*person)[n] = malloc((size_t)m * sizeof *person);
+    int (*fire)[n] = xmalloc((size_t)m * sizeof *fire), (*person)[n] = xmalloc((size_t)m * sizeof *person);
     measure(m, n, grid, true, fire);
     measure(m, n, grid, false, person);
     int result = waiting_time(m, n, fire, person);

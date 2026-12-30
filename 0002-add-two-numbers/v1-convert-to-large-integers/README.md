@@ -37,6 +37,7 @@ Output: 8 → 9 → 0 → 0 → 1
 |------|----------|
 | `src/add_two_numbers.h` | Interface, with who frees what |
 | `src/add_two_numbers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_add_two_numbers.c` | Tests |

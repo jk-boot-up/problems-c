@@ -238,6 +238,7 @@ Output: [&quot;eat&quot;,&quot;oath&quot;]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -270,12 +271,12 @@ static void dfs(int m, int n, char board[m][n + 1], int r, int c, const Node *pa
 }
 
 StrVec find_words(int m, int n, char board[m][n + 1], char *const *words, int count) {
-    Node *root = calloc(1, sizeof *root);
+    Node *root = xcalloc(1, sizeof *root);
     for (int i = 0; i &lt; count; i++) {
         Node *node = root;
         for (const char *c = words[i]; *c; c++) {
             Node **child = &amp;node-&gt;children[*c - &#x27;a&#x27;];
-            if (!*child) *child = calloc(1, sizeof **child);
+            if (!*child) *child = xcalloc(1, sizeof **child);
             node = *child;
         }
         node-&gt;word = words[i];

@@ -31,6 +31,7 @@ In the grid, 1 is the start, 2 the end, 0 a free cell and -1 an obstacle. Return
 |------|----------|
 | `src/unique_paths_three.h` | Interface, with who frees what |
 | `src/unique_paths_three.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_unique_paths_three.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

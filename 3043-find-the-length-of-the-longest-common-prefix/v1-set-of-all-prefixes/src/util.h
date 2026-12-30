@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 static inline int imin(int a, int b) { return a < b ? a : b; }
 static inline int imax(int a, int b) { return a > b ? a : b; }
 static inline long long lmin(long long a, long long b) { return a < b ? a : b; }
@@ -41,14 +43,14 @@ static inline void sort_ints(int *a, int n) {
 }
 
 static inline int *copy_ints(const int *a, int n) {
-    int *out = malloc((size_t)(n > 0 ? n : 1) * sizeof *out);
+    int *out = xmalloc((size_t)(n > 0 ? n : 1) * sizeof *out);
     if (n > 0) memcpy(out, a, (size_t)n * sizeof *out);
     return out;
 }
 
 static inline char *copy_mem(const char *s, int n) {
-    char *out = malloc((size_t)n + 1);
-    memcpy(out, s, (size_t)n);
+    char *out = xmalloc((size_t)n + 1);
+    if (n > 0) memcpy(out, s, (size_t)n);
     out[n] = '\0';
     return out;
 }

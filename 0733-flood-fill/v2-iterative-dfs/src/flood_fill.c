@@ -2,12 +2,14 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 void flood_fill(int m, int n, int image[m][n], int sr, int sc, int color) {
     int old = image[sr][sc], size = 0;
     if (old == color) return;
-    int *stack = malloc((size_t)(m * n) * sizeof *stack);
+    int *stack = xmalloc((size_t)(m * n) * sizeof *stack);
     image[sr][sc] = color;
     stack[size++] = sr * n + sc;
     while (size > 0) {

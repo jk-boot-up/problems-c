@@ -31,6 +31,7 @@ the minimum; pair it with the `k - 1` largest `nums1` values from earlier pairs,
 |------|----------|
 | `src/maximum_subsequence_score.h` | Interface, with who frees what |
 | `src/maximum_subsequence_score.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_subsequence_score.c` | Tests |

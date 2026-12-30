@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 #define LEVELS 16
 
 typedef struct Node {
@@ -15,14 +17,14 @@ struct Skiplist {
 };
 
 static Node *create_node(int val, int height) {
-    Node *node = calloc(1, sizeof *node + (size_t)height * sizeof node->next[0]);
+    Node *node = xcalloc(1, sizeof *node + (size_t)height * sizeof node->next[0]);
     node->val = val;
     node->height = height;
     return node;
 }
 
 Skiplist *skiplist_create(void) {
-    Skiplist *list = malloc(sizeof *list);
+    Skiplist *list = xmalloc(sizeof *list);
     list->head = create_node(-1, LEVELS);
     return list;
 }

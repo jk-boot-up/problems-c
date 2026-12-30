@@ -241,8 +241,10 @@ Output: 6   (4 + 13 / 5)</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int eval_rpn(char *const *tokens, int n) {
-    int *stack = malloc((size_t)n * sizeof *stack), top = 0;
+    int *stack = xmalloc((size_t)n * sizeof *stack), top = 0;
     for (int i = 0; i &lt; n; i++) {
         const char *t = tokens[i];
         if (t[1] != &#x27;\0&#x27; || !strchr(&quot;+-*/&quot;, t[0])) { /* a number */

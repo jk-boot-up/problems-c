@@ -238,11 +238,12 @@ points = [[1,0],[2,1]], angle = 13, location = [1,1]       → 1</code></pre>
 #include &lt;math.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int visible_points(int (*points)[2], int n, int angle, int x, int y) {
     const double pi = acos(-1);
-    double *direction = malloc((size_t)n * sizeof *direction); /* in degrees */
+    double *direction = xmalloc((size_t)n * sizeof *direction); /* in degrees */
     int size = 0, best = 0;
     for (int i = 0; i &lt; n; i++) {
         int dx = points[i][0] - x, dy = points[i][1] - y;

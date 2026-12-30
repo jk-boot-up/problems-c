@@ -30,6 +30,7 @@ A binary string has dominant ones if its number of ones is at least the square o
 |------|----------|
 | `src/dominant_ones.h` | Interface, with who frees what |
 | `src/dominant_ones.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_dominant_ones.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

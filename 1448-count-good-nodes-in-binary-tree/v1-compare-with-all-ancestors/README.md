@@ -29,6 +29,7 @@ A node is **good** if no node on the path from the root to it has a greater valu
 |------|----------|
 | `src/count_good_nodes.h` | Interface, with who frees what |
 | `src/count_good_nodes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_count_good_nodes.c` | Tests |

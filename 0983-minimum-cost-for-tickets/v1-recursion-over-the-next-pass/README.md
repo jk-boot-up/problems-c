@@ -30,6 +30,7 @@ days = [1,2,3,4,5,6,7,8,9,10,30,31], costs = [2,7,15]    → 17
 |------|----------|
 | `src/min_cost_for_tickets.h` | Interface, with who frees what |
 | `src/min_cost_for_tickets.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_cost_for_tickets.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -21,7 +21,7 @@ int max_profit(const int *prices, int n) {
 }
 //// v2
 int max_profit(const int *prices, int n) {
-    int *before = calloc((size_t)n, sizeof *before); /* before[i] = best trade up to day i */
+    int *before = xcalloc((size_t)n, sizeof *before); /* before[i] = best trade up to day i */
     int lowest = prices[0];
     for (int i = 1; i < n; i++) {
         lowest = imin(lowest, prices[i]);

@@ -29,6 +29,7 @@ For each `nums[i]`, return how many other values in `nums` are strictly smaller.
 |------|----------|
 | `src/smaller_than_current.h` | Interface, with who frees what |
 | `src/smaller_than_current.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_smaller_than_current.c` | Tests |

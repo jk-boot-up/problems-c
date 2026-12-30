@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Orders by rising end, then by falling start. */
@@ -12,7 +13,7 @@ static int cmp_interval(const void *a, const void *b) {
 }
 
 int intersection_size_two(int (*intervals)[2], int n) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted), size = 0;
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted), size = 0;
     int second = -1, last = -1; /* the two largest chosen points */
     memcpy(sorted, intervals, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_interval);

@@ -21,7 +21,7 @@ static void sink(int m, int n, int g[m][n], int start, int *stack) {
 }
 
 int closed_island(int m, int n, int grid[m][n]) {
-    int (*g)[n] = malloc((size_t)m * sizeof *g), *stack = malloc((size_t)(m * n) * sizeof *stack), count = 0;
+    int (*g)[n] = xmalloc((size_t)m * sizeof *g), *stack = xmalloc((size_t)(m * n) * sizeof *stack), count = 0;
     memcpy(g, grid, (size_t)m * sizeof *g);
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {

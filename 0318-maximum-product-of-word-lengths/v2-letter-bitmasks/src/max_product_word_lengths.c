@@ -3,10 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_product(char *const *words, int n) {
-    int *mask = calloc((size_t)n, sizeof *mask), best = 0; /* one bit per letter of a word */
+    int *mask = xcalloc((size_t)n, sizeof *mask), best = 0; /* one bit per letter of a word */
     for (int i = 0; i < n; i++) {
         for (const char *c = words[i]; *c; c++) mask[i] |= 1 << (*c - 'a');
     }

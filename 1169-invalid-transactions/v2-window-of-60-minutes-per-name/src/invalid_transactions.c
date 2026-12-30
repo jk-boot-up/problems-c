@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -34,7 +35,7 @@ static void check_person(const Transaction *all, int n, StrVec *invalid) {
 }
 
 StrVec invalid_transactions(char *const *transactions, int n) {
-    Transaction *all = malloc((size_t)n * sizeof *all);
+    Transaction *all = xmalloc((size_t)n * sizeof *all);
     StrVec invalid = {0};
     for (int i = 0; i < n; i++) {
         all[i].line = transactions[i];

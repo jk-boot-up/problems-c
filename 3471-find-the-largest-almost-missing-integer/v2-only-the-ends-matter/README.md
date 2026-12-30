@@ -31,6 +31,7 @@ A number is almost missing if it occurs in exactly one subarray of length `k`. R
 |------|----------|
 | `src/almost_missing.h` | Interface, with who frees what |
 | `src/almost_missing.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_almost_missing.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

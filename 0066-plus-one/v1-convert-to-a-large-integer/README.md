@@ -29,6 +29,7 @@ A large integer is given as an array of `digits` (most significant first, no lea
 |------|----------|
 | `src/plus_one.h` | Interface, with who frees what |
 | `src/plus_one.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_plus_one.c` | Tests |

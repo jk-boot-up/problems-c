@@ -41,6 +41,7 @@ Output: [0,0,9,0,0]
 |------|----------|
 | `src/product_except_self.h` | Interface, with who frees what |
 | `src/product_except_self.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_product_except_self.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

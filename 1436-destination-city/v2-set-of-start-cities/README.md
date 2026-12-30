@@ -29,6 +29,7 @@ Each entry `[a, b]` is a direct path from city `a` to city `b`; together they fo
 |------|----------|
 | `src/destination_city.h` | Interface, with who frees what |
 | `src/destination_city.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_destination_city.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

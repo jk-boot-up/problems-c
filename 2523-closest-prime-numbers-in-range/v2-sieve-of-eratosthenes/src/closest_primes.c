@@ -3,10 +3,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 void closest_primes(int left, int right, int out[2]) {
-    bool *composite = calloc((size_t)right + 1, sizeof *composite);
+    bool *composite = xcalloc((size_t)right + 1, sizeof *composite);
     for (int p = 2; p * p <= right; p++) {
         if (composite[p]) continue;
         for (int m = p * p; m <= right; m += p) composite[m] = true;

@@ -239,11 +239,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;heap.h&quot;
 
 int min_cost(int m, int n, int grid[m][n]) {
     static const int MOVES[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
-    bool *done = calloc((size_t)(m * n), sizeof *done);
+    bool *done = xcalloc((size_t)(m * n), sizeof *done);
     Heap heap = {0}; /* cost and cell */
     HeapItem item = {0};
     heap_push(&amp;heap, 0, 0, 0);

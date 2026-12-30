@@ -32,6 +32,7 @@ reaches `b`. After all `k`, each query is a lookup.
 |------|----------|
 | `src/course_schedule_iv.h` | Interface, with who frees what |
 | `src/course_schedule_iv.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_course_schedule_iv.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

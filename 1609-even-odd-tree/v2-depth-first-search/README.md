@@ -36,6 +36,7 @@ Return whether the tree is Even-Odd.
 |------|----------|
 | `src/even_odd_tree.h` | Interface, with who frees what |
 | `src/even_odd_tree.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_even_odd_tree.c` | Tests |

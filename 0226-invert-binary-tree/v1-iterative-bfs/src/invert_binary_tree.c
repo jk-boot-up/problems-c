@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 TreeNode *invert_tree(TreeNode *root) {
     if (!root) return NULL;
-    TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     queue[tail++] = root;
     while (head < tail) {

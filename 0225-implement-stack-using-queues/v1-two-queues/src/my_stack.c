@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 struct MyStack {
@@ -10,7 +11,7 @@ struct MyStack {
     int top;
 };
 
-MyStack *my_stack_create(void) { return calloc(1, sizeof(MyStack)); }
+MyStack *my_stack_create(void) { return xcalloc(1, sizeof(MyStack)); }
 
 void my_stack_push(MyStack *s, int x) {
     vec_push(&s->queue, x);

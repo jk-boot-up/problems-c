@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 /* The values of one index: values.data[i] holds from the snapshot ids.data[i] on. */
@@ -249,7 +250,7 @@ struct SnapshotArray {
 };
 
 SnapshotArray *snapshot_array_create(int length) {
-    SnapshotArray *a = calloc(1, sizeof *a + (size_t)length * sizeof(History));
+    SnapshotArray *a = xcalloc(1, sizeof *a + (size_t)length * sizeof(History));
     a-&gt;length = length;
     return a;
 }

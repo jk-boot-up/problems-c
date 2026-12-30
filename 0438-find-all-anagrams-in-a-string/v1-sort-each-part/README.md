@@ -30,6 +30,7 @@ s = "abab", p = "ab"        → [0,1,2]
 |------|----------|
 | `src/find_all_anagrams.h` | Interface, with who frees what |
 | `src/find_all_anagrams.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_find_all_anagrams.c` | Tests |

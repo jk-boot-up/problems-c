@@ -8,7 +8,7 @@ int max_sum(const int *nums1, int m, const int *nums2, int n);
 int max_sum(const int *nums1, int m, const int *nums2, int n) {
     HashMap place = {0}; /* value -> index in nums2 */
     for (int j = 0; j < n; j++) map_put(&place, nums2[j], j);
-    long long *a = calloc((size_t)m + 1, sizeof *a), *b = calloc((size_t)n + 1, sizeof *b); /* best sum from each index on */
+    long long *a = xcalloc((size_t)m + 1, sizeof *a), *b = xcalloc((size_t)n + 1, sizeof *b); /* best sum from each index on */
     int j = n - 1;
     for (int i = m - 1; i >= 0; i--) {
         int partner = (int)map_get(&place, nums1[i], -1);

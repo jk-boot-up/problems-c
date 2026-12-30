@@ -3,7 +3,7 @@
 void game_of_life(int m, int n, int board[m][n]);
 //// v1
 void game_of_life(int m, int n, int board[m][n]) {
-    int (*old)[n] = malloc((size_t)m * sizeof *old);
+    int (*old)[n] = xmalloc((size_t)m * sizeof *old);
     memcpy(old, board, (size_t)m * sizeof *old);
     for (int i = 0; i < m; i++) {
         for (int j = 0; j < n; j++) {

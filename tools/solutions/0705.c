@@ -20,7 +20,7 @@ static int find(const MyHashSet *s, int key) {
     return i;
 }
 
-MyHashSet *my_hash_set_create(void) { return calloc(1, sizeof(MyHashSet)); }
+MyHashSet *my_hash_set_create(void) { return xcalloc(1, sizeof(MyHashSet)); }
 
 void my_hash_set_add(MyHashSet *s, int key) {
     if (find(s, key) < 0) vec_push(&s->keys, key);
@@ -58,7 +58,7 @@ static unsigned index_of(int key, unsigned capacity) {
 
 static void resize(MyHashSet *s) {
     unsigned capacity = 2 * s->capacity;
-    Node **buckets = calloc(capacity, sizeof *buckets);
+    Node **buckets = xcalloc(capacity, sizeof *buckets);
     for (unsigned b = 0; b < s->capacity; b++) {
         for (Node *n = s->buckets[b], *next; n; n = next) {
             next = n->next;
@@ -73,14 +73,14 @@ static void resize(MyHashSet *s) {
 }
 
 MyHashSet *my_hash_set_create(void) {
-    MyHashSet *s = malloc(sizeof *s);
-    *s = (MyHashSet){calloc(16, sizeof(Node *)), 16, 0};
+    MyHashSet *s = xmalloc(sizeof *s);
+    *s = (MyHashSet){xcalloc(16, sizeof(Node *)), 16, 0};
     return s;
 }
 
 void my_hash_set_add(MyHashSet *s, int key) {
     if (my_hash_set_contains(s, key)) return;
-    Node *n = malloc(sizeof *n), **bucket = &s->buckets[index_of(key, s->capacity)];
+    Node *n = xmalloc(sizeof *n), **bucket = &s->buckets[index_of(key, s->capacity)];
     *n = (Node){key, *bucket};
     *bucket = n;
     if (++s->size > s->capacity * 3 / 4) resize(s);
@@ -119,7 +119,7 @@ struct MyHashSet {
     uint64_t bits[1000001 / 64 + 1];
 };
 
-MyHashSet *my_hash_set_create(void) { return calloc(1, sizeof(MyHashSet)); }
+MyHashSet *my_hash_set_create(void) { return xcalloc(1, sizeof(MyHashSet)); }
 
 void my_hash_set_add(MyHashSet *s, int key) { s->bits[key / 64] |= UINT64_C(1) << key % 64; }
 

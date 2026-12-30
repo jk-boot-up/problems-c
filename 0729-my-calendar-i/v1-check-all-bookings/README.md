@@ -29,6 +29,7 @@ book(10, 20) → true, book(15, 25) → false, book(20, 30) → true
 |------|----------|
 | `src/my_calendar.h` | Interface, with who frees what |
 | `src/my_calendar.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_my_calendar.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

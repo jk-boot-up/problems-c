@@ -15,7 +15,7 @@ void find_the_prefix_common_array(const int *A, const int *B, int n, int *out) {
 }
 //// v2
 void find_the_prefix_common_array(const int *A, const int *B, int n, int *out) {
-    bool *seen = calloc((size_t)n + 1, sizeof *seen);
+    bool *seen = xcalloc((size_t)n + 1, sizeof *seen);
     int common = 0;
     for (int i = 0; i < n; i++) {
         int both[] = {A[i], B[i]};

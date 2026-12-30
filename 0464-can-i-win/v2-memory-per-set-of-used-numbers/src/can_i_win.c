@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef enum { UNKNOWN, WON, LOST } Result;
 
 static bool wins(Result *memo, int used, int max, int missing) {
@@ -19,7 +21,7 @@ static bool wins(Result *memo, int used, int max, int missing) {
 bool can_i_win(int max_choosable, int desired_total) {
     if (desired_total <= 0) return true;
     if (max_choosable * (max_choosable + 1) / 2 < desired_total) return false;
-    Result *memo = calloc((size_t)1 << max_choosable, sizeof *memo); /* for each set of used numbers */
+    Result *memo = xcalloc((size_t)1 << max_choosable, sizeof *memo); /* for each set of used numbers */
     bool win = wins(memo, 0, max_choosable, desired_total);
     free(memo);
     return win;

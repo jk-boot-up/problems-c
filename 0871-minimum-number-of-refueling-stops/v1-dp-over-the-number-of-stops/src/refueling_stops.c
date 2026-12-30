@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int min_refuel_stops(int target, int start_fuel, int (*stations)[2], int n) {
-    long long *far = calloc((size_t)n + 1, sizeof *far); /* how far the car gets with k stops */
+    long long *far = xcalloc((size_t)n + 1, sizeof *far); /* how far the car gets with k stops */
     far[0] = start_fuel;
     for (int i = 0; i < n; i++) {
         for (int k = i; k >= 0; k--) {

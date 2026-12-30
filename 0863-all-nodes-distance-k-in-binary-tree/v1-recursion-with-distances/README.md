@@ -31,6 +31,7 @@ root = [1], target = 1, k = 3 → []
 |------|----------|
 | `src/distance_k.h` | Interface, with who frees what |
 | `src/distance_k.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

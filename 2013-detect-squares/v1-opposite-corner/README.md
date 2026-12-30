@@ -30,6 +30,7 @@ add (11,2): count(11,10) → 2
 |------|----------|
 | `src/detect_squares.h` | Interface, with who frees what |
 | `src/detect_squares.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_detect_squares.c` | Tests |

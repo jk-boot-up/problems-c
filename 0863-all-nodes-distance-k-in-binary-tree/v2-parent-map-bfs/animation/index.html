@@ -237,6 +237,7 @@ root = [1], target = 1, k = 3 → []</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;vec.h&quot;
@@ -251,7 +252,7 @@ static void store_parents(const TreeNode *node, const TreeNode *above, HashMap *
 Vec distance_k(const TreeNode *root, const TreeNode *target, int k) {
     HashMap parent = {0}, seen = {0};
     store_parents(root, NULL, &amp;parent);
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     queue[tail++] = target;
     map_add(&amp;seen, (intptr_t)target);

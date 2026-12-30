@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -247,7 +248,7 @@ static int find(int *parent, int x) {
 }
 
 int accounts_merge(const StrVec *accounts, int n, StrVec *merged) {
-    int *parent = malloc((size_t)n * sizeof *parent), count = 0;
+    int *parent = xmalloc((size_t)n * sizeof *parent), count = 0;
     StrMap owner = {0}; /* email -&gt; the first account with it */
     for (int i = 0; i &lt; n; i++) {
         parent[i] = i;
@@ -257,7 +258,7 @@ int accounts_merge(const StrVec *accounts, int n, StrVec *merged) {
             else smap_put(&amp;owner, accounts[i].data[k], i);
         }
     }
-    StrVec *groups = calloc((size_t)n, sizeof *groups);
+    StrVec *groups = xcalloc((size_t)n, sizeof *groups);
     for (MapEntry *e = smap_next(&amp;owner, NULL); e; e = smap_next(&amp;owner, e)) {
         int root = find(parent, (int)e-&gt;value);
         if (groups[root].len == 0) strvec_push(&amp;groups[root], copy_str(accounts[root].data[0]));

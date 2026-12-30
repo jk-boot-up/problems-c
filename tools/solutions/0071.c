@@ -4,7 +4,7 @@ char *simplify_path(const char *path);
 //// v1
 char *simplify_path(const char *path) {
     int end = (int)strlen(path), skip = 0;
-    char *out = malloc((size_t)end + 2), *front = out + end + 1; /* filled from the right */
+    char *out = xmalloc((size_t)end + 2), *front = out + end + 1; /* filled from the right */
     *front = '\0';
     while (end > 0) {
         int start = end;
@@ -30,7 +30,7 @@ char *simplify_path(const char *path) {
 //// v2
 char *simplify_path(const char *path) {
     char *copy = copy_str(path); /* strtok writes into its input */
-    char **stack = malloc((strlen(path) / 2 + 1) * sizeof *stack);
+    char **stack = xmalloc((strlen(path) / 2 + 1) * sizeof *stack);
     int top = 0;
     for (char *part = strtok(copy, "/"); part; part = strtok(NULL, "/")) {
         if (strcmp(part, ".") == 0) continue;

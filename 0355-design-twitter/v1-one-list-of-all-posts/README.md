@@ -33,6 +33,7 @@ getNewsFeed(1) → [6,5]; unfollow(1,2); getNewsFeed(1) → [5]
 |------|----------|
 | `src/twitter.h` | Interface, with who frees what |
 | `src/twitter.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_twitter.c` | Tests |

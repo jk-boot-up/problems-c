@@ -241,6 +241,7 @@ Output: false</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 typedef struct {
@@ -250,7 +251,7 @@ typedef struct {
 
 bool has_path_sum(const TreeNode *root, int target_sum) {
     if (!root) return false;
-    Entry *stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    Entry *stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0;
     bool found = false;
     stack[size++] = (Entry){root, root-&gt;val};

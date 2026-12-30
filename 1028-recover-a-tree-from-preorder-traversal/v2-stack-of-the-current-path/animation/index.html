@@ -239,10 +239,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 TreeNode *recover_from_preorder(const char *traversal) {
-    TreeNode **path = malloc((strlen(traversal) + 1) * sizeof *path); /* path[d]: the current node at depth d */
+    TreeNode **path = xmalloc((strlen(traversal) + 1) * sizeof *path); /* path[d]: the current node at depth d */
     path[0] = NULL;
     while (*traversal) {
         int depth = 0, value = 0;

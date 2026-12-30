@@ -30,6 +30,7 @@ Return the sum of the frequencies of all values that have the highest frequency 
 |------|----------|
 | `src/max_frequency_elements.h` | Interface, with who frees what |
 | `src/max_frequency_elements.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_max_frequency_elements.c` | Tests |

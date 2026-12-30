@@ -6,8 +6,8 @@
 int maximum_invitations(const int *favorite, int n);
 //// v1
 int maximum_invitations(const int *favorite, int n) {
-    int *chain = calloc((size_t)n, sizeof *chain);    /* longest chain that ends at a person of a pair */
-    int *seen_by = calloc((size_t)n, sizeof *seen_by); /* 1 + the last start that visited each person */
+    int *chain = xcalloc((size_t)n, sizeof *chain);    /* longest chain that ends at a person of a pair */
+    int *seen_by = xcalloc((size_t)n, sizeof *seen_by); /* 1 + the last start that visited each person */
     int longest = 0, pairs = 0;
     for (int start = 0; start < n; start++) {
         int at = start, steps = 0;
@@ -26,8 +26,8 @@ int maximum_invitations(const int *favorite, int n) {
 }
 //// v2
 int maximum_invitations(const int *favorite, int n) {
-    int *fans = calloc((size_t)n, sizeof *fans), *chain = calloc((size_t)n, sizeof *chain); /* longest chain up to a person */
-    int *queue = malloc((size_t)n * sizeof *queue), tail = 0, longest = 0, pairs = 0;
+    int *fans = xcalloc((size_t)n, sizeof *fans), *chain = xcalloc((size_t)n, sizeof *chain); /* longest chain up to a person */
+    int *queue = xmalloc((size_t)n * sizeof *queue), tail = 0, longest = 0, pairs = 0;
     for (int i = 0; i < n; i++) fans[favorite[i]]++;
     for (int i = 0; i < n; i++) {
         if (fans[i] == 0) queue[tail++] = i;

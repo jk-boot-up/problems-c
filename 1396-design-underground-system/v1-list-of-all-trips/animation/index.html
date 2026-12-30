@@ -241,6 +241,7 @@ getAverageTime(&quot;Leyton&quot;,&quot;Waterloo&quot;) → 11.0</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 typedef struct {
@@ -253,12 +254,12 @@ struct UndergroundSystem {
     int len, cap;
 };
 
-UndergroundSystem *underground_system_create(void) { return calloc(1, sizeof(UndergroundSystem)); }
+UndergroundSystem *underground_system_create(void) { return xcalloc(1, sizeof(UndergroundSystem)); }
 
 void underground_system_check_in(UndergroundSystem *u, int id, const char *station, int t) {
     if (u-&gt;len == u-&gt;cap) {
         u-&gt;cap = 2 * u-&gt;cap + 8;
-        u-&gt;trips = realloc(u-&gt;trips, (size_t)u-&gt;cap * sizeof *u-&gt;trips);
+        u-&gt;trips = xrealloc(u-&gt;trips, (size_t)u-&gt;cap * sizeof *u-&gt;trips);
     }
     u-&gt;trips[u-&gt;len++] = (Trip){.id = id, .begin = t, .from = copy_str(station)};
 }

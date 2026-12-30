@@ -34,6 +34,7 @@ increment(5,100); increment(2,100); pop() → 103; pop() → 202; pop() → 201;
 |------|----------|
 | `src/custom_stack.h` | Interface, with who frees what |
 | `src/custom_stack.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_custom_stack.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

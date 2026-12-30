@@ -239,11 +239,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int maximal_rectangle(int m, int n, char matrix[m][n + 1]) {
     int best = 0;
-    int (*width)[n] = calloc((size_t)m, sizeof *width); /* number of ones that end at a cell */
+    int (*width)[n] = xcalloc((size_t)m, sizeof *width); /* number of ones that end at a cell */
     for (int r = 0; r &lt; m; r++) {
         for (int c = 0; c &lt; n; c++) {
             if (matrix[r][c] == &#x27;0&#x27;) continue;

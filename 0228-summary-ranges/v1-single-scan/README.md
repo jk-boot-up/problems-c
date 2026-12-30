@@ -37,6 +37,7 @@ Output: ["0","2->4","6","8->9"]
 |------|----------|
 | `src/summary_ranges.h` | Interface, with who frees what |
 | `src/summary_ranges.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_summary_ranges.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

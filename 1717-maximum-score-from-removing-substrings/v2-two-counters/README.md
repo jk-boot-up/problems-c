@@ -30,6 +30,7 @@ Removing a substring `"ab"` gives `x` points, removing `"ba"` gives `y` points. 
 |------|----------|
 | `src/maximum_gain.h` | Interface, with who frees what |
 | `src/maximum_gain.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_gain.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

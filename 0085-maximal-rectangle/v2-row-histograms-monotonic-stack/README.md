@@ -33,6 +33,7 @@ row, the largest rectangle in that histogram is the best rectangle whose bottom 
 |------|----------|
 | `src/maximal_rectangle.h` | Interface, with who frees what |
 | `src/maximal_rectangle.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximal_rectangle.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

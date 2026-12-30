@@ -241,8 +241,10 @@ Output: false  (every path gets stuck at index 3)</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool can_jump(const int *nums, int n) {
-    bool *reachable = calloc((size_t)n, sizeof *reachable);
+    bool *reachable = xcalloc((size_t)n, sizeof *reachable);
     reachable[0] = true;
     for (int i = 0; i &lt; n; i++) {
         if (!reachable[i]) continue;

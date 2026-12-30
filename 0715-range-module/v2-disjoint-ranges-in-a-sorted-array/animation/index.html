@@ -239,6 +239,7 @@ queryRange(10, 14) → true, queryRange(13, 15) → false, queryRange(16, 17) �
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 typedef struct {
@@ -250,7 +251,7 @@ struct RangeModule {
     int size, capacity;
 };
 
-RangeModule *range_module_create(void) { return calloc(1, sizeof(RangeModule)); }
+RangeModule *range_module_create(void) { return xcalloc(1, sizeof(RangeModule)); }
 
 /* Returns the index of the first range that ends at x or later. */
 static int first_ending(const RangeModule *m, int x) {
@@ -277,7 +278,7 @@ static void replace(RangeModule *m, int from, int to, const Range *others, int c
     int size = m-&gt;size - (to - from) + count;
     if (size &gt; m-&gt;capacity) {
         m-&gt;capacity = 2 * size;
-        m-&gt;ranges = realloc(m-&gt;ranges, (size_t)m-&gt;capacity * sizeof(Range));
+        m-&gt;ranges = xrealloc(m-&gt;ranges, (size_t)m-&gt;capacity * sizeof(Range));
     }
     if (size == 0) {
         m-&gt;size = 0;

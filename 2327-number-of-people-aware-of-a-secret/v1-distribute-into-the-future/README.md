@@ -30,6 +30,7 @@ n = 4, delay = 1, forget = 3 → 6
 |------|----------|
 | `src/people_aware_of_secret.h` | Interface, with who frees what |
 | `src/people_aware_of_secret.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_people_aware_of_secret.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

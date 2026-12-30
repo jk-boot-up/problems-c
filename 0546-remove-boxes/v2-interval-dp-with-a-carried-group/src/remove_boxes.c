@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Most points for the boxes l to r with k more boxes of the color of box l directly in front of them. */
@@ -22,7 +23,7 @@ static int solve(const int *boxes, int n, int (*memo)[n][n], int l, int r, int k
 }
 
 int remove_boxes(const int *boxes, int n) {
-    int (*memo)[n][n] = calloc((size_t)n, sizeof *memo);
+    int (*memo)[n][n] = xcalloc((size_t)n, sizeof *memo);
     int result = solve(boxes, n, memo, 0, n - 1, 0);
     free(memo);
     return result;

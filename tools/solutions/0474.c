@@ -21,8 +21,8 @@ static int best(State *s, int i, int zeros, int ones) {
 
 int find_max_form(char *const *strs, int count, int m, int n) {
     State s = {.count = count, .m = m, .n = n};
-    s.weight = calloc((size_t)count, sizeof *s.weight);
-    s.memo = calloc((size_t)(count * (m + 1) * (n + 1)), sizeof *s.memo);
+    s.weight = xcalloc((size_t)count, sizeof *s.weight);
+    s.memo = xcalloc((size_t)(count * (m + 1) * (n + 1)), sizeof *s.memo);
     for (int i = 0; i < count; i++) {
         for (const char *c = strs[i]; *c; c++) s.weight[i][*c - '0']++;
     }
@@ -33,7 +33,7 @@ int find_max_form(char *const *strs, int count, int m, int n) {
 }
 //// v2
 int find_max_form(char *const *strs, int count, int m, int n) {
-    int (*best)[n + 1] = calloc((size_t)m + 1, sizeof *best); /* best[i][j]: with at most i zeros and j ones */
+    int (*best)[n + 1] = xcalloc((size_t)m + 1, sizeof *best); /* best[i][j]: with at most i zeros and j ones */
     for (int s = 0; s < count; s++) {
         int zeros = 0, ones = 0;
         for (const char *c = strs[s]; *c; c++) *(*c == '0' ? &zeros : &ones) += 1;

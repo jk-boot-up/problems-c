@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
 static int find(int *parent, int x) {
@@ -11,8 +13,8 @@ static int find(int *parent, int x) {
 
 int swim_in_water(int n, int grid[n][n]) {
     int cells = n * n, result = -1;
-    int *cell_at = malloc((size_t)cells * sizeof *cell_at); /* the cell with a certain height */
-    int *parent = malloc((size_t)cells * sizeof *parent);
+    int *cell_at = xmalloc((size_t)cells * sizeof *cell_at); /* the cell with a certain height */
+    int *parent = xmalloc((size_t)cells * sizeof *parent);
     for (int i = 0; i < cells; i++) {
         cell_at[grid[i / n][i % n]] = i;
         parent[i] = i;

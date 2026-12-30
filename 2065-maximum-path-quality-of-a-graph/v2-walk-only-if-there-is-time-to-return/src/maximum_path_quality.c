@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 #include "vec.h"
@@ -27,7 +28,7 @@ static void go(Walk *w, int u, int left, int quality) {
 }
 
 int maximal_path_quality(const int *values, int n, int (*edges)[3], int m, int max_time) {
-    Walk w = {values, edges, calloc((size_t)n, sizeof(Vec)), malloc((size_t)n * sizeof(int)), calloc((size_t)n, sizeof(int)), 0};
+    Walk w = {values, edges, xcalloc((size_t)n, sizeof(Vec)), xmalloc((size_t)n * sizeof(int)), xcalloc((size_t)n, sizeof(int)), 0};
     for (int i = 0; i < m; i++) {
         vec_push(&w.at[edges[i][0]], i);
         vec_push(&w.at[edges[i][1]], i);

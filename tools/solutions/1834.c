@@ -6,7 +6,7 @@
 void get_order(int (*tasks)[2], int n, int *order);
 //// v1
 void get_order(int (*tasks)[2], int n, int *order) {
-    bool *done = calloc((size_t)n, sizeof *done);
+    bool *done = xcalloc((size_t)n, sizeof *done);
     long long time = 0;
     for (int k = 0; k < n;) {
         int best = -1, earliest = INT_MAX;
@@ -27,7 +27,7 @@ void get_order(int (*tasks)[2], int n, int *order) {
 }
 //// v2
 void get_order(int (*tasks)[2], int n, int *order) {
-    int (*arrivals)[2] = malloc((size_t)n * sizeof *arrivals), next = 0; /* {time, index} */
+    int (*arrivals)[2] = xmalloc((size_t)n * sizeof *arrivals), next = 0; /* {time, index} */
     for (int i = 0; i < n; i++) {
         arrivals[i][0] = tasks[i][0];
         arrivals[i][1] = i;

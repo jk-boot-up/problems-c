@@ -3,10 +3,11 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 void assign_tasks(const int *servers, int n, const int *tasks, int m, int *out) {
-    long long *free_at = calloc((size_t)n, sizeof *free_at), time = 0;
+    long long *free_at = xcalloc((size_t)n, sizeof *free_at), time = 0;
     for (int j = 0; j < m; j++) {
         long long earliest = LLONG_MAX;
         for (int i = 0; i < n; i++) earliest = lmin(earliest, free_at[i]);

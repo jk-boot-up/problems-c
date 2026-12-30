@@ -29,6 +29,7 @@ Sort a linked list using insertion sort and return its head.
 |------|----------|
 | `src/insertion_sort_list.h` | Interface, with who frees what |
 | `src/insertion_sort_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_insertion_sort_list.c` | Tests |

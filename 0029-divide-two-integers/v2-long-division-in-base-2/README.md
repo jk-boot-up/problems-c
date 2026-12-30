@@ -30,6 +30,7 @@ return `2^31 - 1`.
 |------|----------|
 | `src/divide_two_integers.h` | Interface, with who frees what |
 | `src/divide_two_integers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_divide_two_integers.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

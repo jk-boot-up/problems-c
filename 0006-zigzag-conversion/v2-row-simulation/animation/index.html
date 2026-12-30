@@ -245,6 +245,7 @@ Output: &quot;A&quot;</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -253,7 +254,7 @@ char *convert(const char *s, int num_rows) {
     if (num_rows == 1 || num_rows &gt;= n) {
         return copy_str(s);
     }
-    StrBuf *rows = calloc((size_t)num_rows, sizeof *rows);
+    StrBuf *rows = xcalloc((size_t)num_rows, sizeof *rows);
     int row = 0, step = 1;
     for (int i = 0; i &lt; n; i++) {
         sb_char(&amp;rows[row], s[i]);

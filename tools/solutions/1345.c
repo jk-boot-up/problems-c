@@ -6,7 +6,7 @@
 int min_jumps(const int *arr, int n);
 //// v1
 int min_jumps(const int *arr, int n) {
-    int *steps = malloc((size_t)n * sizeof *steps), *queue = malloc((size_t)n * sizeof *queue), head = 0, tail = 0;
+    int *steps = xmalloc((size_t)n * sizeof *steps), *queue = xmalloc((size_t)n * sizeof *queue), head = 0, tail = 0;
     for (int i = 0; i < n; i++) steps[i] = -1; /* not seen */
     steps[0] = 0;
     queue[tail++] = 0;
@@ -36,8 +36,8 @@ static void visit(Search *s, int j, int steps) {
 
 int min_jumps(const int *arr, int n) {
     HashMap first = {0};                          /* value -> first index with it, until the group is used */
-    int *next = malloc((size_t)n * sizeof *next); /* next index with the same value, or -1 */
-    Search s = {malloc((size_t)n * sizeof(int)), malloc((size_t)n * sizeof(int)), 0, n};
+    int *next = xmalloc((size_t)n * sizeof *next); /* next index with the same value, or -1 */
+    Search s = {xmalloc((size_t)n * sizeof(int)), xmalloc((size_t)n * sizeof(int)), 0, n};
     for (int i = n - 1; i >= 0; i--) {
         next[i] = (int)map_get(&first, arr[i], -1);
         map_put(&first, arr[i], i);

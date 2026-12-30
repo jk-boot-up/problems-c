@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;list_node.h&quot;
 
 struct RandomNode {
@@ -244,7 +245,7 @@ struct RandomNode {
 };
 
 RandomNode *random_node_create(const ListNode *head) {
-    RandomNode *r = malloc(sizeof *r);
+    RandomNode *r = xmalloc(sizeof *r);
     r-&gt;head = head;
     return r;
 }

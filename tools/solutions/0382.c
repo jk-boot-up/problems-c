@@ -13,7 +13,7 @@ struct RandomNode {
 };
 
 RandomNode *random_node_create(const ListNode *head) {
-    RandomNode *r = calloc(1, sizeof *r);
+    RandomNode *r = xcalloc(1, sizeof *r);
     for (; head; head = head->next) vec_push(&r->values, head->val);
     return r;
 }
@@ -30,7 +30,7 @@ struct RandomNode {
 };
 
 RandomNode *random_node_create(const ListNode *head) {
-    RandomNode *r = malloc(sizeof *r);
+    RandomNode *r = xmalloc(sizeof *r);
     r->head = head;
     return r;
 }

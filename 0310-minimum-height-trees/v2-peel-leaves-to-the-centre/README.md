@@ -30,6 +30,7 @@ n = 6, [[3,0],[3,1],[3,2],[3,4],[5,4]] → [3,4]
 |------|----------|
 | `src/minimum_height_trees.h` | Interface, with who frees what |
 | `src/minimum_height_trees.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_minimum_height_trees.c` | Tests |

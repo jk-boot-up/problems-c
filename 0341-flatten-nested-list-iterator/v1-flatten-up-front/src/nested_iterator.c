@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 struct NestedIterator {
@@ -18,7 +19,7 @@ static void flatten(const NestedInteger *items, int count, Vec *flat) {
 }
 
 NestedIterator *nested_iterator_create(const NestedInteger *items, int count) {
-    NestedIterator *it = calloc(1, sizeof *it);
+    NestedIterator *it = xcalloc(1, sizeof *it);
     flatten(items, count, &it->flat);
     return it;
 }

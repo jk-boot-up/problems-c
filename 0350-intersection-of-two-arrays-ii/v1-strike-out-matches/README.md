@@ -29,6 +29,7 @@ Return the intersection of `nums1` and `nums2`, where each value appears as many
 |------|----------|
 | `src/intersection_of_two_arrays_ii.h` | Interface, with who frees what |
 | `src/intersection_of_two_arrays_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_intersection_of_two_arrays_ii.c` | Tests |

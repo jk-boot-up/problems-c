@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;vec.h&quot;
 
@@ -256,7 +257,7 @@ static Entry child_entry(const TreeNode *child, const char *before) {
 
 StrVec binary_tree_paths(const TreeNode *root) {
     StrVec out = {0};
-    Entry *stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    Entry *stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0;
     StrBuf first = {0};
     sb_int(&amp;first, root-&gt;val);

@@ -25,7 +25,7 @@ int min_moves(const int *nums, int n, int k) {
     for (int i = 0; i < n; i++) {
         if (nums[i] == 1) vec_push(&q, i - q.len);
     }
-    long long *sum = calloc((size_t)q.len + 1, sizeof *sum), best = LLONG_MAX; /* prefix sums */
+    long long *sum = xcalloc((size_t)q.len + 1, sizeof *sum), best = LLONG_MAX; /* prefix sums */
     for (int i = 0; i < q.len; i++) sum[i + 1] = sum[i] + q.data[i];
     int left = k / 2, right = k - 1 - left; /* how many ones stand on both sides of the middle one */
     for (int i = 0; i + k <= q.len; i++) {

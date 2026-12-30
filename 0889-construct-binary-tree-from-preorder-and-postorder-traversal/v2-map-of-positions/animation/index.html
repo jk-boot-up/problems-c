@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 /* Builds the subtree of this size whose values begin at the indices pre and post; place: index in the postorder. */
@@ -250,7 +251,7 @@ static TreeNode *build(const int *preorder, const int *place, int pre, int post,
 }
 
 TreeNode *construct_from_pre_post(const int *preorder, const int *postorder, int n) {
-    int *place = malloc(((size_t)n + 1) * sizeof *place);
+    int *place = xmalloc(((size_t)n + 1) * sizeof *place);
     for (int i = 0; i &lt; n; i++) place[postorder[i]] = i;
     TreeNode *root = build(preorder, place, 0, 0, n);
     free(place);

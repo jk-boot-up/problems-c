@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 void color_the_array(int n, int (*queries)[2], int count, int *out) {
-    int *color = calloc((size_t)n, sizeof *color);
+    int *color = xcalloc((size_t)n, sizeof *color);
     for (int q = 0; q < count; q++) {
         color[queries[q][0]] = queries[q][1];
         out[q] = 0;

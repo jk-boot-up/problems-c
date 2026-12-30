@@ -243,10 +243,11 @@ Output: 4   (1, 2, 1)</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int candy(const int *ratings, int n) {
-    int *candies = malloc((size_t)n * sizeof *candies);
+    int *candies = xmalloc((size_t)n * sizeof *candies);
     for (int i = 0; i &lt; n; i++) candies[i] = 1;
     bool changed = true;
     while (changed) {

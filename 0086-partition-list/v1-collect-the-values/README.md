@@ -37,6 +37,7 @@ Output: 1 → 2
 |------|----------|
 | `src/partition_list.h` | Interface, with who frees what |
 | `src/partition_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_partition_list.c` | Tests |

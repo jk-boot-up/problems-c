@@ -31,6 +31,7 @@ cell twice and never enter an empty cell. Return the most gold you can collect.
 |------|----------|
 | `src/path_with_maximum_gold.h` | Interface, with who frees what |
 | `src/path_with_maximum_gold.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_path_with_maximum_gold.c` | Tests |

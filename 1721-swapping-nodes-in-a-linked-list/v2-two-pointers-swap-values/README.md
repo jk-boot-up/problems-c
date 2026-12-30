@@ -31,6 +31,7 @@ is the last node; `slow` is now the `k`-th from the end. Swap the two values.
 |------|----------|
 | `src/swap_nodes_in_list.h` | Interface, with who frees what |
 | `src/swap_nodes_in_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_swap_nodes_in_list.c` | Tests |

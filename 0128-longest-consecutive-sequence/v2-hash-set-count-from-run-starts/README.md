@@ -38,6 +38,7 @@ count `x + 1, x + 2, …` while present. Each value is visited by at most one co
 |------|----------|
 | `src/longest_consecutive_sequence.h` | Interface, with who frees what |
 | `src/longest_consecutive_sequence.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_consecutive_sequence.c` | Tests |

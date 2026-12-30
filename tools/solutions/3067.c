@@ -17,12 +17,12 @@ static void measure(const Vec *at, int (*edges)[3], int node, int parent, int di
 
 void count_pairs_of_connectable_servers(int (*edges)[3], int m, int signal_speed, int *out) {
     int n = m + 1;
-    Vec *at = calloc((size_t)n, sizeof *at);
+    Vec *at = xcalloc((size_t)n, sizeof *at);
     for (int i = 0; i < m; i++) {
         vec_push(&at[edges[i][0]], i);
         vec_push(&at[edges[i][1]], i);
     }
-    int (*d)[n] = malloc((size_t)n * sizeof *d);
+    int (*d)[n] = xmalloc((size_t)n * sizeof *d);
     for (int i = 0; i < n; i++) measure(at, edges, i, -1, 0, d[i]);
     for (int c = 0; c < n; c++) {
         out[c] = 0;
@@ -51,7 +51,7 @@ static int fitting(const Vec *at, int (*edges)[3], int speed, int node, int pare
 
 void count_pairs_of_connectable_servers(int (*edges)[3], int m, int signal_speed, int *out) {
     int n = m + 1;
-    Vec *at = calloc((size_t)n, sizeof *at);
+    Vec *at = xcalloc((size_t)n, sizeof *at);
     for (int i = 0; i < m; i++) {
         vec_push(&at[edges[i][0]], i);
         vec_push(&at[edges[i][1]], i);

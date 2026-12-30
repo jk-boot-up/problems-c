@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 int max_performance(int n, const int *speed, const int *efficiency, int k) {
-    int (*order)[2] = malloc((size_t)n * sizeof *order); /* {-efficiency, speed}: the most efficient first */
+    int (*order)[2] = xmalloc((size_t)n * sizeof *order); /* {-efficiency, speed}: the most efficient first */
     for (int i = 0; i < n; i++) {
         order[i][0] = -efficiency[i];
         order[i][1] = speed[i];

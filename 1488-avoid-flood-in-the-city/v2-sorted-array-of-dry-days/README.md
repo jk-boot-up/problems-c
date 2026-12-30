@@ -31,6 +31,7 @@
 |------|----------|
 | `src/avoid_flood.h` | Interface, with who frees what |
 | `src/avoid_flood.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_avoid_flood.c` | Tests |

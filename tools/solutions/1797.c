@@ -20,7 +20,7 @@ struct AuthenticationManager {
 };
 
 AuthenticationManager *authentication_manager_create(int time_to_live) {
-    AuthenticationManager *m = calloc(1, sizeof *m);
+    AuthenticationManager *m = xcalloc(1, sizeof *m);
     m->time_to_live = time_to_live;
     return m;
 }
@@ -58,13 +58,13 @@ struct AuthenticationManager {
 };
 
 AuthenticationManager *authentication_manager_create(int time_to_live) {
-    AuthenticationManager *m = calloc(1, sizeof *m);
+    AuthenticationManager *m = xcalloc(1, sizeof *m);
     m->time_to_live = time_to_live;
     return m;
 }
 
 void authentication_manager_generate(AuthenticationManager *m, const char *token_id, int current_time) {
-    Entry *e = malloc(sizeof *e);
+    Entry *e = xmalloc(sizeof *e);
     *e = (Entry){NULL, copy_str(token_id), current_time + m->time_to_live};
     if (m->first) m->last->next = e; else m->first = e;
     m->last = e;

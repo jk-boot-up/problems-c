@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "vec.h"
 
@@ -12,7 +13,7 @@ struct RandomizedSet {
 };
 
 RandomizedSet *randomized_set_create(void) {
-    return calloc(1, sizeof(RandomizedSet));
+    return xcalloc(1, sizeof(RandomizedSet));
 }
 
 bool randomized_set_insert(RandomizedSet *set, int val) {

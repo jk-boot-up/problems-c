@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int super_egg_drop(int k, int n) {
-    int *moves = malloc(((size_t)n + 1) * sizeof *moves), *fewer = malloc(((size_t)n + 1) * sizeof *fewer);
+    int *moves = xmalloc(((size_t)n + 1) * sizeof *moves), *fewer = xmalloc(((size_t)n + 1) * sizeof *fewer);
     for (int f = 0; f <= n; f++) moves[f] = f; /* one egg: floor by floor */
     for (int e = 2; e <= k; e++) {
         int *old = fewer; /* fewer: the moves with one egg less */

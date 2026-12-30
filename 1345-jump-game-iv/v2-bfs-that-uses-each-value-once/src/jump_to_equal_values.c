@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 typedef struct {
@@ -16,8 +17,8 @@ static void visit(Search *s, int j, int steps) {
 
 int min_jumps(const int *arr, int n) {
     HashMap first = {0};                          /* value -> first index with it, until the group is used */
-    int *next = malloc((size_t)n * sizeof *next); /* next index with the same value, or -1 */
-    Search s = {malloc((size_t)n * sizeof(int)), malloc((size_t)n * sizeof(int)), 0, n};
+    int *next = xmalloc((size_t)n * sizeof *next); /* next index with the same value, or -1 */
+    Search s = {xmalloc((size_t)n * sizeof(int)), xmalloc((size_t)n * sizeof(int)), 0, n};
     for (int i = n - 1; i >= 0; i--) {
         next[i] = (int)map_get(&first, arr[i], -1);
         map_put(&first, arr[i], i);

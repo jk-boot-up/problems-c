@@ -4,7 +4,7 @@ int snakes_and_ladders(int n, int board[n][n]);
 //// v1
 int snakes_and_ladders(int n, int board[n][n]) {
     int goal = n * n, unknown = goal + 1;
-    int *throws_to = malloc((size_t)(goal + 1) * sizeof *throws_to);
+    int *throws_to = xmalloc((size_t)(goal + 1) * sizeof *throws_to);
     for (int s = 0; s <= goal; s++) throws_to[s] = unknown;
     throws_to[1] = 0;
     bool changed = true;
@@ -29,7 +29,7 @@ int snakes_and_ladders(int n, int board[n][n]) {
 //// v2
 int snakes_and_ladders(int n, int board[n][n]) {
     int target = n * n, head = 0, tail = 0;
-    int *dist = malloc((size_t)(target + 1) * sizeof *dist), *queue = malloc((size_t)target * sizeof *queue);
+    int *dist = xmalloc((size_t)(target + 1) * sizeof *dist), *queue = xmalloc((size_t)target * sizeof *queue);
     for (int s = 0; s <= target; s++) dist[s] = -1;
     dist[1] = 0;
     queue[tail++] = 1;

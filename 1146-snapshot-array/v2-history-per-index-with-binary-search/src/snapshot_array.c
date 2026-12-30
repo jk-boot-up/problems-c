@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 /* The values of one index: values.data[i] holds from the snapshot ids.data[i] on. */
@@ -15,7 +16,7 @@ struct SnapshotArray {
 };
 
 SnapshotArray *snapshot_array_create(int length) {
-    SnapshotArray *a = calloc(1, sizeof *a + (size_t)length * sizeof(History));
+    SnapshotArray *a = xcalloc(1, sizeof *a + (size_t)length * sizeof(History));
     a->length = length;
     return a;
 }

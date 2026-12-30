@@ -31,6 +31,7 @@ must go right). Going left continues `rightLen + 1` and resets the other to 0; g
 |------|----------|
 | `src/longest_zig_zag.h` | Interface, with who frees what |
 | `src/longest_zig_zag.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_zig_zag.c` | Tests |

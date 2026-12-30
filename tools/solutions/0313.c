@@ -17,8 +17,8 @@ int nth_super_ugly_number(int n, const int *primes, int count) {
 }
 //// v2
 int nth_super_ugly_number(int n, const int *primes, int count) {
-    long long *ugly = malloc((size_t)n * sizeof *ugly);
-    int *at = calloc((size_t)count, sizeof *at); /* at[j] = place whose multiple with prime j comes next */
+    long long *ugly = xmalloc((size_t)n * sizeof *ugly);
+    int *at = xcalloc((size_t)count, sizeof *at); /* at[j] = place whose multiple with prime j comes next */
     ugly[0] = 1;
     for (int i = 1; i < n; i++) {
         long long next = LLONG_MAX;

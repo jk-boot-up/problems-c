@@ -238,8 +238,10 @@ nums = [3,1,3,4,3], k = 6 → 1</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int max_operations(const int *nums, int n, int k) {
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     int pairs = 0;
     for (int i = 0; i &lt; n; i++) {
         for (int j = i + 1; j &lt; n &amp;&amp; !used[i]; j++) {

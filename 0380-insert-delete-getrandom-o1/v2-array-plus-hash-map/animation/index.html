@@ -240,6 +240,7 @@ remove(1) → true, insert(2) → false, getRandom() → 2</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;vec.h&quot;
 
@@ -249,7 +250,7 @@ struct RandomizedSet {
 };
 
 RandomizedSet *randomized_set_create(void) {
-    return calloc(1, sizeof(RandomizedSet));
+    return xcalloc(1, sizeof(RandomizedSet));
 }
 
 bool randomized_set_insert(RandomizedSet *set, int val) {

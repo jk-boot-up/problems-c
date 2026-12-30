@@ -237,6 +237,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef struct {
     Node **data;
     int size, capacity;
@@ -246,7 +248,7 @@ static void push(Stack *s, Node *node) {
     if (!node) return;
     if (s-&gt;size == s-&gt;capacity) {
         s-&gt;capacity = 2 * s-&gt;capacity + 8;
-        s-&gt;data = realloc(s-&gt;data, (size_t)s-&gt;capacity * sizeof(Node *));
+        s-&gt;data = xrealloc(s-&gt;data, (size_t)s-&gt;capacity * sizeof(Node *));
     }
     s-&gt;data[s-&gt;size++] = node;
 }

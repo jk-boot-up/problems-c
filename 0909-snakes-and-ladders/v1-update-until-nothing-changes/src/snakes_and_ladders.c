@@ -3,11 +3,12 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int snakes_and_ladders(int n, int board[n][n]) {
     int goal = n * n, unknown = goal + 1;
-    int *throws_to = malloc((size_t)(goal + 1) * sizeof *throws_to);
+    int *throws_to = xmalloc((size_t)(goal + 1) * sizeof *throws_to);
     for (int s = 0; s <= goal; s++) throws_to[s] = unknown;
     throws_to[1] = 0;
     bool changed = true;

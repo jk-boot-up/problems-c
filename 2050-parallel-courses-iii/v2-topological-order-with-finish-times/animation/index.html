@@ -237,14 +237,15 @@ n = 5, [[1,5],[2,5],[3,5],[3,4],[4,5]], time = [1,2,3,4,5]   → 12</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 int minimum_time(int n, int (*relations)[2], int count, const int *time) {
     size_t size = (size_t)n;
-    Vec *next = calloc(size, sizeof *next);
-    int *waiting = calloc(size, sizeof *waiting), *start = calloc(size, sizeof *start);
-    int *ready = malloc(size * sizeof *ready), head = 0, tail = 0, months = 0;
+    Vec *next = xcalloc(size, sizeof *next);
+    int *waiting = xcalloc(size, sizeof *waiting), *start = xcalloc(size, sizeof *start);
+    int *ready = xmalloc(size * sizeof *ready), head = 0, tail = 0, months = 0;
     for (int i = 0; i &lt; count; i++) {
         vec_push(&amp;next[relations[i][0] - 1], relations[i][1] - 1);
         waiting[relations[i][1] - 1]++;

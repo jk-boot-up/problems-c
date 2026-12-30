@@ -32,6 +32,7 @@ it to the following day. Path compression keeps lookups short.
 |------|----------|
 | `src/max_events_attended.h` | Interface, with who frees what |
 | `src/max_events_attended.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_max_events_attended.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

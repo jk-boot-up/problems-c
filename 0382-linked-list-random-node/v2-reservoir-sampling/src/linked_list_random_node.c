@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "list_node.h"
 
 struct RandomNode {
@@ -9,7 +10,7 @@ struct RandomNode {
 };
 
 RandomNode *random_node_create(const ListNode *head) {
-    RandomNode *r = malloc(sizeof *r);
+    RandomNode *r = xmalloc(sizeof *r);
     r->head = head;
     return r;
 }

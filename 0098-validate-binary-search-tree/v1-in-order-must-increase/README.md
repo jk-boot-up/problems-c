@@ -37,6 +37,7 @@ Output: false   (3 is in the right subtree of 5 but smaller than 5)
 |------|----------|
 | `src/validate_bst.h` | Interface, with who frees what |
 | `src/validate_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_validate_bst.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -33,6 +33,7 @@ popped (a valid "2": something bigger sits to its left). When a new value is big
 |------|----------|
 | `src/pattern132.h` | Interface, with who frees what |
 | `src/pattern132.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_pattern132.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

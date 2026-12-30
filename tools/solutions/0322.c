@@ -17,7 +17,7 @@ static int solve(const int *coins, int n, int a, int *memo) {
 }
 
 int coin_change(const int *coins, int n, int amount) {
-    int *memo = malloc((size_t)(amount + 1) * sizeof *memo);
+    int *memo = xmalloc((size_t)(amount + 1) * sizeof *memo);
     for (int a = 0; a <= amount; a++) memo[a] = UNKNOWN;
     int result = solve(coins, n, amount, memo);
     free(memo);
@@ -25,7 +25,7 @@ int coin_change(const int *coins, int n, int amount) {
 }
 //// v2
 int coin_change(const int *coins, int n, int amount) {
-    int *dp = malloc((size_t)(amount + 1) * sizeof *dp);
+    int *dp = xmalloc((size_t)(amount + 1) * sizeof *dp);
     dp[0] = 0;
     for (int a = 1; a <= amount; a++) {
         dp[a] = amount + 1; /* impossible so far */

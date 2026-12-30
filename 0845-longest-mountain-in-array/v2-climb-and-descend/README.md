@@ -30,6 +30,7 @@ A mountain has at least 3 elements, rises strictly to a peak and then falls stri
 |------|----------|
 | `src/longest_mountain.h` | Interface, with who frees what |
 | `src/longest_mountain.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_mountain.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

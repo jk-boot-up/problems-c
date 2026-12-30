@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int *spiral_order(int m, int n, int matrix[m][n]) {
-    int *out = malloc((size_t)(m * n) * sizeof *out), k = 0;
+    int *out = xmalloc((size_t)(m * n) * sizeof *out), k = 0;
     int top = 0, bottom = m - 1, left = 0, right = n - 1;
     while (top <= bottom && left <= right) {
         for (int c = left; c <= right; c++) out[k++] = matrix[top][c];

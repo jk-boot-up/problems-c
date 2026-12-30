@@ -5,11 +5,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 char *get_hint(const char *secret, const char *guess) {
     int n = (int)strlen(secret), bulls = 0, cows = 0;
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     for (int i = 0; i < n; i++) {
         used[i] = secret[i] == guess[i];
         bulls += used[i];

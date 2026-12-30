@@ -238,16 +238,17 @@ n = 3, dislikes = [[1,2],[1,3],[2,3]] → false</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 bool possible_bipartition(int n, int (*dislikes)[2], int count) {
     size_t size = (size_t)n + 1;
-    Vec *graph = calloc(size, sizeof *graph);
+    Vec *graph = xcalloc(size, sizeof *graph);
     for (int i = 0; i &lt; count; i++) {
         vec_push(&amp;graph[dislikes[i][0]], dislikes[i][1]);
         vec_push(&amp;graph[dislikes[i][1]], dislikes[i][0]);
     }
-    int *color = calloc(size, sizeof *color), *queue = malloc(size * sizeof *queue), head = 0, tail = 0; /* 0, 1 or -1 */
+    int *color = xcalloc(size, sizeof *color), *queue = xmalloc(size * sizeof *queue), head = 0, tail = 0; /* 0, 1 or -1 */
     bool possible = true;
     for (int i = 1; i &lt;= n &amp;&amp; possible; i++) {
         if (color[i] != 0) continue;

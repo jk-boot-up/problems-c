@@ -30,6 +30,7 @@ Divide `arr` into consecutive parts of length at most `k`; every element becomes
 |------|----------|
 | `src/partition_for_maximum_sum.h` | Interface, with who frees what |
 | `src/partition_for_maximum_sum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_partition_for_maximum_sum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

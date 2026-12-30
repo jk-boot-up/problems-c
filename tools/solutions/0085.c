@@ -4,7 +4,7 @@ int maximal_rectangle(int m, int n, char matrix[m][n + 1]);
 //// v1
 int maximal_rectangle(int m, int n, char matrix[m][n + 1]) {
     int best = 0;
-    int (*width)[n] = calloc((size_t)m, sizeof *width); /* number of ones that end at a cell */
+    int (*width)[n] = xcalloc((size_t)m, sizeof *width); /* number of ones that end at a cell */
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             if (matrix[r][c] == '0') continue;
@@ -37,7 +37,7 @@ static int largest(const int *h, int n, int *stack) {
 
 int maximal_rectangle(int m, int n, char matrix[m][n + 1]) {
     int best = 0;
-    int *heights = calloc((size_t)n, sizeof *heights), *stack = malloc((size_t)(n + 1) * sizeof *stack);
+    int *heights = xcalloc((size_t)n, sizeof *heights), *stack = xmalloc((size_t)(n + 1) * sizeof *stack);
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) heights[c] = matrix[r][c] == '1' ? heights[c] + 1 : 0;
         best = imax(best, largest(heights, n, stack));

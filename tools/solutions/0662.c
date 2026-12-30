@@ -8,7 +8,7 @@ typedef struct {
 } Item;
 
 int width_of_binary_tree(const TreeNode *root) {
-    Item *queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    Item *queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     long long best = 0;
     queue[tail++] = (Item){root, 0};
@@ -43,7 +43,7 @@ static void visit(const TreeNode *node, int depth, unsigned long long position, 
 }
 
 int width_of_binary_tree(const TreeNode *root) {
-    Search s = {.first = malloc((size_t)tree_size(root) * sizeof *s.first)};
+    Search s = {.first = xmalloc((size_t)tree_size(root) * sizeof *s.first)};
     visit(root, 0, 0, &s);
     free(s.first);
     return (int)s.widest;

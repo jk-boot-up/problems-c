@@ -237,12 +237,13 @@ head = [7,9,6,6,7,8,3,0,9,5], k = 5 → [7,9,6,6,8,7,3,0,9,5]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;list_node.h&quot;
 #include &quot;util.h&quot;
 
 ListNode *swap_nodes(ListNode *head, int k) {
     int n = 0;
-    ListNode **nodes = malloc((size_t)list_length(head) * sizeof *nodes);
+    ListNode **nodes = xmalloc((size_t)list_length(head) * sizeof *nodes);
     for (ListNode *node = head; node; node = node-&gt;next) nodes[n++] = node;
     swap_int(&amp;nodes[k - 1]-&gt;val, &amp;nodes[n - k]-&gt;val);
     free(nodes);

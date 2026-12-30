@@ -23,11 +23,11 @@ static bool travel(char *(*tickets)[2], int n, bool *used, char **way, int len) 
 }
 
 StrVec find_itinerary(char *(*tickets)[2], int n) {
-    char *(*sorted)[2] = malloc((size_t)n * sizeof *sorted);
+    char *(*sorted)[2] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, tickets, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, by_destination);
-    bool *used = calloc((size_t)n, sizeof *used);
-    char **way = malloc((size_t)(n + 1) * sizeof *way);
+    bool *used = xcalloc((size_t)n, sizeof *used);
+    char **way = xmalloc((size_t)(n + 1) * sizeof *way);
     way[0] = "JFK";
     StrVec out = {0};
     if (travel(sorted, n, used, way, 1)) {
@@ -46,12 +46,12 @@ static int number_of(const char *code) {
 
 StrVec find_itinerary(char *(*tickets)[2], int n) {
     StrMap index = {0}; /* airport -> its place in next */
-    Heap *next = calloc((size_t)n, sizeof *next); /* the destinations that are left; the value is the ticket */
+    Heap *next = xcalloc((size_t)n, sizeof *next); /* the destinations that are left; the value is the ticket */
     for (int i = 0; i < n; i++) {
         if (!smap_has(&index, tickets[i][0])) smap_put(&index, tickets[i][0], index.map.size);
         heap_push(&next[smap_get(&index, tickets[i][0], 0)], number_of(tickets[i][1]), 0, i);
     }
-    char **stack = malloc((size_t)(n + 1) * sizeof *stack);
+    char **stack = xmalloc((size_t)(n + 1) * sizeof *stack);
     int size = 0;
     stack[size++] = "JFK";
     StrVec route = {0}; /* from the end to the beginning */

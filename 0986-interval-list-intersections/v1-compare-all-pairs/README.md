@@ -30,6 +30,7 @@ A = [[0,2],[5,10],[13,23],[24,25]], B = [[1,5],[8,12],[15,24],[25,26]]
 |------|----------|
 | `src/interval_intersections.h` | Interface, with who frees what |
 | `src/interval_intersections.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_interval_intersections.c` | Tests |

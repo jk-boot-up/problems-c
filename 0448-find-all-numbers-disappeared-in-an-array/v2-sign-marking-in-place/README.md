@@ -32,6 +32,7 @@ appeared. (We work on a copy so the input is untouched.)
 |------|----------|
 | `src/find_disappeared_numbers.h` | Interface, with who frees what |
 | `src/find_disappeared_numbers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_find_disappeared_numbers.c` | Tests |

@@ -239,12 +239,14 @@ n = 2  → [1,2]</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef char Text[12];
 
 static int by_text(const void *a, const void *b) { return strcmp(a, b); }
 
 void lexical_order(int n, int *out) {
-    Text *texts = malloc((size_t)n * sizeof *texts);
+    Text *texts = xmalloc((size_t)n * sizeof *texts);
     for (int i = 0; i &lt; n; i++) snprintf(texts[i], sizeof texts[i], &quot;%d&quot;, i + 1);
     qsort(texts, (size_t)n, sizeof *texts, by_text);
     for (int i = 0; i &lt; n; i++) out[i] = atoi(texts[i]);

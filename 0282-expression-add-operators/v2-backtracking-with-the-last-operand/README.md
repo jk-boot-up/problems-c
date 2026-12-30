@@ -35,6 +35,7 @@ the last term becomes `±cur`. For `*`, multiplication binds tighter, so undo th
 |------|----------|
 | `src/expression_add_operators.h` | Interface, with who frees what |
 | `src/expression_add_operators.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_expression_add_operators.c` | Tests |

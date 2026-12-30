@@ -30,6 +30,7 @@ k = 10 → 'c'
 |------|----------|
 | `src/string_game_character.h` | Interface, with who frees what |
 | `src/string_game_character.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_string_game_character.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

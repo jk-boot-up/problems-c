@@ -37,6 +37,7 @@ it the rightmost.
 |------|----------|
 | `src/right_side_view.h` | Interface, with who frees what |
 | `src/right_side_view.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_right_side_view.c` | Tests |

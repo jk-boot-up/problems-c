@@ -30,6 +30,7 @@ An undirected **star** graph has one centre connected to every other node, and n
 |------|----------|
 | `src/find_center_of_star.h` | Interface, with who frees what |
 | `src/find_center_of_star.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_find_center_of_star.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

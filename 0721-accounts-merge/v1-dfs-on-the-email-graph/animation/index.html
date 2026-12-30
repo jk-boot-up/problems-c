@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -259,10 +260,10 @@ int accounts_merge(const StrVec *accounts, int n, StrVec *merged) {
             vec_push(&amp;graph.data[id], first);
         }
     }
-    const char **email_of = malloc((size_t)graph.len * sizeof *email_of);
+    const char **email_of = xmalloc((size_t)graph.len * sizeof *email_of);
     for (MapEntry *e = smap_next(&amp;id_of, NULL); e; e = smap_next(&amp;id_of, e)) email_of[e-&gt;value] = e-&gt;str;
-    bool *seen = calloc((size_t)graph.len, sizeof *seen);
-    int *stack = malloc((size_t)graph.len * sizeof *stack), count = 0;
+    bool *seen = xcalloc((size_t)graph.len, sizeof *seen);
+    int *stack = xmalloc((size_t)graph.len * sizeof *stack), count = 0;
     for (int i = 0; i &lt; n; i++) {
         int start = (int)smap_get(&amp;id_of, accounts[i].data[1], 0), size = 0;
         if (seen[start]) continue;

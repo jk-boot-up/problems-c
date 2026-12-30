@@ -239,6 +239,7 @@ no apples → 0</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 /* Returns the time needed inside the subtree of the node. */
@@ -254,7 +255,7 @@ static int subtree_time(const Vec *graph, const bool *has_apple, int node, int p
 }
 
 int min_time(int n, int (*edges)[2], const bool *has_apple) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i &lt; n - 1; i++) {
         vec_push(&amp;graph[edges[i][0]], edges[i][1]);
         vec_push(&amp;graph[edges[i][1]], edges[i][0]);

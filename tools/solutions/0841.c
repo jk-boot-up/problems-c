@@ -3,7 +3,7 @@
 bool can_visit_all_rooms(const Vec *rooms, int n);
 //// v1
 bool can_visit_all_rooms(const Vec *rooms, int n) {
-    bool *open = calloc((size_t)n, sizeof *open);
+    bool *open = xcalloc((size_t)n, sizeof *open);
     open[0] = true;
     int count = 1, before = 0;
     while (count > before) {
@@ -22,8 +22,8 @@ bool can_visit_all_rooms(const Vec *rooms, int n) {
 }
 //// v2
 bool can_visit_all_rooms(const Vec *rooms, int n) {
-    bool *seen = calloc((size_t)n, sizeof *seen);
-    int *stack = malloc((size_t)n * sizeof *stack), size = 0, visited = 1;
+    bool *seen = xcalloc((size_t)n, sizeof *seen);
+    int *stack = xmalloc((size_t)n * sizeof *stack), size = 0, visited = 1;
     seen[0] = true;
     stack[size++] = 0;
     while (size > 0) {

@@ -58,7 +58,7 @@ static void backtrack(const char *s, int n, int start, char *path, int len, StrV
 StrVec partition(const char *s) {
     int n = (int)strlen(s);
     StrVec out = {0};
-    char *path = malloc((size_t)(2 * n));
+    char *path = xmalloc((size_t)(2 * n));
     backtrack(s, n, 0, path, 0, &out);
     free(path);
     return out;

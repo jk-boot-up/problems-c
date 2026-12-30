@@ -3,7 +3,7 @@
 int longest_cycle(const int *edges, int n);
 //// v1
 int longest_cycle(const int *edges, int n) {
-    int *in = calloc((size_t)n, sizeof *in), best = -1; /* edges into each node; -1 = removed or counted */
+    int *in = xcalloc((size_t)n, sizeof *in), best = -1; /* edges into each node; -1 = removed or counted */
     for (int i = 0; i < n; i++) {
         if (edges[i] >= 0) in[edges[i]]++;
     }
@@ -26,7 +26,7 @@ int longest_cycle(const int *edges, int n) {
 }
 //// v2
 int longest_cycle(const int *edges, int n) {
-    int *time = calloc((size_t)n, sizeof *time), clock = 1, best = -1; /* time of the visit; 0 = not visited */
+    int *time = xcalloc((size_t)n, sizeof *time), clock = 1, best = -1; /* time of the visit; 0 = not visited */
     for (int i = 0; i < n; i++) {
         int start = clock, at = i;
         while (at != -1 && time[at] == 0) {

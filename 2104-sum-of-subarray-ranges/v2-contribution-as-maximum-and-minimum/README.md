@@ -31,6 +31,7 @@ The range of a subarray is its largest minus its smallest element. Return the su
 |------|----------|
 | `src/sum_of_subarray_ranges.h` | Interface, with who frees what |
 | `src/sum_of_subarray_ranges.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_sum_of_subarray_ranges.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

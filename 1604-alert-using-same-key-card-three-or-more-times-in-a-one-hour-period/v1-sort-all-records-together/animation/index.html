@@ -238,6 +238,7 @@ alice 12:01, 12:00, 18:00; bob 21:00, 21:20, 21:30, 23:00   → [&quot;bob&quot;
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -254,7 +255,7 @@ static int by_name_and_time(const void *a, const void *b) {
 static int minute(const char *time) { return 60 * atoi(time) + atoi(time + 3); }
 
 StrVec alert_names(char *const *key_name, char *const *key_time, int n) {
-    Use *uses = malloc((size_t)n * sizeof *uses);
+    Use *uses = xmalloc((size_t)n * sizeof *uses);
     for (int i = 0; i &lt; n; i++) uses[i] = (Use){key_name[i], key_time[i]};
     qsort(uses, (size_t)n, sizeof *uses, by_name_and_time);
     StrVec out = {0};

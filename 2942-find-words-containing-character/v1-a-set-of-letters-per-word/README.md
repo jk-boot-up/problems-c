@@ -31,6 +31,7 @@ Return the indices of all words that contain the letter `x`, in any order.
 |------|----------|
 | `src/words_containing.h` | Interface, with who frees what |
 | `src/words_containing.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_words_containing.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

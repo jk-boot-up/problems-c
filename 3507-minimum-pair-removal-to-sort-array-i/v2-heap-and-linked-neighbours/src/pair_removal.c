@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 
 typedef struct {
@@ -12,7 +13,7 @@ typedef struct {
 } Item;
 
 int minimum_pair_removal(const int *nums, int n) {
-    Item *items = malloc((size_t)n * sizeof *items);
+    Item *items = xmalloc((size_t)n * sizeof *items);
     Heap pairs = {0}; /* sum and left index */
     int falls = 0, operations = 0;
     for (int i = 0; i < n; i++) {

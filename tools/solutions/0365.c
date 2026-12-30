@@ -4,8 +4,8 @@ bool can_measure_water(int x, int y, int target);
 //// v1
 bool can_measure_water(int x, int y, int target) {
     int columns = y + 1, states = (x + 1) * columns; /* state a * columns + b: a and b litres in the jugs */
-    bool *seen = calloc((size_t)states, sizeof *seen), found = false;
-    int *queue = malloc((size_t)states * sizeof *queue), head = 0, tail = 0;
+    bool *seen = xcalloc((size_t)states, sizeof *seen), found = false;
+    int *queue = xmalloc((size_t)states * sizeof *queue), head = 0, tail = 0;
     seen[0] = true;
     queue[tail++] = 0;
     while (head < tail && !found) {

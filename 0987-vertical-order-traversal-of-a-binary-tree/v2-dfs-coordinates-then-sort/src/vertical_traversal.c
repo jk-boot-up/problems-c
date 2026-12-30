@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "util.h"
 #include "vec.h"
@@ -26,7 +27,7 @@ static Cell *collect(const TreeNode *t, int row, int col, Cell *cells) {
 
 Vec2 vertical_traversal(const TreeNode *root) {
     int n = tree_size(root);
-    Cell *cells = malloc((size_t)n * sizeof *cells);
+    Cell *cells = xmalloc((size_t)n * sizeof *cells);
     collect(root, 0, 0, cells);
     qsort(cells, (size_t)n, sizeof *cells, cmp_cell);
     Vec2 out = {0};

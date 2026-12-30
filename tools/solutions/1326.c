@@ -6,7 +6,7 @@
 int min_taps(int n, const int *ranges);
 //// v1
 int min_taps(int n, const int *ranges) {
-    int *dp = malloc(((size_t)n + 1) * sizeof *dp); /* fewest taps for the garden up to each place */
+    int *dp = xmalloc(((size_t)n + 1) * sizeof *dp); /* fewest taps for the garden up to each place */
     for (int i = 0; i <= n; i++) dp[i] = i == 0 ? 0 : n + 2;
     for (int i = 0; i <= n; i++) {
         int l = imax(0, i - ranges[i]), r = imin(n, i + ranges[i]);
@@ -18,7 +18,7 @@ int min_taps(int n, const int *ranges) {
 }
 //// v2
 int min_taps(int n, const int *ranges) {
-    int *reach = calloc((size_t)n + 1, sizeof *reach); /* the farthest right end by the left end */
+    int *reach = xcalloc((size_t)n + 1, sizeof *reach); /* the farthest right end by the left end */
     for (int i = 0; i <= n; i++) {
         int l = imax(0, i - ranges[i]);
         reach[l] = imax(reach[l], imin(n, i + ranges[i]));

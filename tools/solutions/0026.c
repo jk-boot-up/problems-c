@@ -11,7 +11,7 @@ typedef struct Node {
 
 static Node *insert(Node *t, int val) {
     if (!t) {
-        t = calloc(1, sizeof *t);
+        t = xcalloc(1, sizeof *t);
         t->val = val;
         t->priority = rand();
     } else if (val < t->val) {

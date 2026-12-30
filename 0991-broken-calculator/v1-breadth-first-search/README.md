@@ -31,6 +31,7 @@ A calculator shows `startValue`. It can only double the number or subtract 1. Re
 |------|----------|
 | `src/broken_calculator.h` | Interface, with who frees what |
 | `src/broken_calculator.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_broken_calculator.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

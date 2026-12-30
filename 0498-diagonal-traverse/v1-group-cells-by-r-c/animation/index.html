@@ -237,10 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 void find_diagonal_order(int m, int n, int mat[m][n], int *out) {
-    Vec *diagonals = calloc((size_t)(m + n - 1), sizeof *diagonals);
+    Vec *diagonals = xcalloc((size_t)(m + n - 1), sizeof *diagonals);
     for (int r = 0; r &lt; m; r++) {
         for (int c = 0; c &lt; n; c++) vec_push(&amp;diagonals[r + c], mat[r][c]);
     }

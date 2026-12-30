@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int maximum_invitations(const int *favorite, int n) {
-    int *fans = calloc((size_t)n, sizeof *fans), *chain = calloc((size_t)n, sizeof *chain); /* longest chain up to a person */
-    int *queue = malloc((size_t)n * sizeof *queue), tail = 0, longest = 0, pairs = 0;
+    int *fans = xcalloc((size_t)n, sizeof *fans), *chain = xcalloc((size_t)n, sizeof *chain); /* longest chain up to a person */
+    int *queue = xmalloc((size_t)n * sizeof *queue), tail = 0, longest = 0, pairs = 0;
     for (int i = 0; i < n; i++) fans[favorite[i]]++;
     for (int i = 0; i < n; i++) {
         if (fans[i] == 0) queue[tail++] = i;

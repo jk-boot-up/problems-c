@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 #define MOD 1000000007LL
 
 static long long power(long long base, long long exponent) {
@@ -13,7 +15,7 @@ static long long power(long long base, long long exponent) {
 }
 
 int num_music_playlists(int n, int goal, int k) {
-    long long *factorial = malloc(((size_t)n + 1) * sizeof *factorial), sum = 0;
+    long long *factorial = xmalloc(((size_t)n + 1) * sizeof *factorial), sum = 0;
     factorial[0] = 1;
     for (int i = 1; i <= n; i++) factorial[i] = factorial[i - 1] * i % MOD;
     for (int m = k + 1; m <= n; m++) { /* playlists from only m songs */

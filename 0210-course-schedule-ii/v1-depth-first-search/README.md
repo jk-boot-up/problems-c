@@ -37,6 +37,7 @@ Output: [0,1,2,3] or [0,2,1,3]
 |------|----------|
 | `src/course_schedule_ii.h` | Interface, with who frees what |
 | `src/course_schedule_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_course_schedule_ii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

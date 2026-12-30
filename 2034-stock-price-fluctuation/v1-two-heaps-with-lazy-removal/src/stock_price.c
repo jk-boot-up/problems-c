@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "heap.h"
 #include "util.h"
@@ -12,7 +13,7 @@ struct StockPrice {
     int latest;
 };
 
-StockPrice *stock_price_create(void) { return calloc(1, sizeof(StockPrice)); }
+StockPrice *stock_price_create(void) { return xcalloc(1, sizeof(StockPrice)); }
 
 void stock_price_update(StockPrice *s, int timestamp, int price) {
     map_put(&s->price_at, timestamp, price);

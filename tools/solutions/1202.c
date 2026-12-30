@@ -7,14 +7,14 @@ char *smallest_string_with_swaps(const char *s, int (*pairs)[2], int count);
 //// v1
 char *smallest_string_with_swaps(const char *s, int (*pairs)[2], int count) {
     int n = (int)strlen(s);
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < count; i++) {
         vec_push(&graph[pairs[i][0]], pairs[i][1]);
         vec_push(&graph[pairs[i][1]], pairs[i][0]);
     }
-    char *out = copy_str(s), *letters = malloc((size_t)n + 1);
-    bool *seen = calloc((size_t)n, sizeof *seen);
-    int *group = malloc((size_t)n * sizeof *group);
+    char *out = copy_str(s), *letters = xmalloc((size_t)n + 1);
+    bool *seen = xcalloc((size_t)n, sizeof *seen);
+    int *group = xmalloc((size_t)n * sizeof *group);
     for (int i = 0; i < n; i++) {
         if (seen[i]) continue;
         int size = 0;
@@ -47,10 +47,10 @@ static int find(int *parent, int x) {
 }
 
 char *smallest_string_with_swaps(const char *s, int (*pairs)[2], int count) {
-    int n = (int)strlen(s), *parent = malloc((size_t)n * sizeof *parent);
+    int n = (int)strlen(s), *parent = xmalloc((size_t)n * sizeof *parent);
     for (int i = 0; i < n; i++) parent[i] = i;
     for (int i = 0; i < count; i++) parent[find(parent, pairs[i][0])] = find(parent, pairs[i][1]);
-    Heap *letters = calloc((size_t)n, sizeof *letters); /* one per group */
+    Heap *letters = xcalloc((size_t)n, sizeof *letters); /* one per group */
     char *out = copy_str(s);
     for (int i = 0; i < n; i++) heap_push(&letters[find(parent, i)], s[i], 0, 0);
     for (int i = 0; i < n; i++) out[i] = (char)heap_pop(&letters[find(parent, i)]).key;

@@ -238,6 +238,7 @@ back(2) → google, back(7) → leetcode</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -247,7 +248,7 @@ struct BrowserHistory {
 };
 
 BrowserHistory *browser_history_create(const char *homepage) {
-    BrowserHistory *h = calloc(1, sizeof *h);
+    BrowserHistory *h = xcalloc(1, sizeof *h);
     strvec_push(&amp;h-&gt;pages, copy_str(homepage));
     return h;
 }

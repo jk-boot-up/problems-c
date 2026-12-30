@@ -33,6 +33,7 @@ startsWith("app") → true; insert("app"); search("app") → true
 |------|----------|
 | `src/trie.h` | Interface, with who frees what |
 | `src/trie.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_trie.c` | Tests |

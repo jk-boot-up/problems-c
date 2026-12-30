@@ -31,6 +31,7 @@ n = 1  → 1
 |------|----------|
 | `src/ugly_number_ii.h` | Interface, with who frees what |
 | `src/ugly_number_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_ugly_number_ii.c` | Tests |

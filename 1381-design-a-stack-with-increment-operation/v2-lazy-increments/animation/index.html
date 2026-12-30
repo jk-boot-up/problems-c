@@ -238,6 +238,7 @@ increment(5,100); increment(2,100); pop() → 103; pop() → 202; pop() → 201;
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 typedef struct {
@@ -251,7 +252,7 @@ struct CustomStack {
 };
 
 CustomStack *custom_stack_create(int max_size) {
-    CustomStack *s = malloc(sizeof *s + (size_t)max_size * sizeof s-&gt;entries[0]);
+    CustomStack *s = xmalloc(sizeof *s + (size_t)max_size * sizeof s-&gt;entries[0]);
     s-&gt;max_size = max_size;
     s-&gt;size = 0;
     return s;

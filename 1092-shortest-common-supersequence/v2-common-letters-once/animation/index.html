@@ -238,18 +238,19 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 char *shortest_common_supersequence(const char *str1, const char *str2) {
     int m = (int)strlen(str1), n = (int)strlen(str2);
-    int (*lcs)[n + 1] = calloc((size_t)m + 1, sizeof *lcs); /* longest common subsequence of each pair of prefixes */
+    int (*lcs)[n + 1] = xcalloc((size_t)m + 1, sizeof *lcs); /* longest common subsequence of each pair of prefixes */
     for (int i = 1; i &lt;= m; i++) {
         for (int j = 1; j &lt;= n; j++) {
             lcs[i][j] = str1[i - 1] == str2[j - 1] ? lcs[i - 1][j - 1] + 1 : imax(lcs[i - 1][j], lcs[i][j - 1]);
         }
     }
     int at = m + n - lcs[m][n]; /* the result is written from the end */
-    char *out = malloc((size_t)at + 1);
+    char *out = xmalloc((size_t)at + 1);
     out[at] = &#x27;\0&#x27;;
     for (int i = m, j = n; at &gt; 0;) {
         if (i &gt; 0 &amp;&amp; j &gt; 0 &amp;&amp; str1[i - 1] == str2[j - 1]) {

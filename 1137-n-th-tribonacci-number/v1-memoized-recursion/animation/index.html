@@ -236,6 +236,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 static int value(int n, int *memo) {
     if (n &lt; 2) return n;
     if (n == 2) return 1;
@@ -244,7 +246,7 @@ static int value(int n, int *memo) {
 }
 
 int tribonacci(int n) {
-    int *memo = calloc((size_t)n + 1, sizeof *memo);
+    int *memo = xcalloc((size_t)n + 1, sizeof *memo);
     int result = value(n, memo);
     free(memo);
     return result;

@@ -38,7 +38,7 @@ int oranges_rotting(int m, int n, int grid[m][n]) {
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int oranges_rotting(int m, int n, int grid[m][n]) {
-    int *queue = malloc((size_t)(m * n) * sizeof *queue); /* cells as r * n + c */
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue); /* cells as r * n + c */
     int head = 0, tail = 0, fresh = 0, minutes = 0;
     for (int i = 0; i < m * n; i++) {
         if (grid[i / n][i % n] == 2) queue[tail++] = i;

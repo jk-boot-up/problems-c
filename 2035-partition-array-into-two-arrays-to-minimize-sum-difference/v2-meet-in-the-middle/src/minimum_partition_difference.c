@@ -3,13 +3,14 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 /* Returns n + 1 lists: list k holds the sums of all choices of k of the n numbers, sorted. */
 static Vec *sums(const int *nums, int n) {
-    Vec *by_size = calloc((size_t)n + 1, sizeof *by_size);
-    int *sum = calloc((size_t)1 << n, sizeof *sum), *size = calloc((size_t)1 << n, sizeof *size); /* of each set of bits */
+    Vec *by_size = xcalloc((size_t)n + 1, sizeof *by_size);
+    int *sum = xcalloc((size_t)1 << n, sizeof *sum), *size = xcalloc((size_t)1 << n, sizeof *size); /* of each set of bits */
     vec_push(&by_size[0], 0);
     for (int bit = 0; bit < n; bit++) {
         for (int rest = 0; rest < 1 << bit; rest++) {

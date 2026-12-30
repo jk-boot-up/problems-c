@@ -14,7 +14,7 @@ static int count(int k, int target, int dice, int rest, int memo[][target + 1]) 
 }
 
 int num_rolls_to_target(int n, int k, int target) {
-    int (*memo)[target + 1] = malloc((size_t)(n + 1) * sizeof *memo);
+    int (*memo)[target + 1] = xmalloc((size_t)(n + 1) * sizeof *memo);
     for (int d = 0; d <= n; d++) {
         for (int s = 0; s <= target; s++) memo[d][s] = -1; /* not computed yet */
     }
@@ -26,10 +26,10 @@ int num_rolls_to_target(int n, int k, int target) {
 #define MOD 1000000007
 
 int num_rolls_to_target(int n, int k, int target) {
-    int *ways = calloc((size_t)target + 1, sizeof *ways); /* ways[s] for the dice so far */
+    int *ways = xcalloc((size_t)target + 1, sizeof *ways); /* ways[s] for the dice so far */
     ways[0] = 1;
     for (int d = 1; d <= n; d++) {
-        int *next = calloc((size_t)target + 1, sizeof *next);
+        int *next = xcalloc((size_t)target + 1, sizeof *next);
         for (int s = 1; s <= target; s++) {
             for (int face = 1; face <= k && face <= s; face++) next[s] = (next[s] + ways[s - face]) % MOD;
         }

@@ -3,8 +3,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 int max_depth(const char *s) {
-    char *text = malloc(strlen(s) + 1);
+    char *text = xmalloc(strlen(s) + 1);
     int size = 0, rounds = 0;
     for (; *s; s++) {
         if (*s == '(' || *s == ')') text[size++] = *s;

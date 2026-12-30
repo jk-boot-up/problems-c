@@ -30,6 +30,7 @@ Repeatedly delete the first digit together with the closest non-digit on its lef
 |------|----------|
 | `src/clear_digits.h` | Interface, with who frees what |
 | `src/clear_digits.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_clear_digits.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -239,8 +239,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int balanced_string_split(const char *s) {
-    char *open = malloc(strlen(s) + 1); /* the stack */
+    char *open = xmalloc(strlen(s) + 1); /* the stack */
     int size = 0, parts = 0;
     for (; *s; s++) {
         if (size == 0 || open[size - 1] == *s) open[size++] = *s;

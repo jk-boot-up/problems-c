@@ -7,7 +7,7 @@ int num_of_minutes(int n, int head_id, const int *manager, const int *inform_tim
 //// v1
 int num_of_minutes(int n, int head_id, const int *manager, const int *inform_time) {
     size_t size = (size_t)n * sizeof(int);
-    int *first_child = malloc(size), *next_sibling = malloc(size), *time = malloc(size), *queue = malloc(size);
+    int *first_child = xmalloc(size), *next_sibling = xmalloc(size), *time = xmalloc(size), *queue = xmalloc(size);
     for (int i = 0; i < n; i++) first_child[i] = -1;
     for (int i = 0; i < n; i++) {
         if (manager[i] == -1) continue;

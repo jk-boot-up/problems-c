@@ -33,6 +33,7 @@ cells when they are queued, and explore all 8 neighbours. The length when `(n-1,
 |------|----------|
 | `src/shortest_path_binary_matrix.h` | Interface, with who frees what |
 | `src/shortest_path_binary_matrix.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_shortest_path_binary_matrix.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

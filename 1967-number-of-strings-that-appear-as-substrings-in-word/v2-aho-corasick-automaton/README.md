@@ -31,6 +31,7 @@ Return how many of the strings in `patterns` occur as a substring of `word`; equ
 |------|----------|
 | `src/count_patterns_in_word.h` | Interface, with who frees what |
 | `src/count_patterns_in_word.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_count_patterns_in_word.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

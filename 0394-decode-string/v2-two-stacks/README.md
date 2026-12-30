@@ -30,6 +30,7 @@ set `current = outer + current × count`.
 |------|----------|
 | `src/decode_string.h` | Interface, with who frees what |
 | `src/decode_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_decode_string.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -30,6 +30,7 @@ Each node of a directed graph has a color (a letter). The value of a path is the
 |------|----------|
 | `src/largest_color_value.h` | Interface, with who frees what |
 | `src/largest_color_value.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_largest_color_value.c` | Tests |

@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 enum { NONE = 1000000 };
@@ -21,7 +22,7 @@ static int piles(const int *prefix, int n, int k, int memo[n][n][k + 1], int i, 
 }
 
 int merge_stones(const int *stones, int n, int k) {
-    int *prefix = calloc((size_t)n + 1, sizeof *prefix), (*memo)[n][k + 1] = malloc((size_t)n * sizeof *memo);
+    int *prefix = xcalloc((size_t)n + 1, sizeof *prefix), (*memo)[n][k + 1] = xmalloc((size_t)n * sizeof *memo);
     for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + stones[i];
     memset(memo, -1, (size_t)n * sizeof *memo);
     int cost = piles(prefix, n, k, memo, 0, n - 1, 1);

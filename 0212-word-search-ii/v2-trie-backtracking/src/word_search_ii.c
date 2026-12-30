@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -34,12 +35,12 @@ static void dfs(int m, int n, char board[m][n + 1], int r, int c, const Node *pa
 }
 
 StrVec find_words(int m, int n, char board[m][n + 1], char *const *words, int count) {
-    Node *root = calloc(1, sizeof *root);
+    Node *root = xcalloc(1, sizeof *root);
     for (int i = 0; i < count; i++) {
         Node *node = root;
         for (const char *c = words[i]; *c; c++) {
             Node **child = &node->children[*c - 'a'];
-            if (!*child) *child = calloc(1, sizeof **child);
+            if (!*child) *child = xcalloc(1, sizeof **child);
             node = *child;
         }
         node->word = words[i];

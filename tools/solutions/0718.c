@@ -3,7 +3,7 @@
 int find_length(const int *nums1, int m, const int *nums2, int n);
 //// v1
 int find_length(const int *nums1, int m, const int *nums2, int n) {
-    int *length = calloc((size_t)n + 1, sizeof *length), best = 0; /* length[j + 1] belongs to nums2[j] */
+    int *length = xcalloc((size_t)n + 1, sizeof *length), best = 0; /* length[j + 1] belongs to nums2[j] */
     for (int i = 0; i < m; i++) {
         for (int j = n - 1; j >= 0; j--) {
             length[j + 1] = nums1[i] == nums2[j] ? length[j] + 1 : 0;
@@ -19,7 +19,7 @@ int find_length(const int *nums1, int m, const int *nums2, int n) {
 
 /* Returns the hash values of all n - length + 1 windows. The caller frees them. */
 static long long *hashes(const int *a, int n, int length) {
-    long long *out = malloc((size_t)(n - length + 1) * sizeof *out), hash = 0, top = 1;
+    long long *out = xmalloc((size_t)(n - length + 1) * sizeof *out), hash = 0, top = 1;
     for (int i = 1; i < length; i++) top = top * BASE % MOD;
     for (int i = 0; i < n; i++) {
         if (i >= length) hash = (hash + MOD - (a[i - length] + 1) * top % MOD) % MOD;
@@ -47,7 +47,7 @@ static bool common(const int *a, int m, const int *b, int n, int length) {
 int find_length(const int *nums1, int m, const int *nums2, int n) {
     int lo = 0, hi = imin(m, n);
     while (lo < hi) {
-        int length = (lo + hi + 1) / 2;
+        int length = lo + (hi - lo + 1) / 2;
         if (common(nums1, m, nums2, n, length)) lo = length; else hi = length - 1;
     }
     return lo;

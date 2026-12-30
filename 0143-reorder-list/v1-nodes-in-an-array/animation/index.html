@@ -237,11 +237,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;list_node.h&quot;
 
 void reorder_list(ListNode *head) {
     int i = 0, j = 0;
-    ListNode **nodes = malloc((size_t)list_length(head) * sizeof *nodes);
+    ListNode **nodes = xmalloc((size_t)list_length(head) * sizeof *nodes);
     for (ListNode *node = head; node; node = node-&gt;next) nodes[j++] = node;
     j--;
     while (i &lt; j) {

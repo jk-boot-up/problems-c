@@ -6,7 +6,7 @@ int num_tilings(int n);
 
 int num_tilings(int n) {
     /* full[i]: ways to cover i columns; part[i]: the same, but one cell of the next column is covered, too */
-    long long *full = calloc((size_t)n + 1, sizeof *full), *part = calloc((size_t)n + 1, sizeof *part);
+    long long *full = xcalloc((size_t)n + 1, sizeof *full), *part = xcalloc((size_t)n + 1, sizeof *part);
     full[0] = full[1] = part[1] = 1;
     for (int i = 2; i <= n; i++) {
         full[i] = (full[i - 1] + full[i - 2] + 2 * part[i - 2]) % MOD;
@@ -21,7 +21,7 @@ int num_tilings(int n) {
 #define MOD 1000000007
 
 int num_tilings(int n) {
-    long long *f = calloc((size_t)n + 3, sizeof *f);
+    long long *f = xcalloc((size_t)n + 3, sizeof *f);
     f[0] = f[1] = 1;
     f[2] = 2;
     for (int i = 3; i <= n; i++) f[i] = (2 * f[i - 1] + f[i - 3]) % MOD;

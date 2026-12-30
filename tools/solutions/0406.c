@@ -12,7 +12,7 @@ static int tall_first(const void *a, const void *b) {
 }
 
 void reconstruct_queue(int (*people)[2], int n, int (*queue)[2]) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted);
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, people, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, tall_first);
     for (int i = 0; i < n; i++) {
@@ -30,8 +30,8 @@ static int small_first(const void *a, const void *b) {
 }
 
 void reconstruct_queue(int (*people)[2], int n, int (*queue)[2]) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted);
-    bool *taken = calloc((size_t)n, sizeof *taken);
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted);
+    bool *taken = xcalloc((size_t)n, sizeof *taken);
     memcpy(sorted, people, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, small_first);
     for (int i = 0; i < n; i++) {

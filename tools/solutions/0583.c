@@ -4,7 +4,7 @@ int min_distance(const char *word1, const char *word2);
 //// v1
 int min_distance(const char *word1, const char *word2) {
     int m = (int)strlen(word1), n = (int)strlen(word2);
-    int (*deletions)[n + 1] = malloc(((size_t)m + 1) * sizeof *deletions); /* for the first i and j letters */
+    int (*deletions)[n + 1] = xmalloc(((size_t)m + 1) * sizeof *deletions); /* for the first i and j letters */
     for (int i = 0; i <= m; i++) {
         for (int j = 0; j <= n; j++) {
             if (i == 0 || j == 0) deletions[i][j] = i + j;
@@ -19,7 +19,7 @@ int min_distance(const char *word1, const char *word2) {
 //// v2
 int min_distance(const char *word1, const char *word2) {
     int m = (int)strlen(word1), n = (int)strlen(word2);
-    int *dp = calloc((size_t)n + 1, sizeof *dp); /* longest common subsequence with the first j letters of word2 */
+    int *dp = xcalloc((size_t)n + 1, sizeof *dp); /* longest common subsequence with the first j letters of word2 */
     for (int i = 1; i <= m; i++) {
         int diag = 0;
         for (int j = 1; j <= n; j++) {

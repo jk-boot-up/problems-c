@@ -18,8 +18,8 @@ static bool precedes(const char *a, const char *b) {
 }
 
 int longest_str_chain(char *const *words, int n) {
-    char **w = malloc((size_t)n * sizeof *w);
-    int *dp = calloc((size_t)n, sizeof *dp), best = 0;
+    char **w = xmalloc((size_t)n * sizeof *w);
+    int *dp = xcalloc((size_t)n, sizeof *dp), best = 0;
     memcpy(w, words, (size_t)n * sizeof *w);
     qsort(w, (size_t)n, sizeof *w, cmp_length);
     for (int i = 0; i < n; i++) {
@@ -39,7 +39,7 @@ static int cmp_length(const void *a, const void *b) {
 }
 
 int longest_str_chain(char *const *words, int n) {
-    char **w = malloc((size_t)n * sizeof *w);
+    char **w = xmalloc((size_t)n * sizeof *w);
     memcpy(w, words, (size_t)n * sizeof *w);
     qsort(w, (size_t)n, sizeof *w, cmp_length);
     StrMap chain = {0}; /* word -> longest chain that ends with it */

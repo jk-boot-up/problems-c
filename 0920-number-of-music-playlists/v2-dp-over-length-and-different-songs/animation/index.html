@@ -238,10 +238,11 @@ n = 2, goal = 3, k = 1 → 2   ([1,2,1], [2,1,2])</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int num_music_playlists(int n, int goal, int k) {
-    long long *ways = calloc((size_t)n + 1, sizeof *ways); /* ways[j]: playlists with j different songs */
+    long long *ways = xcalloc((size_t)n + 1, sizeof *ways); /* ways[j]: playlists with j different songs */
     ways[0] = 1;
     for (int length = 1; length &lt;= goal; length++) {
         for (int j = n; j &gt; 0; j--) ways[j] = (ways[j - 1] * (n - j + 1) + ways[j] * imax(0, j - k)) % 1000000007;

@@ -239,12 +239,14 @@ startsWith(&quot;app&quot;) → true; insert(&quot;app&quot;); search(&quot;app&
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 struct Trie { /* a node; the root is the trie itself */
     Trie *children[26];
     bool end;
 };
 
-Trie *trie_create(void) { return calloc(1, sizeof(Trie)); }
+Trie *trie_create(void) { return xcalloc(1, sizeof(Trie)); }
 
 void trie_insert(Trie *t, const char *word) {
     for (; *word; word++) {

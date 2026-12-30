@@ -237,12 +237,13 @@ root1 = [1,null,8], root2 = [8,1]  → [1,1,8,8]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;vec.h&quot;
 
 static Vec inorder(const TreeNode *root) {
     Vec out = {0};
-    const TreeNode **stack = malloc((size_t)(tree_size(root) + 1) * sizeof *stack), *cur = root;
+    const TreeNode **stack = xmalloc((size_t)(tree_size(root) + 1) * sizeof *stack), *cur = root;
     int size = 0;
     while (cur || size &gt; 0) {
         for (; cur; cur = cur-&gt;left) stack[size++] = cur;

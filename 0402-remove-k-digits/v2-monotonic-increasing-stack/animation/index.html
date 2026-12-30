@@ -239,10 +239,11 @@ num = &quot;10&quot;,      k = 2 → &quot;0&quot;</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 char *remove_k_digits(const char *num, int k) {
-    char *stack = malloc(strlen(num) + 1);
+    char *stack = xmalloc(strlen(num) + 1);
     int size = 0, start = 0;
     for (; *num; num++) {
         for (; k &gt; 0 &amp;&amp; size &gt; 0 &amp;&amp; stack[size - 1] &gt; *num; k--) size--;

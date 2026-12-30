@@ -29,6 +29,7 @@ root = [5,3,6,2,4,null,7], k = 9 → true,   k = 28 → false
 |------|----------|
 | `src/two_sum_iv.h` | Interface, with who frees what |
 | `src/two_sum_iv.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_two_sum_iv.c` | Tests |

@@ -32,6 +32,7 @@ crossed out by smaller primes already). Use `long long` for `i·i` so large `i` 
 |------|----------|
 | `src/count_primes.h` | Interface, with who frees what |
 | `src/count_primes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_count_primes.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

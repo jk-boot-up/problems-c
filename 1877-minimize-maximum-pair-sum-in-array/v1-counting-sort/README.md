@@ -30,6 +30,7 @@ Divide the elements of `nums` (even length) into pairs so that the largest pair 
 |------|----------|
 | `src/minimize_max_pair_sum.h` | Interface, with who frees what |
 | `src/minimize_max_pair_sum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_minimize_max_pair_sum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

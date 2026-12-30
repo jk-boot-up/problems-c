@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "util.h"
 
@@ -15,8 +16,8 @@ static void collect(TreeNode *node, TreeNode **nodes, int *values, int *size) {
 
 void recover_tree(TreeNode *root) {
     size_t n = (size_t)tree_size(root);
-    TreeNode **nodes = malloc(n * sizeof *nodes);
-    int *values = malloc(n * sizeof *values), size = 0;
+    TreeNode **nodes = xmalloc(n * sizeof *nodes);
+    int *values = xmalloc(n * sizeof *values), size = 0;
     collect(root, nodes, values, &size);
     sort_ints(values, size);
     for (int i = 0; i < size; i++) nodes[i]->val = values[i];

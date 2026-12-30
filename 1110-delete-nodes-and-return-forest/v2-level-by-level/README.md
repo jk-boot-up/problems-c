@@ -30,6 +30,7 @@ root = [1,2,4,null,3],  to_delete = [3]   → [[1,2,4]]
 |------|----------|
 | `src/delete_nodes_forest.h` | Interface, with who frees what |
 | `src/delete_nodes_forest.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_delete_nodes_forest.c` | Tests |

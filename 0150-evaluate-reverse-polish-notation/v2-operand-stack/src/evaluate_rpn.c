@@ -3,8 +3,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 int eval_rpn(char *const *tokens, int n) {
-    int *stack = malloc((size_t)n * sizeof *stack), top = 0;
+    int *stack = xmalloc((size_t)n * sizeof *stack), top = 0;
     for (int i = 0; i < n; i++) {
         const char *t = tokens[i];
         if (t[1] != '\0' || !strchr("+-*/", t[0])) { /* a number */

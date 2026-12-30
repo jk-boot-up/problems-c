@@ -3,7 +3,7 @@
 int maximum_length(const int *nums, int n, int k);
 //// v1
 int maximum_length(const int *nums, int n, int k) {
-    int (*length)[k] = calloc((size_t)k, sizeof *length), longest = 0; /* by the last two remainders */
+    int (*length)[k] = xcalloc((size_t)k, sizeof *length), longest = 0; /* by the last two remainders */
     for (int i = 0; i < n; i++) {
         int x = nums[i] % k;
         for (int a = 0; a < k; a++) {
@@ -16,7 +16,7 @@ int maximum_length(const int *nums, int n, int k) {
 }
 //// v2
 int maximum_length(const int *nums, int n, int k) {
-    int *best = malloc((size_t)k * sizeof *best), longest = 0; /* longest subsequence by its last remainder */
+    int *best = xmalloc((size_t)k * sizeof *best), longest = 0; /* longest subsequence by its last remainder */
     for (int r = 0; r < k; r++) {
         memset(best, 0, (size_t)k * sizeof *best);
         for (int i = 0; i < n; i++) {

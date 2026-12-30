@@ -31,6 +31,7 @@ Choose non-empty subsequences of equal length from `nums1` and `nums2`. Return t
 |------|----------|
 | `src/max_dot_product.h` | Interface, with who frees what |
 | `src/max_dot_product.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_max_dot_product.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

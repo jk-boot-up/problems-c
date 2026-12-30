@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 struct CountIntervals {
@@ -9,7 +10,7 @@ struct CountIntervals {
     int size, capacity, count;
 };
 
-CountIntervals *count_intervals_create(void) { return calloc(1, sizeof(CountIntervals)); }
+CountIntervals *count_intervals_create(void) { return xcalloc(1, sizeof(CountIntervals)); }
 
 void count_intervals_add(CountIntervals *c, int left, int right) {
     int kept = 0, new_left = left, new_right = right;
@@ -26,7 +27,7 @@ void count_intervals_add(CountIntervals *c, int left, int right) {
     }
     if (kept == c->capacity) {
         c->capacity = 2 * c->capacity + 8;
-        c->intervals = realloc(c->intervals, (size_t)c->capacity * sizeof *c->intervals);
+        c->intervals = xrealloc(c->intervals, (size_t)c->capacity * sizeof *c->intervals);
     }
     c->intervals[kept][0] = new_left;
     c->intervals[kept][1] = new_right;

@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 enum { NEW, OPEN, SAFE }; /* OPEN: on the current path, or known to be unsafe */
@@ -253,7 +254,7 @@ static bool is_safe(const Vec *graph, int u, char *color) {
 }
 
 Vec eventual_safe_nodes(const Vec *graph, int n) {
-    char *color = calloc((size_t)n, 1);
+    char *color = xcalloc((size_t)n, 1);
     Vec out = {0};
     for (int i = 0; i &lt; n; i++) {
         if (is_safe(graph, i, color)) vec_push(&amp;out, i);

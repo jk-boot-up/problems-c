@@ -15,7 +15,7 @@ int number_of_subarrays(const int *nums, int n, int k) {
 }
 //// v2
 int number_of_subarrays(const int *nums, int n, int k) {
-    int *seen = calloc((size_t)n + 1, sizeof *seen), odd = 0, total = 0; /* beginnings per count of odd numbers */
+    int *seen = xcalloc((size_t)n + 1, sizeof *seen), odd = 0, total = 0; /* beginnings per count of odd numbers */
     seen[0] = 1;
     for (int i = 0; i < n; i++) {
         odd += nums[i] % 2;

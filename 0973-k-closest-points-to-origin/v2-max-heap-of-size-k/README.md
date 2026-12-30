@@ -31,6 +31,7 @@ square roots and stay exact.
 |------|----------|
 | `src/k_closest_points.h` | Interface, with who frees what |
 | `src/k_closest_points.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_k_closest_points.c` | Tests |

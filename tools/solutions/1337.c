@@ -15,7 +15,7 @@ static int soldiers(const int *row, int n) {
 }
 
 void k_weakest_rows(int m, int n, int mat[m][n], int k, int *out) {
-    int *key = malloc((size_t)m * sizeof *key);
+    int *key = xmalloc((size_t)m * sizeof *key);
     for (int i = 0; i < m; i++) key[i] = soldiers(mat[i], n) * m + i;
     sort_ints(key, m);
     for (int i = 0; i < k; i++) out[i] = key[i] % m;

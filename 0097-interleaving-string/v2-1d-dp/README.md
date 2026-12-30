@@ -35,6 +35,7 @@ s1 = "",      s2 = "",      s3 = ""           → true
 |------|----------|
 | `src/interleaving_string.h` | Interface, with who frees what |
 | `src/interleaving_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_interleaving_string.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

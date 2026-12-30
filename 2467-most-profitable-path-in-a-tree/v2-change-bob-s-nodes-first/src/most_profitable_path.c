@@ -3,17 +3,18 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 int most_profitable_path(int (*edges)[2], int bob, const int *amount, int n) {
-    Vec *near = calloc((size_t)n, sizeof *near);
+    Vec *near = xcalloc((size_t)n, sizeof *near);
     for (int i = 0; i < n - 1; i++) {
         vec_push(&near[edges[i][0]], edges[i][1]);
         vec_push(&near[edges[i][1]], edges[i][0]);
     }
-    int *parent = malloc((size_t)n * sizeof *parent), *depth = calloc((size_t)n, sizeof *depth);
-    int *order = calloc((size_t)n, sizeof *order), *income = copy_ints(amount, n); /* order: from the root down */
+    int *parent = xmalloc((size_t)n * sizeof *parent), *depth = xcalloc((size_t)n, sizeof *depth);
+    int *order = xcalloc((size_t)n, sizeof *order), *income = copy_ints(amount, n); /* order: from the root down */
     parent[0] = -1;
     for (int i = 0, found = 1; i < n; i++) {
         int node = order[i];

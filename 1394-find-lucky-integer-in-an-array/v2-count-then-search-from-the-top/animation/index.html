@@ -238,8 +238,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int find_lucky(const int *arr, int n) {
-    int *count = calloc((size_t)n + 1, sizeof *count), lucky = n;
+    int *count = xcalloc((size_t)n + 1, sizeof *count), lucky = n;
     for (int i = 0; i &lt; n; i++) {
         if (arr[i] &lt;= n) count[arr[i]]++; /* larger numbers cannot be lucky */
     }

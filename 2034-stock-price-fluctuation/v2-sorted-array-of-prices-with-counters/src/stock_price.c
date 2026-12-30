@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 
@@ -12,7 +13,7 @@ struct StockPrice {
     int size, capacity, latest;
 };
 
-StockPrice *stock_price_create(void) { return calloc(1, sizeof(StockPrice)); }
+StockPrice *stock_price_create(void) { return xcalloc(1, sizeof(StockPrice)); }
 
 /* Changes the number of timestamps with this price by 1 or -1. */
 static void count_price(StockPrice *s, int price, int by) {
@@ -24,7 +25,7 @@ static void count_price(StockPrice *s, int price, int by) {
     if (lo == s->size || s->prices[lo][0] != price) { /* a new price */
         if (s->size == s->capacity) {
             s->capacity = 2 * s->capacity + 8;
-            s->prices = realloc(s->prices, (size_t)s->capacity * sizeof *s->prices);
+            s->prices = xrealloc(s->prices, (size_t)s->capacity * sizeof *s->prices);
         }
         memmove(s->prices + lo + 1, s->prices + lo, (size_t)(s->size++ - lo) * sizeof *s->prices);
         s->prices[lo][0] = price;

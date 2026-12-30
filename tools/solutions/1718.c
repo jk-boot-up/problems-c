@@ -23,7 +23,7 @@ static void place(int *sequence, int *best, int size, int x) {
 }
 
 void construct_distanced_sequence(int n, int *out) {
-    int size = 2 * n - 1, *sequence = calloc((size_t)size, sizeof *sequence);
+    int size = 2 * n - 1, *sequence = xcalloc((size_t)size, sizeof *sequence);
     memset(out, 0, (size_t)size * sizeof *out);
     place(sequence, out, size, n);
     free(sequence);
@@ -46,7 +46,7 @@ static bool fill(int *sequence, bool *used, int n, int place) {
 }
 
 void construct_distanced_sequence(int n, int *out) {
-    bool *used = calloc((size_t)n + 1, sizeof *used);
+    bool *used = xcalloc((size_t)n + 1, sizeof *used);
     memset(out, 0, (size_t)(2 * n - 1) * sizeof *out);
     fill(out, used, n, 0);
     free(used);

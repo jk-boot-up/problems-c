@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -15,7 +16,7 @@ struct RangeModule {
     int size, capacity;
 };
 
-RangeModule *range_module_create(void) { return calloc(1, sizeof(RangeModule)); }
+RangeModule *range_module_create(void) { return xcalloc(1, sizeof(RangeModule)); }
 
 /* Returns the index of the first range that ends at x or later. */
 static int first_ending(const RangeModule *m, int x) {
@@ -42,7 +43,7 @@ static void replace(RangeModule *m, int from, int to, const Range *others, int c
     int size = m->size - (to - from) + count;
     if (size > m->capacity) {
         m->capacity = 2 * size;
-        m->ranges = realloc(m->ranges, (size_t)m->capacity * sizeof(Range));
+        m->ranges = xrealloc(m->ranges, (size_t)m->capacity * sizeof(Range));
     }
     if (size == 0) {
         m->size = 0;

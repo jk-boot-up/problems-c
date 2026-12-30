@@ -33,6 +33,7 @@ the price on top, that top item gets this discount: pop it and subtract. Then pu
 |------|----------|
 | `src/final_prices.h` | Interface, with who frees what |
 | `src/final_prices.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_final_prices.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

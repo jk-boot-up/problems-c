@@ -20,14 +20,14 @@ static int collect(int m, int n, int grid[m][n], int memo[m][n][n], int r, int a
 }
 
 int cherry_pickup(int m, int n, int grid[m][n]) {
-    int (*memo)[n][n] = calloc((size_t)m, sizeof *memo);
+    int (*memo)[n][n] = xcalloc((size_t)m, sizeof *memo);
     int result = collect(m, n, grid, memo, 0, 0, n - 1);
     free(memo);
     return result;
 }
 //// v2
 int cherry_pickup(int m, int n, int grid[m][n]) {
-    int (*best)[n] = malloc((size_t)n * sizeof *best), (*next)[n] = malloc((size_t)n * sizeof *next), max = 0;
+    int (*best)[n] = xmalloc((size_t)n * sizeof *best), (*next)[n] = xmalloc((size_t)n * sizeof *next), max = 0;
     for (int i = 0; i < n * n; i++) best[i / n][i % n] = -1; /* not reachable */
     best[0][n - 1] = grid[0][0] + grid[0][n - 1];
     for (int r = 1; r < m; r++) {

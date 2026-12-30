@@ -237,12 +237,14 @@ nums = [1], target = 1          → 1</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int find_target_sum_ways(const int *nums, int n, int target) {
     int total = 0;
     for (int i = 0; i &lt; n; i++) total += nums[i];
     if (abs(target) &gt; total || (total + target) % 2 != 0) return 0;
     int goal = (total + target) / 2; /* the sum of the values that get a + */
-    int *ways = calloc((size_t)goal + 1, sizeof *ways);
+    int *ways = xcalloc((size_t)goal + 1, sizeof *ways);
     ways[0] = 1;
     for (int i = 0; i &lt; n; i++) {
         for (int s = goal; s &gt;= nums[i]; s--) ways[s] += ways[s - nums[i]];

@@ -3,8 +3,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 char *get_permutation(int n, int k) {
-    char digits[] = "123456789", *out = malloc((size_t)n + 1);
+    char digits[] = "123456789", *out = xmalloc((size_t)n + 1);
     int block = 1; /* number of permutations with the same digits so far */
     for (int i = 2; i <= n; i++) block *= i;
     k--;

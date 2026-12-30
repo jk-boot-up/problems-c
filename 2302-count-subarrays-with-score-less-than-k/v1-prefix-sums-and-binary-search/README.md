@@ -30,6 +30,7 @@ The score of a subarray is its sum times its length. Return the number of subarr
 |------|----------|
 | `src/score_below_k.h` | Interface, with who frees what |
 | `src/score_below_k.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_score_below_k.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

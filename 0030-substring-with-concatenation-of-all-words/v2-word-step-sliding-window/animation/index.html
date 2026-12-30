@@ -245,6 +245,7 @@ Output: [6,9,12]</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -254,7 +255,7 @@ Vec find_substring(const char *s, char *const *words, int k) {
     int len = (int)strlen(words[0]), n = (int)strlen(s);
     StrMap need = {0};
     for (int i = 0; i &lt; k; i++) ++*smap_at(&amp;need, words[i]);
-    char *w = malloc((size_t)len + 1);
+    char *w = xmalloc((size_t)len + 1);
     w[len] = &#x27;\0&#x27;;
     for (int offset = 0; offset &lt; len; offset++) {
         StrMap have = {0};

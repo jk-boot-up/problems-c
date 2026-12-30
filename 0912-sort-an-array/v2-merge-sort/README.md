@@ -29,6 +29,7 @@ Sort `nums` in ascending order **without** built-in sort functions, in O(n log n
 |------|----------|
 | `src/sort_an_array.h` | Interface, with who frees what |
 | `src/sort_an_array.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_sort_an_array.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

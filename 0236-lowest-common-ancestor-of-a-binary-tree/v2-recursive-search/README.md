@@ -38,6 +38,7 @@ node, `n` is the split point, so return `n`. Otherwise return whichever side fou
 |------|----------|
 | `src/lowest_common_ancestor.h` | Interface, with who frees what |
 | `src/lowest_common_ancestor.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_lowest_common_ancestor.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

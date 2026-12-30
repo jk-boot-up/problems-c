@@ -31,6 +31,7 @@
 |------|----------|
 | `src/two_best_events.h` | Interface, with who frees what |
 | `src/two_best_events.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_two_best_events.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -30,6 +30,7 @@ n = 1, queries = [[0,100000]]                    → [0]
 |------|----------|
 | `src/adjacent_same_color.h` | Interface, with who frees what |
 | `src/adjacent_same_color.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_adjacent_same_color.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

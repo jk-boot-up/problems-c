@@ -238,12 +238,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 static int reach(int m, int n, int grid[m][n], int limit) {
     if (grid[0][0] &gt;= limit) return 0;
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *queue = malloc((size_t)(m * n) * sizeof *queue), tail = 0; /* cells as r * n + c */
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue), tail = 0; /* cells as r * n + c */
     seen[0] = true;
     queue[tail++] = 0;
     for (int head = 0; head &lt; tail; head++) {

@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -25,10 +26,10 @@ static bool visit(const char *colors, const Vec *next, int (*count)[26], State *
 
 int largest_path_value(const char *colors, int (*edges)[2], int m) {
     size_t n = strlen(colors);
-    Vec *next = calloc(n, sizeof *next);
+    Vec *next = xcalloc(n, sizeof *next);
     for (int i = 0; i < m; i++) vec_push(&next[edges[i][0]], edges[i][1]);
-    int (*count)[26] = calloc(n, sizeof *count), best = 0; /* largest numbers on paths that start at each node */
-    State *state = calloc(n, sizeof *state);
+    int (*count)[26] = xcalloc(n, sizeof *count), best = 0; /* largest numbers on paths that start at each node */
+    State *state = xcalloc(n, sizeof *state);
     for (size_t u = 0; u < n && best >= 0; u++) {
         bool possible = visit(colors, next, count, state, (int)u);
         for (int c = 0; c < 26; c++) best = possible ? imax(best, count[u][c]) : -1;

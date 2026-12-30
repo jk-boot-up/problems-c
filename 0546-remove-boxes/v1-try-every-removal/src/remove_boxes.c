@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int remove_boxes(const int *boxes, int n) {
-    int *rest = malloc((size_t)n * sizeof *rest), best = 0;
+    int *rest = xmalloc((size_t)n * sizeof *rest), best = 0;
     for (int i = 0, j; i < n; i = j) {
         for (j = i; j < n && boxes[j] == boxes[i];) j++;
         for (int k = 0; k < i; k++) rest[k] = boxes[k];

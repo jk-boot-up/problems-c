@@ -30,6 +30,7 @@ Output: [[3],[9,20],[15,7]]
 |------|----------|
 | `src/level_order_traversal.h` | Interface, with who frees what |
 | `src/level_order_traversal.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_level_order_traversal.c` | Tests |

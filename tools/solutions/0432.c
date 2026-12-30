@@ -16,7 +16,7 @@ struct AllOne {
     StrMap count;
 };
 
-AllOne *all_one_create(void) { return calloc(1, sizeof(AllOne)); }
+AllOne *all_one_create(void) { return xcalloc(1, sizeof(AllOne)); }
 
 void all_one_inc(AllOne *a, const char *key) { ++*smap_at(&a->count, key); }
 
@@ -66,13 +66,13 @@ struct AllOne {
 };
 
 AllOne *all_one_create(void) {
-    AllOne *a = calloc(1, sizeof *a);
+    AllOne *a = xcalloc(1, sizeof *a);
     a->ends.prev = a->ends.next = &a->ends;
     return a;
 }
 
 static Bucket *insert_after(Bucket *left, int count) {
-    Bucket *b = malloc(sizeof *b);
+    Bucket *b = xmalloc(sizeof *b);
     *b = (Bucket){count, NULL, left, left->next};
     left->next->prev = b;
     left->next = b;
@@ -102,7 +102,7 @@ void all_one_inc(AllOne *a, const char *key) {
     Key *k = (Key *)(intptr_t)smap_get(&a->where, key, 0);
     bool is_new = !k;
     if (is_new) {
-        k = malloc(sizeof *k);
+        k = xmalloc(sizeof *k);
         k->text = copy_str(key);
         smap_put(&a->where, key, (intptr_t)k);
     }

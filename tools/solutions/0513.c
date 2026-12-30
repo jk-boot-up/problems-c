@@ -3,7 +3,7 @@
 int find_bottom_left_value(const TreeNode *root);
 //// v1
 int find_bottom_left_value(const TreeNode *root) {
-    const TreeNode **queue = malloc((size_t)tree_size(root) * sizeof *queue), *node = root;
+    const TreeNode **queue = xmalloc((size_t)tree_size(root) * sizeof *queue), *node = root;
     int head = 0, tail = 0;
     queue[tail++] = root;
     while (head < tail) {

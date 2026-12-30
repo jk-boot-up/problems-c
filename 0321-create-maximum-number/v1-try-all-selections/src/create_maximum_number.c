@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -37,7 +38,7 @@ static void pick(Search *s, int i, int j, int size) {
 }
 
 void max_number(const int *nums1, int m, const int *nums2, int n, int k, int *out) {
-    Search s = {nums1, nums2, m, n, k, malloc((size_t)k * sizeof(int)), out};
+    Search s = {nums1, nums2, m, n, k, xmalloc((size_t)k * sizeof(int)), out};
     for (int i = 0; i < k; i++) out[i] = -1; /* smaller than every number */
     pick(&s, 0, 0, 0);
     free(s.digits);

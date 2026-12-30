@@ -30,6 +30,7 @@ hand = [1,2,3,4,5], groupSize = 4          → false
 |------|----------|
 | `src/hand_of_straights.h` | Interface, with who frees what |
 | `src/hand_of_straights.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_hand_of_straights.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -36,9 +37,9 @@ static void regions_around(Grid *g, int i, int around[4]) {
 
 int contain_virus(int m, int n, int is_infected[m][n]) {
     int size = m * n, total = 0;
-    Grid g = {m, n, copy_ints(is_infected[0], size), malloc((size_t)size * sizeof(int))};
-    int *next = malloc((size_t)size * sizeof *next), *threatened = malloc((size_t)size * sizeof *threatened);
-    int *walls = malloc((size_t)size * sizeof *walls), around[4];
+    Grid g = {m, n, copy_ints(is_infected[0], size), xmalloc((size_t)size * sizeof(int))};
+    int *next = xmalloc((size_t)size * sizeof *next), *threatened = xmalloc((size_t)size * sizeof *threatened);
+    int *walls = xmalloc((size_t)size * sizeof *walls), around[4];
     while (true) {
         join_regions(&g);
         memset(threatened, 0, (size_t)size * sizeof *threatened);

@@ -22,7 +22,7 @@ typedef struct {
 TreeNode *merge_trees(TreeNode *root1, TreeNode *root2) {
     if (!root1) return root2;
     if (!root2) return root1;
-    Pair *stack = malloc((size_t)tree_size(root1) * sizeof *stack);
+    Pair *stack = xmalloc((size_t)tree_size(root1) * sizeof *stack);
     int size = 0;
     stack[size++] = (Pair){root1, root2};
     while (size > 0) {

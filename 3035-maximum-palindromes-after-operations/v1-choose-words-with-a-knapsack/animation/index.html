@@ -239,6 +239,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int max_palindromes_after_operations(char *const *words, int n) {
@@ -247,7 +248,7 @@ int max_palindromes_after_operations(char *const *words, int n) {
         for (const char *c = words[i]; *c; c++) count[*c - &#x27;a&#x27;]++;
     }
     for (int i = 0; i &lt; 26; i++) pairs += count[i] / 2;
-    int *most = calloc((size_t)pairs + 1, sizeof *most); /* most[p]: palindromes with p pairs of equal letters */
+    int *most = xcalloc((size_t)pairs + 1, sizeof *most); /* most[p]: palindromes with p pairs of equal letters */
     for (int i = 0; i &lt; n; i++) {
         int need = (int)strlen(words[i]) / 2;
         for (int p = pairs; p &gt;= need; p--) most[p] = imax(most[p], most[p - need] + 1);

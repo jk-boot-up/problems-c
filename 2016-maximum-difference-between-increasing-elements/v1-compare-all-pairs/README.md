@@ -31,6 +31,7 @@ Return the largest `nums[j] - nums[i]` with `i < j` and `nums[i] < nums[j]`, or 
 |------|----------|
 | `src/maximum_increase.h` | Interface, with who frees what |
 | `src/maximum_increase.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_increase.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

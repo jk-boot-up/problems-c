@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 typedef struct {
@@ -15,7 +16,7 @@ static Neighbours *neighbours_of(int number, HashMap *index_of, Neighbours *all)
 
 void restore_array(int (*pairs)[2], int count, int *out) {
     HashMap index_of = {0}; /* number -> index in all */
-    Neighbours *all = calloc((size_t)count + 1, sizeof *all);
+    Neighbours *all = xcalloc((size_t)count + 1, sizeof *all);
     for (int i = 0; i < count; i++) {
         for (int side = 0; side < 2; side++) {
             Neighbours *n = neighbours_of(pairs[i][side], &index_of, all);

@@ -3,11 +3,12 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int merge_stones(const int *stones, int n, int k) {
     if ((n - 1) % (k - 1) != 0) return -1;
-    int *prefix = calloc((size_t)n + 1, sizeof *prefix), (*cost)[n] = calloc((size_t)n, sizeof *cost);
+    int *prefix = xcalloc((size_t)n + 1, sizeof *prefix), (*cost)[n] = xcalloc((size_t)n, sizeof *cost);
     for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + stones[i];
     for (int width = k - 1; width < n; width++) {
         for (int i = 0; i + width < n; i++) {

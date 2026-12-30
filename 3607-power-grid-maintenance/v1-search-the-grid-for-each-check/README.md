@@ -30,6 +30,7 @@ c = 3, connections = [], queries = [[1,1],[2,1],[1,1]]                          
 |------|----------|
 | `src/power_grid_maintenance.h` | Interface, with who frees what |
 | `src/power_grid_maintenance.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_power_grid_maintenance.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

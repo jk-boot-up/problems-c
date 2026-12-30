@@ -32,6 +32,7 @@ those become hidden for people further left, so pop them. If someone taller rema
 |------|----------|
 | `src/visible_people_in_queue.h` | Interface, with who frees what |
 | `src/visible_people_in_queue.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_visible_people_in_queue.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

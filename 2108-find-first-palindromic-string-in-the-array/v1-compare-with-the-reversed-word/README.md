@@ -31,6 +31,7 @@ Return the first string in `words` that is a palindrome, or `""` if there is non
 |------|----------|
 | `src/first_palindrome.h` | Interface, with who frees what |
 | `src/first_palindrome.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_first_palindrome.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

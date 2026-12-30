@@ -30,6 +30,7 @@ add(4,104,5), edit(102,8), execTop() â†’ 3, rmv(101), add(5,105,15), execTop() â
 |------|----------|
 | `src/task_manager.h` | Interface, with who frees what |
 | `src/task_manager.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_task_manager.c` | Tests |

@@ -14,7 +14,7 @@ void solve_queries(const int *nums, int n, const int *queries, int q, int *out) 
 }
 //// v2
 void solve_queries(const int *nums, int n, const int *queries, int q, int *out) {
-    int *distance = malloc((size_t)n * sizeof *distance);
+    int *distance = xmalloc((size_t)n * sizeof *distance);
     for (int i = 0; i < n; i++) distance[i] = n;
     HashMap last = {0}; /* number -> its last position */
     for (int i = 0; i < 2 * n; i++) {

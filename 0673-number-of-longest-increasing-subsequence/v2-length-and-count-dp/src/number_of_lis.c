@@ -2,9 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int find_number_of_lis(const int *nums, int n) {
     size_t size = (size_t)n * sizeof(int);
-    int *length = malloc(size), *count = malloc(size), best = 0, total = 0; /* of those that end at i */
+    int *length = xmalloc(size), *count = xmalloc(size), best = 0, total = 0; /* of those that end at i */
     for (int i = 0; i < n; i++) {
         length[i] = count[i] = 1;
         for (int j = 0; j < i; j++) {

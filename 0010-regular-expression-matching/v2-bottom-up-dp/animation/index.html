@@ -241,9 +241,11 @@ s = &quot;aab&quot;, p = &quot;c*a*b&quot; → true</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool is_match(const char *s, const char *p) {
     int m = (int)strlen(s), n = (int)strlen(p);
-    bool (*dp)[n + 1] = calloc((size_t)m + 1, sizeof *dp); /* dp[i][j]: p from j on matches s from i on */
+    bool (*dp)[n + 1] = xcalloc((size_t)m + 1, sizeof *dp); /* dp[i][j]: p from j on matches s from i on */
     dp[m][n] = true;
     for (int i = m; i &gt;= 0; i--) {
         for (int j = n - 1; j &gt;= 0; j--) {

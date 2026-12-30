@@ -237,13 +237,15 @@ w = [1,3]  → 0 about 25% of the time, 1 about 75%</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 struct WeightedPicker {
     int n;
     int prefix[]; /* prefix[i] = sum of the weights 0 to i */
 };
 
 WeightedPicker *weighted_picker_create(const int *weights, int n) {
-    WeightedPicker *picker = malloc(sizeof *picker + (size_t)n * sizeof picker-&gt;prefix[0]);
+    WeightedPicker *picker = xmalloc(sizeof *picker + (size_t)n * sizeof picker-&gt;prefix[0]);
     picker-&gt;n = n;
     int sum = 0;
     for (int i = 0; i &lt; n; i++) picker-&gt;prefix[i] = sum += weights[i];

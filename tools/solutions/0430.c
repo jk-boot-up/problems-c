@@ -21,7 +21,7 @@ static void push(Stack *s, Node *node) {
     if (!node) return;
     if (s->size == s->capacity) {
         s->capacity = 2 * s->capacity + 8;
-        s->data = realloc(s->data, (size_t)s->capacity * sizeof(Node *));
+        s->data = xrealloc(s->data, (size_t)s->capacity * sizeof(Node *));
     }
     s->data[s->size++] = node;
 }

@@ -238,13 +238,15 @@ n = 30, k = 30, target = 500 → 222616187</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 #define MOD 1000000007
 
 int num_rolls_to_target(int n, int k, int target) {
-    int *ways = calloc((size_t)target + 1, sizeof *ways); /* ways[s] for the dice so far */
+    int *ways = xcalloc((size_t)target + 1, sizeof *ways); /* ways[s] for the dice so far */
     ways[0] = 1;
     for (int d = 1; d &lt;= n; d++) {
-        int *next = calloc((size_t)target + 1, sizeof *next);
+        int *next = xcalloc((size_t)target + 1, sizeof *next);
         for (int s = 1; s &lt;= target; s++) {
             for (int face = 1; face &lt;= k &amp;&amp; face &lt;= s; face++) next[s] = (next[s] + ways[s - face]) % MOD;
         }

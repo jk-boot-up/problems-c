@@ -32,6 +32,7 @@ n = 3, trust = [[1,3],[2,3],[3,1]] → -1
 |------|----------|
 | `src/find_the_town_judge.h` | Interface, with who frees what |
 | `src/find_the_town_judge.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_find_the_town_judge.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

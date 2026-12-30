@@ -32,6 +32,7 @@ Given a positive integer `columnNumber`, return its column title as it appears i
 |------|----------|
 | `src/excel_column_title.h` | Interface, with who frees what |
 | `src/excel_column_title.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_excel_column_title.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

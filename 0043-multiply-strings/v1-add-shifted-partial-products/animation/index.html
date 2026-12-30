@@ -237,13 +237,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 /* Returns a + b and frees a. */
 static char *add(char *a, const char *b) {
     int i = (int)strlen(a), j = (int)strlen(b), k = imax(i, j) + 1, carry = 0;
-    char *sum = malloc((size_t)k + 1);
+    char *sum = xmalloc((size_t)k + 1);
     sum[k] = &#x27;\0&#x27;;
     while (i &gt; 0 || j &gt; 0 || carry &gt; 0) {
         if (i &gt; 0) carry += a[--i] - &#x27;0&#x27;;

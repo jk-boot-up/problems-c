@@ -31,6 +31,7 @@ Return the longest distance between two adjacent 1s in the binary form of `n`, o
 |------|----------|
 | `src/binary_gap.h` | Interface, with who frees what |
 | `src/binary_gap.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_binary_gap.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

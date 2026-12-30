@@ -239,6 +239,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 typedef struct {
@@ -271,9 +272,9 @@ StrVec find_duplicate(char *const *lines, int n) {
     for (int i = 0; i &lt; n; i++) {
         for (const char *c = lines[i]; *c; c++) total += *c == &#x27;(&#x27;;
     }
-    File *files = malloc((size_t)total * sizeof *files);
+    File *files = xmalloc((size_t)total * sizeof *files);
     for (int i = 0; i &lt; n; i++) size += parse(lines[i], files + size);
-    bool *done = calloc((size_t)total, sizeof *done);
+    bool *done = xcalloc((size_t)total, sizeof *done);
     StrVec groups = {0};
     for (int i = 0; i &lt; total; i++) {
         if (done[i]) continue;

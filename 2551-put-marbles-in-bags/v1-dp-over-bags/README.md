@@ -30,6 +30,7 @@ Split `weights` into `k` non-empty contiguous bags. A bag from `i` to `j` costs 
 |------|----------|
 | `src/put_marbles_in_bags.h` | Interface, with who frees what |
 | `src/put_marbles_in_bags.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_put_marbles_in_bags.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

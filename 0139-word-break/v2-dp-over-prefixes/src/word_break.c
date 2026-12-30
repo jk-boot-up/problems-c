@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 
@@ -14,7 +15,7 @@ bool word_break(const char *s, char *const *word_dict, int n) {
         smap_add(&words, word_dict[i]);
         max_len = imax(max_len, (int)strlen(word_dict[i]));
     }
-    bool *ok = calloc((size_t)length + 1, sizeof *ok);
+    bool *ok = xcalloc((size_t)length + 1, sizeof *ok);
     ok[0] = true;
     for (int i = 1; i <= length; i++) {
         for (int j = i - 1; j >= imax(0, i - max_len) && !ok[i]; j--) {

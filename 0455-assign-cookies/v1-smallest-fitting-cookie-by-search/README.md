@@ -31,6 +31,7 @@ g = [1,2],   s = [1,2,3] → 2
 |------|----------|
 | `src/assign_cookies.h` | Interface, with who frees what |
 | `src/assign_cookies.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_assign_cookies.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

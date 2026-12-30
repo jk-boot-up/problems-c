@@ -35,6 +35,7 @@ so a plain integer sort orders by count, then by index, and take the first `k`.
 |------|----------|
 | `src/k_weakest_rows.h` | Interface, with who frees what |
 | `src/k_weakest_rows.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_k_weakest_rows.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

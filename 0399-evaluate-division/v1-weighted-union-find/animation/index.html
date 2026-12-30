@@ -238,6 +238,7 @@ Output: [6.0, 0.5, -1.0, 1.0, -1.0]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 
 /* Variables are numbered; parent and weight describe the union-find forest, with weight[x] = x / parent[x]. */
@@ -269,7 +270,7 @@ static int find(Forest *f, int x) {
 }
 
 double *calc_equation(char *const (*equations)[2], const double *values, int n, char *const (*queries)[2], int q) {
-    Forest f = {{{0}}, malloc((size_t)(2 * n) * sizeof(int)), malloc((size_t)(2 * n) * sizeof(double))};
+    Forest f = {{{0}}, xmalloc((size_t)(2 * n) * sizeof(int)), xmalloc((size_t)(2 * n) * sizeof(double))};
     for (int i = 0; i &lt; n; i++) {
         int a = add(&amp;f, equations[i][0]), b = add(&amp;f, equations[i][1]), ra = find(&amp;f, a), rb = find(&amp;f, b);
         if (ra != rb) {
@@ -277,7 +278,7 @@ double *calc_equation(char *const (*equations)[2], const double *values, int n, 
             f.weight[ra] = values[i] * f.weight[b] / f.weight[a];
         }
     }
-    double *out = malloc((size_t)q * sizeof *out);
+    double *out = xmalloc((size_t)q * sizeof *out);
     for (int i = 0; i &lt; q; i++) {
         int c = (int)smap_get(&amp;f.ids, queries[i][0], -1), d = (int)smap_get(&amp;f.ids, queries[i][1], -1);
         out[i] = c &lt; 0 || d &lt; 0 || find(&amp;f, c) != find(&amp;f, d) ? -1.0 : f.weight[c] / f.weight[d];

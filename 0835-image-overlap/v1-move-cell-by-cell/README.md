@@ -30,6 +30,7 @@ Two binary images have the size `n × n`. Move one of them by any number of cell
 |------|----------|
 | `src/image_overlap.h` | Interface, with who frees what |
 | `src/image_overlap.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_image_overlap.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

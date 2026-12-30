@@ -2,13 +2,15 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 struct MemoryAllocator {
     int n;
     int owner[]; /* 0 = free */
 };
 
 MemoryAllocator *memory_allocator_create(int n) {
-    MemoryAllocator *m = calloc(1, sizeof *m + (size_t)n * sizeof m->owner[0]);
+    MemoryAllocator *m = xcalloc(1, sizeof *m + (size_t)n * sizeof m->owner[0]);
     m->n = n;
     return m;
 }

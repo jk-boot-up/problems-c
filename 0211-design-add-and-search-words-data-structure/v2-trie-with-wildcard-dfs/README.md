@@ -33,6 +33,7 @@ recursively. Succeed at the end only if the node marks a word end.
 |------|----------|
 | `src/word_dictionary.h` | Interface, with who frees what |
 | `src/word_dictionary.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_word_dictionary.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

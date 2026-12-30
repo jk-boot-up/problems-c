@@ -238,10 +238,11 @@ k = 3 → 68</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int max_performance(int n, const int *speed, const int *efficiency, int k) {
-    int *speeds = malloc((size_t)n * sizeof *speeds);
+    int *speeds = xmalloc((size_t)n * sizeof *speeds);
     long long best = 0;
     for (int i = 0; i &lt; n; i++) {
         int size = 0;

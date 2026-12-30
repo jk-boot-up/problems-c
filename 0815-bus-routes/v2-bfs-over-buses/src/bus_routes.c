@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "vec.h"
 
@@ -21,7 +22,7 @@ int num_buses_to_destination(const Vec *routes, int n, int source, int target) {
             vec_push(&buses_at.data[map_get(&index_of, stop, 0)], b);
         }
     }
-    bool *used = calloc((size_t)n + 1, sizeof *used);
+    bool *used = xcalloc((size_t)n + 1, sizeof *used);
     int result = -1;
     if (map_has(&index_of, source)) vec_push(&queue, source);
     map_add(&seen, source);

@@ -3,10 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 char *remove_k_digits(const char *num, int k) {
-    char *stack = malloc(strlen(num) + 1);
+    char *stack = xmalloc(strlen(num) + 1);
     int size = 0, start = 0;
     for (; *num; num++) {
         for (; k > 0 && size > 0 && stack[size - 1] > *num; k--) size--;

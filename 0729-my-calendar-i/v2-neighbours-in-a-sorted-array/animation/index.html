@@ -238,12 +238,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 struct MyCalendar {
     int (*events)[2]; /* sorted by start */
     int size, capacity;
 };
 
-MyCalendar *my_calendar_create(void) { return calloc(1, sizeof(MyCalendar)); }
+MyCalendar *my_calendar_create(void) { return xcalloc(1, sizeof(MyCalendar)); }
 
 bool my_calendar_book(MyCalendar *c, int start, int end) {
     int lo = 0, hi = c-&gt;size; /* search the first event that does not start in front of the new one */
@@ -255,7 +257,7 @@ bool my_calendar_book(MyCalendar *c, int start, int end) {
     if (lo &lt; c-&gt;size &amp;&amp; c-&gt;events[lo][0] &lt; end) return false;
     if (c-&gt;size == c-&gt;capacity) {
         c-&gt;capacity = 2 * c-&gt;capacity + 8;
-        c-&gt;events = realloc(c-&gt;events, (size_t)c-&gt;capacity * sizeof *c-&gt;events);
+        c-&gt;events = xrealloc(c-&gt;events, (size_t)c-&gt;capacity * sizeof *c-&gt;events);
     }
     memmove(c-&gt;events + lo + 1, c-&gt;events + lo, (size_t)(c-&gt;size++ - lo) * sizeof *c-&gt;events);
     c-&gt;events[lo][0] = start;

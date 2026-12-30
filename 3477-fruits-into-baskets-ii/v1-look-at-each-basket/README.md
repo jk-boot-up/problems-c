@@ -30,6 +30,7 @@ fruits = [3,6,1], baskets = [6,4,7] → 0
 |------|----------|
 | `src/fruits_into_baskets.h` | Interface, with who frees what |
 | `src/fruits_into_baskets.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_fruits_into_baskets.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

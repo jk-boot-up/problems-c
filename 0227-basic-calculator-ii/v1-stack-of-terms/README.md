@@ -33,6 +33,7 @@ expression is always valid and every intermediate value fits in 32 bits. Do not 
 |------|----------|
 | `src/basic_calculator_ii.h` | Interface, with who frees what |
 | `src/basic_calculator_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_basic_calculator_ii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

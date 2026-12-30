@@ -238,8 +238,10 @@ fruits = [3,6,1], baskets = [6,4,7] → 0</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int num_of_unplaced_fruits(const int *fruits, const int *baskets, int n) {
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     int unplaced = 0;
     for (int f = 0; f &lt; n; f++) {
         int b = 0;

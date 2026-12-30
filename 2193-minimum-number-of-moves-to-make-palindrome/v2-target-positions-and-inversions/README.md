@@ -30,6 +30,7 @@ In one move, two neighbouring characters are swapped. Return the fewest moves th
 |------|----------|
 | `src/palindrome_moves.h` | Interface, with who frees what |
 | `src/palindrome_moves.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_palindrome_moves.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -32,6 +32,7 @@ Output: [[2,2,3],[7]]
 |------|----------|
 | `src/combination_sum.h` | Interface, with who frees what |
 | `src/combination_sum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_combination_sum.c` | Tests |

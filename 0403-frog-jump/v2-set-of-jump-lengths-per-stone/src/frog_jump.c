@@ -3,13 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 
 bool can_cross(const int *stones, int n) {
     HashMap index = {0};
     for (int i = 0; i < n; i++) map_put(&index, stones[i], i);
-    bool (*lands)[n + 1] = calloc((size_t)n, sizeof *lands); /* lands[i][k]: a jump of length k can end on stone i */
+    bool (*lands)[n + 1] = xcalloc((size_t)n, sizeof *lands); /* lands[i][k]: a jump of length k can end on stone i */
     lands[0][0] = true;
     for (int i = 0; i < n; i++) {
         for (int k = 0; k <= i; k++) {

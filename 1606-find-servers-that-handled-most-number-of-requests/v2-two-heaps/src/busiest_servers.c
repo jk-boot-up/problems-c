@@ -2,13 +2,14 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 #include "vec.h"
 
 Vec busiest_servers(int k, const int *arrival, const int *load, int n) {
     Heap idle = {0}, busy = {0}; /* idle: number of the next request that asks for the server; busy: end time and server */
-    int *handled = calloc((size_t)k, sizeof *handled), most = 0;
+    int *handled = xcalloc((size_t)k, sizeof *handled), most = 0;
     for (int s = 0; s < k; s++) heap_push(&idle, s, 0, 0);
     for (int i = 0; i < n; i++) {
         while (busy.len > 0 && heap_top(&busy).key <= arrival[i]) {

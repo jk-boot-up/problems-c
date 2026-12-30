@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -24,10 +25,10 @@ int accounts_merge(const StrVec *accounts, int n, StrVec *merged) {
             vec_push(&graph.data[id], first);
         }
     }
-    const char **email_of = malloc((size_t)graph.len * sizeof *email_of);
+    const char **email_of = xmalloc((size_t)graph.len * sizeof *email_of);
     for (MapEntry *e = smap_next(&id_of, NULL); e; e = smap_next(&id_of, e)) email_of[e->value] = e->str;
-    bool *seen = calloc((size_t)graph.len, sizeof *seen);
-    int *stack = malloc((size_t)graph.len * sizeof *stack), count = 0;
+    bool *seen = xcalloc((size_t)graph.len, sizeof *seen);
+    int *stack = xmalloc((size_t)graph.len * sizeof *stack), count = 0;
     for (int i = 0; i < n; i++) {
         int start = (int)smap_get(&id_of, accounts[i].data[1], 0), size = 0;
         if (seen[start]) continue;

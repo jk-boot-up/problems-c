@@ -33,6 +33,7 @@ should be the closest smaller ones. After sorting, a window `[lo, hi]` can be ma
 |------|----------|
 | `src/most_frequent_after_increments.h` | Interface, with who frees what |
 | `src/most_frequent_after_increments.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_most_frequent_after_increments.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

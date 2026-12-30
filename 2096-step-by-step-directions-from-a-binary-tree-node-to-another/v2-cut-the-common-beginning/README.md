@@ -30,6 +30,7 @@ Return the shortest way from the node `startValue` to the node `destValue` as a 
 |------|----------|
 | `src/tree_directions.h` | Interface, with who frees what |
 | `src/tree_directions.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_tree_directions.c` | Tests |

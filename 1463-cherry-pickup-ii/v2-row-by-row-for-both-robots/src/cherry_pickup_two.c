@@ -3,10 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int cherry_pickup(int m, int n, int grid[m][n]) {
-    int (*best)[n] = malloc((size_t)n * sizeof *best), (*next)[n] = malloc((size_t)n * sizeof *next), max = 0;
+    int (*best)[n] = xmalloc((size_t)n * sizeof *best), (*next)[n] = xmalloc((size_t)n * sizeof *next), max = 0;
     for (int i = 0; i < n * n; i++) best[i / n][i % n] = -1; /* not reachable */
     best[0][n - 1] = grid[0][0] + grid[0][n - 1];
     for (int r = 1; r < m; r++) {

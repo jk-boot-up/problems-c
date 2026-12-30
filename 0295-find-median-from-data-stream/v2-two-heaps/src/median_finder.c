@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 
 struct MedianFinder {
@@ -9,7 +10,7 @@ struct MedianFinder {
     Heap high; /* the larger half, its smallest value on top */
 };
 
-MedianFinder *median_finder_create(void) { return calloc(1, sizeof(MedianFinder)); }
+MedianFinder *median_finder_create(void) { return xcalloc(1, sizeof(MedianFinder)); }
 
 void median_finder_add_num(MedianFinder *m, int num) {
     heap_push(&m->low, -(long long)num, 0, 0);

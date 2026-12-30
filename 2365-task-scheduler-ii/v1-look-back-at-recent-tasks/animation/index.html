@@ -237,10 +237,11 @@ tasks = [5,8,8,5], space = 2     → 6</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 long long task_scheduler_ii(const int *tasks, int n, int space) {
-    long long *day = malloc((size_t)n * sizeof *day);
+    long long *day = xmalloc((size_t)n * sizeof *day);
     for (int i = 0; i &lt; n; i++) {
         day[i] = i == 0 ? 1 : day[i - 1] + 1;
         for (int j = i - 1; j &gt;= imax(0, i - space); j--) {

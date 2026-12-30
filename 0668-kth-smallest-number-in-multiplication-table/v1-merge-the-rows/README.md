@@ -30,6 +30,7 @@ m = 2, n = 3, k = 6 → 6
 |------|----------|
 | `src/multiplication_table.h` | Interface, with who frees what |
 | `src/multiplication_table.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_multiplication_table.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

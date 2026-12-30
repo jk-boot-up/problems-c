@@ -3,8 +3,10 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int find_smallest_integer(const int *nums, int n, int value) {
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     int mex = 0;
     for (;; mex++) {
         int i = 0;

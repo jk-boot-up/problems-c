@@ -31,6 +31,7 @@ Build `n` towers with heights between 1 and `maxHeights[i]`. They must form a mo
 |------|----------|
 | `src/beautiful_towers.h` | Interface, with who frees what |
 | `src/beautiful_towers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_beautiful_towers.c` | Tests |

@@ -9,8 +9,8 @@ static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 static int reach(int m, int n, int grid[m][n], int limit) {
     if (grid[0][0] >= limit) return 0;
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *queue = malloc((size_t)(m * n) * sizeof *queue), tail = 0; /* cells as r * n + c */
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue), tail = 0; /* cells as r * n + c */
     seen[0] = true;
     queue[tail++] = 0;
     for (int head = 0; head < tail; head++) {
@@ -33,13 +33,13 @@ void max_points(int m, int n, int grid[m][n], const int *queries, int k, int *ou
 static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 void max_points(int m, int n, int grid[m][n], const int *queries, int k, int *out) {
-    int (*order)[2] = malloc((size_t)k * sizeof *order), points = 0; /* {query, index} */
+    int (*order)[2] = xmalloc((size_t)k * sizeof *order), points = 0; /* {query, index} */
     for (int q = 0; q < k; q++) {
         order[q][0] = queries[q];
         order[q][1] = q;
     }
     qsort(order, (size_t)k, sizeof *order, cmp_first);
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
     Heap border = {0}; /* number and cell r * n + c */
     heap_push(&border, grid[0][0], 0, 0);
     seen[0] = true;

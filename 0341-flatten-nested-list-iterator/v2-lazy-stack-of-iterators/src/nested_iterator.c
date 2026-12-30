@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 /* The part of a list that is still to be read. */
 typedef struct {
     const NestedInteger *next, *end;
@@ -18,13 +20,13 @@ static void push(NestedIterator *it, const NestedInteger *items, int count) {
     if (count == 0) return;
     if (it->size == it->capacity) {
         it->capacity = 2 * it->capacity + 4;
-        it->stack = realloc(it->stack, (size_t)it->capacity * sizeof *it->stack);
+        it->stack = xrealloc(it->stack, (size_t)it->capacity * sizeof *it->stack);
     }
     it->stack[it->size++] = (Rest){items, items + count};
 }
 
 NestedIterator *nested_iterator_create(const NestedInteger *items, int count) {
-    NestedIterator *it = calloc(1, sizeof *it);
+    NestedIterator *it = xcalloc(1, sizeof *it);
     push(it, items, count);
     return it;
 }

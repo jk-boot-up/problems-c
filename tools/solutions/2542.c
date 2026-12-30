@@ -19,7 +19,7 @@ typedef struct {
 } Item;
 
 long long max_score(const int *nums1, const int *nums2, int n, int k) {
-    Item *items = malloc((size_t)n * sizeof *items);
+    Item *items = xmalloc((size_t)n * sizeof *items);
     for (int i = 0; i < n; i++) items[i] = (Item){nums2[i], nums1[i]};
     qsort(items, (size_t)n, sizeof *items, cmp_first);
     Heap heap = {0}; /* the k largest values so far, the smallest of them on top */

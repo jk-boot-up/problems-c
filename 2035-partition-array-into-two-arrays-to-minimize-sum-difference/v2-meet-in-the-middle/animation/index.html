@@ -239,13 +239,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;limits.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 /* Returns n + 1 lists: list k holds the sums of all choices of k of the n numbers, sorted. */
 static Vec *sums(const int *nums, int n) {
-    Vec *by_size = calloc((size_t)n + 1, sizeof *by_size);
-    int *sum = calloc((size_t)1 &lt;&lt; n, sizeof *sum), *size = calloc((size_t)1 &lt;&lt; n, sizeof *size); /* of each set of bits */
+    Vec *by_size = xcalloc((size_t)n + 1, sizeof *by_size);
+    int *sum = xcalloc((size_t)1 &lt;&lt; n, sizeof *sum), *size = xcalloc((size_t)1 &lt;&lt; n, sizeof *size); /* of each set of bits */
     vec_push(&amp;by_size[0], 0);
     for (int bit = 0; bit &lt; n; bit++) {
         for (int rest = 0; rest &lt; 1 &lt;&lt; bit; rest++) {

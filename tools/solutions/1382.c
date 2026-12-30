@@ -48,7 +48,7 @@ static TreeNode **collect(TreeNode *node, TreeNode **out) {
 
 static TreeNode *build(TreeNode **sorted, int from, int to) {
     if (from > to) return NULL;
-    int mid = (from + to) / 2;
+    int mid = from + (to - from) / 2;
     TreeNode *root = sorted[mid];
     root->left = build(sorted, from, mid - 1);
     root->right = build(sorted, mid + 1, to);
@@ -57,7 +57,7 @@ static TreeNode *build(TreeNode **sorted, int from, int to) {
 
 TreeNode *balance_bst(TreeNode *root) {
     int n = tree_size(root);
-    TreeNode **sorted = malloc((size_t)n * sizeof *sorted);
+    TreeNode **sorted = xmalloc((size_t)n * sizeof *sorted);
     collect(root, sorted);
     root = build(sorted, 0, n - 1);
     free(sorted);

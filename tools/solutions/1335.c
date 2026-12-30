@@ -21,7 +21,7 @@ int min_difficulty(const int *jobs, int n, int d) {
 int min_difficulty(const int *jobs, int n, int d) {
     const int none = 1000000;
     if (n < d) return -1;
-    int *best = malloc(((size_t)n + 1) * sizeof *best); /* best[j]: the first j jobs */
+    int *best = xmalloc(((size_t)n + 1) * sizeof *best); /* best[j]: the first j jobs */
     for (int j = 0; j <= n; j++) best[j] = j == 0 ? 0 : none;
     for (int day = 1; day <= d; day++) {
         for (int j = n; j >= 0; j--) {
@@ -41,7 +41,7 @@ int min_difficulty(const int *jobs, int n, int d) {
 int min_difficulty(const int *jobs, int n, int d) {
     if (n < d) return -1;
     size_t size = (size_t)n * sizeof(int);
-    int *best = malloc(size), *next = malloc(size), *stack = malloc(size); /* best[j]: the jobs 0 to j */
+    int *best = xmalloc(size), *next = xmalloc(size), *stack = xmalloc(size); /* best[j]: the jobs 0 to j */
     best[0] = jobs[0];
     for (int j = 1; j < n; j++) best[j] = imax(best[j - 1], jobs[j]);
     for (int day = 1; day < d; day++) {

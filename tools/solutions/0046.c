@@ -20,7 +20,7 @@ static void backtrack(const int *nums, int n, bool *used, Vec *path, Vec2 *out) 
 Vec2 permute(const int *nums, int n) {
     Vec2 out = {0};
     Vec path = {0};
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     backtrack(nums, n, used, &path, &out);
     vec_free(&path);
     free(used);

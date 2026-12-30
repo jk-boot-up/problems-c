@@ -238,11 +238,12 @@ intention → execution:  5</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int min_distance(const char *word1, const char *word2) {
     int m = (int)strlen(word1), n = (int)strlen(word2);
-    int (*d)[n + 1] = malloc((size_t)(m + 1) * sizeof *d);
+    int (*d)[n + 1] = xmalloc((size_t)(m + 1) * sizeof *d);
     for (int i = 0; i &lt;= m; i++) d[i][0] = i;
     for (int j = 0; j &lt;= n; j++) d[0][j] = j;
     for (int i = 1; i &lt;= m; i++) {

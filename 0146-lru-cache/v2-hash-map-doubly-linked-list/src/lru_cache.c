@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 typedef struct Node {
@@ -33,7 +34,7 @@ static Node *find(const LRUCache *cache, int key) {
 }
 
 LRUCache *lru_cache_create(int capacity) {
-    LRUCache *cache = calloc(1, sizeof *cache);
+    LRUCache *cache = xcalloc(1, sizeof *cache);
     cache->capacity = capacity;
     cache->head.next = &cache->tail;
     cache->tail.prev = &cache->head;
@@ -53,7 +54,7 @@ void lru_cache_put(LRUCache *cache, int key, int value) {
     if (n) {
         unlink_node(n);
     } else {
-        n = malloc(sizeof *n);
+        n = xmalloc(sizeof *n);
         n->key = key;
         map_put(&cache->nodes, key, (long long)(intptr_t)n);
     }

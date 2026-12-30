@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 long long count_palindrome_paths(const int *parent, int n, const char *s) {
-    int *mask = calloc((size_t)n, sizeof *mask); /* parity of each letter on the way from the root */
+    int *mask = xcalloc((size_t)n, sizeof *mask); /* parity of each letter on the way from the root */
     long long pairs = 0;
     for (int i = 0; i < n; i++) {
         for (int v = i; v > 0; v = parent[v]) mask[i] ^= 1 << (s[v] - 'a');

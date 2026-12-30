@@ -2,13 +2,14 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 struct AllOne {
     StrMap count;
 };
 
-AllOne *all_one_create(void) { return calloc(1, sizeof(AllOne)); }
+AllOne *all_one_create(void) { return xcalloc(1, sizeof(AllOne)); }
 
 void all_one_inc(AllOne *a, const char *key) { ++*smap_at(&a->count, key); }
 

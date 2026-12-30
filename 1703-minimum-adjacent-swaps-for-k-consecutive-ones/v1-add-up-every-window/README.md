@@ -31,6 +31,7 @@
 |------|----------|
 | `src/consecutive_ones.h` | Interface, with who frees what |
 | `src/consecutive_ones.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_consecutive_ones.c` | Tests |

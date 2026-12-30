@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 /* Variables are numbered; parent and weight describe the union-find forest, with weight[x] = x / parent[x]. */
@@ -33,7 +34,7 @@ static int find(Forest *f, int x) {
 }
 
 double *calc_equation(char *const (*equations)[2], const double *values, int n, char *const (*queries)[2], int q) {
-    Forest f = {{{0}}, malloc((size_t)(2 * n) * sizeof(int)), malloc((size_t)(2 * n) * sizeof(double))};
+    Forest f = {{{0}}, xmalloc((size_t)(2 * n) * sizeof(int)), xmalloc((size_t)(2 * n) * sizeof(double))};
     for (int i = 0; i < n; i++) {
         int a = add(&f, equations[i][0]), b = add(&f, equations[i][1]), ra = find(&f, a), rb = find(&f, b);
         if (ra != rb) {
@@ -41,7 +42,7 @@ double *calc_equation(char *const (*equations)[2], const double *values, int n, 
             f.weight[ra] = values[i] * f.weight[b] / f.weight[a];
         }
     }
-    double *out = malloc((size_t)q * sizeof *out);
+    double *out = xmalloc((size_t)q * sizeof *out);
     for (int i = 0; i < q; i++) {
         int c = (int)smap_get(&f.ids, queries[i][0], -1), d = (int)smap_get(&f.ids, queries[i][1], -1);
         out[i] = c < 0 || d < 0 || find(&f, c) != find(&f, d) ? -1.0 : f.weight[c] / f.weight[d];

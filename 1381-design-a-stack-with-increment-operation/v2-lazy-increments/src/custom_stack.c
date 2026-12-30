@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -15,7 +16,7 @@ struct CustomStack {
 };
 
 CustomStack *custom_stack_create(int max_size) {
-    CustomStack *s = malloc(sizeof *s + (size_t)max_size * sizeof s->entries[0]);
+    CustomStack *s = xmalloc(sizeof *s + (size_t)max_size * sizeof s->entries[0]);
     s->max_size = max_size;
     s->size = 0;
     return s;

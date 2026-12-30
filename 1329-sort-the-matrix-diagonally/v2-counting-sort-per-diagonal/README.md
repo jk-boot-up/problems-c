@@ -29,6 +29,7 @@ Sort each diagonal of the matrix, from the upper left to the lower right, in asc
 |------|----------|
 | `src/diagonal_sort.h` | Interface, with who frees what |
 | `src/diagonal_sort.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_diagonal_sort.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

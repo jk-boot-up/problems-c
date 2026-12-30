@@ -4,15 +4,15 @@ char *min_remove_to_make_valid(const char *s);
 //// v1
 char *min_remove_to_make_valid(const char *s) {
     int n = (int)strlen(s), size = 0, length = 0;
-    bool *drop = calloc((size_t)n + 1, sizeof *drop);
-    int *open = malloc((size_t)(n + 1) * sizeof *open); /* stack of the open brackets */
+    bool *drop = xcalloc((size_t)n + 1, sizeof *drop);
+    int *open = xmalloc((size_t)(n + 1) * sizeof *open); /* stack of the open brackets */
     for (int i = 0; i < n; i++) {
         if (s[i] == '(') open[size++] = i;
         else if (s[i] == ')' && size == 0) drop[i] = true;
         else if (s[i] == ')') size--;
     }
     while (size > 0) drop[open[--size]] = true;
-    char *out = malloc((size_t)n + 1);
+    char *out = xmalloc((size_t)n + 1);
     for (int i = 0; i < n; i++) {
         if (!drop[i]) out[length++] = s[i];
     }
@@ -25,7 +25,7 @@ char *min_remove_to_make_valid(const char *s) {
 /* Copies the text from its end to its beginning without the brackets that have no partner in front of them there. */
 static char *pass(const char *text, char partner, char bracket) {
     int n = (int)strlen(text), open = 0;
-    char *out = malloc((size_t)n + 1), *start = out + n;
+    char *out = xmalloc((size_t)n + 1), *start = out + n;
     *start = '\0';
     for (int i = 0; i < n; i++) {
         if (text[i] == bracket && open == 0) continue;

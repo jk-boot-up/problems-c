@@ -36,6 +36,7 @@ Output: 11   (2 + 3 + 5 + 1)
 |------|----------|
 | `src/triangle.h` | Interface, with who frees what |
 | `src/triangle.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_triangle.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

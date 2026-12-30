@@ -30,6 +30,7 @@ add(1); add(2); contains(1) → true; contains(3) → false; add(2); contains(2)
 |------|----------|
 | `src/design_hash_set.h` | Interface, with who frees what |
 | `src/design_hash_set.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_design_hash_set.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

@@ -33,6 +33,7 @@ pop; otherwise push. Removing a pair can expose a new pair, which the stack hand
 |------|----------|
 | `src/make_string_great.h` | Interface, with who frees what |
 | `src/make_string_great.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_make_string_great.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

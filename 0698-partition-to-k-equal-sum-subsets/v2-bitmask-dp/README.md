@@ -30,6 +30,7 @@ Return whether `nums` can be divided into `k` non-empty subsets with equal sums.
 |------|----------|
 | `src/partition_k_subsets.h` | Interface, with who frees what |
 | `src/partition_k_subsets.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_partition_k_subsets.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

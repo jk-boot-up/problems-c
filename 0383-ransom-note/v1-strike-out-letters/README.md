@@ -36,6 +36,7 @@ Output: true
 |------|----------|
 | `src/ransom_note.h` | Interface, with who frees what |
 | `src/ransom_note.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_ransom_note.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

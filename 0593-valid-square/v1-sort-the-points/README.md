@@ -31,6 +31,7 @@ Four points are given in any order. Return whether they form a square with sides
 |------|----------|
 | `src/valid_square.h` | Interface, with who frees what |
 | `src/valid_square.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_valid_square.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

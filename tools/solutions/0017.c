@@ -12,7 +12,7 @@ StrVec letter_combinations(const char *digits) {
         StrVec next = {0};
         for (int i = 0; i < partial.len; i++) {
             for (const char *c = KEYS[digits[length] - '0']; *c; c++) {
-                char *longer = malloc((size_t)length + 2);
+                char *longer = xmalloc((size_t)length + 2);
                 memcpy(longer, partial.data[i], (size_t)length);
                 longer[length] = *c;
                 longer[length + 1] = '\0';
@@ -40,7 +40,7 @@ static void backtrack(const char *digits, int i, char *text, StrVec *out) {
 
 StrVec letter_combinations(const char *digits) {
     StrVec out = {0};
-    char *text = malloc(strlen(digits) + 1);
+    char *text = xmalloc(strlen(digits) + 1);
     if (*digits) backtrack(digits, 0, text, &out);
     free(text);
     return out;

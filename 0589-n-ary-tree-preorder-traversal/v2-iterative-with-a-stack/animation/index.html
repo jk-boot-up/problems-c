@@ -242,12 +242,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 Vec preorder(const Node *root) {
     Vec out = {0};
     if (!root) return out;
-    const Node **stack = malloc(sizeof *stack);
+    const Node **stack = xmalloc(sizeof *stack);
     int size = 0, capacity = 1;
     stack[size++] = root;
     while (size &gt; 0) {
@@ -255,7 +256,7 @@ Vec preorder(const Node *root) {
         vec_push(&amp;out, n-&gt;val);
         if (size + n-&gt;count &gt; capacity) {
             capacity = 2 * (size + n-&gt;count);
-            stack = realloc(stack, (size_t)capacity * sizeof *stack);
+            stack = xrealloc(stack, (size_t)capacity * sizeof *stack);
         }
         for (int i = n-&gt;count - 1; i &gt;= 0; i--) stack[size++] = &amp;n-&gt;children[i];
     }

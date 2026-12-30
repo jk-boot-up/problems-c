@@ -6,7 +6,7 @@
 long long min_time(const int *skill, int n, const int *mana, int m);
 //// v1
 long long min_time(const int *skill, int n, const int *mana, int m) {
-    long long *done = calloc((size_t)n, sizeof *done); /* when each wizard is free */
+    long long *done = xcalloc((size_t)n, sizeof *done); /* when each wizard is free */
     for (int j = 0; j < m; j++) {
         long long t = 0;
         for (int i = 0; i < n; i++) t = lmax(t, done[i]) + (long long)skill[i] * mana[j];

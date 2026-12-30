@@ -32,6 +32,7 @@ child has the same value. The best path bending at `node` uses both counted arms
 |------|----------|
 | `src/longest_univalue_path.h` | Interface, with who frees what |
 | `src/longest_univalue_path.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_univalue_path.c` | Tests |

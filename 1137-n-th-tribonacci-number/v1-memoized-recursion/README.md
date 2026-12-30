@@ -29,6 +29,7 @@ n = 4 → 4,   n = 25 → 1389537
 |------|----------|
 | `src/tribonacci.h` | Interface, with who frees what |
 | `src/tribonacci.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_tribonacci.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

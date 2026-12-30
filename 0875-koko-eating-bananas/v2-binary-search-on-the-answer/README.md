@@ -31,6 +31,7 @@ in `[1, max(piles)]` with `hours <= h` (sum in a `long long`).
 |------|----------|
 | `src/koko_eating_bananas.h` | Interface, with who frees what |
 | `src/koko_eating_bananas.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_koko_eating_bananas.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

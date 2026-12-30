@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "tree_node.h"
 #include "util.h"
@@ -32,7 +33,7 @@ static char *text_of(const TreeNode *node, State *s) {
 }
 
 const TreeNode **find_duplicate_subtrees(const TreeNode *root, int *count) {
-    State s = {.out = malloc(((size_t)tree_size(root) + 1) * sizeof *s.out)};
+    State s = {.out = xmalloc(((size_t)tree_size(root) + 1) * sizeof *s.out)};
     free(text_of(root, &s));
     smap_free(&s.seen);
     *count = s.size;

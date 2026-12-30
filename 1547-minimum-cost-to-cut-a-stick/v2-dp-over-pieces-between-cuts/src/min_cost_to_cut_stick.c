@@ -4,15 +4,16 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int min_cost(int n, const int *cuts, int count) {
-    int m = count + 2, *at = malloc((size_t)m * sizeof *at); /* the cuts and both ends */
+    int m = count + 2, *at = xmalloc((size_t)m * sizeof *at); /* the cuts and both ends */
     memcpy(at, cuts, (size_t)count * sizeof *at);
     at[m - 2] = 0;
     at[m - 1] = n;
     sort_ints(at, m);
-    int (*cost)[m] = calloc((size_t)m, sizeof *cost); /* cost[i][j]: for the piece from at[i] to at[j] */
+    int (*cost)[m] = xcalloc((size_t)m, sizeof *cost); /* cost[i][j]: for the piece from at[i] to at[j] */
     for (int width = 2; width < m; width++) {
         for (int i = 0; i + width < m; i++) {
             int j = i + width;

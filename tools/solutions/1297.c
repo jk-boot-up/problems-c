@@ -7,7 +7,7 @@ int max_freq(const char *s, int max_letters, int min_size, int max_size);
 //// v1
 int max_freq(const char *s, int max_letters, int min_size, int max_size) {
     StrMap seen = {0};
-    char *text = malloc((size_t)max_size + 1);
+    char *text = xmalloc((size_t)max_size + 1);
     int best = 0;
     for (; *s; s++) {
         int letters = 0; /* one bit per letter */
@@ -27,7 +27,7 @@ int max_freq(const char *s, int max_letters, int min_size, int max_size) {
 int max_freq(const char *s, int max_letters, int min_size, int max_size) {
     (void)max_size;
     StrMap seen = {0};
-    char *text = calloc((size_t)min_size + 1, 1);
+    char *text = xcalloc((size_t)min_size + 1, 1);
     int count[26] = {0}, different = 0, best = 0;
     for (int i = 0; s[i]; i++) {
         if (count[s[i] - 'a']++ == 0) different++;

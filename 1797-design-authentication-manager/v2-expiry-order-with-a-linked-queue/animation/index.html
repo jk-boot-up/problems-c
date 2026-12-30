@@ -238,6 +238,7 @@ generate(&quot;bbb&quot;,7), renew(&quot;aaa&quot;,8) ignored (expired at 7), re
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 
@@ -255,13 +256,13 @@ struct AuthenticationManager {
 };
 
 AuthenticationManager *authentication_manager_create(int time_to_live) {
-    AuthenticationManager *m = calloc(1, sizeof *m);
+    AuthenticationManager *m = xcalloc(1, sizeof *m);
     m-&gt;time_to_live = time_to_live;
     return m;
 }
 
 void authentication_manager_generate(AuthenticationManager *m, const char *token_id, int current_time) {
-    Entry *e = malloc(sizeof *e);
+    Entry *e = xmalloc(sizeof *e);
     *e = (Entry){NULL, copy_str(token_id), current_time + m-&gt;time_to_live};
     if (m-&gt;first) m-&gt;last-&gt;next = e; else m-&gt;first = e;
     m-&gt;last = e;

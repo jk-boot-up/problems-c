@@ -30,6 +30,7 @@ Return whether the grid contains a cycle of cells with the same letter: at least
 |------|----------|
 | `src/cycles_in_grid.h` | Interface, with who frees what |
 | `src/cycles_in_grid.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_cycles_in_grid.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

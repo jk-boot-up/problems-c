@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "vec.h"
 
@@ -14,7 +15,7 @@ static long long pair(int follower_id, int followee_id) {
     return (long long)follower_id << 32 | followee_id;
 }
 
-Twitter *twitter_create(void) { return calloc(1, sizeof(Twitter)); }
+Twitter *twitter_create(void) { return xcalloc(1, sizeof(Twitter)); }
 
 void twitter_post_tweet(Twitter *t, int user_id, int tweet_id) {
     vec_push(&t->users, user_id);

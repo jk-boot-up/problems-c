@@ -7,7 +7,7 @@ int count_palindromes(const char *s);
 int count_palindromes(const char *s) {
     int n = (int)strlen(s);
     size_t size = ((size_t)n + 2) * sizeof(long long[n + 2]);
-    long long (*inner)[n + 2] = malloc(size), (*next)[n + 2] = malloc(size); /* palindromes in s[i] to s[j], from 1 on */
+    long long (*inner)[n + 2] = xmalloc(size), (*next)[n + 2] = xmalloc(size); /* palindromes in s[i] to s[j], from 1 on */
     memset(inner, 0, size);
     for (int i = 1; i <= n; i++) {
         for (int j = i; j <= n; j++) inner[i][j] = j - i + 1; /* length 1 */

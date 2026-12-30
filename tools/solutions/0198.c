@@ -3,7 +3,7 @@
 int rob(const int *nums, int n);
 //// v1
 int rob(const int *nums, int n) {
-    int *dp = calloc((size_t)n + 1, sizeof *dp); /* dp[i] = best using the first i houses */
+    int *dp = xcalloc((size_t)n + 1, sizeof *dp); /* dp[i] = best using the first i houses */
     dp[1] = nums[0];
     for (int i = 2; i <= n; i++) {
         dp[i] = imax(dp[i - 1], dp[i - 2] + nums[i - 1]);

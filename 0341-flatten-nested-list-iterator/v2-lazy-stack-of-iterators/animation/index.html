@@ -241,6 +241,8 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 /* The part of a list that is still to be read. */
 typedef struct {
     const NestedInteger *next, *end;
@@ -256,13 +258,13 @@ static void push(NestedIterator *it, const NestedInteger *items, int count) {
     if (count == 0) return;
     if (it-&gt;size == it-&gt;capacity) {
         it-&gt;capacity = 2 * it-&gt;capacity + 4;
-        it-&gt;stack = realloc(it-&gt;stack, (size_t)it-&gt;capacity * sizeof *it-&gt;stack);
+        it-&gt;stack = xrealloc(it-&gt;stack, (size_t)it-&gt;capacity * sizeof *it-&gt;stack);
     }
     it-&gt;stack[it-&gt;size++] = (Rest){items, items + count};
 }
 
 NestedIterator *nested_iterator_create(const NestedInteger *items, int count) {
-    NestedIterator *it = calloc(1, sizeof *it);
+    NestedIterator *it = xcalloc(1, sizeof *it);
     push(it, items, count);
     return it;
 }

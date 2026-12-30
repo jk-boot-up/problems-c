@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;vec.h&quot;
 
 typedef struct {
@@ -246,7 +247,7 @@ typedef struct {
 Vec find_diagonal_order(const Vec *rows, int m) {
     int total = 0, head = 0, tail = 0;
     for (int i = 0; i &lt; m; i++) total += rows[i].len;
-    Cell *queue = malloc((size_t)total * sizeof *queue);
+    Cell *queue = xmalloc((size_t)total * sizeof *queue);
     Vec out = {0};
     queue[tail++] = (Cell){0, 0};
     while (head &lt; tail) {

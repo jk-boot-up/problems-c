@@ -31,6 +31,7 @@ k-th largest.
 |------|----------|
 | `src/kth_largest.h` | Interface, with who frees what |
 | `src/kth_largest.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_kth_largest.c` | Tests |

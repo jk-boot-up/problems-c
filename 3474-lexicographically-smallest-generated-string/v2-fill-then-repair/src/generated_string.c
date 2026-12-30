@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 /* Writes the word and returns whether it is possible; all places are 0 at the beginning. */
 static bool generate(char *word, bool *is_free, const char *str1, int n, const char *str2, int m) {
     for (int i = 0; i < n; i++) {
@@ -29,8 +31,8 @@ static bool generate(char *word, bool *is_free, const char *str1, int n, const c
 
 char *generate_string(const char *str1, const char *str2) {
     int n = (int)strlen(str1), m = (int)strlen(str2);
-    char *word = calloc((size_t)(n + m), 1);
-    bool *is_free = calloc((size_t)(n + m), sizeof *is_free);
+    char *word = xcalloc((size_t)(n + m), 1);
+    bool *is_free = xcalloc((size_t)(n + m), sizeof *is_free);
     if (!generate(word, is_free, str1, n, str2, m)) word[0] = '\0';
     free(is_free);
     return word;

@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -13,7 +14,7 @@ struct TinyUrl {
     StrVec urls;
 };
 
-TinyUrl *tiny_url_create(void) { return calloc(1, sizeof(TinyUrl)); }
+TinyUrl *tiny_url_create(void) { return xcalloc(1, sizeof(TinyUrl)); }
 
 char *tiny_url_encode(TinyUrl *t, const char *long_url) {
     char code[8];

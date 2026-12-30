@@ -30,6 +30,7 @@ Return the largest value in each row of a binary tree, from top to bottom.
 |------|----------|
 | `src/largest_value_per_row.h` | Interface, with who frees what |
 | `src/largest_value_per_row.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

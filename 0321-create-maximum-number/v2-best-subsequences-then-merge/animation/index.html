@@ -240,6 +240,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 /* Writes the largest subsequence of the given size to out. */
@@ -266,7 +267,7 @@ static bool greater(const int *a, int m, const int *b, int n) {
 
 void max_number(const int *nums1, int m, const int *nums2, int n, int k, int *out) {
     size_t size = (size_t)k * sizeof(int);
-    int *a = malloc(size), *b = malloc(size), *merged = malloc(size);
+    int *a = xmalloc(size), *b = xmalloc(size), *merged = xmalloc(size);
     memset(out, 0, size);
     for (int from1 = imax(0, k - n); from1 &lt;= imin(k, m); from1++) {
         int from2 = k - from1;

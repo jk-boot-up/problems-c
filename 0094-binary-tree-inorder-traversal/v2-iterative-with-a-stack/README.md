@@ -31,6 +31,7 @@ Return the **inorder** traversal (left, node, right) of a binary tree's values.
 |------|----------|
 | `src/inorder_traversal.h` | Interface, with who frees what |
 | `src/inorder_traversal.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_inorder_traversal.c` | Tests |

@@ -29,6 +29,7 @@ Return the **diameter** of a binary tree: the number of edges on the longest pat
 |------|----------|
 | `src/diameter_of_binary_tree.h` | Interface, with who frees what |
 | `src/diameter_of_binary_tree.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_diameter_of_binary_tree.c` | Tests |

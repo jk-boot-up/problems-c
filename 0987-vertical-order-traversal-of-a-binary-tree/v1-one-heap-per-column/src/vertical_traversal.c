@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "tree_node.h"
 #include "vec.h"
@@ -16,7 +17,7 @@ static void fill(const TreeNode *t, int row, int col, Heap *columns) {
 
 Vec2 vertical_traversal(const TreeNode *root) {
     int n = tree_size(root);
-    Heap *heaps = calloc(2 * (size_t)n + 1, sizeof *heaps);
+    Heap *heaps = xcalloc(2 * (size_t)n + 1, sizeof *heaps);
     fill(root, 0, 0, heaps + n);
     Vec2 out = {0};
     for (int i = 0; i <= 2 * n; i++) {

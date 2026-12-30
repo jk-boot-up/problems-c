@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 typedef struct {
@@ -36,9 +37,9 @@ StrVec find_duplicate(char *const *lines, int n) {
     for (int i = 0; i < n; i++) {
         for (const char *c = lines[i]; *c; c++) total += *c == '(';
     }
-    File *files = malloc((size_t)total * sizeof *files);
+    File *files = xmalloc((size_t)total * sizeof *files);
     for (int i = 0; i < n; i++) size += parse(lines[i], files + size);
-    bool *done = calloc((size_t)total, sizeof *done);
+    bool *done = xcalloc((size_t)total, sizeof *done);
     StrVec groups = {0};
     for (int i = 0; i < total; i++) {
         if (done[i]) continue;

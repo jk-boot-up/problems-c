@@ -15,7 +15,7 @@ struct MyStack {
     int top;
 };
 
-MyStack *my_stack_create(void) { return calloc(1, sizeof(MyStack)); }
+MyStack *my_stack_create(void) { return xcalloc(1, sizeof(MyStack)); }
 
 void my_stack_push(MyStack *s, int x) {
     vec_push(&s->queue, x);
@@ -50,7 +50,7 @@ struct MyStack { /* a queue in a ring: after the last place comes place 0 */
     int cap, head, size;
 };
 
-MyStack *my_stack_create(void) { return calloc(1, sizeof(MyStack)); }
+MyStack *my_stack_create(void) { return xcalloc(1, sizeof(MyStack)); }
 
 static int poll(MyStack *s) {
     int x = s->data[s->head];
@@ -61,7 +61,7 @@ static int poll(MyStack *s) {
 
 static void add(MyStack *s, int x) {
     if (s->size == s->cap) {
-        int cap = s->cap ? 2 * s->cap : 8, *data = malloc((size_t)cap * sizeof *data);
+        int cap = s->cap ? 2 * s->cap : 8, *data = xmalloc((size_t)cap * sizeof *data);
         for (int i = 0; i < s->size; i++) data[i] = s->data[(s->head + i) % s->cap];
         free(s->data);
         *s = (MyStack){data, cap, 0, s->size};

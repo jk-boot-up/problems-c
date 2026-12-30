@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Gives the jobs from index i down to 0 to the workers; max is the longest time so far. */
@@ -24,7 +25,7 @@ static void assign(const int *jobs, int i, int *time, int k, int max, int *best)
 }
 
 int minimum_time_required(const int *jobs, int n, int k) {
-    int *sorted = copy_ints(jobs, n), *time = calloc((size_t)k, sizeof *time), best = INT_MAX;
+    int *sorted = copy_ints(jobs, n), *time = xcalloc((size_t)k, sizeof *time), best = INT_MAX;
     sort_ints(sorted, n);
     assign(sorted, n - 1, time, k, 0, &best);
     free(sorted);

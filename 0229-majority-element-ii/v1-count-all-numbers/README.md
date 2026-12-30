@@ -31,6 +31,7 @@ Return all values that appear **more than ⌊n/3⌋ times** in `nums`, in any or
 |------|----------|
 | `src/majority_element_ii.h` | Interface, with who frees what |
 | `src/majority_element_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

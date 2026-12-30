@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 static TreeNode *copy_tree(const TreeNode *t) {
@@ -15,10 +16,10 @@ static TreeNode *insert(const TreeNode *tree, int depth, int x) {
 }
 
 TreeNode **generate_trees(int n, int *count) {
-    TreeNode **trees = calloc(1, sizeof *trees); /* one empty tree */
+    TreeNode **trees = xcalloc(1, sizeof *trees); /* one empty tree */
     int size = 1;
     for (int x = 1; x <= n; x++) {
-        TreeNode **larger = malloc((size_t)(size * x) * sizeof *larger); /* a tree has at most x places */
+        TreeNode **larger = xmalloc((size_t)(size * x) * sizeof *larger); /* a tree has at most x places */
         int len = 0;
         for (int i = 0; i < size; i++) {
             int places = 1;

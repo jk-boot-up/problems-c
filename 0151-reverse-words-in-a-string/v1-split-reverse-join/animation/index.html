@@ -244,12 +244,13 @@ Output: &quot;example good a&quot;</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 char *reverse_words(const char *s) {
     char *copy = copy_str(s); /* strtok writes into its input */
-    char **words = malloc((strlen(s) / 2 + 1) * sizeof *words);
+    char **words = xmalloc((strlen(s) / 2 + 1) * sizeof *words);
     int n = 0;
     for (char *w = strtok(copy, &quot; &quot;); w; w = strtok(NULL, &quot; &quot;)) words[n++] = w;
     StrBuf sb = {0};

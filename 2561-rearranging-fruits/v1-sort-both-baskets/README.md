@@ -30,6 +30,7 @@ Both baskets hold `n` fruits. Swapping a fruit from each basket costs the smalle
 |------|----------|
 | `src/rearranging_fruits.h` | Interface, with who frees what |
 | `src/rearranging_fruits.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_rearranging_fruits.c` | Tests |

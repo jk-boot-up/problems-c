@@ -31,6 +31,7 @@ n = 3, k = 9 → "cab"
 |------|----------|
 | `src/happy_string.h` | Interface, with who frees what |
 | `src/happy_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_happy_string.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

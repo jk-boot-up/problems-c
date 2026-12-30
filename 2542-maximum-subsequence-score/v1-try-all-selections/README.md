@@ -30,6 +30,7 @@ nums1 = [4,2,3,1,1], nums2 = [7,5,10,9,6], k = 1 → 30
 |------|----------|
 | `src/maximum_subsequence_score.h` | Interface, with who frees what |
 | `src/maximum_subsequence_score.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_maximum_subsequence_score.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

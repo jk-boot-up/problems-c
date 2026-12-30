@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static int by_value_and_index(const void *a, const void *b) {
@@ -10,7 +11,7 @@ static int by_value_and_index(const void *a, const void *b) {
 }
 
 int max_width_ramp(const int *nums, int n) {
-    int (*order)[2] = malloc((size_t)n * sizeof *order), best = 0, first = n; /* {value, index} */
+    int (*order)[2] = xmalloc((size_t)n * sizeof *order), best = 0, first = n; /* {value, index} */
     for (int i = 0; i < n; i++) {
         order[i][0] = nums[i];
         order[i][1] = i;

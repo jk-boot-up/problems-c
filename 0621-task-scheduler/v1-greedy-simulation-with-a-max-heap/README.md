@@ -32,6 +32,7 @@ that is not the last counts `n + 1` intervals.
 |------|----------|
 | `src/task_scheduler.h` | Interface, with who frees what |
 | `src/task_scheduler.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_task_scheduler.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

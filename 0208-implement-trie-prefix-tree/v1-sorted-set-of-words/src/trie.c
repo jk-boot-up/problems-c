@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -11,7 +12,7 @@ struct Trie {
     StrVec words; /* always sorted */
 };
 
-Trie *trie_create(void) { return calloc(1, sizeof(Trie)); }
+Trie *trie_create(void) { return xcalloc(1, sizeof(Trie)); }
 
 /* Index of the first word that is not smaller than s. */
 static int ceiling(const Trie *t, const char *s) {

@@ -30,6 +30,7 @@ array and using O(1) extra space.
 |------|----------|
 | `src/find_duplicate.h` | Interface, with who frees what |
 | `src/find_duplicate.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_find_duplicate.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

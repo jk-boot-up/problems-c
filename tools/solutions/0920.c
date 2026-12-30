@@ -16,7 +16,7 @@ static long long power(long long base, long long exponent) {
 }
 
 int num_music_playlists(int n, int goal, int k) {
-    long long *factorial = malloc(((size_t)n + 1) * sizeof *factorial), sum = 0;
+    long long *factorial = xmalloc(((size_t)n + 1) * sizeof *factorial), sum = 0;
     factorial[0] = 1;
     for (int i = 1; i <= n; i++) factorial[i] = factorial[i - 1] * i % MOD;
     for (int m = k + 1; m <= n; m++) { /* playlists from only m songs */
@@ -29,7 +29,7 @@ int num_music_playlists(int n, int goal, int k) {
 }
 //// v2
 int num_music_playlists(int n, int goal, int k) {
-    long long *ways = calloc((size_t)n + 1, sizeof *ways); /* ways[j]: playlists with j different songs */
+    long long *ways = xcalloc((size_t)n + 1, sizeof *ways); /* ways[j]: playlists with j different songs */
     ways[0] = 1;
     for (int length = 1; length <= goal; length++) {
         for (int j = n; j > 0; j--) ways[j] = (ways[j - 1] * (n - j + 1) + ways[j] * imax(0, j - k)) % 1000000007;

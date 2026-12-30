@@ -9,7 +9,7 @@ static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 int shortest_path(int m, int n, int grid[m][n], int k) {
     int layers = k + 1, states = m * n * layers, tail = 0, result = -1; /* state: (r * n + c) * layers + used */
-    int *queue = malloc((size_t)states * sizeof *queue), *steps = malloc((size_t)states * sizeof *steps);
+    int *queue = xmalloc((size_t)states * sizeof *queue), *steps = xmalloc((size_t)states * sizeof *steps);
     for (int i = 0; i < states; i++) steps[i] = -1; /* not visited */
     steps[0] = 0;
     queue[tail++] = 0;
@@ -37,7 +37,7 @@ static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 int shortest_path(int m, int n, int grid[m][n], int k) {
     if (k >= m + n - 3) return m + n - 2;
-    int *best = malloc((size_t)(m * n) * sizeof *best), result = -1; /* most removals left on a visit, or -1 */
+    int *best = xmalloc((size_t)(m * n) * sizeof *best), result = -1; /* most removals left on a visit, or -1 */
     for (int i = 0; i < m * n; i++) best[i] = -1;
     best[0] = k;
     Vec level = {0}; /* pairs of cell r * n + c and removals left */

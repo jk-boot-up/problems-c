@@ -30,6 +30,7 @@ positions = [1,2,5,6], healths = [10,10,11,11], directions = "RLRL" → []
 |------|----------|
 | `src/robot_collisions.h` | Interface, with who frees what |
 | `src/robot_collisions.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_robot_collisions.c` | Tests |

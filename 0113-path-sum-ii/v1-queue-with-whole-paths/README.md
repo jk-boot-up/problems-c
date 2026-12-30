@@ -30,6 +30,7 @@ root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22
 |------|----------|
 | `src/path_sum_ii.h` | Interface, with who frees what |
 | `src/path_sum_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_path_sum_ii.c` | Tests |

@@ -237,8 +237,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int num_of_subarrays(const int *arr, int n, int k, int threshold) {
-    int *prefix = calloc((size_t)n + 1, sizeof *prefix), count = 0;
+    int *prefix = xcalloc((size_t)n + 1, sizeof *prefix), count = 0;
     for (int i = 0; i &lt; n; i++) prefix[i + 1] = prefix[i] + arr[i];
     for (int i = k; i &lt;= n; i++) count += prefix[i] - prefix[i - k] &gt;= k * threshold;
     free(prefix);

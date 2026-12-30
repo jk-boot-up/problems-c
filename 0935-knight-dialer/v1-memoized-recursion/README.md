@@ -31,6 +31,7 @@ n = 3131 → 136006598
 |------|----------|
 | `src/knight_dialer.h` | Interface, with who frees what |
 | `src/knight_dialer.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_knight_dialer.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

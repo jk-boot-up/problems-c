@@ -31,6 +31,7 @@ A segment starts at a cell with 1 and continues diagonally with `2, 0, 2, 0, …
 |------|----------|
 | `src/v_shaped_diagonal.h` | Interface, with who frees what |
 | `src/v_shaped_diagonal.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_v_shaped_diagonal.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -29,6 +29,7 @@ n = 10: seat() → 0, seat() → 9, seat() → 4, seat() → 2, leave(4), seat()
 |------|----------|
 | `src/exam_room.h` | Interface, with who frees what |
 | `src/exam_room.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |

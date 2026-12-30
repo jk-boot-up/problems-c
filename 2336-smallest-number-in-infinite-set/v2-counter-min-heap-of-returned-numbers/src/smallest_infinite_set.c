@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "heap.h"
 
@@ -12,7 +13,7 @@ struct SmallestInfiniteSet {
 };
 
 SmallestInfiniteSet *smallest_infinite_set_create(void) {
-    SmallestInfiniteSet *s = calloc(1, sizeof *s);
+    SmallestInfiniteSet *s = xcalloc(1, sizeof *s);
     s->next = 1;
     return s;
 }

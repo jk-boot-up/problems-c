@@ -13,7 +13,7 @@ struct NumArray {
 };
 
 NumArray *num_array_create(const int *nums, int n) {
-    NumArray *a = malloc(sizeof *a);
+    NumArray *a = xmalloc(sizeof *a);
     a->nums = copy_ints(nums, n);
     return a;
 }
@@ -34,8 +34,8 @@ struct NumArray {
 };
 
 NumArray *num_array_create(const int *nums, int n) {
-    NumArray *a = malloc(sizeof *a);
-    a->prefix = malloc(((size_t)n + 1) * sizeof *a->prefix);
+    NumArray *a = xmalloc(sizeof *a);
+    a->prefix = xmalloc(((size_t)n + 1) * sizeof *a->prefix);
     a->prefix[0] = 0;
     for (int i = 0; i < n; i++) a->prefix[i + 1] = a->prefix[i] + nums[i];
     return a;

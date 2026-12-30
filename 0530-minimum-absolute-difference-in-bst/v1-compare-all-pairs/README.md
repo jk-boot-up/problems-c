@@ -36,6 +36,7 @@ Output: 1
 |------|----------|
 | `src/minimum_difference_bst.h` | Interface, with who frees what |
 | `src/minimum_difference_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

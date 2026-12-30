@@ -30,6 +30,7 @@ Split the array into at most `k` neighbouring, non-empty parts. The score is the
 |------|----------|
 | `src/sum_of_averages.h` | Interface, with who frees what |
 | `src/sum_of_averages.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_sum_of_averages.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

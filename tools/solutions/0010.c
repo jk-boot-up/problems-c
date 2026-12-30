@@ -11,7 +11,7 @@ bool is_match(const char *s, const char *p) {
 //// v2
 bool is_match(const char *s, const char *p) {
     int m = (int)strlen(s), n = (int)strlen(p);
-    bool (*dp)[n + 1] = calloc((size_t)m + 1, sizeof *dp); /* dp[i][j]: p from j on matches s from i on */
+    bool (*dp)[n + 1] = xcalloc((size_t)m + 1, sizeof *dp); /* dp[i][j]: p from j on matches s from i on */
     dp[m][n] = true;
     for (int i = m; i >= 0; i--) {
         for (int j = n - 1; j >= 0; j--) {

@@ -30,6 +30,7 @@ An attack at second `t` poisons during `[t, t + duration - 1]`; a new attack res
 |------|----------|
 | `src/poisoned_duration.h` | Interface, with who frees what |
 | `src/poisoned_duration.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_poisoned_duration.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

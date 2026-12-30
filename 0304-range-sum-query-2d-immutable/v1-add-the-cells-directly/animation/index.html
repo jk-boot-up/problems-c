@@ -238,6 +238,7 @@ sumRegion(2,1,4,3) → 8, sumRegion(1,1,2,2) → 11, sumRegion(1,2,2,4) → 12</
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 struct NumMatrix {
@@ -246,7 +247,7 @@ struct NumMatrix {
 };
 
 NumMatrix *num_matrix_create(int m, int n, int matrix[m][n]) {
-    NumMatrix *a = malloc(sizeof *a);
+    NumMatrix *a = xmalloc(sizeof *a);
     *a = (NumMatrix){n, copy_ints(&amp;matrix[0][0], m * n)};
     return a;
 }

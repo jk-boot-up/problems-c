@@ -34,6 +34,7 @@ Output: [6.0, 0.5, -1.0, 1.0, -1.0]
 |------|----------|
 | `src/evaluate_division.h` | Interface, with who frees what |
 | `src/evaluate_division.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_evaluate_division.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

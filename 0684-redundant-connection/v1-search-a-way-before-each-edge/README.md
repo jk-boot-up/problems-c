@@ -31,6 +31,7 @@ several work, return the one that appears last in the input.
 |------|----------|
 | `src/redundant_connection.h` | Interface, with who frees what |
 | `src/redundant_connection.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_redundant_connection.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

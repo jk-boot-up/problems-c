@@ -3,11 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 char *multiply(const char *num1, const char *num2) {
     int m = (int)strlen(num1), n = (int)strlen(num2);
-    int *pos = calloc((size_t)(m + n), sizeof *pos);
+    int *pos = xcalloc((size_t)(m + n), sizeof *pos);
     for (int i = m - 1; i >= 0; i--) {
         for (int j = n - 1; j >= 0; j--) {
             int sum = (num1[i] - '0') * (num2[j] - '0') + pos[i + j + 1];

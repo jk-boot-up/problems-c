@@ -36,6 +36,7 @@ pushes the left spine of its right child.
 |------|----------|
 | `src/bst_iterator.h` | Interface, with who frees what |
 | `src/bst_iterator.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_bst_iterator.c` | Tests |

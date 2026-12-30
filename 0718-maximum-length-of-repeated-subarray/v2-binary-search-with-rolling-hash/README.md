@@ -30,6 +30,7 @@ Return the largest length of a subarray that occurs in both `nums1` and `nums2`.
 |------|----------|
 | `src/longest_repeated_subarray.h` | Interface, with who frees what |
 | `src/longest_repeated_subarray.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_repeated_subarray.c` | Tests |

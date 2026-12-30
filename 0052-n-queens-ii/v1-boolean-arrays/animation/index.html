@@ -238,6 +238,8 @@ Output: 2</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef struct {
     int n;
     bool *col, *d1, *d2; /* occupied columns and diagonals */
@@ -257,7 +259,7 @@ static int place(Board *b, int r) {
 }
 
 int total_n_queens(int n) {
-    bool *flags = calloc((size_t)(5 * n), sizeof *flags);
+    bool *flags = xcalloc((size_t)(5 * n), sizeof *flags);
     Board b = {n, flags, flags + n, flags + 3 * n};
     int count = place(&amp;b, 0);
     free(flags);

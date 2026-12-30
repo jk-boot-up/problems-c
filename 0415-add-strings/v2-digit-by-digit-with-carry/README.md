@@ -32,6 +32,7 @@ either string has digits or a carry is left, then reverse the built string.
 |------|----------|
 | `src/add_strings.h` | Interface, with who frees what |
 | `src/add_strings.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_add_strings.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

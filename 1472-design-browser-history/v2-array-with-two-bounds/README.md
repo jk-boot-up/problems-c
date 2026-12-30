@@ -31,6 +31,7 @@ back(2) → google, back(7) → leetcode
 |------|----------|
 | `src/browser_history.h` | Interface, with who frees what |
 | `src/browser_history.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_browser_history.c` | Tests |

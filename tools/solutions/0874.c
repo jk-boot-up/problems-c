@@ -30,7 +30,7 @@ static int walk(const Obstacle *sorted, int count, int line, int from, int by) {
 
 int robot_sim(const int *commands, int n, int (*obstacles)[2], int count) {
     size_t size = ((size_t)count + 1) * sizeof(Obstacle);
-    Obstacle *columns = malloc(size), *rows = malloc(size);
+    Obstacle *columns = xmalloc(size), *rows = xmalloc(size);
     for (int i = 0; i < count; i++) {
         columns[i] = (Obstacle){obstacles[i][0], obstacles[i][1]};
         rows[i] = (Obstacle){obstacles[i][1], obstacles[i][0]};

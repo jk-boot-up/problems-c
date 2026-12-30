@@ -30,6 +30,7 @@ Process operations: an integer records that score; `"+"` records the sum of the 
 |------|----------|
 | `src/baseball_game.h` | Interface, with who frees what |
 | `src/baseball_game.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_baseball_game.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

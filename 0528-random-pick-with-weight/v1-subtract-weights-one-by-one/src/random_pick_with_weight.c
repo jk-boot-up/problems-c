@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 struct WeightedPicker {
@@ -10,7 +11,7 @@ struct WeightedPicker {
 };
 
 WeightedPicker *weighted_picker_create(const int *weights, int n) {
-    WeightedPicker *picker = malloc(sizeof *picker);
+    WeightedPicker *picker = xmalloc(sizeof *picker);
     picker->total = 0;
     picker->weights = copy_ints(weights, n);
     for (int i = 0; i < n; i++) picker->total += weights[i];

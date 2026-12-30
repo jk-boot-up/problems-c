@@ -4,7 +4,7 @@ int *product_except_self(const int *nums, int n);
 //// v1
 int *product_except_self(const int *nums, int n) {
     size_t size = (size_t)n * sizeof(int);
-    int *left = malloc(size), *right = malloc(size), *answer = malloc(size);
+    int *left = xmalloc(size), *right = xmalloc(size), *answer = xmalloc(size);
     left[0] = 1;
     for (int i = 1; i < n; i++) left[i] = left[i - 1] * nums[i - 1];
     right[n - 1] = 1;
@@ -16,7 +16,7 @@ int *product_except_self(const int *nums, int n) {
 }
 //// v2
 int *product_except_self(const int *nums, int n) {
-    int *answer = malloc((size_t)n * sizeof *answer);
+    int *answer = xmalloc((size_t)n * sizeof *answer);
     answer[0] = 1;
     for (int i = 1; i < n; i++) {
         answer[i] = answer[i - 1] * nums[i - 1];

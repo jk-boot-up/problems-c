@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 typedef unsigned long long Number; /* one candidate for 18 digits has 20 digits */
 
 /* Returns the palindrome with so many digits that begins with the prefix. */
@@ -31,7 +33,7 @@ char *nearest_palindromic(const char *n) {
         best = c;
         distance = now;
     }
-    char *out = malloc(24);
+    char *out = xmalloc(24);
     snprintf(out, 24, "%llu", best);
     return out;
 }

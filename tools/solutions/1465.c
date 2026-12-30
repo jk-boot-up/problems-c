@@ -7,7 +7,7 @@ int max_area(int h, int w, const int *horizontal_cuts, int m, const int *vertica
 //// v1
 /* Returns the n cuts and both edges, sorted. The caller frees them. */
 static int *edges(int size, const int *cuts, int n) {
-    int *all = malloc(((size_t)n + 2) * sizeof *all);
+    int *all = xmalloc(((size_t)n + 2) * sizeof *all);
     memcpy(all, cuts, (size_t)n * sizeof *all);
     all[n] = 0;
     all[n + 1] = size;

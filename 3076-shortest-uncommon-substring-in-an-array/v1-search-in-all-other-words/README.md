@@ -30,6 +30,7 @@ For each string of `arr`, return its shortest substring that occurs in no other 
 |------|----------|
 | `src/uncommon_substring.h` | Interface, with who frees what |
 | `src/uncommon_substring.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_uncommon_substring.c` | Tests |

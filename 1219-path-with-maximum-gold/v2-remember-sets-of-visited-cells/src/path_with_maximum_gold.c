@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 
@@ -22,7 +23,7 @@ static int collect(int m, int n, int grid[m][n], int number[m][n], int r, int c,
 }
 
 int get_maximum_gold(int m, int n, int grid[m][n]) {
-    int (*number)[n] = calloc((size_t)m, sizeof *number), count = 0, best = 0;
+    int (*number)[n] = xcalloc((size_t)m, sizeof *number), count = 0, best = 0;
     HashMap memo = {0};
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {

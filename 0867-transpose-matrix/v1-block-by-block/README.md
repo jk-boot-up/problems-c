@@ -29,6 +29,7 @@ Return the transpose of `matrix`: rows become columns.
 |------|----------|
 | `src/transpose_matrix.h` | Interface, with who frees what |
 | `src/transpose_matrix.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_transpose_matrix.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

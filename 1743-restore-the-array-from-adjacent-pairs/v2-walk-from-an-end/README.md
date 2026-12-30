@@ -30,6 +30,7 @@ Every pair of neighbours of a forgotten array of `n` unique numbers is given in 
 |------|----------|
 | `src/restore_array_from_pairs.h` | Interface, with who frees what |
 | `src/restore_array_from_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_restore_array_from_pairs.c` | Tests |

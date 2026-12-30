@@ -30,6 +30,7 @@ For each index `i`, return the sum of `|i - j|` over all other indices `j` with 
 |------|----------|
 | `src/sum_of_distances.h` | Interface, with who frees what |
 | `src/sum_of_distances.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_sum_of_distances.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

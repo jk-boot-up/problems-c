@@ -29,6 +29,7 @@ Return the minimum difference between the values of any two different nodes of a
 |------|----------|
 | `src/minimum_distance_bst.h` | Interface, with who frees what |
 | `src/minimum_distance_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_minimum_distance_bst.c` | Tests |

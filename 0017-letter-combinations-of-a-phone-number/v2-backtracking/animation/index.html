@@ -238,6 +238,7 @@ Output: [&quot;ad&quot;,&quot;ae&quot;,&quot;af&quot;,&quot;bd&quot;,&quot;be&qu
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
@@ -256,7 +257,7 @@ static void backtrack(const char *digits, int i, char *text, StrVec *out) {
 
 StrVec letter_combinations(const char *digits) {
     StrVec out = {0};
-    char *text = malloc(strlen(digits) + 1);
+    char *text = xmalloc(strlen(digits) + 1);
     if (*digits) backtrack(digits, 0, text, &amp;out);
     free(text);
     return out;

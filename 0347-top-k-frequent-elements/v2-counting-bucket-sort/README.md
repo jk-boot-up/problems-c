@@ -33,6 +33,7 @@ Walk the buckets from `n` down to 1, collecting values until `k` are found.
 |------|----------|
 | `src/top_k_frequent.h` | Interface, with who frees what |
 | `src/top_k_frequent.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

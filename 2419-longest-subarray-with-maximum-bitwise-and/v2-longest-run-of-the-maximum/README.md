@@ -30,6 +30,7 @@ Look at the subarrays whose bitwise AND is as large as possible. Return the leng
 |------|----------|
 | `src/longest_maximum_and.h` | Interface, with who frees what |
 | `src/longest_maximum_and.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_longest_maximum_and.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

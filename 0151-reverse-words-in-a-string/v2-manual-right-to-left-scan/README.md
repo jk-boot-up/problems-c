@@ -44,6 +44,7 @@ the word is `s[i+1 .. end]`. Append it to a string buffer, with a space before e
 |------|----------|
 | `src/reverse_words.h` | Interface, with who frees what |
 | `src/reverse_words.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_reverse_words.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

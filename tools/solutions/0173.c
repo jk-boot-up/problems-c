@@ -20,7 +20,7 @@ static void inorder(const TreeNode *n, Vec *out) {
 }
 
 BSTIterator *bst_iterator_create(const TreeNode *root) {
-    BSTIterator *it = calloc(1, sizeof *it);
+    BSTIterator *it = xcalloc(1, sizeof *it);
     inorder(root, &it->values);
     return it;
 }
@@ -46,8 +46,8 @@ static void push_left(BSTIterator *it, const TreeNode *n) {
 }
 
 BSTIterator *bst_iterator_create(const TreeNode *root) {
-    BSTIterator *it = malloc(sizeof *it);
-    it->stack = malloc((size_t)(height(root) + 1) * sizeof *it->stack); /* never holds more than one path */
+    BSTIterator *it = xmalloc(sizeof *it);
+    it->stack = xmalloc((size_t)(height(root) + 1) * sizeof *it->stack); /* never holds more than one path */
     it->top = 0;
     push_left(it, root);
     return it;

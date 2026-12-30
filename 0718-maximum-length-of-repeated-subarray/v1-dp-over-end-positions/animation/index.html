@@ -237,10 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int find_length(const int *nums1, int m, const int *nums2, int n) {
-    int *length = calloc((size_t)n + 1, sizeof *length), best = 0; /* length[j + 1] belongs to nums2[j] */
+    int *length = xcalloc((size_t)n + 1, sizeof *length), best = 0; /* length[j + 1] belongs to nums2[j] */
     for (int i = 0; i &lt; m; i++) {
         for (int j = n - 1; j &gt;= 0; j--) {
             length[j + 1] = nums1[i] == nums2[j] ? length[j] + 1 : 0;

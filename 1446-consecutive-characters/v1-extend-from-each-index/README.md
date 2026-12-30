@@ -30,6 +30,7 @@ Return the length of the longest substring that consists of only one letter.
 |------|----------|
 | `src/power_of_string.h` | Interface, with who frees what |
 | `src/power_of_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_power_of_string.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -11,7 +12,7 @@ struct BrowserHistory {
 };
 
 BrowserHistory *browser_history_create(const char *homepage) {
-    BrowserHistory *h = calloc(1, sizeof *h);
+    BrowserHistory *h = xcalloc(1, sizeof *h);
     strvec_push(&h->pages, copy_str(homepage));
     return h;
 }

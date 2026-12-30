@@ -4,11 +4,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 StrVec remove_subfolders(char *const *folders, int n) {
-    char **sorted = malloc((size_t)n * sizeof *sorted);
+    char **sorted = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, folders, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, cmp_str);
     StrVec out = {0};

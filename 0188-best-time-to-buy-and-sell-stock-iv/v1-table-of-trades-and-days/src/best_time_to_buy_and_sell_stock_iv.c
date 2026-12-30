@@ -2,12 +2,13 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int max_profit(int k, const int *prices, int n) {
     if (n == 0) return 0;
     int trades = imin(k, n / 2);
-    int (*best)[n] = calloc((size_t)trades + 1, sizeof *best); /* best[t][day] = most money with t trades */
+    int (*best)[n] = xcalloc((size_t)trades + 1, sizeof *best); /* best[t][day] = most money with t trades */
     for (int t = 1; t <= trades; t++) {
         int bought = -prices[0];
         for (int day = 1; day < n; day++) {

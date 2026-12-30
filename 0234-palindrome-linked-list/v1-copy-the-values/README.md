@@ -31,6 +31,7 @@ Return `true` if a singly linked list reads the same forward and backward.
 |------|----------|
 | `src/palindrome_linked_list.h` | Interface, with who frees what |
 | `src/palindrome_linked_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_palindrome_linked_list.c` | Tests |

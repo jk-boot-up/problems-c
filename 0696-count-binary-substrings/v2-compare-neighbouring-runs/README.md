@@ -31,6 +31,7 @@ Count the substrings of a binary string `s` that have equally many 0s and 1s wit
 |------|----------|
 | `src/count_binary_substrings.h` | Interface, with who frees what |
 | `src/count_binary_substrings.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_count_binary_substrings.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

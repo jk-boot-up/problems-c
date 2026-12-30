@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 enum { UNVISITED, ON_PATH, DONE };
@@ -19,9 +20,9 @@ static bool has_cycle(const Vec *next, int *state, int c) {
 }
 
 bool can_finish(int num_courses, int (*prerequisites)[2], int n) {
-    Vec *next = calloc((size_t)num_courses, sizeof *next);
+    Vec *next = xcalloc((size_t)num_courses, sizeof *next);
     for (int i = 0; i < n; i++) vec_push(&next[prerequisites[i][1]], prerequisites[i][0]);
-    int *state = calloc((size_t)num_courses, sizeof *state);
+    int *state = xcalloc((size_t)num_courses, sizeof *state);
     bool ok = true;
     for (int c = 0; c < num_courses && ok; c++) ok = !has_cycle(next, state, c);
     for (int c = 0; c < num_courses; c++) vec_free(&next[c]);

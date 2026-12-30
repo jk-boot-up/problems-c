@@ -3,12 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int nearest_exit(int m, int n, char maze[m][n + 1], const int entrance[2]) {
     int start = entrance[0] * n + entrance[1], head = 0, tail = 0, result = -1;
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
-    int *queue = malloc((size_t)(m * n) * sizeof *queue);
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
+    int *queue = xmalloc((size_t)(m * n) * sizeof *queue);
     seen[start] = true;
     queue[tail++] = start;
     for (int steps = 0; head < tail && result < 0; steps++) {

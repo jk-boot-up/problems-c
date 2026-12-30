@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 enum { NEW, IN_PROGRESS, DONE };
@@ -20,9 +21,9 @@ static bool finish(const Vec *needs, int *state, int course, Vec *order) {
 }
 
 Vec find_order(int num_courses, int (*prerequisites)[2], int n) {
-    Vec *needs = calloc((size_t)num_courses, sizeof *needs), order = {0};
+    Vec *needs = xcalloc((size_t)num_courses, sizeof *needs), order = {0};
     for (int i = 0; i < n; i++) vec_push(&needs[prerequisites[i][0]], prerequisites[i][1]);
-    int *state = calloc((size_t)num_courses, sizeof *state);
+    int *state = xcalloc((size_t)num_courses, sizeof *state);
     bool ok = true;
     for (int c = 0; c < num_courses && ok; c++) ok = finish(needs, state, c, &order);
     if (!ok) vec_free(&order);

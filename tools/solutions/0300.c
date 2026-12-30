@@ -4,7 +4,7 @@ int length_of_lis(const int *nums, int n);
 //// v1
 int length_of_lis(const int *nums, int n) {
     int best = 0;
-    int *len = malloc((size_t)n * sizeof *len); /* len[i] = longest one that ends at i */
+    int *len = xmalloc((size_t)n * sizeof *len); /* len[i] = longest one that ends at i */
     for (int i = 0; i < n; i++) {
         len[i] = 1;
         for (int j = 0; j < i; j++) {
@@ -17,7 +17,7 @@ int length_of_lis(const int *nums, int n) {
 }
 //// v2
 int length_of_lis(const int *nums, int n) {
-    int *tails = malloc((size_t)n * sizeof *tails); /* tails[k] = smallest end of a subsequence of length k + 1 */
+    int *tails = xmalloc((size_t)n * sizeof *tails); /* tails[k] = smallest end of a subsequence of length k + 1 */
     int size = 0;
     for (int i = 0; i < n; i++) {
         int lo = 0, hi = size;

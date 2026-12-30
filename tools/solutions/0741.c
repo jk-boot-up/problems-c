@@ -20,7 +20,7 @@ static int collect(int n, int grid[n][n], int cache[n][n][n], int r1, int c1, in
 }
 
 int cherry_pickup(int n, int grid[n][n]) {
-    int (*cache)[n][n] = malloc((size_t)n * sizeof *cache);
+    int (*cache)[n][n] = xmalloc((size_t)n * sizeof *cache);
     for (int i = 0; i < n * n * n; i++) cache[i / n / n][i / n % n][i % n] = INT_MIN;
     int cherries = collect(n, grid, cache, 0, 0, 0);
     free(cache);
@@ -31,7 +31,7 @@ enum { NONE = -1000000 };
 
 int cherry_pickup(int n, int grid[n][n]) {
     size_t size = (size_t)n * sizeof(int[n]);
-    int (*dp)[n] = malloc(size), (*next)[n] = malloc(size); /* by the rows a <= b of both walkers */
+    int (*dp)[n] = xmalloc(size), (*next)[n] = xmalloc(size); /* by the rows a <= b of both walkers */
     for (int i = 0; i < n * n; i++) dp[i / n][i % n] = NONE;
     dp[0][0] = grid[0][0];
     for (int t = 1; t <= 2 * n - 2; t++) {

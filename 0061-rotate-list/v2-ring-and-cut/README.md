@@ -37,6 +37,7 @@ head is the node after it. Break the ring there.
 |------|----------|
 | `src/rotate_list.h` | Interface, with who frees what |
 | `src/rotate_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_rotate_list.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

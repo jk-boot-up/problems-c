@@ -30,6 +30,7 @@ Output: 1 → 1 → 2 → 3 → 4 → 4 → 5 → 6
 |------|----------|
 | `src/merge_k_sorted_lists.h` | Interface, with who frees what |
 | `src/merge_k_sorted_lists.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_merge_k_sorted_lists.c` | Tests |

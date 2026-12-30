@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int maximum_gap(const int *nums, int n) {
@@ -13,7 +14,7 @@ int maximum_gap(const int *nums, int n) {
     }
     if (min == max) return 0;
     int width = imax(1, (max - min) / (n - 1)), buckets = (max - min) / width + 1;
-    int *low = malloc((size_t)buckets * sizeof *low), *high = calloc((size_t)buckets, sizeof *high);
+    int *low = xmalloc((size_t)buckets * sizeof *low), *high = xcalloc((size_t)buckets, sizeof *high);
     for (int b = 0; b < buckets; b++) low[b] = -1; /* empty */
     for (int i = 0; i < n; i++) {
         int b = (nums[i] - min) / width;

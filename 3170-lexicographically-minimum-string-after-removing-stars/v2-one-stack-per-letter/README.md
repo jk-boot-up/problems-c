@@ -30,6 +30,7 @@ Each `*` removes itself and one smallest letter to its left. Choose the letters 
 |------|----------|
 | `src/clear_stars.h` | Interface, with who frees what |
 | `src/clear_stars.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_clear_stars.c` | Tests |

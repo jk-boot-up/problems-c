@@ -30,6 +30,7 @@ n = 6, k = 5 → 1
 |------|----------|
 | `src/circular_game_winner.h` | Interface, with who frees what |
 | `src/circular_game_winner.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_circular_game_winner.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

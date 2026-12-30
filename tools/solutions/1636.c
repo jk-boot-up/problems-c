@@ -25,7 +25,7 @@ static int by_count(const void *a, const void *b) {
 
 void frequency_sort(const int *nums, int n, int *out) {
     HashMap count = {0};
-    Item *items = malloc((size_t)n * sizeof *items);
+    Item *items = xmalloc((size_t)n * sizeof *items);
     for (int i = 0; i < n; i++) ++*map_at(&count, nums[i]);
     for (int i = 0; i < n; i++) items[i] = (Item){nums[i], (int)map_get(&count, nums[i], 0)};
     qsort(items, (size_t)n, sizeof *items, by_count);

@@ -32,6 +32,7 @@ Output: 1 → 2 → 3 → 4
 |------|----------|
 | `src/sort_list.h` | Interface, with who frees what |
 | `src/sort_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_sort_list.c` | Tests |

@@ -19,7 +19,7 @@ static double amount(double *memo, int poured, int row, int glass) {
 
 double champagne_tower(int poured, int query_row, int query_glass) {
     int glasses = (query_row + 1) * (query_row + 2) / 2;
-    double *memo = malloc((size_t)glasses * sizeof *memo);
+    double *memo = xmalloc((size_t)glasses * sizeof *memo);
     for (int i = 0; i < glasses; i++) memo[i] = -1;
     double result = fmin(1, amount(memo, poured, query_row, query_glass));
     free(memo);
@@ -27,7 +27,7 @@ double champagne_tower(int poured, int query_row, int query_glass) {
 }
 //// v2
 double champagne_tower(int poured, int query_row, int query_glass) {
-    double *row = calloc((size_t)query_row + 2, sizeof *row);
+    double *row = xcalloc((size_t)query_row + 2, sizeof *row);
     row[0] = poured;
     for (int r = 0; r < query_row; r++) {
         for (int g = r; g >= 0; g--) {

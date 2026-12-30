@@ -237,10 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int maximum_wealth(int m, int n, int accounts[m][n]) {
-    int *wealth = calloc((size_t)m, sizeof *wealth), best = 0;
+    int *wealth = xcalloc((size_t)m, sizeof *wealth), best = 0;
     for (int bank = 0; bank &lt; n; bank++) {
         for (int customer = 0; customer &lt; m; customer++) wealth[customer] += accounts[customer][bank];
     }

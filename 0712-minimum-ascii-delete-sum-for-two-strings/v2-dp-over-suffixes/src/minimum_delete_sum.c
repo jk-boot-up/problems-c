@@ -3,11 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int minimum_delete_sum(const char *s1, const char *s2) {
     int n = (int)strlen(s2);
-    int *dp = calloc((size_t)n + 1, sizeof *dp); /* cost for the first j letters of s2 */
+    int *dp = xcalloc((size_t)n + 1, sizeof *dp); /* cost for the first j letters of s2 */
     for (int j = 1; j <= n; j++) dp[j] = dp[j - 1] + s2[j - 1];
     for (; *s1; s1++) {
         int diag = dp[0];

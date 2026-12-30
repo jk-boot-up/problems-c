@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static int find(int *parent, int x) {
     while (parent[x] != x) x = parent[x] = parent[parent[x]];
     return x;
@@ -17,7 +19,7 @@ static bool join(int *parent, int a, int b) {
 }
 
 bool contains_cycle(int m, int n, char grid[m][n + 1]) {
-    int *parent = malloc((size_t)(m * n) * sizeof *parent);
+    int *parent = xmalloc((size_t)(m * n) * sizeof *parent);
     bool found = false;
     for (int i = 0; i < m * n; i++) parent[i] = i;
     for (int i = 0; i < m * n && !found; i++) {

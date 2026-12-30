@@ -32,6 +32,7 @@ Output: [[7,null],[13,0],[11,4],[10,2],[1,0]]   (a separate copy)
 |------|----------|
 | `src/copy_random_list.h` | Interface, with who frees what |
 | `src/copy_random_list.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_copy_random_list.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

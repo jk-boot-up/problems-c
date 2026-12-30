@@ -3,13 +3,13 @@
 Vec2 critical_connections(int n, int (*connections)[2], int count);
 //// v1
 Vec2 critical_connections(int n, int (*connections)[2], int count) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < count; i++) {
         vec_push(&graph[connections[i][0]], connections[i][1]);
         vec_push(&graph[connections[i][1]], connections[i][0]);
     }
-    bool *seen = malloc((size_t)n * sizeof *seen);
-    int *stack = malloc((size_t)n * sizeof *stack);
+    bool *seen = xmalloc((size_t)n * sizeof *seen);
+    int *stack = xmalloc((size_t)n * sizeof *stack);
     Vec2 critical = {0};
     for (int i = 0; i < count; i++) {
         int a = connections[i][0], b = connections[i][1], size = 0, reached = 1;
@@ -57,7 +57,7 @@ static void visit(State *s, int u, int parent) {
 
 Vec2 critical_connections(int n, int (*connections)[2], int count) {
     size_t size = (size_t)n;
-    State s = {.graph = calloc(size, sizeof(Vec)), .order = calloc(size, sizeof(int)), .low = calloc(size, sizeof(int))};
+    State s = {.graph = xcalloc(size, sizeof(Vec)), .order = xcalloc(size, sizeof(int)), .low = xcalloc(size, sizeof(int))};
     for (int i = 0; i < count; i++) {
         vec_push(&s.graph[connections[i][0]], connections[i][1]);
         vec_push(&s.graph[connections[i][1]], connections[i][0]);

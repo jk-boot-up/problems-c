@@ -30,6 +30,7 @@ was 9, the answer is `1` followed by zeros.
 |------|----------|
 | `src/plus_one.h` | Interface, with who frees what |
 | `src/plus_one.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_plus_one.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

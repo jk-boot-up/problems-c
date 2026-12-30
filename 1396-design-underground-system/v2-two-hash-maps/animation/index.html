@@ -240,6 +240,7 @@ getAverageTime(&quot;Leyton&quot;,&quot;Waterloo&quot;) → 11.0</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -263,10 +264,10 @@ static char *pair_key(const char *from, const char *to) {
     return sb_take(&amp;key);
 }
 
-UndergroundSystem *underground_system_create(void) { return calloc(1, sizeof(UndergroundSystem)); }
+UndergroundSystem *underground_system_create(void) { return xcalloc(1, sizeof(UndergroundSystem)); }
 
 void underground_system_check_in(UndergroundSystem *u, int id, const char *station, int t) {
-    CheckIn *in = malloc(sizeof *in);
+    CheckIn *in = xmalloc(sizeof *in);
     *in = (CheckIn){copy_str(station), t};
     map_put(&amp;u-&gt;open, id, (intptr_t)in);
 }

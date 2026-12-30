@@ -14,7 +14,7 @@ struct CountIntervals {
     int size, capacity, count;
 };
 
-CountIntervals *count_intervals_create(void) { return calloc(1, sizeof(CountIntervals)); }
+CountIntervals *count_intervals_create(void) { return xcalloc(1, sizeof(CountIntervals)); }
 
 void count_intervals_add(CountIntervals *c, int left, int right) {
     int kept = 0, new_left = left, new_right = right;
@@ -31,7 +31,7 @@ void count_intervals_add(CountIntervals *c, int left, int right) {
     }
     if (kept == c->capacity) {
         c->capacity = 2 * c->capacity + 8;
-        c->intervals = realloc(c->intervals, (size_t)c->capacity * sizeof *c->intervals);
+        c->intervals = xrealloc(c->intervals, (size_t)c->capacity * sizeof *c->intervals);
     }
     c->intervals[kept][0] = new_left;
     c->intervals[kept][1] = new_right;
@@ -51,7 +51,7 @@ struct CountIntervals {
     int size, capacity, count;
 };
 
-CountIntervals *count_intervals_create(void) { return calloc(1, sizeof(CountIntervals)); }
+CountIntervals *count_intervals_create(void) { return xcalloc(1, sizeof(CountIntervals)); }
 
 void count_intervals_add(CountIntervals *c, int left, int right) {
     int lo = 0, hi = c->size; /* search the number of intervals that begin at right or before */
@@ -69,7 +69,7 @@ void count_intervals_add(CountIntervals *c, int left, int right) {
     int size = c->size - (lo - from) + 1;
     if (size > c->capacity) {
         c->capacity = 2 * size + 8;
-        c->intervals = realloc(c->intervals, (size_t)c->capacity * sizeof *c->intervals);
+        c->intervals = xrealloc(c->intervals, (size_t)c->capacity * sizeof *c->intervals);
     }
     memmove(c->intervals + from + 1, c->intervals + lo, (size_t)(c->size - lo) * sizeof *c->intervals);
     c->intervals[from][0] = left;

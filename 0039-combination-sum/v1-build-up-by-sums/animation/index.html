@@ -237,13 +237,14 @@ Output: [[2,2,3],[7]]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 Vec2 combination_sum(const int *candidates, int n, int target) {
     int *sorted = copy_ints(candidates, n);
     sort_ints(sorted, n);
-    Vec2 *ways = calloc((size_t)target + 1, sizeof *ways); /* ways[s] holds the combinations with sum s */
+    Vec2 *ways = xcalloc((size_t)target + 1, sizeof *ways); /* ways[s] holds the combinations with sum s */
     vec2_push(&amp;ways[0], (Vec){0});
     for (int i = 0; i &lt; n; i++) {
         for (int s = sorted[i]; s &lt;= target; s++) {

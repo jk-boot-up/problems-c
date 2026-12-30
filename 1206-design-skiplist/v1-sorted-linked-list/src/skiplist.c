@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct Node {
     int val;
     struct Node *next;
@@ -12,7 +14,7 @@ struct Skiplist {
     Node *first;
 };
 
-Skiplist *skiplist_create(void) { return calloc(1, sizeof(Skiplist)); }
+Skiplist *skiplist_create(void) { return xcalloc(1, sizeof(Skiplist)); }
 
 /* Returns the link to the first node that is not smaller than num. */
 static Node **link_to(const Skiplist *list, int num) {
@@ -27,7 +29,7 @@ bool skiplist_search(const Skiplist *list, int target) {
 }
 
 void skiplist_add(Skiplist *list, int num) {
-    Node **link = link_to(list, num), *node = malloc(sizeof *node);
+    Node **link = link_to(list, num), *node = xmalloc(sizeof *node);
     *node = (Node){num, *link};
     *link = node;
 }

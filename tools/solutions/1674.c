@@ -20,7 +20,7 @@ int min_moves(const int *nums, int n, int limit) {
 }
 //// v2
 int min_moves(const int *nums, int n, int limit) {
-    int *change = calloc(2 * (size_t)limit + 2, sizeof *change);
+    int *change = xcalloc(2 * (size_t)limit + 2, sizeof *change);
     for (int i = 0; i < n / 2; i++) {
         int a = imin(nums[i], nums[n - 1 - i]), b = imax(nums[i], nums[n - 1 - i]);
         change[a + 1]--;         /* from 2 moves to 1 */

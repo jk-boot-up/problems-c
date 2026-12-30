@@ -36,6 +36,7 @@ Output: false
 |------|----------|
 | `src/path_sum.h` | Interface, with who frees what |
 | `src/path_sum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_path_sum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

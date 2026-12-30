@@ -30,6 +30,7 @@ the last stone, or 0 if none remain.
 |------|----------|
 | `src/last_stone_weight.h` | Interface, with who frees what |
 | `src/last_stone_weight.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_last_stone_weight.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

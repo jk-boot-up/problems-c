@@ -20,7 +20,7 @@ static int by_end(const void *a, const void *b) { return cmp_int((const int *)a 
 
 int max_two_events(int (*events)[3], int n) {
     size_t size = (size_t)n * sizeof *events;
-    int (*starting)[3] = malloc(size), (*ending)[3] = malloc(size); /* sorted by start and by end */
+    int (*starting)[3] = xmalloc(size), (*ending)[3] = xmalloc(size); /* sorted by start and by end */
     memcpy(starting, events, size);
     memcpy(ending, events, size);
     qsort(starting, (size_t)n, sizeof *starting, cmp_first);

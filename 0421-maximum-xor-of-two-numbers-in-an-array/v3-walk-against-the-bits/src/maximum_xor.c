@@ -3,10 +3,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int find_maximum_xor(const int *nums, int n) {
-    int (*child)[2] = calloc(31 * (size_t)n + 1, sizeof *child), size = 1, best = 0; /* node 0 is the root, 0 no child */
+    int (*child)[2] = xcalloc(31 * (size_t)n + 1, sizeof *child), size = 1, best = 0; /* node 0 is the root, 0 no child */
     for (int i = 0; i < n; i++) {
         int node = 0, partner = 0, xor = 0;
         for (int b = 30; b >= 0; b--) {

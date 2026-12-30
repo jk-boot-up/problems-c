@@ -12,7 +12,7 @@ static bool is_palindrome(const char *text, int n) {
 bool valid_palindrome(const char *s) {
     int n = (int)strlen(s);
     if (is_palindrome(s, n)) return true;
-    char *shorter = malloc((size_t)n);
+    char *shorter = xmalloc((size_t)n);
     bool found = false;
     for (int i = 0; i < n && !found; i++) { /* leave out the letter at i */
         memcpy(shorter, s, (size_t)i);

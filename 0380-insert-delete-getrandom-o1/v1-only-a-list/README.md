@@ -36,6 +36,7 @@ remove(1) → true, insert(2) → false, getRandom() → 2
 |------|----------|
 | `src/randomized_set.h` | Interface, with who frees what |
 | `src/randomized_set.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_randomized_set.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

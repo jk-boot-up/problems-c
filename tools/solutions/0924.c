@@ -18,7 +18,7 @@ static int spread(int n, int graph[n][n], int x, bool *sick) {
 
 int min_malware_spread(int n, int graph[n][n], const int *initial, int k) {
     int *nodes = copy_ints(initial, k), best = -1, fewest = INT_MAX;
-    bool *sick = malloc((size_t)n * sizeof *sick);
+    bool *sick = xmalloc((size_t)n * sizeof *sick);
     sort_ints(nodes, k);
     for (int removed = 0; removed < k; removed++) {
         memset(sick, 0, (size_t)n * sizeof *sick);
@@ -42,8 +42,8 @@ static int find(int *parent, int x) {
 }
 
 int min_malware_spread(int n, int graph[n][n], const int *initial, int k) {
-    int *parent = malloc((size_t)n * sizeof *parent), best = -1, saved = -1;
-    int *size = calloc((size_t)n, sizeof *size), *infected = calloc((size_t)n, sizeof *infected); /* by the root */
+    int *parent = xmalloc((size_t)n * sizeof *parent), best = -1, saved = -1;
+    int *size = xcalloc((size_t)n, sizeof *size), *infected = xcalloc((size_t)n, sizeof *infected); /* by the root */
     for (int i = 0; i < n; i++) parent[i] = i;
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {

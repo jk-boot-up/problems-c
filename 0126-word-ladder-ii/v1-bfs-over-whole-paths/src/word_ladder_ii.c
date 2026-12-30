@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -16,7 +17,7 @@ static bool one_apart(const char *a, const char *b) {
 StrVec find_ladders(const char *begin_word, const char *end_word, char *const *words, int n) {
     size_t length = strlen(begin_word);
     StrVec level = {0}, ladders = {0};
-    int *used = calloc((size_t)n, sizeof *used); /* the level in which each word was used, or 0 */
+    int *used = xcalloc((size_t)n, sizeof *used); /* the level in which each word was used, or 0 */
     for (int i = 0; i < n; i++) used[i] = strcmp(words[i], begin_word) == 0 ? -1 : 0;
     strvec_push(&level, copy_str(begin_word));
     for (int depth = 1; level.len > 0 && ladders.len == 0; depth++) {

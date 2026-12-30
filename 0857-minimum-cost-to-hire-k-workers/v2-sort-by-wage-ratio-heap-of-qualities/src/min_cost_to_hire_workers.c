@@ -4,6 +4,7 @@
 #include <math.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 
 typedef struct {
@@ -17,7 +18,7 @@ static int by_ratio(const void *a, const void *b) {
 }
 
 double mincost_to_hire_workers(const int *quality, const int *wage, int n, int k) {
-    Worker *workers = malloc((size_t)n * sizeof *workers);
+    Worker *workers = xmalloc((size_t)n * sizeof *workers);
     for (int i = 0; i < n; i++) workers[i] = (Worker){(double)wage[i] / quality[i], quality[i]};
     qsort(workers, (size_t)n, sizeof *workers, by_ratio);
     Heap hired = {0}; /* the largest quality on top */

@@ -41,7 +41,7 @@ static bool check(const State *t, int i, int j, int length) {
 
 bool is_scramble(const char *s1, const char *s2) {
     int n = (int)strlen(s1);
-    State state = {s1, s2, n, calloc((size_t)(n * n * (n + 1)), 1)};
+    State state = {s1, s2, n, xcalloc((size_t)(n * n * (n + 1)), 1)};
     bool result = check(&state, 0, 0, n);
     free(state.memo);
     return result;
@@ -49,7 +49,7 @@ bool is_scramble(const char *s1, const char *s2) {
 //// v2
 bool is_scramble(const char *s1, const char *s2) {
     int n = (int)strlen(s1);
-    bool (*ok)[n][n] = calloc((size_t)(n + 1), sizeof *ok); /* ok[length][start in s1][start in s2] */
+    bool (*ok)[n][n] = xcalloc((size_t)(n + 1), sizeof *ok); /* ok[length][start in s1][start in s2] */
     for (int length = 1; length <= n; length++) {
         for (int i = 0; i + length <= n; i++) {
             for (int j = 0; j + length <= n; j++) {

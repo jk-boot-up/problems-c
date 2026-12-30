@@ -30,6 +30,7 @@ Choose a digit `x` and a digit `y` and replace every `x` in `num` by `y`. Do thi
 |------|----------|
 | `src/max_difference_digits.h` | Interface, with who frees what |
 | `src/max_difference_digits.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_max_difference_digits.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

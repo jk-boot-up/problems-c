@@ -4,9 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 void restore_array(int (*pairs)[2], int count, int *out) {
-    int *chain = malloc((size_t)(2 * count + 2) * sizeof *chain), first = count, last = count + 1; /* grows from the middle */
-    bool *used = calloc((size_t)count, sizeof *used);
+    int *chain = xmalloc((size_t)(2 * count + 2) * sizeof *chain), first = count, last = count + 1; /* grows from the middle */
+    bool *used = xcalloc((size_t)count, sizeof *used);
     chain[first] = pairs[0][0];
     chain[last] = pairs[0][1];
     used[0] = true;

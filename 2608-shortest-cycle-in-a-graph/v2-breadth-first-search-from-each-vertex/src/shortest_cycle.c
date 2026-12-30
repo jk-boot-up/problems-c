@@ -3,17 +3,18 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 int find_shortest_cycle(int n, int (*edges)[2], int m) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < m; i++) {
         vec_push(&graph[edges[i][0]], edges[i][1]);
         vec_push(&graph[edges[i][1]], edges[i][0]);
     }
     size_t size = (size_t)n * sizeof(int);
-    int *dist = malloc(size), *parent = malloc(size), *queue = malloc(size), best = INT_MAX;
+    int *dist = xmalloc(size), *parent = xmalloc(size), *queue = xmalloc(size), best = INT_MAX;
     for (int s = 0; s < n; s++) {
         int tail = 0;
         for (int i = 0; i < n; i++) dist[i] = i == s ? 0 : -1;

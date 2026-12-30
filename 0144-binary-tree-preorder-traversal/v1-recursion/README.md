@@ -29,6 +29,7 @@ Return the **preorder** traversal (node, left, right) of a binary tree's values.
 |------|----------|
 | `src/preorder_traversal.h` | Interface, with who frees what |
 | `src/preorder_traversal.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_preorder_traversal.c` | Tests |

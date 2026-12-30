@@ -241,6 +241,7 @@ board = &quot;G&quot;, hand = &quot;GGGGG&quot;        → 2</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 
@@ -268,7 +269,7 @@ static void collapse(char *s) {
 static void push(Queue *q, const State *s) {
     if (q-&gt;tail == q-&gt;capacity) {
         q-&gt;capacity = 2 * q-&gt;capacity + 16;
-        q-&gt;data = realloc(q-&gt;data, (size_t)q-&gt;capacity * sizeof *q-&gt;data);
+        q-&gt;data = xrealloc(q-&gt;data, (size_t)q-&gt;capacity * sizeof *q-&gt;data);
     }
     q-&gt;data[q-&gt;tail++] = *s;
 }

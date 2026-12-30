@@ -32,6 +32,7 @@ is 0–255 with no leading zeros.
 |------|----------|
 | `src/restore_ip_addresses.h` | Interface, with who frees what |
 | `src/restore_ip_addresses.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_restore_ip_addresses.c` | Tests |

@@ -3,13 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int tallest_billboard(const int *rods, int n) {
     int total = 0;
     for (int i = 0; i < n; i++) total += rods[i];
     size_t size = ((size_t)total + 1) * sizeof(int);
-    int *low = malloc(size), *before = malloc(size); /* tallest lower support for each difference, or -1 */
+    int *low = xmalloc(size), *before = xmalloc(size); /* tallest lower support for each difference, or -1 */
     for (int d = 0; d <= total; d++) low[d] = d == 0 ? 0 : -1;
     for (int i = 0; i < n; i++) {
         int rod = rods[i];

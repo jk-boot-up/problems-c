@@ -33,6 +33,7 @@ from `n` down to 1 and write each character `count` times.
 |------|----------|
 | `src/frequency_sort.h` | Interface, with who frees what |
 | `src/frequency_sort.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_frequency_sort.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

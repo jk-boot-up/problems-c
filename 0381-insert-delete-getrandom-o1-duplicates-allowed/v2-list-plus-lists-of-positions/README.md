@@ -30,6 +30,7 @@ getRandom() → 1 with probability 2/3, remove(1) → true, getRandom() → 1 or
 |------|----------|
 | `src/randomized_collection.h` | Interface, with who frees what |
 | `src/randomized_collection.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_randomized_collection.c` | Tests |

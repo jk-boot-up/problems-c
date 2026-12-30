@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 int shortest_path_all_keys(char *const *grid, int m) {
     static const int DIRS[4][2] = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
     int n = (int)strlen(grid[0]), all = 0, start = 0;
@@ -13,7 +15,7 @@ int shortest_path_all_keys(char *const *grid, int m) {
         if (islower((unsigned char)x)) all |= 1 << (x - 'a');
     }
     int sets = all + 1, states = m * n * sets; /* state: cell * sets + collected keys */
-    int *steps = malloc((size_t)states * sizeof *steps), *queue = malloc((size_t)states * sizeof *queue);
+    int *steps = xmalloc((size_t)states * sizeof *steps), *queue = xmalloc((size_t)states * sizeof *queue);
     int head = 0, tail = 0, result = -1;
     for (int i = 0; i < states; i++) steps[i] = -1; /* not seen */
     steps[start * sets] = 0;

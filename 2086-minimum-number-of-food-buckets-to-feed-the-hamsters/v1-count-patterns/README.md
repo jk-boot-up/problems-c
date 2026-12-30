@@ -31,6 +31,7 @@ In a row, `H` is a hamster and `.` an empty place where a food bucket may stand.
 |------|----------|
 | `src/hamster_food_buckets.h` | Interface, with who frees what |
 | `src/hamster_food_buckets.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_hamster_food_buckets.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

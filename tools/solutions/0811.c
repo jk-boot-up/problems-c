@@ -18,7 +18,7 @@ static Node *child_of(Node *parent, const char *domain, int length) {
     for (Node *c = parent->child; c; c = c->next) {
         if (c->length == length && strncmp(c->domain, domain, (size_t)length) == 0) return c;
     }
-    Node *added = calloc(1, sizeof *added);
+    Node *added = xcalloc(1, sizeof *added);
     *added = (Node){.domain = domain, .length = length, .next = parent->child};
     parent->child = added;
     return added;

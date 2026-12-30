@@ -30,6 +30,7 @@ Output: [3.00000,14.50000,11.00000]
 |------|----------|
 | `src/average_of_levels.h` | Interface, with who frees what |
 | `src/average_of_levels.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_average_of_levels.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

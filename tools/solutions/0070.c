@@ -9,7 +9,7 @@ static int ways(int n, int *memo) {
 }
 
 int climb_stairs(int n) {
-    int *memo = calloc((size_t)n + 1, sizeof *memo);
+    int *memo = xcalloc((size_t)n + 1, sizeof *memo);
     int result = ways(n, memo);
     free(memo);
     return result;

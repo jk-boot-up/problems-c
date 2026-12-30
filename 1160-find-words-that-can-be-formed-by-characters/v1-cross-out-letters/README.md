@@ -30,6 +30,7 @@ A word is good if it can be written with the letters of `chars`, using each at m
 |------|----------|
 | `src/words_from_characters.h` | Interface, with who frees what |
 | `src/words_from_characters.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_words_from_characters.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

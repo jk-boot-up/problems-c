@@ -30,6 +30,7 @@ One operation chooses a number `x`, adds it to the score and replaces it by `cei
 |------|----------|
 | `src/score_after_operations.h` | Interface, with who frees what |
 | `src/score_after_operations.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_score_after_operations.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

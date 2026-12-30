@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int sum_odd_length_subarrays(const int *arr, int n) {
-    int *prefix = malloc((size_t)(n + 1) * sizeof *prefix), sum = 0;
+    int *prefix = xmalloc((size_t)(n + 1) * sizeof *prefix), sum = 0;
     prefix[0] = 0;
     for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + arr[i];
     for (int i = 0; i < n; i++) {

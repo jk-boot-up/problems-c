@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 #include "vec.h"
@@ -15,7 +16,7 @@ struct TimeMap {
     StrMap entries; /* key -> pointer to its Entries */
 };
 
-TimeMap *time_map_create(void) { return calloc(1, sizeof(TimeMap)); }
+TimeMap *time_map_create(void) { return xcalloc(1, sizeof(TimeMap)); }
 
 static Entries *entries_of(const TimeMap *m, const char *key) {
     return (Entries *)(intptr_t)smap_get(&m->entries, key, 0);
@@ -24,7 +25,7 @@ static Entries *entries_of(const TimeMap *m, const char *key) {
 void time_map_set(TimeMap *m, const char *key, const char *value, int timestamp) {
     Entries *list = entries_of(m, key);
     if (!list) {
-        list = calloc(1, sizeof *list);
+        list = xcalloc(1, sizeof *list);
         smap_put(&m->entries, key, (long long)(intptr_t)list);
     }
     vec_push(&list->times, timestamp);

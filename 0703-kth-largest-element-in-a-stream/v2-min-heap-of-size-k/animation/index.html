@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;heap.h&quot;
 
 struct KthLargest {
@@ -244,7 +245,7 @@ struct KthLargest {
 };
 
 KthLargest *kth_largest_create(int k, const int *nums, int n) {
-    KthLargest *s = calloc(1, sizeof *s);
+    KthLargest *s = xcalloc(1, sizeof *s);
     s-&gt;k = k;
     for (int i = 0; i &lt; n; i++) kth_largest_add(s, nums[i]);
     return s;

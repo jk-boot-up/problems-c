@@ -6,7 +6,7 @@
 int furthest_building(const int *heights, int n, int bricks, int ladders);
 //// v1
 static bool reachable(const int *h, int target, int bricks, int ladders) {
-    int *climbs = malloc(((size_t)target + 1) * sizeof *climbs);
+    int *climbs = xmalloc(((size_t)target + 1) * sizeof *climbs);
     long long need = 0;
     for (int i = 0; i < target; i++) climbs[i] = imax(0, h[i + 1] - h[i]);
     sort_ints(climbs, target);

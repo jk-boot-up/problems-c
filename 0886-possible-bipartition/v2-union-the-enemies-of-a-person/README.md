@@ -31,6 +31,7 @@ enemies are in one set.
 |------|----------|
 | `src/possible_bipartition.h` | Interface, with who frees what |
 | `src/possible_bipartition.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_possible_bipartition.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -21,7 +22,7 @@ static void backtrack(const char *digits, int i, char *text, StrVec *out) {
 
 StrVec letter_combinations(const char *digits) {
     StrVec out = {0};
-    char *text = malloc(strlen(digits) + 1);
+    char *text = xmalloc(strlen(digits) + 1);
     if (*digits) backtrack(digits, 0, text, &out);
     free(text);
     return out;

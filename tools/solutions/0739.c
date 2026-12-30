@@ -11,7 +11,7 @@ void daily_temperatures(const int *temperatures, int n, int *out) {
 }
 //// v2
 void daily_temperatures(const int *temperatures, int n, int *out) {
-    int *stack = malloc((size_t)n * sizeof *stack), size = 0; /* days that still wait for a warmer one */
+    int *stack = xmalloc((size_t)n * sizeof *stack), size = 0; /* days that still wait for a warmer one */
     for (int i = 0; i < n; i++) {
         out[i] = 0;
         while (size > 0 && temperatures[stack[size - 1]] < temperatures[i]) {

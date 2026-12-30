@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int min_swaps_couples(const int *row, int n) {
-    int *people = copy_ints(row, n), *seat = malloc((size_t)n * sizeof *seat), swaps = 0;
+    int *people = copy_ints(row, n), *seat = xmalloc((size_t)n * sizeof *seat), swaps = 0;
     for (int i = 0; i < n; i++) seat[people[i]] = i;
     for (int i = 0; i < n; i += 2) {
         int partner = people[i] ^ 1, other = people[i + 1], from = seat[partner];

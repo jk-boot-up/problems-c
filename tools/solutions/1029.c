@@ -4,7 +4,7 @@ int two_city_sched_cost(int (*costs)[2], int n);
 //// v1
 int two_city_sched_cost(int (*costs)[2], int n) {
     int half = n / 2;
-    int *best = malloc((size_t)(half + 1) * sizeof *best); /* best[a]: lowest total with a people in A so far */
+    int *best = xmalloc((size_t)(half + 1) * sizeof *best); /* best[a]: lowest total with a people in A so far */
     best[0] = 0;
     for (int a = 1; a <= half; a++) best[a] = INT_MAX / 2; /* not possible yet */
     for (int i = 0; i < n; i++) {
@@ -27,7 +27,7 @@ static int by_difference(const void *a, const void *b) {
 }
 
 int two_city_sched_cost(int (*costs)[2], int n) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted), total = 0;
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted), total = 0;
     memcpy(sorted, costs, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, by_difference);
     for (int i = 0; i < n; i++) total += sorted[i][i < n / 2 ? 0 : 1];

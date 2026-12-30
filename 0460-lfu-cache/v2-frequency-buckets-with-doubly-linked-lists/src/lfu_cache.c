@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 typedef struct Node {
@@ -19,7 +20,7 @@ struct LFUCache {
 static Node *list_for(LFUCache *cache, int freq) {
     Node *list = (Node *)(intptr_t)map_get(&cache->lists, freq, 0);
     if (!list) {
-        list = calloc(1, sizeof *list);
+        list = xcalloc(1, sizeof *list);
         list->prev = list->next = list;
         map_put(&cache->lists, freq, (intptr_t)list);
     }
@@ -50,7 +51,7 @@ static Node *use(LFUCache *cache, int key) {
 }
 
 LFUCache *lfu_cache_create(int capacity) {
-    LFUCache *cache = calloc(1, sizeof *cache);
+    LFUCache *cache = xcalloc(1, sizeof *cache);
     cache->capacity = capacity;
     return cache;
 }
@@ -72,7 +73,7 @@ void lfu_cache_put(LFUCache *cache, int key, int value) {
         map_remove(&cache->nodes, victim->key);
         free(victim);
     }
-    n = malloc(sizeof *n);
+    n = xmalloc(sizeof *n);
     *n = (Node){.key = key, .value = value, .freq = 1};
     map_put(&cache->nodes, key, (intptr_t)n);
     add_front(list_for(cache, 1), n);

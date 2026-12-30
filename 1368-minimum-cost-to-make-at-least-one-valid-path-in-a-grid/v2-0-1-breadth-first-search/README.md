@@ -31,6 +31,7 @@ Each cell has an arrow: 1 right, 2 left, 3 down, 4 up. Changing the arrow of a c
 |------|----------|
 | `src/min_cost_valid_path.h` | Interface, with who frees what |
 | `src/min_cost_valid_path.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_min_cost_valid_path.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

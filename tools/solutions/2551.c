@@ -9,7 +9,7 @@ long long put_marbles(const int *weights, int n, int k);
 static long long best(const int *weights, int n, int k, int sign) {
     const long long none = LLONG_MIN / 2;
     size_t size = ((size_t)n + 1) * sizeof(long long);
-    long long *prev = malloc(size), *next = malloc(size); /* prev[j]: the first j marbles in b - 1 bags */
+    long long *prev = xmalloc(size), *next = xmalloc(size); /* prev[j]: the first j marbles in b - 1 bags */
     for (int j = 0; j <= n; j++) prev[j] = j == 0 ? 0 : none;
     for (int b = 1; b <= k; b++) {
         for (int j = 0; j <= n; j++) {
@@ -34,7 +34,7 @@ long long put_marbles(const int *weights, int n, int k) {
 //// v2
 long long put_marbles(const int *weights, int n, int k) {
     int cuts = n - 1;
-    long long *cost = malloc((size_t)n * sizeof *cost), difference = 0;
+    long long *cost = xmalloc((size_t)n * sizeof *cost), difference = 0;
     for (int i = 0; i < cuts; i++) cost[i] = (long long)weights[i] + weights[i + 1];
     qsort(cost, (size_t)cuts, sizeof *cost, cmp_ll);
     for (int i = 0; i < k - 1; i++) difference += cost[cuts - 1 - i] - cost[i];

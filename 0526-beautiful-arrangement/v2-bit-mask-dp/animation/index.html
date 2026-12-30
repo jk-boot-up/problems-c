@@ -237,8 +237,10 @@ n = 1 → 1</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int count_arrangement(int n) {
-    int size = 1 &lt;&lt; n, *ways = calloc((size_t)size, sizeof *ways); /* for the set of numbers on the first places */
+    int size = 1 &lt;&lt; n, *ways = xcalloc((size_t)size, sizeof *ways); /* for the set of numbers on the first places */
     ways[0] = 1;
     for (int set = 0; set &lt; size; set++) {
         if (ways[set] == 0) continue;

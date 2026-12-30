@@ -24,7 +24,7 @@ static bool extend(char *word, int place, const char *str1, int n, const char *s
 
 char *generate_string(const char *str1, const char *str2) {
     int n = (int)strlen(str1), m = (int)strlen(str2);
-    char *word = calloc((size_t)(n + m), 1);
+    char *word = xcalloc((size_t)(n + m), 1);
     if (!extend(word, 0, str1, n, str2, m)) word[0] = '\0';
     return word;
 }
@@ -54,8 +54,8 @@ static bool generate(char *word, bool *is_free, const char *str1, int n, const c
 
 char *generate_string(const char *str1, const char *str2) {
     int n = (int)strlen(str1), m = (int)strlen(str2);
-    char *word = calloc((size_t)(n + m), 1);
-    bool *is_free = calloc((size_t)(n + m), sizeof *is_free);
+    char *word = xcalloc((size_t)(n + m), 1);
+    bool *is_free = xcalloc((size_t)(n + m), sizeof *is_free);
     if (!generate(word, is_free, str1, n, str2, m)) word[0] = '\0';
     free(is_free);
     return word;

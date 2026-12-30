@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 
 typedef struct {
@@ -246,7 +247,7 @@ typedef struct {
 } Stack;
 
 static Stack start(const TreeNode *root) {
-    Stack s = {malloc((size_t)tree_size(root) * sizeof *s.nodes), 1};
+    Stack s = {xmalloc((size_t)tree_size(root) * sizeof *s.nodes), 1};
     s.nodes[0] = root;
     return s;
 }

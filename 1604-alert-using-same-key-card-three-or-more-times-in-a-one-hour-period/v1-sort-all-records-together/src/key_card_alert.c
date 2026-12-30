@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -19,7 +20,7 @@ static int by_name_and_time(const void *a, const void *b) {
 static int minute(const char *time) { return 60 * atoi(time) + atoi(time + 3); }
 
 StrVec alert_names(char *const *key_name, char *const *key_time, int n) {
-    Use *uses = malloc((size_t)n * sizeof *uses);
+    Use *uses = xmalloc((size_t)n * sizeof *uses);
     for (int i = 0; i < n; i++) uses[i] = (Use){key_name[i], key_time[i]};
     qsort(uses, (size_t)n, sizeof *uses, by_name_and_time);
     StrVec out = {0};

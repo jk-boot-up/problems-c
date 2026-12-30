@@ -30,6 +30,7 @@ A user typed the letters of `s`. Return how often the key changed; upper and low
 |------|----------|
 | `src/changing_keys.h` | Interface, with who frees what |
 | `src/changing_keys.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_changing_keys.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

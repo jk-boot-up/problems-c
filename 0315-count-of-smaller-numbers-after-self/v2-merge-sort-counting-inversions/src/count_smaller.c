@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 typedef struct {
     const int *nums;
     int *idx; /* the indices, sorted by their numbers */
@@ -28,7 +30,7 @@ static void sort(Sorter *s, int lo, int hi) {
 
 void count_smaller(const int *nums, int n, int *out) {
     size_t size = (size_t)n * sizeof(int);
-    Sorter s = {nums, malloc(size), malloc(size), out};
+    Sorter s = {nums, xmalloc(size), xmalloc(size), out};
     for (int i = 0; i < n; i++) {
         s.idx[i] = i;
         out[i] = 0;

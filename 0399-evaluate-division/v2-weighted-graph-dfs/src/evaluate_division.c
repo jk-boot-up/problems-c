@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 /* An edge a -> b with a / b = ratio; the edges that leave one variable form a linked list. */
@@ -35,8 +36,8 @@ static double dfs(const Edge *edges, const int *first, int cur, int target, bool
 
 double *calc_equation(char *const (*equations)[2], const double *values, int n, char *const (*queries)[2], int q) {
     StrMap ids = {0};
-    int *first = malloc((size_t)(2 * n) * sizeof *first);
-    Edge *edges = malloc((size_t)(2 * n) * sizeof *edges);
+    int *first = xmalloc((size_t)(2 * n) * sizeof *first);
+    Edge *edges = xmalloc((size_t)(2 * n) * sizeof *edges);
     for (int i = 0; i < n; i++) {
         int a = add(&ids, first, equations[i][0]), b = add(&ids, first, equations[i][1]);
         edges[2 * i] = (Edge){b, values[i], first[a]};
@@ -44,10 +45,10 @@ double *calc_equation(char *const (*equations)[2], const double *values, int n, 
         edges[2 * i + 1] = (Edge){a, 1.0 / values[i], first[b]};
         first[b] = 2 * i + 1;
     }
-    double *out = malloc((size_t)q * sizeof *out);
+    double *out = xmalloc((size_t)q * sizeof *out);
     for (int i = 0; i < q; i++) {
         int c = (int)smap_get(&ids, queries[i][0], -1), d = (int)smap_get(&ids, queries[i][1], -1);
-        bool *seen = calloc((size_t)(2 * n), sizeof *seen);
+        bool *seen = xcalloc((size_t)(2 * n), sizeof *seen);
         out[i] = c < 0 || d < 0 ? -1.0 : dfs(edges, first, c, d, seen);
         free(seen);
     }

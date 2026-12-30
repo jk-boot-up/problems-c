@@ -30,6 +30,7 @@ copies the smallest value of its right subtree (the in-order successor) and dele
 |------|----------|
 | `src/delete_node_in_bst.h` | Interface, with who frees what |
 | `src/delete_node_in_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_delete_node_in_bst.c` | Tests |

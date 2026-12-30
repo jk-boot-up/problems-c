@@ -237,8 +237,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 char *get_permutation(int n, int k) {
-    char digits[] = &quot;123456789&quot;, *out = malloc((size_t)n + 1);
+    char digits[] = &quot;123456789&quot;, *out = xmalloc((size_t)n + 1);
     int block = 1; /* number of permutations with the same digits so far */
     for (int i = 2; i &lt;= n; i++) block *= i;
     k--;

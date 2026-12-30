@@ -40,6 +40,7 @@ already updated still report their old state. Set bit 1 when the cell lives next
 |------|----------|
 | `src/game_of_life.h` | Interface, with who frees what |
 | `src/game_of_life.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_game_of_life.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

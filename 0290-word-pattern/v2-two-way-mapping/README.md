@@ -44,6 +44,7 @@ Output: false
 |------|----------|
 | `src/word_pattern.h` | Interface, with who frees what |
 | `src/word_pattern.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_word_pattern.c` | Tests |

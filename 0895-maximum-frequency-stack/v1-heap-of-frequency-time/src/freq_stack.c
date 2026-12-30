@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "heap.h"
 
@@ -11,7 +12,7 @@ struct FreqStack {
     int time;
 };
 
-FreqStack *freq_stack_create(void) { return calloc(1, sizeof(FreqStack)); }
+FreqStack *freq_stack_create(void) { return xcalloc(1, sizeof(FreqStack)); }
 
 void freq_stack_push(FreqStack *s, int val) {
     heap_push(&s->heap, -++*map_at(&s->count, val), -s->time++, val);

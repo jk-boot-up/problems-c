@@ -31,6 +31,7 @@ n = 5, connections = [[1,0],[1,2],[3,2],[3,4]]       → 2
 |------|----------|
 | `src/reorder_routes.h` | Interface, with who frees what |
 | `src/reorder_routes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_reorder_routes.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

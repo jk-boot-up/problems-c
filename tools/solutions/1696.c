@@ -3,7 +3,7 @@
 int max_result(const int *nums, int n, int k);
 //// v1
 int max_result(const int *nums, int n, int k) {
-    int *score = malloc((size_t)n * sizeof *score);
+    int *score = xmalloc((size_t)n * sizeof *score);
     score[0] = nums[0];
     for (int i = 1; i < n; i++) {
         int best = INT_MIN;
@@ -29,7 +29,7 @@ int max_result(const int *nums, int n, int k) {
 }
 //// v3
 int max_result(const int *nums, int n, int k) {
-    int *score = malloc((size_t)n * sizeof *score), *best = malloc((size_t)n * sizeof *best), head = 0, tail = 0;
+    int *score = xmalloc((size_t)n * sizeof *score), *best = xmalloc((size_t)n * sizeof *best), head = 0, tail = 0;
     for (int i = 0; i < n; i++) {
         if (head < tail && best[head] < i - k) head++;
         score[i] = nums[i] + (head < tail ? score[best[head]] : 0);

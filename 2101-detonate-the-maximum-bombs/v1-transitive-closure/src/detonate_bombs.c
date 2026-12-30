@@ -3,10 +3,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int maximum_detonation(int (*bombs)[3], int n) {
-    bool (*reach)[n] = malloc((size_t)n * sizeof *reach); /* reach[i][j]: bomb i also sets off bomb j */
+    bool (*reach)[n] = xmalloc((size_t)n * sizeof *reach); /* reach[i][j]: bomb i also sets off bomb j */
     int best = 0;
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {

@@ -30,6 +30,7 @@ difficulty = [85,47,57], profit = [24,66,99], worker = [40,25,25]        → 0
 |------|----------|
 | `src/most_profit_assignment.h` | Interface, with who frees what |
 | `src/most_profit_assignment.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_most_profit_assignment.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

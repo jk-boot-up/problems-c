@@ -3,7 +3,7 @@
 int maximum_wealth(int m, int n, int accounts[m][n]);
 //// v1
 int maximum_wealth(int m, int n, int accounts[m][n]) {
-    int *wealth = calloc((size_t)m, sizeof *wealth), best = 0;
+    int *wealth = xcalloc((size_t)m, sizeof *wealth), best = 0;
     for (int bank = 0; bank < n; bank++) {
         for (int customer = 0; customer < m; customer++) wealth[customer] += accounts[customer][bank];
     }

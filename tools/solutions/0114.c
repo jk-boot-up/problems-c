@@ -11,7 +11,7 @@ static int preorder(TreeNode *n, TreeNode **out, int k) {
 
 void flatten(TreeNode *root) {
     if (!root) return;
-    TreeNode **order = malloc((size_t)tree_size(root) * sizeof *order);
+    TreeNode **order = xmalloc((size_t)tree_size(root) * sizeof *order);
     int n = preorder(root, order, 0);
     for (int i = 0; i < n; i++) {
         order[i]->left = NULL;

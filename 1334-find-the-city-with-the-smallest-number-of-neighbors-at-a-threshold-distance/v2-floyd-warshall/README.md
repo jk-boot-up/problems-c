@@ -29,6 +29,7 @@ n = 4, [[0,1,3],[1,2,1],[1,3,4],[2,3,1]], threshold 4 → 3
 |------|----------|
 | `src/city_with_fewest_neighbors.h` | Interface, with who frees what |
 | `src/city_with_fewest_neighbors.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_city_with_fewest_neighbors.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

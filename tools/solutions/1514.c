@@ -6,7 +6,7 @@
 double max_probability(int n, int (*edges)[2], int count, const double *prob, int start, int end);
 //// v1
 double max_probability(int n, int (*edges)[2], int count, const double *prob, int start, int end) {
-    double *best = calloc((size_t)n, sizeof *best);
+    double *best = xcalloc((size_t)n, sizeof *best);
     best[start] = 1;
     bool changed = true;
     while (changed) {
@@ -55,13 +55,13 @@ static Item pop(Item *heap, int size) {
 }
 
 double max_probability(int n, int (*edges)[2], int count, const double *prob, int start, int end) {
-    Vec *at = calloc((size_t)n, sizeof *at); /* the edges at each node */
+    Vec *at = xcalloc((size_t)n, sizeof *at); /* the edges at each node */
     for (int i = 0; i < count; i++) {
         vec_push(&at[edges[i][0]], i);
         vec_push(&at[edges[i][1]], i);
     }
-    double *best = calloc((size_t)n, sizeof *best), result = 0;
-    Item *heap = malloc((size_t)(2 * count + 1) * sizeof *heap); /* each edge is used at most once per direction */
+    double *best = xcalloc((size_t)n, sizeof *best), result = 0;
+    Item *heap = xmalloc((size_t)(2 * count + 1) * sizeof *heap); /* each edge is used at most once per direction */
     int size = 0;
     best[start] = 1;
     push(heap, size++, (Item){1, start});

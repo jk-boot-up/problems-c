@@ -16,7 +16,7 @@ bool find_target(const TreeNode *root, int k) {
 //// v2
 bool find_target(const TreeNode *root, int k) {
     HashMap seen = {0};
-    const TreeNode **stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    const TreeNode **stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0;
     bool found = false;
     stack[size++] = root;

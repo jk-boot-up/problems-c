@@ -31,6 +31,7 @@ already placed is at least as tall, so exactly `k` of them end up in front; peop
 |------|----------|
 | `src/queue_reconstruction.h` | Interface, with who frees what |
 | `src/queue_reconstruction.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_queue_reconstruction.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

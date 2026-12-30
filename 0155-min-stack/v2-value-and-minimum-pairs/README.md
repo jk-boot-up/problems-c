@@ -35,6 +35,7 @@ minimum automatically, because it is stored in the entry below.
 |------|----------|
 | `src/min_stack.h` | Interface, with who frees what |
 | `src/min_stack.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_min_stack.c` | Tests |

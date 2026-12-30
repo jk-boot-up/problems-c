@@ -31,6 +31,7 @@ Return the largest value of `(nums[i] - nums[j]) * nums[k]` for `i < j < k`, or 
 |------|----------|
 | `src/ordered_triplet_value.h` | Interface, with who frees what |
 | `src/ordered_triplet_value.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_ordered_triplet_value.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

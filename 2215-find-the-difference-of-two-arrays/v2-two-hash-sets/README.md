@@ -30,6 +30,7 @@ nums1 = [1,2,3], nums2 = [2,4,6] → [[1,3],[4,6]]
 |------|----------|
 | `src/difference_of_two_arrays.h` | Interface, with who frees what |
 | `src/difference_of_two_arrays.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |

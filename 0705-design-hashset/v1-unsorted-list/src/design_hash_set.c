@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 struct MyHashSet {
@@ -16,7 +17,7 @@ static int find(const MyHashSet *s, int key) {
     return i;
 }
 
-MyHashSet *my_hash_set_create(void) { return calloc(1, sizeof(MyHashSet)); }
+MyHashSet *my_hash_set_create(void) { return xcalloc(1, sizeof(MyHashSet)); }
 
 void my_hash_set_add(MyHashSet *s, int key) {
     if (find(s, key) < 0) vec_push(&s->keys, key);

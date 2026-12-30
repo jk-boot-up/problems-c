@@ -37,6 +37,7 @@ To remove `val`, move the **last** value into `val`'s slot, update that value's 
 |------|----------|
 | `src/randomized_set.h` | Interface, with who frees what |
 | `src/randomized_set.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_randomized_set.c` | Tests |

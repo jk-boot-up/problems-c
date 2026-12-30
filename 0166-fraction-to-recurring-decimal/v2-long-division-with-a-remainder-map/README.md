@@ -36,6 +36,7 @@ remainder comes back, the digits from that position onward repeat forever: inser
 |------|----------|
 | `src/fraction_to_decimal.h` | Interface, with who frees what |
 | `src/fraction_to_decimal.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_fraction_to_decimal.c` | Tests |

@@ -30,6 +30,7 @@ quality = [3,1,10,10,1], wage = [4,8,2,2,7], k = 3  → 30.66667
 |------|----------|
 | `src/min_cost_to_hire_workers.h` | Interface, with who frees what |
 | `src/min_cost_to_hire_workers.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_cost_to_hire_workers.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -3,11 +3,12 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 static int smallest_running(const Vec *near, int c, const bool *off, int start) {
-    bool *seen = calloc((size_t)c + 1, sizeof *seen);
-    int *queue = malloc((size_t)c * sizeof *queue), head = 0, tail = 0, best = -1;
+    bool *seen = xcalloc((size_t)c + 1, sizeof *seen);
+    int *queue = xmalloc((size_t)c * sizeof *queue), head = 0, tail = 0, best = -1;
     queue[tail++] = start;
     seen[start] = true;
     while (head < tail) {
@@ -26,12 +27,12 @@ static int smallest_running(const Vec *near, int c, const bool *off, int start) 
 }
 
 Vec process_queries(int c, int (*connections)[2], int m, int (*queries)[2], int count) {
-    Vec *near = calloc((size_t)c + 1, sizeof *near), answers = {0};
+    Vec *near = xcalloc((size_t)c + 1, sizeof *near), answers = {0};
     for (int i = 0; i < m; i++) {
         vec_push(&near[connections[i][0]], connections[i][1]);
         vec_push(&near[connections[i][1]], connections[i][0]);
     }
-    bool *off = calloc((size_t)c + 1, sizeof *off);
+    bool *off = xcalloc((size_t)c + 1, sizeof *off);
     for (int q = 0; q < count; q++) {
         int x = queries[q][1];
         if (queries[q][0] == 2) off[x] = true;

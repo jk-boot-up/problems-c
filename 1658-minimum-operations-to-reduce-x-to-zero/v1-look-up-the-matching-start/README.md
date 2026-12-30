@@ -32,6 +32,7 @@ nums = [3,2,20,1,1,3], x = 10 → 5
 |------|----------|
 | `src/min_operations_reduce_x.h` | Interface, with who frees what |
 | `src/min_operations_reduce_x.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_operations_reduce_x.c` | Tests |

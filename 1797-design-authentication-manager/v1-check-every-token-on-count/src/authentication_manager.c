@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 struct AuthenticationManager {
@@ -10,7 +11,7 @@ struct AuthenticationManager {
 };
 
 AuthenticationManager *authentication_manager_create(int time_to_live) {
-    AuthenticationManager *m = calloc(1, sizeof *m);
+    AuthenticationManager *m = xcalloc(1, sizeof *m);
     m->time_to_live = time_to_live;
     return m;
 }

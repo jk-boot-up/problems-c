@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int min_cost(int max_time, int (*edges)[3], int m, const int *fees, int n) {
     const int none = 1000000000;
-    int (*cost)[n] = malloc(((size_t)max_time + 1) * sizeof *cost), best = none; /* cost[t][i]: at city i after t minutes */
+    int (*cost)[n] = xmalloc(((size_t)max_time + 1) * sizeof *cost), best = none; /* cost[t][i]: at city i after t minutes */
     for (int t = 0; t <= max_time; t++) {
         for (int i = 0; i < n; i++) cost[t][i] = none;
     }

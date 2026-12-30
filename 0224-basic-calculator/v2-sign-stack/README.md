@@ -45,6 +45,7 @@ next sign. On `(`, push the current `result` and `sign`, then reset both. On `)`
 |------|----------|
 | `src/basic_calculator.h` | Interface, with who frees what |
 | `src/basic_calculator.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_basic_calculator.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

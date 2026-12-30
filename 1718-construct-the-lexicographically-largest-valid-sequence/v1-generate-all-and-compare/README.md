@@ -30,6 +30,7 @@ n = 5 → [5,3,1,4,3,5,2,4,2]
 |------|----------|
 | `src/distanced_sequence.h` | Interface, with who frees what |
 | `src/distanced_sequence.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_distanced_sequence.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

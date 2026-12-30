@@ -3,8 +3,8 @@
 int max_palindromes(const char *s, int k);
 //// v1
 int max_palindromes(const char *s, int k) {
-    int n = (int)strlen(s), *best = calloc((size_t)n + 1, sizeof *best); /* best[j]: for the first j letters */
-    bool (*palindrome)[n] = calloc((size_t)n, sizeof *palindrome);
+    int n = (int)strlen(s), *best = xcalloc((size_t)n + 1, sizeof *best); /* best[j]: for the first j letters */
+    bool (*palindrome)[n] = xcalloc((size_t)n, sizeof *palindrome);
     for (int j = 0; j < n; j++) {
         best[j + 1] = best[j];
         for (int i = j; i >= 0; i--) {

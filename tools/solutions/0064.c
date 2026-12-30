@@ -3,7 +3,7 @@
 int min_path_sum(int m, int n, int grid[m][n]);
 //// v1
 int min_path_sum(int m, int n, int grid[m][n]) {
-    int (*dp)[n] = malloc((size_t)m * sizeof *dp);
+    int (*dp)[n] = xmalloc((size_t)m * sizeof *dp);
     for (int i = 0; i < m; i++) {
         for (int j = 0; j < n; j++) {
             int best = (i == 0 && j == 0) ? 0 : INT_MAX;
@@ -18,7 +18,7 @@ int min_path_sum(int m, int n, int grid[m][n]) {
 }
 //// v2
 int min_path_sum(int m, int n, int grid[m][n]) {
-    int *dp = malloc((size_t)n * sizeof *dp);
+    int *dp = xmalloc((size_t)n * sizeof *dp);
     for (int i = 0; i < m; i++) {
         for (int j = 0; j < n; j++) {
             if (i == 0 && j == 0) dp[j] = grid[0][0];

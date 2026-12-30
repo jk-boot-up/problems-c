@@ -30,6 +30,7 @@ Return the number of non-empty subarrays whose maximum lies in `[left, right]`.
 |------|----------|
 | `src/bounded_maximum.h` | Interface, with who frees what |
 | `src/bounded_maximum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_bounded_maximum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

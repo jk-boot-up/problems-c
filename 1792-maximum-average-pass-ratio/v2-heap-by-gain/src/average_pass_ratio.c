@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct {
     double gain, pass, total;
 } Class; /* gain: by how much one more student raises the ratio */
@@ -22,7 +24,7 @@ static void sift_down(Class *heap, int n, int i) {
 }
 
 double max_average_ratio(int (*classes)[2], int n, int extra_students) {
-    Class *heap = malloc((size_t)n * sizeof *heap);
+    Class *heap = xmalloc((size_t)n * sizeof *heap);
     for (int i = 0; i < n; i++) heap[i] = entry(classes[i][0], classes[i][1]);
     for (int i = n / 2 - 1; i >= 0; i--) sift_down(heap, n, i);
     while (extra_students-- > 0) {

@@ -237,10 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int maximum_sum(const int *nums, int n) {
-    int *sum = calloc((size_t)n, sizeof *sum), best = -1;
+    int *sum = xcalloc((size_t)n, sizeof *sum), best = -1;
     for (int i = 0; i &lt; n; i++) {
         for (int rest = nums[i]; rest &gt; 0; rest /= 10) sum[i] += rest % 10;
         for (int j = 0; j &lt; i; j++) {

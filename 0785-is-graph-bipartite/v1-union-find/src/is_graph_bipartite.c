@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 static int find(int *parent, int x) {
@@ -11,7 +12,7 @@ static int find(int *parent, int x) {
 }
 
 bool is_bipartite(const Vec *graph, int n) {
-    int *parent = malloc((size_t)n * sizeof *parent);
+    int *parent = xmalloc((size_t)n * sizeof *parent);
     for (int i = 0; i < n; i++) parent[i] = i;
     bool ok = true;
     for (int node = 0; node < n && ok; node++) {

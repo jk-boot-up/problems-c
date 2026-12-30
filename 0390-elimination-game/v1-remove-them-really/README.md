@@ -30,6 +30,7 @@ n = 1 → 1
 |------|----------|
 | `src/elimination_game.h` | Interface, with who frees what |
 | `src/elimination_game.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_elimination_game.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

@@ -29,6 +29,7 @@ Partition `s` so that every piece is a palindrome. Return all such partitions.
 |------|----------|
 | `src/palindrome_partitioning.h` | Interface, with who frees what |
 | `src/palindrome_partitioning.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_palindrome_partitioning.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

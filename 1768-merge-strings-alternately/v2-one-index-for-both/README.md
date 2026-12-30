@@ -30,6 +30,7 @@ Merge `word1` and `word2` by alternating their letters, starting with `word1`. I
 |------|----------|
 | `src/merge_strings_alternately.h` | Interface, with who frees what |
 | `src/merge_strings_alternately.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_merge_strings_alternately.c` | Tests |

@@ -239,10 +239,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int max_product(char *const *words, int n) {
-    int *mask = calloc((size_t)n, sizeof *mask), best = 0; /* one bit per letter of a word */
+    int *mask = xcalloc((size_t)n, sizeof *mask), best = 0; /* one bit per letter of a word */
     for (int i = 0; i &lt; n; i++) {
         for (const char *c = words[i]; *c; c++) mask[i] |= 1 &lt;&lt; (*c - &#x27;a&#x27;);
     }

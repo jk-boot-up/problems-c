@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -16,7 +17,7 @@ static int by_distance(const void *a, const void *b) {
 }
 
 Vec find_closest_elements(const int *arr, int n, int k, int x) {
-    Item *items = malloc((size_t)n * sizeof *items);
+    Item *items = xmalloc((size_t)n * sizeof *items);
     for (int i = 0; i < n; i++) items[i] = (Item){abs(arr[i] - x), arr[i]};
     qsort(items, (size_t)n, sizeof *items, by_distance);
     Vec closest = {0};

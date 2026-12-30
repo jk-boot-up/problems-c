@@ -29,6 +29,7 @@ A grid with islands of sizes 1, 3, 4 and 6 → 6
 |------|----------|
 | `src/max_area_of_island.h` | Interface, with who frees what |
 | `src/max_area_of_island.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_max_area_of_island.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

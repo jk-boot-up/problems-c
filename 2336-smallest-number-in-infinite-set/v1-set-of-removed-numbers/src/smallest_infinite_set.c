@@ -2,13 +2,14 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 
 struct SmallestInfiniteSet {
     HashMap removed;
 };
 
-SmallestInfiniteSet *smallest_infinite_set_create(void) { return calloc(1, sizeof(SmallestInfiniteSet)); }
+SmallestInfiniteSet *smallest_infinite_set_create(void) { return xcalloc(1, sizeof(SmallestInfiniteSet)); }
 
 int smallest_infinite_set_pop_smallest(SmallestInfiniteSet *s) {
     int x = 1;

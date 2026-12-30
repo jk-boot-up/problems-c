@@ -239,6 +239,7 @@ transfer(3,4,15) → false (only 10 left), withdraw(10,50) → false (no such ac
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 
 struct Bank {
@@ -246,7 +247,7 @@ struct Bank {
 };
 
 Bank *bank_create(const long long *balance, int n) {
-    Bank *bank = calloc(1, sizeof *bank);
+    Bank *bank = xcalloc(1, sizeof *bank);
     for (int i = 0; i &lt; n; i++) map_put(&amp;bank-&gt;accounts, i + 1, balance[i]);
     return bank;
 }

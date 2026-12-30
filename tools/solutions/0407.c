@@ -3,7 +3,7 @@
 int trap_rain_water(int m, int n, int height_map[m][n]);
 //// v1
 int trap_rain_water(int m, int n, int height_map[m][n]) {
-    int (*level)[n] = malloc((size_t)m * sizeof *level), water = 0;
+    int (*level)[n] = xmalloc((size_t)m * sizeof *level), water = 0;
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             bool border = r == 0 || c == 0 || r == m - 1 || c == n - 1;
@@ -32,7 +32,7 @@ int trap_rain_water(int m, int n, int height_map[m][n]) {
 static const int DIRS[4][2] = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
 
 int trap_rain_water(int m, int n, int height_map[m][n]) {
-    bool *seen = calloc((size_t)(m * n), sizeof *seen);
+    bool *seen = xcalloc((size_t)(m * n), sizeof *seen);
     int water = 0;
     Heap wall = {0}; /* level and cell r * n + c */
     for (int r = 0; r < m; r++) {

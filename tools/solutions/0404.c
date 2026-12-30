@@ -13,7 +13,7 @@ int sum_of_left_leaves(const TreeNode *root) {
 }
 //// v2
 int sum_of_left_leaves(const TreeNode *root) {
-    const TreeNode **stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    const TreeNode **stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     int size = 0, sum = 0;
     stack[size++] = root;
     while (size > 0) {

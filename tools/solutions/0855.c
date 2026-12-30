@@ -15,7 +15,7 @@ struct ExamRoom {
 };
 
 ExamRoom *exam_room_create(int n) {
-    ExamRoom *room = calloc(1, sizeof *room);
+    ExamRoom *room = xcalloc(1, sizeof *room);
     room->n = n;
     return room;
 }
@@ -71,7 +71,7 @@ static void add_gap(ExamRoom *room, int left, int right) {
 }
 
 ExamRoom *exam_room_create(int n) {
-    ExamRoom *room = calloc(1, sizeof *room);
+    ExamRoom *room = xcalloc(1, sizeof *room);
     room->n = n;
     add_gap(room, -1, n);
     return room;

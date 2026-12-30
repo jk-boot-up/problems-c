@@ -8,7 +8,7 @@ int number_of_sequence(int n, const int *sick, int m);
 #define MOD 1000000007
 
 int number_of_sequence(int n, const int *sick, int m) {
-    long long *choose = calloc((size_t)n + 1, sizeof *choose), ways = 1; /* one row of Pascal's triangle */
+    long long *choose = xcalloc((size_t)n + 1, sizeof *choose), ways = 1; /* one row of Pascal's triangle */
     int row = 0;
     choose[0] = 1;
     for (int i = 0; i <= m; i++) {
@@ -36,7 +36,7 @@ static long long power(long long base, long long exponent) {
 
 int number_of_sequence(int n, const int *sick, int m) {
     size_t size = ((size_t)n + 1) * sizeof(long long);
-    long long *factorial = malloc(size), *inverse = malloc(size); /* inverse[i] = 1 / i! */
+    long long *factorial = xmalloc(size), *inverse = xmalloc(size); /* inverse[i] = 1 / i! */
     factorial[0] = 1;
     for (int i = 1; i <= n; i++) factorial[i] = factorial[i - 1] * i % MOD;
     inverse[n] = power(factorial[n], MOD - 2);

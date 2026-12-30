@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int maximum_unique_subarray(const int *nums, int n) {
-    int *prefix = calloc((size_t)n + 1, sizeof *prefix), *after = calloc(10001, sizeof *after); /* after: last index + 1 */
+    int *prefix = xcalloc((size_t)n + 1, sizeof *prefix), *after = xcalloc(10001, sizeof *after); /* after: last index + 1 */
     int best = 0, from = 0;
     for (int i = 0; i < n; i++) {
         prefix[i + 1] = prefix[i] + nums[i];

@@ -31,6 +31,7 @@ Choose an element and negate it, exactly `k` times (the same one may be chosen r
 |------|----------|
 | `src/sum_after_negations.h` | Interface, with who frees what |
 | `src/sum_after_negations.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_sum_after_negations.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

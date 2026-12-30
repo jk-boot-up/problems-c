@@ -30,6 +30,7 @@ left = 4, right = 6   → [-1,-1]
 |------|----------|
 | `src/closest_primes.h` | Interface, with who frees what |
 | `src/closest_primes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_closest_primes.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

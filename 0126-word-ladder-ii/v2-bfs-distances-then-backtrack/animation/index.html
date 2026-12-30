@@ -237,6 +237,7 @@ hit → cog, [hot,dot,dog,lot,log]     → []</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -288,13 +289,13 @@ static void walk_back(const Graph *g, Vec *path, StrVec *ladders) {
 
 StrVec find_ladders(const char *begin_word, const char *end_word, char *const *words, int n) {
     StrVec ladders = {0};
-    Graph g = {.words = malloc(((size_t)n + 1) * sizeof *g.words), .distance = malloc(((size_t)n + 1) * sizeof *g.distance)};
+    Graph g = {.words = xmalloc(((size_t)n + 1) * sizeof *g.words), .distance = xmalloc(((size_t)n + 1) * sizeof *g.distance)};
     for (int i = 0; i &lt;= n; i++) {
         g.words[i] = i &lt; n ? words[i] : begin_word;
         g.distance[i] = i &lt; n ? -1 : 0;
         smap_put(&amp;g.index, g.words[i], i);
     }
-    int end = (int)smap_get(&amp;g.index, end_word, -1), tail = 0, *queue = malloc(((size_t)n + 1) * sizeof *queue);
+    int end = (int)smap_get(&amp;g.index, end_word, -1), tail = 0, *queue = xmalloc(((size_t)n + 1) * sizeof *queue);
     queue[tail++] = n;
     for (int head = 0; end &gt;= 0 &amp;&amp; head &lt; tail &amp;&amp; g.distance[end] &lt; 0; head++) {
         Vec near = neighbours(&amp;g, queue[head]);

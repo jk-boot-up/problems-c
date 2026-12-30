@@ -31,6 +31,7 @@ then pop the node.
 |------|----------|
 | `src/path_sum_ii.h` | Interface, with who frees what |
 | `src/path_sum_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_path_sum_ii.c` | Tests |

@@ -3,8 +3,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 int min_insertions(const char *s) {
-    char *open = malloc(strlen(s) + 1); /* the stack */
+    char *open = xmalloc(strlen(s) + 1); /* the stack */
     int size = 0, inserted = 0;
     for (int i = 0; s[i]; i++) {
         if (s[i] == '(') {

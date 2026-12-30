@@ -14,8 +14,8 @@ static int finish_of(const Vec *needs, const int *time, int *finish, int c) {
 }
 
 int minimum_time(int n, int (*relations)[2], int count, const int *time) {
-    Vec *needs = calloc((size_t)n, sizeof *needs);
-    int *finish = calloc((size_t)n, sizeof *finish), months = 0;
+    Vec *needs = xcalloc((size_t)n, sizeof *needs);
+    int *finish = xcalloc((size_t)n, sizeof *finish), months = 0;
     for (int i = 0; i < count; i++) vec_push(&needs[relations[i][1] - 1], relations[i][0] - 1);
     for (int i = 0; i < n; i++) months = imax(months, finish_of(needs, time, finish, i));
     for (int i = 0; i < n; i++) vec_free(&needs[i]);
@@ -26,9 +26,9 @@ int minimum_time(int n, int (*relations)[2], int count, const int *time) {
 //// v2
 int minimum_time(int n, int (*relations)[2], int count, const int *time) {
     size_t size = (size_t)n;
-    Vec *next = calloc(size, sizeof *next);
-    int *waiting = calloc(size, sizeof *waiting), *start = calloc(size, sizeof *start);
-    int *ready = malloc(size * sizeof *ready), head = 0, tail = 0, months = 0;
+    Vec *next = xcalloc(size, sizeof *next);
+    int *waiting = xcalloc(size, sizeof *waiting), *start = xcalloc(size, sizeof *start);
+    int *ready = xmalloc(size * sizeof *ready), head = 0, tail = 0, months = 0;
     for (int i = 0; i < count; i++) {
         vec_push(&next[relations[i][0] - 1], relations[i][1] - 1);
         waiting[relations[i][1] - 1]++;

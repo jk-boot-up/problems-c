@@ -23,7 +23,7 @@ static int index_of(const RandomizedSet *set, int val) {
 }
 
 RandomizedSet *randomized_set_create(void) {
-    return calloc(1, sizeof(RandomizedSet));
+    return xcalloc(1, sizeof(RandomizedSet));
 }
 
 bool randomized_set_insert(RandomizedSet *set, int val) {
@@ -55,7 +55,7 @@ struct RandomizedSet {
 };
 
 RandomizedSet *randomized_set_create(void) {
-    return calloc(1, sizeof(RandomizedSet));
+    return xcalloc(1, sizeof(RandomizedSet));
 }
 
 bool randomized_set_insert(RandomizedSet *set, int val) {

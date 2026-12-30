@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "vec.h"
 
@@ -19,7 +20,7 @@ static void inorder(const TreeNode *n, Vec *out) {
 }
 
 BSTIterator *bst_iterator_create(const TreeNode *root) {
-    BSTIterator *it = calloc(1, sizeof *it);
+    BSTIterator *it = xcalloc(1, sizeof *it);
     inorder(root, &it->values);
     return it;
 }

@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 void count_servers(int n, int (*logs)[2], int m, int x, const int *queries, int count, int *out) {
-    int (*by_time)[2] = malloc((size_t)m * sizeof *by_time), (*order)[2] = malloc((size_t)count * sizeof *order);
+    int (*by_time)[2] = xmalloc((size_t)m * sizeof *by_time), (*order)[2] = xmalloc((size_t)count * sizeof *order);
     for (int j = 0; j < m; j++) { /* {time, server} */
         by_time[j][0] = logs[j][1];
         by_time[j][1] = logs[j][0];
@@ -16,7 +17,7 @@ void count_servers(int n, int (*logs)[2], int m, int x, const int *queries, int 
     }
     qsort(by_time, (size_t)m, sizeof *by_time, cmp_first);
     qsort(order, (size_t)count, sizeof *order, cmp_first);
-    int *requests = calloc((size_t)n + 1, sizeof *requests), from = 0, to = 0, active = 0; /* per server in the window */
+    int *requests = xcalloc((size_t)n + 1, sizeof *requests), from = 0, to = 0, active = 0; /* per server in the window */
     for (int i = 0; i < count; i++) {
         int time = order[i][0];
         for (; to < m && by_time[to][0] <= time; to++) active += requests[by_time[to][1]]++ == 0;

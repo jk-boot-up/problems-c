@@ -237,9 +237,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int max_depth(const Node *root) {
     if (!root) return 0;
-    const Node **queue = malloc(sizeof *queue);
+    const Node **queue = xmalloc(sizeof *queue);
     int head = 0, tail = 0, capacity = 1, depth = 0;
     queue[tail++] = root;
     while (head &lt; tail) {
@@ -248,7 +250,7 @@ int max_depth(const Node *root) {
             const Node *n = queue[head];
             if (tail + n-&gt;count &gt; capacity) {
                 capacity = 2 * (tail + n-&gt;count);
-                queue = realloc(queue, (size_t)capacity * sizeof *queue);
+                queue = xrealloc(queue, (size_t)capacity * sizeof *queue);
             }
             for (int i = 0; i &lt; n-&gt;count; i++) queue[tail++] = &amp;n-&gt;children[i];
         }

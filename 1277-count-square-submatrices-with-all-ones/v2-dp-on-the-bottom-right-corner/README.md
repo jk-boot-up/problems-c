@@ -30,6 +30,7 @@ Return how many square submatrices of a binary matrix contain only ones.
 |------|----------|
 | `src/count_square_submatrices.h` | Interface, with who frees what |
 | `src/count_square_submatrices.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_count_square_submatrices.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

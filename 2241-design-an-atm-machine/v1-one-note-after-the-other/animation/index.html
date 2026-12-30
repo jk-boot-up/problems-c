@@ -239,13 +239,15 @@ withdraw(550) → [0,1,0,0,1]</code></pre>
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 static const int VALUE[5] = {20, 50, 100, 200, 500};
 
 struct Atm {
     long long stock[5];
 };
 
-Atm *atm_create(void) { return calloc(1, sizeof(Atm)); }
+Atm *atm_create(void) { return xcalloc(1, sizeof(Atm)); }
 
 void atm_deposit(Atm *atm, const int banknotes_count[5]) {
     for (int i = 0; i &lt; 5; i++) atm-&gt;stock[i] += banknotes_count[i];

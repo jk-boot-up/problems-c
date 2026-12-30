@@ -15,7 +15,7 @@ struct Shuffler {
 };
 
 Shuffler *shuffler_create(const int *nums, int n) {
-    Shuffler *s = malloc(sizeof *s + (size_t)n * sizeof *nums);
+    Shuffler *s = xmalloc(sizeof *s + (size_t)n * sizeof *nums);
     s->n = n;
     memcpy(s->original, nums, (size_t)n * sizeof *nums);
     return s;
@@ -41,7 +41,7 @@ struct Shuffler {
 };
 
 Shuffler *shuffler_create(const int *nums, int n) {
-    Shuffler *s = malloc(sizeof *s + (size_t)n * sizeof *nums);
+    Shuffler *s = xmalloc(sizeof *s + (size_t)n * sizeof *nums);
     s->n = n;
     memcpy(s->original, nums, (size_t)n * sizeof *nums);
     return s;

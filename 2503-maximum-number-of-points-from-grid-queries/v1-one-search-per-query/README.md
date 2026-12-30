@@ -30,6 +30,7 @@ For each query `q`, begin in the upper left cell. A cell can be entered only if 
 |------|----------|
 | `src/grid_queries.h` | Interface, with who frees what |
 | `src/grid_queries.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_grid_queries.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

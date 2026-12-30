@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 typedef struct Node {
     int value;
     struct Node *next;
@@ -14,14 +16,14 @@ struct MyCircularQueue {
 };
 
 MyCircularQueue *my_circular_queue_create(int k) {
-    MyCircularQueue *q = calloc(1, sizeof *q);
+    MyCircularQueue *q = xcalloc(1, sizeof *q);
     q->capacity = k;
     return q;
 }
 
 bool my_circular_queue_enqueue(MyCircularQueue *q, int value) {
     if (my_circular_queue_is_full(q)) return false;
-    Node *node = malloc(sizeof *node);
+    Node *node = xmalloc(sizeof *node);
     *node = (Node){value, NULL};
     if (q->size++ == 0) q->head = node;
     else q->tail->next = node;

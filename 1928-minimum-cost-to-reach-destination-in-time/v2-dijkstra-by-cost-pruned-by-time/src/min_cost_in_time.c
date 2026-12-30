@@ -3,16 +3,17 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "vec.h"
 
 int min_cost(int max_time, int (*edges)[3], int m, const int *fees, int n) {
-    Vec *roads = calloc((size_t)n, sizeof *roads); /* indices of the edges at each city */
+    Vec *roads = xcalloc((size_t)n, sizeof *roads); /* indices of the edges at each city */
     for (int e = 0; e < m; e++) {
         vec_push(&roads[edges[e][0]], e);
         vec_push(&roads[edges[e][1]], e);
     }
-    int *fastest = malloc((size_t)n * sizeof *fastest), result = -1;
+    int *fastest = xmalloc((size_t)n * sizeof *fastest), result = -1;
     for (int i = 0; i < n; i++) fastest[i] = INT_MAX;
     Heap heap = {0}; /* cost, time and city */
     heap_push(&heap, fees[0], 0, 0);

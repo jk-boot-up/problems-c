@@ -11,7 +11,7 @@ typedef struct {
 } Transaction;
 
 StrVec invalid_transactions(char *const *transactions, int n) {
-    Transaction *all = malloc((size_t)n * sizeof *all);
+    Transaction *all = xmalloc((size_t)n * sizeof *all);
     StrVec invalid = {0};
     for (int i = 0; i < n; i++) {
         sscanf(transactions[i], "%10[^,],%d,%d,%10s", all[i].name, &all[i].minute, &all[i].amount, all[i].city);
@@ -55,7 +55,7 @@ static void check_person(const Transaction *all, int n, StrVec *invalid) {
 }
 
 StrVec invalid_transactions(char *const *transactions, int n) {
-    Transaction *all = malloc((size_t)n * sizeof *all);
+    Transaction *all = xmalloc((size_t)n * sizeof *all);
     StrVec invalid = {0};
     for (int i = 0; i < n; i++) {
         all[i].line = transactions[i];

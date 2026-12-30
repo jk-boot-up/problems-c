@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 typedef struct {
@@ -11,7 +12,7 @@ typedef struct {
 
 TreeNode *sorted_array_to_bst(const int *nums, int n) {
     if (n == 0) return NULL;
-    Part *queue = malloc((size_t)n * sizeof *queue);
+    Part *queue = xmalloc((size_t)n * sizeof *queue);
     int head = 0, tail = 0;
     TreeNode *root = tree_node(0, NULL, NULL);
     queue[tail++] = (Part){root, 0, n - 1};

@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static bool place(const int *nums, int i, int *bucket, int k, int target) {
@@ -20,7 +21,7 @@ bool can_partition_k_subsets(const int *nums, int n, int k) {
     int sum = 0;
     for (int i = 0; i < n; i++) sum += nums[i];
     if (sum % k != 0) return false;
-    int *sorted = copy_ints(nums, n), *bucket = calloc((size_t)k, sizeof *bucket);
+    int *sorted = copy_ints(nums, n), *bucket = xcalloc((size_t)k, sizeof *bucket);
     sort_ints(sorted, n);
     bool possible = place(sorted, n - 1, bucket, k, sum / k);
     free(sorted);

@@ -238,17 +238,18 @@ n = 4, [[0,1],[0,2]]                               → -1</code></pre>
 #include &lt;limits.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
 
 int find_shortest_cycle(int n, int (*edges)[2], int m) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i &lt; m; i++) {
         vec_push(&amp;graph[edges[i][0]], edges[i][1]);
         vec_push(&amp;graph[edges[i][1]], edges[i][0]);
     }
     size_t size = (size_t)n * sizeof(int);
-    int *dist = malloc(size), *parent = malloc(size), *queue = malloc(size), best = INT_MAX;
+    int *dist = xmalloc(size), *parent = xmalloc(size), *queue = xmalloc(size), best = INT_MAX;
     for (int s = 0; s &lt; n; s++) {
         int tail = 0;
         for (int i = 0; i &lt; n; i++) dist[i] = i == s ? 0 : -1;

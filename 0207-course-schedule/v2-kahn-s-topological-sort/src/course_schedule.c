@@ -3,16 +3,17 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 bool can_finish(int num_courses, int (*prerequisites)[2], int n) {
-    Vec *next = calloc((size_t)num_courses, sizeof *next);
-    int *indegree = calloc((size_t)num_courses, sizeof *indegree);
+    Vec *next = xcalloc((size_t)num_courses, sizeof *next);
+    int *indegree = xcalloc((size_t)num_courses, sizeof *indegree);
     for (int i = 0; i < n; i++) {
         vec_push(&next[prerequisites[i][1]], prerequisites[i][0]);
         indegree[prerequisites[i][0]]++;
     }
-    int *queue = malloc((size_t)num_courses * sizeof *queue), taken = 0, tail = 0;
+    int *queue = xmalloc((size_t)num_courses * sizeof *queue), taken = 0, tail = 0;
     for (int c = 0; c < num_courses; c++) if (indegree[c] == 0) queue[tail++] = c;
     while (taken < tail) {
         const Vec *after = &next[queue[taken++]];

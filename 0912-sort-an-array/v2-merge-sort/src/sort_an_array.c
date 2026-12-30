@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 /* Sorts a[lo..hi]; buf has room for the whole array. */
 static void sort(int *a, int *buf, int lo, int hi) {
     if (lo >= hi) return;
@@ -17,7 +19,7 @@ static void sort(int *a, int *buf, int lo, int hi) {
 }
 
 void sort_array(int *nums, int n) {
-    int *buf = malloc((size_t)n * sizeof *buf);
+    int *buf = xmalloc((size_t)n * sizeof *buf);
     sort(nums, buf, 0, n - 1);
     free(buf);
 }

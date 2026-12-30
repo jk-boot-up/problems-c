@@ -30,6 +30,7 @@ Return `true` if a binary tree is **height-balanced**: for every node, the heigh
 |------|----------|
 | `src/balanced_binary_tree.h` | Interface, with who frees what |
 | `src/balanced_binary_tree.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_balanced_binary_tree.c` | Tests |

@@ -31,6 +31,7 @@ A node is critical if it has both neighbours and is strictly larger or strictly 
 |------|----------|
 | `src/critical_points.h` | Interface, with who frees what |
 | `src/critical_points.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_critical_points.c` | Tests |

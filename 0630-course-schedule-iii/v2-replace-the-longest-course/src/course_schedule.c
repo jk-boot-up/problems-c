@@ -3,13 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 static int cmp_deadline(const void *a, const void *b) { return cmp_int((const int *)a + 1, (const int *)b + 1); }
 
 int schedule_course(int (*courses)[2], int n) {
-    int (*by_deadline)[2] = malloc((size_t)n * sizeof *by_deadline);
+    int (*by_deadline)[2] = xmalloc((size_t)n * sizeof *by_deadline);
     memcpy(by_deadline, courses, (size_t)n * sizeof *by_deadline);
     qsort(by_deadline, (size_t)n, sizeof *by_deadline, cmp_deadline);
     Heap taken = {0}; /* negative durations, so that the longest is on top */

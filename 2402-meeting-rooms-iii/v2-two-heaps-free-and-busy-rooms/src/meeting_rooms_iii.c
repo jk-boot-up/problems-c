@@ -3,11 +3,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 int most_booked(int n, int (*meetings)[2], int m) {
-    int (*sorted)[2] = malloc((size_t)m * sizeof *sorted), *count = calloc((size_t)n, sizeof *count), best = 0;
+    int (*sorted)[2] = xmalloc((size_t)m * sizeof *sorted), *count = xcalloc((size_t)n, sizeof *count), best = 0;
     memcpy(sorted, meetings, (size_t)m * sizeof *sorted);
     qsort(sorted, (size_t)m, sizeof *sorted, cmp_first);
     Heap idle = {0}, busy = {0}; /* room; end time and room */

@@ -17,7 +17,7 @@ struct CustomStack {
 };
 
 CustomStack *custom_stack_create(int max_size) {
-    CustomStack *s = malloc(sizeof *s + (size_t)max_size * sizeof s->values[0]);
+    CustomStack *s = xmalloc(sizeof *s + (size_t)max_size * sizeof s->values[0]);
     s->max_size = max_size;
     s->size = 0;
     return s;
@@ -46,7 +46,7 @@ struct CustomStack {
 };
 
 CustomStack *custom_stack_create(int max_size) {
-    CustomStack *s = malloc(sizeof *s + (size_t)max_size * sizeof s->entries[0]);
+    CustomStack *s = xmalloc(sizeof *s + (size_t)max_size * sizeof s->entries[0]);
     s->max_size = max_size;
     s->size = 0;
     return s;

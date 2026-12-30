@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 struct PeekingIterator {
     Iterator inner;
     int ahead;
@@ -15,7 +17,7 @@ static void advance(PeekingIterator *it) {
 }
 
 PeekingIterator *peeking_iterator_create(Iterator inner) {
-    PeekingIterator *it = calloc(1, sizeof *it);
+    PeekingIterator *it = xcalloc(1, sizeof *it);
     it->inner = inner;
     advance(it);
     return it;

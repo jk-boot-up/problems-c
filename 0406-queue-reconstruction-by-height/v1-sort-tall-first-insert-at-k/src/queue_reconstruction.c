@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* From tall to small; for equal heights, the smaller k first. */
@@ -12,7 +13,7 @@ static int tall_first(const void *a, const void *b) {
 }
 
 void reconstruct_queue(int (*people)[2], int n, int (*queue)[2]) {
-    int (*sorted)[2] = malloc((size_t)n * sizeof *sorted);
+    int (*sorted)[2] = xmalloc((size_t)n * sizeof *sorted);
     memcpy(sorted, people, (size_t)n * sizeof *sorted);
     qsort(sorted, (size_t)n, sizeof *sorted, tall_first);
     for (int i = 0; i < n; i++) {

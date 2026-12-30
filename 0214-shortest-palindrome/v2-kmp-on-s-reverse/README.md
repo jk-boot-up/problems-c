@@ -30,6 +30,7 @@ Add characters in front of `s` to make it a palindrome. Return the shortest poss
 |------|----------|
 | `src/shortest_palindrome.h` | Interface, with who frees what |
 | `src/shortest_palindrome.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_shortest_palindrome.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

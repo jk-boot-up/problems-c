@@ -30,6 +30,7 @@ Return the number of pairs `i < j` with `lower <= nums[i] + nums[j] <= upper`.
 |------|----------|
 | `src/count_fair_pairs.h` | Interface, with who frees what |
 | `src/count_fair_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_count_fair_pairs.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

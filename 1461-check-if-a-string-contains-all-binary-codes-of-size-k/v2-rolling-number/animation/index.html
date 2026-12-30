@@ -240,10 +240,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool has_all_codes(const char *s, int k) {
     int n = (int)strlen(s), codes = 1 &lt;&lt; k, missing = codes, window = 0;
     if (n - k + 1 &lt; codes) return false;
-    bool *seen = calloc((size_t)codes, sizeof *seen);
+    bool *seen = xcalloc((size_t)codes, sizeof *seen);
     for (int i = 0; i &lt; n &amp;&amp; missing &gt; 0; i++) {
         window = (window &lt;&lt; 1 | (s[i] - &#x27;0&#x27;)) &amp; (codes - 1);
         if (i &lt; k - 1 || seen[window]) continue;

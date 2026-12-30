@@ -3,12 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 struct Trie { /* a node; the root is the trie itself */
     Trie *children[26];
     bool end;
 };
 
-Trie *trie_create(void) { return calloc(1, sizeof(Trie)); }
+Trie *trie_create(void) { return xcalloc(1, sizeof(Trie)); }
 
 void trie_insert(Trie *t, const char *word) {
     for (; *word; word++) {

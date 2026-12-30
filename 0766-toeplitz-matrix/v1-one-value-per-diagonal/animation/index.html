@@ -238,8 +238,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool is_toeplitz_matrix(int m, int n, int matrix[m][n]) {
-    int *value = malloc((size_t)(m + n - 1) * sizeof *value); /* first number of each diagonal, or -1 */
+    int *value = xmalloc((size_t)(m + n - 1) * sizeof *value); /* first number of each diagonal, or -1 */
     for (int d = 0; d &lt; m + n - 1; d++) value[d] = -1;
     bool equal = true;
     for (int r = 0; r &lt; m; r++) {

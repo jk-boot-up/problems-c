@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 void find_diagonal_order(int m, int n, int mat[m][n], int *out) {
-    Vec *diagonals = calloc((size_t)(m + n - 1), sizeof *diagonals);
+    Vec *diagonals = xcalloc((size_t)(m + n - 1), sizeof *diagonals);
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) vec_push(&diagonals[r + c], mat[r][c]);
     }

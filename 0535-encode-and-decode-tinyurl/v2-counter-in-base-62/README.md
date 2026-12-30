@@ -30,6 +30,7 @@ decode(that)                                          → the original URL
 |------|----------|
 | `src/tiny_url_codec.h` | Interface, with who frees what |
 | `src/tiny_url_codec.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_tiny_url_codec.c` | Tests |

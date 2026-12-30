@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;tree_node.h&quot;
 #include &quot;vec.h&quot;
 
@@ -255,7 +256,7 @@ static Way extend(const TreeNode *node, int left, const Vec *before) {
 Vec2 path_sum(const TreeNode *root, int target_sum) {
     Vec2 out = {0};
     if (!root) return out;
-    Way *queue = malloc((size_t)tree_size(root) * sizeof *queue);
+    Way *queue = xmalloc((size_t)tree_size(root) * sizeof *queue);
     int head = 0, tail = 0;
     queue[tail++] = extend(root, target_sum, &amp;(Vec){0});
     while (head &lt; tail) {

@@ -3,14 +3,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 int largest_path_value(const char *colors, int (*edges)[2], int m) {
     int n = (int)strlen(colors), tail = 0, best = 0;
-    Vec *next = calloc((size_t)n, sizeof *next);
-    int *open = calloc((size_t)n, sizeof *open), *queue = malloc((size_t)n * sizeof *queue); /* open: missing predecessors */
-    int (*count)[26] = calloc((size_t)n, sizeof *count); /* largest numbers on paths that end at each node */
+    Vec *next = xcalloc((size_t)n, sizeof *next);
+    int *open = xcalloc((size_t)n, sizeof *open), *queue = xmalloc((size_t)n * sizeof *queue); /* open: missing predecessors */
+    int (*count)[26] = xcalloc((size_t)n, sizeof *count); /* largest numbers on paths that end at each node */
     for (int i = 0; i < m; i++) {
         vec_push(&next[edges[i][0]], edges[i][1]);
         open[edges[i][1]]++;

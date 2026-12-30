@@ -236,10 +236,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int max_profit(const int *prices, int n, int fee) {
-    int *best = calloc((size_t)n + 1, sizeof *best); /* best[i] = most profit in the first i days */
+    int *best = xcalloc((size_t)n + 1, sizeof *best); /* best[i] = most profit in the first i days */
     for (int i = 1; i &lt;= n; i++) {
         best[i] = best[i - 1];
         for (int j = 0; j &lt; i; j++) best[i] = imax(best[i], best[j] + prices[i - 1] - prices[j] - fee);

@@ -237,9 +237,11 @@ Output: [[7,null],[13,0],[11,4],[10,2],[1,0]]   (a separate copy)</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 Node *copy_random_list(Node *head) {
     for (Node *n = head; n; n = n-&gt;next-&gt;next) { /* A -&gt; A&#x27; -&gt; B -&gt; B&#x27; */
-        Node *copy = malloc(sizeof *copy);
+        Node *copy = xmalloc(sizeof *copy);
         *copy = (Node){n-&gt;val, n-&gt;next, NULL};
         n-&gt;next = copy;
     }

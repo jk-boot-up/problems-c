@@ -30,6 +30,7 @@ update(1,3), maximum() → 5, update(4,2), minimum() → 2
 |------|----------|
 | `src/stock_price.h` | Interface, with who frees what |
 | `src/stock_price.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |

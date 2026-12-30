@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int longest_cycle(const int *edges, int n) {
-    int *in = calloc((size_t)n, sizeof *in), best = -1; /* edges into each node; -1 = removed or counted */
+    int *in = xcalloc((size_t)n, sizeof *in), best = -1; /* edges into each node; -1 = removed or counted */
     for (int i = 0; i < n; i++) {
         if (edges[i] >= 0) in[edges[i]]++;
     }

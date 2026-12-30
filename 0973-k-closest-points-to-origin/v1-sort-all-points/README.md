@@ -30,6 +30,7 @@ points = [[3,3],[5,-1],[-2,4]], k = 2   → [[3,3],[-2,4]]
 |------|----------|
 | `src/k_closest_points.h` | Interface, with who frees what |
 | `src/k_closest_points.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_k_closest_points.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

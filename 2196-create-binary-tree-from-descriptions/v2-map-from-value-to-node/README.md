@@ -30,6 +30,7 @@ Each `descriptions[i] = [parent, child, isLeft]` says that `child` is the left (
 |------|----------|
 | `src/tree_from_descriptions.h` | Interface, with who frees what |
 | `src/tree_from_descriptions.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `tests/test_tree_from_descriptions.c` | Tests |

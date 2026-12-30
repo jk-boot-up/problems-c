@@ -4,8 +4,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 void count_servers(int n, int (*logs)[2], int m, int x, const int *queries, int count, int *out) {
-    bool *active = malloc(((size_t)n + 1) * sizeof *active);
+    bool *active = xmalloc(((size_t)n + 1) * sizeof *active);
     for (int i = 0; i < count; i++) {
         memset(active, 0, ((size_t)n + 1) * sizeof *active);
         out[i] = n;

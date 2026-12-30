@@ -31,6 +31,7 @@ From index `i` you may go to `i + 1`, `i - 1`, or any `j` with `arr[j] == arr[i]
 |------|----------|
 | `src/jump_to_equal_values.h` | Interface, with who frees what |
 | `src/jump_to_equal_values.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_jump_to_equal_values.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

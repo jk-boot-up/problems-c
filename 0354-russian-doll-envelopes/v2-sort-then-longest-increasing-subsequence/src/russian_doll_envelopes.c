@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Orders by rising width, then by falling height. */
@@ -12,7 +13,7 @@ static int cmp_envelope(const void *a, const void *b) {
 }
 
 int max_envelopes(int (*envelopes)[2], int n) {
-    int (*e)[2] = malloc((size_t)n * sizeof *e), *tails = malloc((size_t)n * sizeof *tails), size = 0;
+    int (*e)[2] = xmalloc((size_t)n * sizeof *e), *tails = xmalloc((size_t)n * sizeof *tails), size = 0;
     memcpy(e, envelopes, (size_t)n * sizeof *e);
     qsort(e, (size_t)n, sizeof *e, cmp_envelope);
     for (int i = 0; i < n; i++) {

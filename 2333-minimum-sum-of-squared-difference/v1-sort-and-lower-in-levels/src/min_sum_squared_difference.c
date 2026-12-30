@@ -2,10 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 long long min_sum_square_diff(const int *nums1, const int *nums2, int n, int k1, int k2) {
-    int *d = malloc((size_t)n * sizeof *d), i = n - 1; /* the differences from i on are lowered to height */
+    int *d = xmalloc((size_t)n * sizeof *d), i = n - 1; /* the differences from i on are lowered to height */
     for (int k = 0; k < n; k++) d[k] = abs(nums1[k] - nums2[k]);
     sort_ints(d, n);
     long long steps = (long long)k1 + k2, sum = 0, height = d[i];

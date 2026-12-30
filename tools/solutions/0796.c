@@ -16,7 +16,7 @@ bool rotate_string(const char *s, const char *goal) {
 bool rotate_string(const char *s, const char *goal) {
     int n = (int)strlen(s);
     if (n != (int)strlen(goal)) return false;
-    int *fail = calloc((size_t)n + 1, sizeof *fail); /* longest border of each beginning of goal */
+    int *fail = xcalloc((size_t)n + 1, sizeof *fail); /* longest border of each beginning of goal */
     for (int i = 1, k = 0; i < n; i++) {
         while (k > 0 && goal[i] != goal[k]) k = fail[k - 1];
         if (goal[i] == goal[k]) k++;

@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int *product_except_self(const int *nums, int n) {
-    int *answer = malloc((size_t)n * sizeof *answer);
+    int *answer = xmalloc((size_t)n * sizeof *answer);
     answer[0] = 1;
     for (int i = 1; i < n; i++) {
         answer[i] = answer[i - 1] * nums[i - 1];

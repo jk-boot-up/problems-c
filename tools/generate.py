@@ -26,6 +26,7 @@ STAGE_OF = {t: i for i, (_, _, ts) in enumerate(STAGES) for t in ts}
 
 # A helper header is copied into a project when the code uses one of its names.
 HELPERS = {
+    "alloc.h": r"\bx(malloc|calloc|realloc)\(",
     "hash_map.h": r"\b(HashMap|StrMap|MapEntry)\b",
     "heap.h": r"\b(Heap|HeapItem)\b",
     "list_node.h": r"\b(ListNode|LIST)\b",
@@ -34,6 +35,7 @@ HELPERS = {
     "vec.h": r"\b(Vec|Vec2|StrVec|StrBuf|CHECK_VEC2?(_ANY)?|CHECK_STRVEC(_ANY)?)\b",
 }
 HELPER_NOTES = {
+    "alloc.h": "Memory allocation that stops the program when memory runs out",
     "hash_map.h": "Hash table written from scratch: buckets, chaining, resizing",
     "heap.h": "Binary heap written from scratch",
     "list_node.h": "Linked list node and helpers",
@@ -433,6 +435,8 @@ def generate_problem(p):
     for v in p["variants"]:
         vd, source = d / v["dir"], source_file(p, v)
         helpers = helper_headers(strip_comments(p["h"] + v["code"] + p["test"]))
+        if "alloc.h" not in helpers and any('"alloc.h"' in (TOOLS / "helpers" / h).read_text() for h in helpers):
+            helpers.insert(0, "alloc.h")
         write(vd / "src" / f"{p['file']}.h", header)
         write(vd / "src" / f"{p['file']}.c", source)
         for h in helpers:

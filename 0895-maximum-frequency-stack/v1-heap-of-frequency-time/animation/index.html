@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;heap.h&quot;
 
@@ -245,7 +246,7 @@ struct FreqStack {
     int time;
 };
 
-FreqStack *freq_stack_create(void) { return calloc(1, sizeof(FreqStack)); }
+FreqStack *freq_stack_create(void) { return xcalloc(1, sizeof(FreqStack)); }
 
 void freq_stack_push(FreqStack *s, int val) {
     heap_push(&amp;s-&gt;heap, -++*map_at(&amp;s-&gt;count, val), -s-&gt;time++, val);

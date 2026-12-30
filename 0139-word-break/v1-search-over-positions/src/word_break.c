@@ -4,10 +4,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 bool word_break(const char *s, char *const *word_dict, int n) {
     int length = (int)strlen(s), head = 0, tail = 0;
-    bool *seen = calloc((size_t)length + 1, sizeof *seen);
-    int *queue = malloc((size_t)(length + 1) * sizeof *queue); /* positions where a word may start */
+    bool *seen = xcalloc((size_t)length + 1, sizeof *seen);
+    int *queue = xmalloc((size_t)(length + 1) * sizeof *queue); /* positions where a word may start */
     queue[tail++] = 0;
     while (head < tail && !seen[length]) {
         int from = queue[head++];

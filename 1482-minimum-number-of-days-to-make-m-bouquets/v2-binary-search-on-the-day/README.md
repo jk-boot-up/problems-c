@@ -31,6 +31,7 @@ Flower `i` blooms on day `bloomDay[i]`. A bouquet needs `k` neighbouring flowers
 |------|----------|
 | `src/days_for_bouquets.h` | Interface, with who frees what |
 | `src/days_for_bouquets.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_days_for_bouquets.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

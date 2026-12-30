@@ -31,6 +31,7 @@ arr = [1,1,2,3,4,5], k = 4, x = -1 → [1,1,2,3]
 |------|----------|
 | `src/find_k_closest_elements.h` | Interface, with who frees what |
 | `src/find_k_closest_elements.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_find_k_closest_elements.c` | Tests |

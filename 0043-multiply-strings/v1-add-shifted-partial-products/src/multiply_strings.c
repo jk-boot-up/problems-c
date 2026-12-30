@@ -3,13 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 /* Returns a + b and frees a. */
 static char *add(char *a, const char *b) {
     int i = (int)strlen(a), j = (int)strlen(b), k = imax(i, j) + 1, carry = 0;
-    char *sum = malloc((size_t)k + 1);
+    char *sum = xmalloc((size_t)k + 1);
     sum[k] = '\0';
     while (i > 0 || j > 0 || carry > 0) {
         if (i > 0) carry += a[--i] - '0';

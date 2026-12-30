@@ -4,8 +4,8 @@ bool word_break(const char *s, char *const *word_dict, int n);
 //// v1
 bool word_break(const char *s, char *const *word_dict, int n) {
     int length = (int)strlen(s), head = 0, tail = 0;
-    bool *seen = calloc((size_t)length + 1, sizeof *seen);
-    int *queue = malloc((size_t)(length + 1) * sizeof *queue); /* positions where a word may start */
+    bool *seen = xcalloc((size_t)length + 1, sizeof *seen);
+    int *queue = xmalloc((size_t)(length + 1) * sizeof *queue); /* positions where a word may start */
     queue[tail++] = 0;
     while (head < tail && !seen[length]) {
         int from = queue[head++];
@@ -31,7 +31,7 @@ bool word_break(const char *s, char *const *word_dict, int n) {
         smap_add(&words, word_dict[i]);
         max_len = imax(max_len, (int)strlen(word_dict[i]));
     }
-    bool *ok = calloc((size_t)length + 1, sizeof *ok);
+    bool *ok = xcalloc((size_t)length + 1, sizeof *ok);
     ok[0] = true;
     for (int i = 1; i <= length; i++) {
         for (int j = i - 1; j >= imax(0, i - max_len) && !ok[i]; j--) {

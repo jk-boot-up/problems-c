@@ -30,7 +30,7 @@ static Vec ones(int n, int image[n][n]) {
 
 int largest_overlap(int n, int img1[n][n], int img2[n][n]) {
     Vec a = ones(n, img1), b = ones(n, img2);
-    int (*count)[2 * n] = calloc(2 * (size_t)n, sizeof *count), best = 0; /* by the difference vector, plus n */
+    int (*count)[2 * n] = xcalloc(2 * (size_t)n, sizeof *count), best = 0; /* by the difference vector, plus n */
     for (int i = 0; i < a.len; i++) {
         for (int j = 0; j < b.len; j++) {
             int p = a.data[i], q = b.data[j];
@@ -45,7 +45,7 @@ int largest_overlap(int n, int img1[n][n], int img2[n][n]) {
 //// v3
 /* Returns each row as a number with one bit per cell. The caller frees them. */
 static unsigned *rows(int n, int image[n][n]) {
-    unsigned *rows = calloc((size_t)n, sizeof *rows);
+    unsigned *rows = xcalloc((size_t)n, sizeof *rows);
     for (int i = 0; i < n * n; i++) rows[i / n] = rows[i / n] << 1 | (unsigned)image[i / n][i % n];
     return rows;
 }

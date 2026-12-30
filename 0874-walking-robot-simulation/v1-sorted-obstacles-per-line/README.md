@@ -30,6 +30,7 @@ A robot starts at `(0, 0)` facing north. Command -2 turns left, -1 turns right, 
 |------|----------|
 | `src/walking_robot.h` | Interface, with who frees what |
 | `src/walking_robot.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_walking_robot.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

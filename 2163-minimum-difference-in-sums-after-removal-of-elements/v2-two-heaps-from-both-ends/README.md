@@ -30,6 +30,7 @@
 |------|----------|
 | `src/minimum_difference_after_removal.h` | Interface, with who frees what |
 | `src/minimum_difference_after_removal.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_minimum_difference_after_removal.c` | Tests |

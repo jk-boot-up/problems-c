@@ -32,6 +32,7 @@ the next level. The level at which `target` appears is the number of buses. Mark
 |------|----------|
 | `src/bus_routes.h` | Interface, with who frees what |
 | `src/bus_routes.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_bus_routes.c` | Tests |

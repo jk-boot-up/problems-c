@@ -30,6 +30,7 @@ Start at index 0 and jump at most `k` steps forward each time until the last ind
 |------|----------|
 | `src/jump_game_six.h` | Interface, with who frees what |
 | `src/jump_game_six.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_jump_game_six.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

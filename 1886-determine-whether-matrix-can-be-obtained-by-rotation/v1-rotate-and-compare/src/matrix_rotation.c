@@ -4,9 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 bool find_rotation(int n, int mat[n][n], int target[n][n]) {
     size_t size = (size_t)n * sizeof *mat;
-    int (*now)[n] = malloc(size), (*rotated)[n] = malloc(size);
+    int (*now)[n] = xmalloc(size), (*rotated)[n] = xmalloc(size);
     memcpy(now, mat, size);
     bool found = memcmp(now, target, size) == 0;
     for (int turn = 0; turn < 3 && !found; turn++) {

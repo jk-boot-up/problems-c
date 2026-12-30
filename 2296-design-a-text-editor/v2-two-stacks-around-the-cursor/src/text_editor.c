@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -19,7 +20,7 @@ static void write_tail(const TextEditor *e, char out[11]) {
     out[length] = '\0';
 }
 
-TextEditor *text_editor_create(void) { return calloc(1, sizeof(TextEditor)); }
+TextEditor *text_editor_create(void) { return xcalloc(1, sizeof(TextEditor)); }
 
 void text_editor_add(TextEditor *e, const char *text) { sb_str(&e->left, text); }
 

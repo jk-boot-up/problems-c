@@ -32,6 +32,7 @@ window should move right; otherwise left (ties keep the smaller values).
 |------|----------|
 | `src/find_k_closest_elements.h` | Interface, with who frees what |
 | `src/find_k_closest_elements.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_find_k_closest_elements.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

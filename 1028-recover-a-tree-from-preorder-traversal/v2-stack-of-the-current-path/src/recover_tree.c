@@ -4,10 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 
 TreeNode *recover_from_preorder(const char *traversal) {
-    TreeNode **path = malloc((strlen(traversal) + 1) * sizeof *path); /* path[d]: the current node at depth d */
+    TreeNode **path = xmalloc((strlen(traversal) + 1) * sizeof *path); /* path[d]: the current node at depth d */
     path[0] = NULL;
     while (*traversal) {
         int depth = 0, value = 0;

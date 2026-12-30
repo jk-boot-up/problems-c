@@ -240,6 +240,8 @@ put(4,4) evicts 1; get(1) → -1; get(3) → 3; get(4) → 4</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
+
 typedef struct {
     int key;
     int value;
@@ -252,8 +254,8 @@ struct LRUCache {
 };
 
 LRUCache *lru_cache_create(int capacity) {
-    LRUCache *cache = malloc(sizeof *cache);
-    *cache = (LRUCache){capacity, 0, malloc((size_t)capacity * sizeof(Entry))};
+    LRUCache *cache = xmalloc(sizeof *cache);
+    *cache = (LRUCache){capacity, 0, xmalloc((size_t)capacity * sizeof(Entry))};
     return cache;
 }
 

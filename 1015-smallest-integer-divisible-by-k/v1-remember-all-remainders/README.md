@@ -31,6 +31,7 @@ Return the length of the smallest number that consists only of the digit 1 and i
 |------|----------|
 | `src/smallest_repunit.h` | Interface, with who frees what |
 | `src/smallest_repunit.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_smallest_repunit.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

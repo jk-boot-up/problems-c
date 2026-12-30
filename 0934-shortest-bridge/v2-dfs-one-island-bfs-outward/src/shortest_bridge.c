@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 /* Marks the island at (r, c) and puts its cells in the queue. */
@@ -14,8 +16,8 @@ static void fill(int n, int grid[n][n], bool *seen, int r, int c, int *queue, in
 }
 
 int shortest_bridge(int n, int grid[n][n]) {
-    bool *seen = calloc((size_t)(n * n), sizeof *seen);
-    int *queue = malloc((size_t)(n * n) * sizeof *queue), head = 0, tail = 0, result = -1;
+    bool *seen = xcalloc((size_t)(n * n), sizeof *seen);
+    int *queue = xmalloc((size_t)(n * n) * sizeof *queue), head = 0, tail = 0, result = -1;
     for (int i = 0; i < n * n && tail == 0; i++) fill(n, grid, seen, i / n, i % n, queue, &tail);
     for (int flips = 0; head < tail && result < 0; flips++) {
         for (int level_end = tail; head < level_end && result < 0; head++) {

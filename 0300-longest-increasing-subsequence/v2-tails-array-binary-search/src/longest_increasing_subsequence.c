@@ -2,8 +2,10 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int length_of_lis(const int *nums, int n) {
-    int *tails = malloc((size_t)n * sizeof *tails); /* tails[k] = smallest end of a subsequence of length k + 1 */
+    int *tails = xmalloc((size_t)n * sizeof *tails); /* tails[k] = smallest end of a subsequence of length k + 1 */
     int size = 0;
     for (int i = 0; i < n; i++) {
         int lo = 0, hi = size;

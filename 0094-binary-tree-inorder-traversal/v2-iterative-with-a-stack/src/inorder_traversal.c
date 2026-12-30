@@ -2,12 +2,13 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "vec.h"
 
 Vec inorder_traversal(const TreeNode *root) {
     Vec out = {0};
-    const TreeNode **stack = malloc((size_t)tree_size(root) * sizeof *stack), *cur = root;
+    const TreeNode **stack = xmalloc((size_t)tree_size(root) * sizeof *stack), *cur = root;
     int size = 0;
     while (cur || size > 0) {
         while (cur) {

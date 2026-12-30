@@ -30,6 +30,7 @@ Return a shortest string that has both `str1` and `str2` as subsequences. Any on
 |------|----------|
 | `src/shortest_supersequence.h` | Interface, with who frees what |
 | `src/shortest_supersequence.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_shortest_supersequence.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

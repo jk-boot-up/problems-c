@@ -37,6 +37,7 @@ push the left spine of its right child.
 |------|----------|
 | `src/kth_smallest_bst.h` | Interface, with who frees what |
 | `src/kth_smallest_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_kth_smallest_bst.c` | Tests |

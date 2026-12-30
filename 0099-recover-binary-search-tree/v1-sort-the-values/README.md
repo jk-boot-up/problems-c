@@ -30,6 +30,7 @@ Exactly two nodes of a BST had their values swapped by mistake. Recover the tree
 |------|----------|
 | `src/recover_bst.h` | Interface, with who frees what |
 | `src/recover_bst.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/tree_node.h` | Binary tree node and helpers |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_recover_bst.c` | Tests |

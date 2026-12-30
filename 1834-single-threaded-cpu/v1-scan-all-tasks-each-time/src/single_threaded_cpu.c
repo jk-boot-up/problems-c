@@ -4,10 +4,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 void get_order(int (*tasks)[2], int n, int *order) {
-    bool *done = calloc((size_t)n, sizeof *done);
+    bool *done = xcalloc((size_t)n, sizeof *done);
     long long time = 0;
     for (int k = 0; k < n;) {
         int best = -1, earliest = INT_MAX;

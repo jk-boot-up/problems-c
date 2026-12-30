@@ -241,10 +241,11 @@ Output: [[0,0,0],[1,0,1],[0,1,1],[0,1,0]]</code></pre>
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 void game_of_life(int m, int n, int board[m][n]) {
-    int (*old)[n] = malloc((size_t)m * sizeof *old);
+    int (*old)[n] = xmalloc((size_t)m * sizeof *old);
     memcpy(old, board, (size_t)m * sizeof *old);
     for (int i = 0; i &lt; m; i++) {
         for (int j = 0; j &lt; n; j++) {

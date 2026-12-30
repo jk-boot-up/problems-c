@@ -23,7 +23,7 @@ struct PeekingIterator {
 };
 
 PeekingIterator *peeking_iterator_create(Iterator inner) {
-    PeekingIterator *it = calloc(1, sizeof *it);
+    PeekingIterator *it = xcalloc(1, sizeof *it);
     while (inner.has_next(inner.state)) vec_push(&it->values, inner.next(inner.state));
     return it;
 }
@@ -51,7 +51,7 @@ static void advance(PeekingIterator *it) {
 }
 
 PeekingIterator *peeking_iterator_create(Iterator inner) {
-    PeekingIterator *it = calloc(1, sizeof *it);
+    PeekingIterator *it = xcalloc(1, sizeof *it);
     it->inner = inner;
     advance(it);
     return it;

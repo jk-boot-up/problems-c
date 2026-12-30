@@ -29,6 +29,7 @@ Return the smallest **positive** integer that does not appear in the unsorted ar
 |------|----------|
 | `src/first_missing_positive.h` | Interface, with who frees what |
 | `src/first_missing_positive.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_first_missing_positive.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

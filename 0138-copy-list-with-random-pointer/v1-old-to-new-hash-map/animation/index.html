@@ -235,8 +235,7 @@ Output: [[7,null],[13,0],[11,4],[10,2],[1,0]]   (a separate copy)</code></pre>
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>📄 C solution (v1)</summary><pre class="src"><code id="srccode">#include &quot;copy_random_list.h&quot;
 
-#include &lt;stdlib.h&gt;
-
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 
 static Node *copy_of(const HashMap *copies, const Node *node) {
@@ -246,7 +245,7 @@ static Node *copy_of(const HashMap *copies, const Node *node) {
 Node *copy_random_list(Node *head) {
     HashMap copies = {0}; /* address of a node -&gt; address of its copy */
     for (Node *n = head; n; n = n-&gt;next) {
-        Node *copy = malloc(sizeof *copy);
+        Node *copy = xmalloc(sizeof *copy);
         copy-&gt;val = n-&gt;val;
         map_put(&amp;copies, (long long)(intptr_t)n, (long long)(intptr_t)copy);
     }

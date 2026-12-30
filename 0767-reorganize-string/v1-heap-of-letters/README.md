@@ -30,6 +30,7 @@ Rearrange `s` so that no two adjacent characters are equal. Return any valid arr
 |------|----------|
 | `src/reorganize_string.h` | Interface, with who frees what |
 | `src/reorganize_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_reorganize_string.c` | Tests |

@@ -3,7 +3,7 @@
 bool is_toeplitz_matrix(int m, int n, int matrix[m][n]);
 //// v1
 bool is_toeplitz_matrix(int m, int n, int matrix[m][n]) {
-    int *value = malloc((size_t)(m + n - 1) * sizeof *value); /* first number of each diagonal, or -1 */
+    int *value = xmalloc((size_t)(m + n - 1) * sizeof *value); /* first number of each diagonal, or -1 */
     for (int d = 0; d < m + n - 1; d++) value[d] = -1;
     bool equal = true;
     for (int r = 0; r < m; r++) {

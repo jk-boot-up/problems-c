@@ -30,6 +30,7 @@ when it falls out of the window. Once the first window is complete, the front ho
 |------|----------|
 | `src/sliding_window_maximum.h` | Interface, with who frees what |
 | `src/sliding_window_maximum.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_sliding_window_maximum.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

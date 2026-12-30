@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 typedef struct {
@@ -14,7 +15,7 @@ typedef struct {
 static int by_lasts(const void *a, const void *b) { return cmp_ll(&((const Metal *)a)->lasts, &((const Metal *)b)->lasts); }
 
 int max_number_of_alloys(int n, int k, int budget, int composition[k][n], const int *stock, const int *cost) {
-    Metal *metals = malloc((size_t)n * sizeof *metals);
+    Metal *metals = xmalloc((size_t)n * sizeof *metals);
     long long best = 0;
     for (int m = 0; m < k; m++) {
         for (int j = 0; j < n; j++) {

@@ -31,6 +31,7 @@ Return the largest sum of elements of `nums` that is divisible by three (0 if no
 |------|----------|
 | `src/greatest_sum_divisible_by_three.h` | Interface, with who frees what |
 | `src/greatest_sum_divisible_by_three.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_greatest_sum_divisible_by_three.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

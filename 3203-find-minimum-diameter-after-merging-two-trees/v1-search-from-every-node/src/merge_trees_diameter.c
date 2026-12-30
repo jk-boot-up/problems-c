@@ -2,17 +2,18 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
 static void radius_and_diameter(int (*edges)[2], int edge_count, int *radius, int *diameter) {
     int n = edge_count + 1;
-    Vec *near = calloc((size_t)n, sizeof *near);
+    Vec *near = xcalloc((size_t)n, sizeof *near);
     for (int i = 0; i < edge_count; i++) {
         vec_push(&near[edges[i][0]], edges[i][1]);
         vec_push(&near[edges[i][1]], edges[i][0]);
     }
-    int (*queue)[3] = malloc((size_t)n * sizeof *queue); /* node, the node before it, distance */
+    int (*queue)[3] = xmalloc((size_t)n * sizeof *queue); /* node, the node before it, distance */
     *radius = n;
     *diameter = 0;
     for (int start = 0; start < n; start++) {

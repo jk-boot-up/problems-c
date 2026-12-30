@@ -31,6 +31,7 @@ The `k`-th pop is the answer.
 |------|----------|
 | `src/kth_smallest_in_matrix.h` | Interface, with who frees what |
 | `src/kth_smallest_in_matrix.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_kth_smallest_in_matrix.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -4,9 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
+
 bool is_scramble(const char *s1, const char *s2) {
     int n = (int)strlen(s1);
-    bool (*ok)[n][n] = calloc((size_t)(n + 1), sizeof *ok); /* ok[length][start in s1][start in s2] */
+    bool (*ok)[n][n] = xcalloc((size_t)(n + 1), sizeof *ok); /* ok[length][start in s1][start in s2] */
     for (int length = 1; length <= n; length++) {
         for (int i = 0; i + length <= n; i++) {
             for (int j = 0; j + length <= n; j++) {

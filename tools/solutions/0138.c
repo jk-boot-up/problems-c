@@ -16,7 +16,7 @@ static Node *copy_of(const HashMap *copies, const Node *node) {
 Node *copy_random_list(Node *head) {
     HashMap copies = {0}; /* address of a node -> address of its copy */
     for (Node *n = head; n; n = n->next) {
-        Node *copy = malloc(sizeof *copy);
+        Node *copy = xmalloc(sizeof *copy);
         copy->val = n->val;
         map_put(&copies, (long long)(intptr_t)n, (long long)(intptr_t)copy);
     }
@@ -32,7 +32,7 @@ Node *copy_random_list(Node *head) {
 //// v2
 Node *copy_random_list(Node *head) {
     for (Node *n = head; n; n = n->next->next) { /* A -> A' -> B -> B' */
-        Node *copy = malloc(sizeof *copy);
+        Node *copy = xmalloc(sizeof *copy);
         *copy = (Node){n->val, n->next, NULL};
         n->next = copy;
     }

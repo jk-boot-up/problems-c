@@ -2,9 +2,11 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int people_aware_of_secret(int n, int delay, int forget) {
     const int mod = 1000000007;
-    int *fresh = calloc((size_t)n + 1, sizeof *fresh); /* people who learn it on each day */
+    int *fresh = xcalloc((size_t)n + 1, sizeof *fresh); /* people who learn it on each day */
     long long know = 0;
     fresh[1] = 1;
     for (int day = 1; day <= n; day++) {

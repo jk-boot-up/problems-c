@@ -4,7 +4,7 @@ char *longest_dup_substring(const char *s);
 //// v1
 char *longest_dup_substring(const char *s) {
     int n = (int)strlen(s), best = 0, start = 0;
-    int *same = calloc((size_t)n + 1, sizeof *same); /* same[j]: equal letters from i and from j on */
+    int *same = xcalloc((size_t)n + 1, sizeof *same); /* same[j]: equal letters from i and from j on */
     for (int i = n - 1; i >= 0; i--) {
         for (int j = i + 1; j < n; j++) {
             same[j] = s[i] == s[j] ? same[j + 1] + 1 : 0;
@@ -27,7 +27,7 @@ static long long times(long long a, long long b) { return (long long)((Wide)a * 
 /* Returns a start from which the next length letters also occur earlier, or -1. */
 static int duplicate(const char *s, int n, int length) {
     HashMap last_start = {0};                             /* hash value -> last start with it */
-    int *previous = malloc((size_t)n * sizeof *previous); /* the start with the same hash value before, or -1 */
+    int *previous = xmalloc((size_t)n * sizeof *previous); /* the start with the same hash value before, or -1 */
     long long hash = 0, power = 1;
     int result = -1;
     for (int i = 0; i < length; i++) power = times(power, BASE);
@@ -50,7 +50,7 @@ static int duplicate(const char *s, int n, int length) {
 char *longest_dup_substring(const char *s) {
     int n = (int)strlen(s), lo = 0, hi = n - 1, start = 0;
     while (lo < hi) {
-        int length = (lo + hi + 1) / 2, at = duplicate(s, n, length);
+        int length = lo + (hi - lo + 1) / 2, at = duplicate(s, n, length);
         if (at < 0) {
             hi = length - 1;
         } else {

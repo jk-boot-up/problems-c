@@ -31,6 +31,7 @@ add `x` to the waiting counts.
 |------|----------|
 | `src/max_k_sum_pairs.h` | Interface, with who frees what |
 | `src/max_k_sum_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `tests/test_max_k_sum_pairs.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

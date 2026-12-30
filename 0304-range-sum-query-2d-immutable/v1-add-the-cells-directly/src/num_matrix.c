@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 struct NumMatrix {
@@ -10,7 +11,7 @@ struct NumMatrix {
 };
 
 NumMatrix *num_matrix_create(int m, int n, int matrix[m][n]) {
-    NumMatrix *a = malloc(sizeof *a);
+    NumMatrix *a = xmalloc(sizeof *a);
     *a = (NumMatrix){n, copy_ints(&matrix[0][0], m * n)};
     return a;
 }

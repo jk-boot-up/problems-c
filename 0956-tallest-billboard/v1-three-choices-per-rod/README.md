@@ -31,6 +31,7 @@ Weld rods together to two supports of equal height; not all rods must be used. R
 |------|----------|
 | `src/tallest_billboard.h` | Interface, with who frees what |
 | `src/tallest_billboard.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_tallest_billboard.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

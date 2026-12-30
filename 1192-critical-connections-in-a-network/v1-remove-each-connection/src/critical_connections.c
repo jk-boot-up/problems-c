@@ -4,16 +4,17 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 Vec2 critical_connections(int n, int (*connections)[2], int count) {
-    Vec *graph = calloc((size_t)n, sizeof *graph);
+    Vec *graph = xcalloc((size_t)n, sizeof *graph);
     for (int i = 0; i < count; i++) {
         vec_push(&graph[connections[i][0]], connections[i][1]);
         vec_push(&graph[connections[i][1]], connections[i][0]);
     }
-    bool *seen = malloc((size_t)n * sizeof *seen);
-    int *stack = malloc((size_t)n * sizeof *stack);
+    bool *seen = xmalloc((size_t)n * sizeof *seen);
+    int *stack = xmalloc((size_t)n * sizeof *stack);
     Vec2 critical = {0};
     for (int i = 0; i < count; i++) {
         int a = connections[i][0], b = connections[i][1], size = 0, reached = 1;

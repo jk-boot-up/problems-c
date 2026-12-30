@@ -240,6 +240,8 @@ Output: 5, nums = [0,1,2,3,4,_,_,_,_,_]</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 /* An unbalanced binary search tree would degrade on sorted input, so the set is a treap: random priorities balance it. */
 typedef struct Node {
     int val;
@@ -249,7 +251,7 @@ typedef struct Node {
 
 static Node *insert(Node *t, int val) {
     if (!t) {
-        t = calloc(1, sizeof *t);
+        t = xcalloc(1, sizeof *t);
         t-&gt;val = val;
         t-&gt;priority = rand();
     } else if (val &lt; t-&gt;val) {

@@ -30,6 +30,7 @@ For each day, return how many days you must wait for a **warmer** temperature (0
 |------|----------|
 | `src/daily_temperatures.h` | Interface, with who frees what |
 | `src/daily_temperatures.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_daily_temperatures.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

@@ -11,7 +11,7 @@ static int by_count(const void *a, const void *b) {
 StrVec top_k_frequent(char *const *words, int n, int k) {
     StrMap count = {0};
     for (int i = 0; i < n; i++) ++*smap_at(&count, words[i]);
-    MapEntry **unique = malloc((size_t)count.map.size * sizeof *unique);
+    MapEntry **unique = xmalloc((size_t)count.map.size * sizeof *unique);
     int size = 0;
     for (MapEntry *e = smap_next(&count, NULL); e; e = smap_next(&count, e)) unique[size++] = e;
     qsort(unique, (size_t)size, sizeof *unique, by_count);
@@ -50,13 +50,13 @@ static MapEntry *pop(MapEntry **heap, int size) {
 StrVec top_k_frequent(char *const *words, int n, int k) {
     StrMap count = {0};
     for (int i = 0; i < n; i++) ++*smap_at(&count, words[i]);
-    MapEntry **heap = malloc((size_t)(k + 1) * sizeof *heap);
+    MapEntry **heap = xmalloc((size_t)(k + 1) * sizeof *heap);
     int size = 0;
     for (MapEntry *e = smap_next(&count, NULL); e; e = smap_next(&count, e)) {
         push(heap, size++, e);
         if (size > k) pop(heap, size--);
     }
-    MapEntry **best = malloc((size_t)k * sizeof *best);
+    MapEntry **best = xmalloc((size_t)k * sizeof *best);
     for (int i = size - 1; i >= 0; i--) best[i] = pop(heap, i + 1); /* the weakest word goes to the end */
     StrVec out = {0};
     for (int i = 0; i < size; i++) strvec_push(&out, copy_str(best[i]->str));

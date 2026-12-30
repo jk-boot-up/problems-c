@@ -3,10 +3,11 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int maximum_amount(int m, int n, int coins[m][n]) {
-    int (*best)[3] = malloc(((size_t)n + 1) * sizeof *best); /* best[0]: border on the left */
+    int (*best)[3] = xmalloc(((size_t)n + 1) * sizeof *best); /* best[0]: border on the left */
     for (int c = 0; c <= n; c++) {
         for (int k = 0; k < 3; k++) best[c][k] = c == 1 ? 0 : INT_MIN / 2; /* the first cell needs a predecessor */
     }

@@ -33,6 +33,7 @@ the answer is `max(tasks.length, (maxCount - 1) * (n + 1) + tied)`.
 |------|----------|
 | `src/task_scheduler.h` | Interface, with who frees what |
 | `src/task_scheduler.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_task_scheduler.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

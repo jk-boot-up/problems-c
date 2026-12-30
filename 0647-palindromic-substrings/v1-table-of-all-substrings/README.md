@@ -29,6 +29,7 @@ Return how many substrings of `s` are palindromes (substrings at different posit
 |------|----------|
 | `src/palindromic_substrings.h` | Interface, with who frees what |
 | `src/palindromic_substrings.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_palindromic_substrings.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

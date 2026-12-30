@@ -33,6 +33,7 @@ min-heap, with a `HashMap` to prevent duplicates. `popSmallest` takes from the h
 |------|----------|
 | `src/smallest_infinite_set.h` | Interface, with who frees what |
 | `src/smallest_infinite_set.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/hash_map.h` | Hash table written from scratch: buckets, chaining, resizing |
 | `src/heap.h` | Binary heap written from scratch |
 | `tests/test_smallest_infinite_set.c` | Tests |

@@ -3,10 +3,11 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 static bool survives(int m, int n, int dungeon[m][n], int start) {
-    int *health = calloc((size_t)n, sizeof *health); /* most health in each room of a row; 0 = no way */
+    int *health = xcalloc((size_t)n, sizeof *health); /* most health in each room of a row; 0 = no way */
     for (int r = 0; r < m; r++) {
         for (int c = 0; c < n; c++) {
             int before = r == 0 && c == 0 ? start : imax(health[c], c > 0 ? health[c - 1] : 0);

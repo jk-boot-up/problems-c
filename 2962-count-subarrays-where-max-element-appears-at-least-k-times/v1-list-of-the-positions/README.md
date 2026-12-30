@@ -30,6 +30,7 @@ Return the number of subarrays that contain the maximum of the whole array at le
 |------|----------|
 | `src/maximum_at_least_k.h` | Interface, with who frees what |
 | `src/maximum_at_least_k.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_maximum_at_least_k.c` | Tests |

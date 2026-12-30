@@ -19,12 +19,12 @@ struct UndergroundSystem {
     int len, cap;
 };
 
-UndergroundSystem *underground_system_create(void) { return calloc(1, sizeof(UndergroundSystem)); }
+UndergroundSystem *underground_system_create(void) { return xcalloc(1, sizeof(UndergroundSystem)); }
 
 void underground_system_check_in(UndergroundSystem *u, int id, const char *station, int t) {
     if (u->len == u->cap) {
         u->cap = 2 * u->cap + 8;
-        u->trips = realloc(u->trips, (size_t)u->cap * sizeof *u->trips);
+        u->trips = xrealloc(u->trips, (size_t)u->cap * sizeof *u->trips);
     }
     u->trips[u->len++] = (Trip){.id = id, .begin = t, .from = copy_str(station)};
 }
@@ -75,10 +75,10 @@ static char *pair_key(const char *from, const char *to) {
     return sb_take(&key);
 }
 
-UndergroundSystem *underground_system_create(void) { return calloc(1, sizeof(UndergroundSystem)); }
+UndergroundSystem *underground_system_create(void) { return xcalloc(1, sizeof(UndergroundSystem)); }
 
 void underground_system_check_in(UndergroundSystem *u, int id, const char *station, int t) {
-    CheckIn *in = malloc(sizeof *in);
+    CheckIn *in = xmalloc(sizeof *in);
     *in = (CheckIn){copy_str(station), t};
     map_put(&u->open, id, (intptr_t)in);
 }

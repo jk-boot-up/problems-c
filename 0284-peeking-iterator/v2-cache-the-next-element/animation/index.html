@@ -239,6 +239,8 @@ next() → 1, peek() → 2, next() → 2, next() → 3, hasNext() → false</cod
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 struct PeekingIterator {
     Iterator inner;
     int ahead;
@@ -251,7 +253,7 @@ static void advance(PeekingIterator *it) {
 }
 
 PeekingIterator *peeking_iterator_create(Iterator inner) {
-    PeekingIterator *it = calloc(1, sizeof *it);
+    PeekingIterator *it = xcalloc(1, sizeof *it);
     it-&gt;inner = inner;
     advance(it);
     return it;

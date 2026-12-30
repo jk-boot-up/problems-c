@@ -6,8 +6,8 @@
 Vec process_queries(int c, int (*connections)[2], int m, int (*queries)[2], int count);
 //// v1
 static int smallest_running(const Vec *near, int c, const bool *off, int start) {
-    bool *seen = calloc((size_t)c + 1, sizeof *seen);
-    int *queue = malloc((size_t)c * sizeof *queue), head = 0, tail = 0, best = -1;
+    bool *seen = xcalloc((size_t)c + 1, sizeof *seen);
+    int *queue = xmalloc((size_t)c * sizeof *queue), head = 0, tail = 0, best = -1;
     queue[tail++] = start;
     seen[start] = true;
     while (head < tail) {
@@ -26,12 +26,12 @@ static int smallest_running(const Vec *near, int c, const bool *off, int start) 
 }
 
 Vec process_queries(int c, int (*connections)[2], int m, int (*queries)[2], int count) {
-    Vec *near = calloc((size_t)c + 1, sizeof *near), answers = {0};
+    Vec *near = xcalloc((size_t)c + 1, sizeof *near), answers = {0};
     for (int i = 0; i < m; i++) {
         vec_push(&near[connections[i][0]], connections[i][1]);
         vec_push(&near[connections[i][1]], connections[i][0]);
     }
-    bool *off = calloc((size_t)c + 1, sizeof *off);
+    bool *off = xcalloc((size_t)c + 1, sizeof *off);
     for (int q = 0; q < count; q++) {
         int x = queries[q][1];
         if (queries[q][0] == 2) off[x] = true;
@@ -50,9 +50,9 @@ static int find(int *parent, int x) {
 
 Vec process_queries(int c, int (*connections)[2], int m, int (*queries)[2], int count) {
     size_t size = (size_t)c + 1;
-    int *parent = malloc(size * sizeof *parent), *next = calloc(size, sizeof *next);
-    Vec *members = calloc(size, sizeof *members), answers = {0}; /* the stations of each grid in ascending order */
-    bool *off = calloc(size, sizeof *off);
+    int *parent = xmalloc(size * sizeof *parent), *next = xcalloc(size, sizeof *next);
+    Vec *members = xcalloc(size, sizeof *members), answers = {0}; /* the stations of each grid in ascending order */
+    bool *off = xcalloc(size, sizeof *off);
     for (int i = 0; i <= c; i++) parent[i] = i;
     for (int i = 0; i < m; i++) parent[find(parent, connections[i][0])] = find(parent, connections[i][1]);
     for (int i = 1; i <= c; i++) vec_push(&members[find(parent, i)], i);

@@ -31,6 +31,7 @@ One operation changes a `0` to `1` or vice versa. Return the smallest number of 
 |------|----------|
 | `src/alternating_binary_string.h` | Interface, with who frees what |
 | `src/alternating_binary_string.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_alternating_binary_string.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

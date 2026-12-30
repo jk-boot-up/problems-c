@@ -34,6 +34,7 @@ list [1,2,3]: getRandom() returns 1, 2 or 3, each with probability 1/3
 |------|----------|
 | `src/linked_list_random_node.h` | Interface, with who frees what |
 | `src/linked_list_random_node.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_linked_list_random_node.c` | Tests |

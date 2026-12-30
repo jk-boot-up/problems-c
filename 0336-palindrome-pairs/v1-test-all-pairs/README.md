@@ -31,6 +31,7 @@ Return all pairs `[i, j]`, `i != j`, for which `words[i] + words[j]` is a palind
 |------|----------|
 | `src/palindrome_pairs.h` | Interface, with who frees what |
 | `src/palindrome_pairs.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_palindrome_pairs.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

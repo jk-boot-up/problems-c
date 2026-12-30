@@ -238,10 +238,11 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int special_array(const int *nums, int n) {
-    int *count = calloc((size_t)n + 1, sizeof *count), at_least = 0, found = -1;
+    int *count = xcalloc((size_t)n + 1, sizeof *count), at_least = 0, found = -1;
     for (int i = 0; i &lt; n; i++) count[imin(nums[i], n)]++;
     for (int x = n; x &gt; 0 &amp;&amp; found &lt; 0; x--) {
         at_least += count[x];

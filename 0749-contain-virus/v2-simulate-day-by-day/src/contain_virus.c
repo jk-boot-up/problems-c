@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -39,8 +40,8 @@ static void explore(Search *s, int r, int c, int id, Region *region) {
 
 int contain_virus(int m, int n, int is_infected[m][n]) {
     size_t size = (size_t)m * (size_t)n;
-    Search s = {m, n, copy_ints(is_infected[0], m * n), malloc(size * sizeof(bool)), malloc(size * sizeof(int))};
-    Region *regions = malloc(size * sizeof *regions);
+    Search s = {m, n, copy_ints(is_infected[0], m * n), xmalloc(size * sizeof(bool)), xmalloc(size * sizeof(int))};
+    Region *regions = xmalloc(size * sizeof *regions);
     int total = 0;
     bool spreads = true;
     while (spreads) {

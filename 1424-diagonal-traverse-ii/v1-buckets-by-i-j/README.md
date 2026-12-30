@@ -33,6 +33,7 @@ Only existing cells are touched, which matters for very jagged input.
 |------|----------|
 | `src/diagonal_traverse_ii.h` | Interface, with who frees what |
 | `src/diagonal_traverse_ii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_diagonal_traverse_ii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

@@ -237,10 +237,12 @@ n = 4, sick = [1]   → 3</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 #define MOD 1000000007
 
 int number_of_sequence(int n, const int *sick, int m) {
-    long long *choose = calloc((size_t)n + 1, sizeof *choose), ways = 1; /* one row of Pascal&#x27;s triangle */
+    long long *choose = xcalloc((size_t)n + 1, sizeof *choose), ways = 1; /* one row of Pascal&#x27;s triangle */
     int row = 0;
     choose[0] = 1;
     for (int i = 0; i &lt;= m; i++) {

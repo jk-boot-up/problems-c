@@ -10,7 +10,7 @@ typedef struct {
 
 /* Reads a number in base 2; the words array has room for `room` words. */
 static Big parse(const char *s, int room) {
-    Big b = {calloc((size_t)room, sizeof(uint32_t)), 0};
+    Big b = {xcalloc((size_t)room, sizeof(uint32_t)), 0};
     for (; *s; s++) { /* number = number * 2 + digit */
         uint32_t carry = (uint32_t)(*s - '0');
         for (int i = 0; i < b.len; i++) {
@@ -44,7 +44,7 @@ char *add_binary(const char *a, const char *b) {
 //// v2
 char *add_binary(const char *a, const char *b) {
     int i = (int)strlen(a), j = (int)strlen(b), k = imax(i, j) + 1, carry = 0;
-    char *sum = malloc((size_t)k + 1);
+    char *sum = xmalloc((size_t)k + 1);
     sum[k] = '\0';
     while (i > 0 || j > 0 || carry > 0) {
         if (i > 0) carry += a[--i] - '0';

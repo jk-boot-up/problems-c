@@ -2,13 +2,14 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "vec.h"
 
 struct StockSpanner {
     Vec prices;
 };
 
-StockSpanner *stock_spanner_create(void) { return calloc(1, sizeof(StockSpanner)); }
+StockSpanner *stock_spanner_create(void) { return xcalloc(1, sizeof(StockSpanner)); }
 
 int stock_spanner_next(StockSpanner *s, int price) {
     vec_push(&s->prices, price);

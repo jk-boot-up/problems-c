@@ -31,6 +31,7 @@ withdraw(550) → [0,1,0,0,1]
 |------|----------|
 | `src/atm.h` | Interface, with who frees what |
 | `src/atm.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_atm.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

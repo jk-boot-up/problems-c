@@ -43,7 +43,7 @@ static void add(Vec *best, int sum) {
 }
 
 Vec get_biggest_three(int m, int n, int grid[m][n]) {
-    int (*down)[n + 2] = calloc((size_t)m + 1, sizeof *down), (*up)[n + 2] = calloc((size_t)m + 1, sizeof *up);
+    int (*down)[n + 2] = xcalloc((size_t)m + 1, sizeof *down), (*up)[n + 2] = xcalloc((size_t)m + 1, sizeof *up);
     for (int r = 1; r <= m; r++) {
         for (int c = 1; c <= n; c++) {
             down[r][c] = down[r - 1][c - 1] + grid[r - 1][c - 1];

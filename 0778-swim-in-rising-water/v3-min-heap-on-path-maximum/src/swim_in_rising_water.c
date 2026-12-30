@@ -3,13 +3,14 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "heap.h"
 #include "util.h"
 
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int swim_in_water(int n, int grid[n][n]) {
-    bool *seen = calloc((size_t)(n * n), sizeof *seen);
+    bool *seen = xcalloc((size_t)(n * n), sizeof *seen);
     Heap heap = {0}; /* highest cell on the way -> the cell reached, as r * n + c */
     heap_push(&heap, grid[0][0], 0, 0);
     seen[0] = true;

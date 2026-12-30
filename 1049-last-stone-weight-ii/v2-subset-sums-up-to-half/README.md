@@ -30,6 +30,7 @@ Smash two stones: equal ones vanish, otherwise a stone with the difference remai
 |------|----------|
 | `src/last_stone_weight.h` | Interface, with who frees what |
 | `src/last_stone_weight.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_last_stone_weight.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

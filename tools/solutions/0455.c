@@ -3,7 +3,7 @@
 int find_content_children(const int *g, int children, const int *s, int cookies);
 //// v1
 int find_content_children(const int *g, int children, const int *s, int cookies) {
-    bool *used = calloc((size_t)cookies + 1, sizeof *used);
+    bool *used = xcalloc((size_t)cookies + 1, sizeof *used);
     int content = 0;
     for (int i = 0; i < children; i++) {
         int best = -1;

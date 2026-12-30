@@ -6,7 +6,7 @@
 double new_21_game(int n, int k, int max_pts);
 //// v1
 double new_21_game(int n, int k, int max_pts) {
-    double *win = calloc((size_t)(k + max_pts), sizeof *win); /* probability of a good end from each number of points */
+    double *win = xcalloc((size_t)(k + max_pts), sizeof *win); /* probability of a good end from each number of points */
     for (int p = k; p < k + max_pts; p++) win[p] = p <= n;
     for (int p = k - 1; p >= 0; p--) {
         for (int draw = 1; draw <= max_pts; draw++) win[p] += win[p + draw];
@@ -19,7 +19,7 @@ double new_21_game(int n, int k, int max_pts) {
 //// v2
 double new_21_game(int n, int k, int max_pts) {
     if (k == 0) return 1;
-    double *reach = malloc(((size_t)n + 1) * sizeof *reach), window = 1, result = 0;
+    double *reach = xmalloc(((size_t)n + 1) * sizeof *reach), window = 1, result = 0;
     reach[0] = 1;
     for (int i = 1; i <= n; i++) {
         reach[i] = window / max_pts;

@@ -29,6 +29,7 @@ A biker starts at altitude 0; `gain[i]` is the change from point `i` to point `i
 |------|----------|
 | `src/highest_altitude.h` | Interface, with who frees what |
 | `src/highest_altitude.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_highest_altitude.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

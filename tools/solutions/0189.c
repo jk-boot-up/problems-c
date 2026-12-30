@@ -3,7 +3,7 @@
 void rotate(int *nums, int n, int k);
 //// v1
 void rotate(int *nums, int n, int k) {
-    int *rotated = malloc((size_t)n * sizeof *rotated);
+    int *rotated = xmalloc((size_t)n * sizeof *rotated);
     for (int i = 0; i < n; i++) {
         rotated[(i + k) % n] = nums[i];
     }

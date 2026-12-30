@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -12,7 +13,7 @@ struct KthLargest {
 };
 
 KthLargest *kth_largest_create(int k, const int *nums, int n) {
-    KthLargest *s = malloc(sizeof *s);
+    KthLargest *s = xmalloc(sizeof *s);
     *s = (KthLargest){k, vec_copy(nums, n)};
     sort_ints(s->sorted.data, n);
     return s;

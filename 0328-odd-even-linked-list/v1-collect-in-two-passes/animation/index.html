@@ -237,11 +237,12 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;list_node.h&quot;
 
 ListNode *odd_even_list(ListNode *head) {
     int n = list_length(head), k = 0;
-    ListNode **nodes = malloc((size_t)n * sizeof *nodes);
+    ListNode **nodes = xmalloc((size_t)n * sizeof *nodes);
     for (ListNode *node = head; node; node = node-&gt;next) nodes[k++] = node;
     ListNode dummy = {0, NULL}, *tail = &amp;dummy;
     for (int start = 0; start &lt; 2; start++) {

@@ -238,11 +238,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdbool.h&gt;
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 bool can_partition_k_subsets(const int *nums, int n, int k) {
     int sum = 0, all = (1 &lt;&lt; n) - 1;
     for (int i = 0; i &lt; n; i++) sum += nums[i];
     if (sum % k != 0) return false;
-    int target = sum / k, *fill = malloc(((size_t)all + 1) * sizeof *fill); /* sum in the open group, or -1 */
+    int target = sum / k, *fill = xmalloc(((size_t)all + 1) * sizeof *fill); /* sum in the open group, or -1 */
     for (int mask = 0; mask &lt;= all; mask++) fill[mask] = mask == 0 ? 0 : -1;
     for (int mask = 0; mask &lt; all; mask++) {
         if (fill[mask] &lt; 0) continue;

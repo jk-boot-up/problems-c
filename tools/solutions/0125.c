@@ -4,7 +4,7 @@ bool is_palindrome(const char *s);
 //// v1
 bool is_palindrome(const char *s) {
     int n = 0;
-    char *clean = malloc(strlen(s) + 1), *reversed = malloc(strlen(s) + 1);
+    char *clean = xmalloc(strlen(s) + 1), *reversed = xmalloc(strlen(s) + 1);
     for (; *s; s++) {
         if (isalnum((unsigned char)*s)) clean[n++] = (char)tolower((unsigned char)*s);
     }

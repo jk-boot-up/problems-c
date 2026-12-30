@@ -3,8 +3,10 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 int num_of_unplaced_fruits(const int *fruits, const int *baskets, int n) {
-    bool *used = calloc((size_t)n, sizeof *used);
+    bool *used = xcalloc((size_t)n, sizeof *used);
     int unplaced = 0;
     for (int f = 0; f < n; f++) {
         int b = 0;

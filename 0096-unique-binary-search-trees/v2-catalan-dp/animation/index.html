@@ -236,8 +236,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
+
 int num_trees(int n) {
-    int *g = calloc((size_t)n + 1, sizeof *g);
+    int *g = xcalloc((size_t)n + 1, sizeof *g);
     g[0] = 1;
     for (int k = 1; k &lt;= n; k++) {
         for (int root = 1; root &lt;= k; root++) g[k] += g[root - 1] * g[k - root];

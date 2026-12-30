@@ -31,6 +31,7 @@ head = [4,5,1,9], node = 1 → [4,5,9]
 |------|----------|
 | `src/delete_node.h` | Interface, with who frees what |
 | `src/delete_node.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/list_node.h` | Linked list node and helpers |
 | `tests/test_delete_node.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

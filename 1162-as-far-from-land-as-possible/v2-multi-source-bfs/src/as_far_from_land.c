@@ -3,10 +3,12 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static const int DIRS[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 int max_distance(int n, int grid[n][n]) {
-    int *dist = malloc((size_t)(n * n) * sizeof *dist), *queue = malloc((size_t)(n * n) * sizeof *queue);
+    int *dist = xmalloc((size_t)(n * n) * sizeof *dist), *queue = xmalloc((size_t)(n * n) * sizeof *queue);
     int head = 0, tail = 0, best = 0;
     for (int i = 0; i < n * n; i++) {
         bool land = grid[i / n][i % n] == 1;

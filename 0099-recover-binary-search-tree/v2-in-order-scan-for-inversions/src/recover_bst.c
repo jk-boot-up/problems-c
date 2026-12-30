@@ -2,11 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "tree_node.h"
 #include "util.h"
 
 void recover_tree(TreeNode *root) {
-    TreeNode **stack = malloc((size_t)tree_size(root) * sizeof *stack);
+    TreeNode **stack = xmalloc((size_t)tree_size(root) * sizeof *stack);
     TreeNode *first = NULL, *second = NULL, *before = NULL, *cur = root;
     int size = 0;
     while (cur || size > 0) {

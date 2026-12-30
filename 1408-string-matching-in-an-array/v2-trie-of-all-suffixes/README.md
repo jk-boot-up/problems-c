@@ -31,6 +31,7 @@ Return all strings in `words` that are a substring of another word, in any order
 |------|----------|
 | `src/words_in_words.h` | Interface, with who frees what |
 | `src/words_in_words.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_words_in_words.c` | Tests |

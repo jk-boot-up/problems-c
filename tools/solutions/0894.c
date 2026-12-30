@@ -15,13 +15,13 @@ static void release(TreeNode **trees, int count) {
 }
 
 TreeNode **all_possible_fbt(int n, int *count) {
-    TreeNode **trees = malloc(sizeof *trees);
+    TreeNode **trees = xmalloc(sizeof *trees);
     *count = 0;
     if (n == 1) trees[(*count)++] = tree_node(0, NULL, NULL);
     for (int left = 1; left < n - 1 && n % 2 == 1; left += 2) {
         int l_count, r_count;
         TreeNode **l = all_possible_fbt(left, &l_count), **r = all_possible_fbt(n - 1 - left, &r_count);
-        trees = realloc(trees, (size_t)(*count + l_count * r_count) * sizeof *trees);
+        trees = xrealloc(trees, (size_t)(*count + l_count * r_count) * sizeof *trees);
         for (int i = 0; i < l_count; i++) {
             for (int j = 0; j < r_count; j++) trees[(*count)++] = tree_node(0, copy_tree(l[i]), copy_tree(r[j]));
         }
@@ -37,16 +37,16 @@ static TreeNode *copy_tree(const TreeNode *t) {
 
 TreeNode **all_possible_fbt(int n, int *count) {
     *count = 0;
-    if (n % 2 == 0) return malloc(sizeof(TreeNode *));
+    if (n % 2 == 0) return xmalloc(sizeof(TreeNode *));
     int last = n / 2; /* index k holds the trees with 2k + 1 nodes */
-    TreeNode ***by_size = malloc(((size_t)last + 1) * sizeof *by_size);
-    int *counts = calloc((size_t)last + 1, sizeof *counts);
-    by_size[0] = malloc(sizeof **by_size);
+    TreeNode ***by_size = xmalloc(((size_t)last + 1) * sizeof *by_size);
+    int *counts = xcalloc((size_t)last + 1, sizeof *counts);
+    by_size[0] = xmalloc(sizeof **by_size);
     by_size[0][counts[0]++] = tree_node(0, NULL, NULL);
     for (int k = 1; k <= last; k++) {
         int total = 0, size = 0;
         for (int left = 0; left < k; left++) total += counts[left] * counts[k - 1 - left];
-        by_size[k] = malloc((size_t)total * sizeof **by_size);
+        by_size[k] = xmalloc((size_t)total * sizeof **by_size);
         for (int left = 0; left < k; left++) {
             int right = k - 1 - left;
             for (int i = 0; i < counts[left]; i++) {

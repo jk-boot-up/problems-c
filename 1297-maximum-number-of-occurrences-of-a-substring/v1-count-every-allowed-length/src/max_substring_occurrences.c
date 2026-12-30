@@ -2,12 +2,13 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "hash_map.h"
 #include "util.h"
 
 int max_freq(const char *s, int max_letters, int min_size, int max_size) {
     StrMap seen = {0};
-    char *text = malloc((size_t)max_size + 1);
+    char *text = xmalloc((size_t)max_size + 1);
     int best = 0;
     for (; *s; s++) {
         int letters = 0; /* one bit per letter */

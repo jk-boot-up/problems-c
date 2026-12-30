@@ -3,11 +3,12 @@
 #include <math.h>
 #include <stdlib.h>
 
+#include "alloc.h"
 #include "util.h"
 
 int visible_points(int (*points)[2], int n, int angle, int x, int y) {
     const double pi = acos(-1);
-    double *direction = malloc((size_t)n * sizeof *direction); /* in degrees */
+    double *direction = xmalloc((size_t)n * sizeof *direction); /* in degrees */
     int size = 0, best = 0;
     for (int i = 0; i < n; i++) {
         int dx = points[i][0] - x, dy = points[i][1] - y;

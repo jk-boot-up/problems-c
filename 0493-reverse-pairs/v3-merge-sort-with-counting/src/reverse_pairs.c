@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 
 /* Sorts a[from] to a[to - 1] and returns the pairs in it. */
@@ -20,7 +21,7 @@ static int sort(int *a, int *buffer, int from, int to) {
 }
 
 int reverse_pairs(const int *nums, int n) {
-    int *a = copy_ints(nums, n), *buffer = malloc((size_t)n * sizeof *buffer);
+    int *a = copy_ints(nums, n), *buffer = xmalloc((size_t)n * sizeof *buffer);
     int pairs = sort(a, buffer, 0, n);
     free(a);
     free(buffer);

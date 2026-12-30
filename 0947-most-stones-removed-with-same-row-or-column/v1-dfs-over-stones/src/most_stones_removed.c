@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
+#include "alloc.h"
+
 static void visit(int (*stones)[2], int n, int i, bool *seen) {
     seen[i] = true;
     for (int j = 0; j < n; j++) {
@@ -12,7 +14,7 @@ static void visit(int (*stones)[2], int n, int i, bool *seen) {
 }
 
 int remove_stones(int (*stones)[2], int n) {
-    bool *seen = calloc((size_t)n, sizeof *seen);
+    bool *seen = xcalloc((size_t)n, sizeof *seen);
     int groups = 0;
     for (int i = 0; i < n; i++) {
         if (seen[i]) continue;

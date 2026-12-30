@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "alloc.h"
 #include "util.h"
 #include "vec.h"
 
@@ -17,7 +18,7 @@ static int fill(int n, int g[n][n], int r, int c, int id) {
 }
 
 int largest_island(int n, int grid[n][n]) {
-    int (*g)[n] = malloc((size_t)n * sizeof *g), best = 0;
+    int (*g)[n] = xmalloc((size_t)n * sizeof *g), best = 0;
     Vec size = {0}; /* of each island; the numbers start at 2 */
     memcpy(g, grid, (size_t)n * sizeof *g);
     vec_push(&size, 0);

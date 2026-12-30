@@ -31,6 +31,7 @@ A frog starts in lane 2 of a road with three lanes and moves from point 0 to `n`
 |------|----------|
 | `src/min_sideway_jumps.h` | Interface, with who frees what |
 | `src/min_sideway_jumps.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_sideway_jumps.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

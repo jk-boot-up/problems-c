@@ -32,6 +32,7 @@ the answer if all `n` nodes were settled.
 |------|----------|
 | `src/network_delay_time.h` | Interface, with who frees what |
 | `src/network_delay_time.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/vec.h` | Growable array and string buffer |
 | `tests/test_network_delay_time.c` | Tests |

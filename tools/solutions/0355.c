@@ -19,7 +19,7 @@ static long long pair(int follower_id, int followee_id) {
     return (long long)follower_id << 32 | followee_id;
 }
 
-Twitter *twitter_create(void) { return calloc(1, sizeof(Twitter)); }
+Twitter *twitter_create(void) { return xcalloc(1, sizeof(Twitter)); }
 
 void twitter_post_tweet(Twitter *t, int user_id, int tweet_id) {
     vec_push(&t->users, user_id);
@@ -60,12 +60,12 @@ struct Twitter {
     int clock;
 };
 
-Twitter *twitter_create(void) { return calloc(1, sizeof(Twitter)); }
+Twitter *twitter_create(void) { return xcalloc(1, sizeof(Twitter)); }
 
 static User *user_of(Twitter *t, int id) {
     User *user = (User *)(intptr_t)map_get(&t->users, id, 0);
     if (!user) {
-        user = calloc(1, sizeof *user);
+        user = xcalloc(1, sizeof *user);
         map_put(&t->users, id, (long long)(intptr_t)user);
     }
     return user;

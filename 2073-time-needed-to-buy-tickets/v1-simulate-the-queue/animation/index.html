@@ -237,10 +237,11 @@ tickets = [5,1,1,1], k = 0 → 8</code></pre>
 
 #include &lt;stdlib.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;util.h&quot;
 
 int time_required_to_buy(const int *tickets, int n, int k) {
-    int *left = copy_ints(tickets, n), *queue = malloc((size_t)n * sizeof *queue); /* a ring of at most n people */
+    int *left = copy_ints(tickets, n), *queue = xmalloc((size_t)n * sizeof *queue); /* a ring of at most n people */
     int head = 0, size = n, time = 0;
     for (int i = 0; i &lt; n; i++) queue[i] = i;
     while (left[k] &gt; 0) {

@@ -2,10 +2,12 @@
 
 #include <stdlib.h>
 
+#include "alloc.h"
+
 void max_sum_of_three_subarrays(const int *nums, int n, int k, int out[3]) {
     int w = n - k + 1, sum = 0, most = 0; /* w: number of windows */
-    int *sums = malloc((size_t)w * sizeof *sums);
-    int *left = calloc((size_t)w, sizeof *left), *right = malloc((size_t)w * sizeof *right); /* best window up to / from i */
+    int *sums = xmalloc((size_t)w * sizeof *sums);
+    int *left = xcalloc((size_t)w, sizeof *left), *right = xmalloc((size_t)w * sizeof *right); /* best window up to / from i */
     for (int i = 0; i < n; i++) {
         sum += nums[i];
         if (i >= k) sum -= nums[i - k];

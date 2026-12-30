@@ -239,6 +239,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;stdlib.h&gt;
 #include &lt;string.h&gt;
 
+#include &quot;alloc.h&quot;
 #include &quot;hash_map.h&quot;
 #include &quot;util.h&quot;
 #include &quot;vec.h&quot;
@@ -271,13 +272,13 @@ static MapEntry *pop(MapEntry **heap, int size) {
 StrVec top_k_frequent(char *const *words, int n, int k) {
     StrMap count = {0};
     for (int i = 0; i &lt; n; i++) ++*smap_at(&amp;count, words[i]);
-    MapEntry **heap = malloc((size_t)(k + 1) * sizeof *heap);
+    MapEntry **heap = xmalloc((size_t)(k + 1) * sizeof *heap);
     int size = 0;
     for (MapEntry *e = smap_next(&amp;count, NULL); e; e = smap_next(&amp;count, e)) {
         push(heap, size++, e);
         if (size &gt; k) pop(heap, size--);
     }
-    MapEntry **best = malloc((size_t)k * sizeof *best);
+    MapEntry **best = xmalloc((size_t)k * sizeof *best);
     for (int i = size - 1; i &gt;= 0; i--) best[i] = pop(heap, i + 1); /* the weakest word goes to the end */
     StrVec out = {0};
     for (int i = 0; i &lt; size; i++) strvec_push(&amp;out, copy_str(best[i]-&gt;str));

@@ -34,6 +34,7 @@ sum is too big, and record the length when the sum is exactly right.
 |------|----------|
 | `src/min_operations_reduce_x.h` | Interface, with who frees what |
 | `src/min_operations_reduce_x.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_min_operations_reduce_x.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |

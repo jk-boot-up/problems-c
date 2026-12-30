@@ -31,6 +31,7 @@ unvisited neighbours with cost `max(current, elevation)`. The first time the tar
 |------|----------|
 | `src/swim_in_rising_water.h` | Interface, with who frees what |
 | `src/swim_in_rising_water.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `src/heap.h` | Binary heap written from scratch |
 | `src/util.h` | Small helpers: min / max, comparators, copies |
 | `tests/test_swim_in_rising_water.c` | Tests |

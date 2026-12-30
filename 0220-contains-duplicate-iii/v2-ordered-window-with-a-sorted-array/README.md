@@ -32,6 +32,7 @@ candidate that is not too small; if it is also at most `v + valueDiff`, return `
 |------|----------|
 | `src/contains_duplicate_iii.h` | Interface, with who frees what |
 | `src/contains_duplicate_iii.c` | Solution |
+| `src/alloc.h` | Memory allocation that stops the program when memory runs out |
 | `tests/test_contains_duplicate_iii.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |

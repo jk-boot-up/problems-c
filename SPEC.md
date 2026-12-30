@@ -30,7 +30,7 @@ The voice picked in the player is remembered.
 
 `index.html` (searchable) and `README.md` list every problem, version and animation in the best order for learning.
 
-In `index.html`, the problem titles and the version names open the animation player directly; separate "code" links open the project. All of them open in a new tab.
+In `index.html`, the problem titles and the version names open the animation player directly; separate "code" links open the project, and "how to run" links open the run guide of the version. All of them open in a new tab.
 
 ## 5. How to run each project
 

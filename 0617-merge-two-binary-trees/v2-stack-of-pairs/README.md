@@ -33,8 +33,11 @@ root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7] → [3,4,5,5,4,null,7]
 | `tests/test_merge_two_binary_trees.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |
+| `HOW_TO_RUN.md`, `.html`, `.pdf` | How to run this project, step by step |
 
 ## Build and test
+
+Step-by-step guide: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
 
 This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
 

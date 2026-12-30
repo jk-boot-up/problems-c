@@ -34,8 +34,11 @@ The string lists the nodes of a binary tree in preorder; each value has as many 
 | `tests/test_recover_tree.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |
+| `HOW_TO_RUN.md`, `.html`, `.pdf` | How to run this project, step by step |
 
 ## Build and test
+
+Step-by-step guide: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
 
 This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
 

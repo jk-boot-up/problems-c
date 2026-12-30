@@ -9,6 +9,7 @@ Every solution approach is its own standalone project:
 ├── README.md                      problem statement and an index of the approaches
 ├── v1-brute-force/                standalone project: simplest approach
 │   ├── README.md                  problem statement + this approach
+│   ├── HOW_TO_RUN.md, .html, .pdf  how to run this project, step by step
 │   ├── Makefile
 │   ├── src/                       C solution, and the helpers it uses
 │   ├── tests/                     tests, with a tiny test framework
@@ -31,6 +32,8 @@ Open [`index.html`](index.html) in a browser for a searchable index of every pro
 ## Build and test
 
 **Step-by-step guide for every project and version:** [HTML](RUNNING.html) · [PDF](RUNNING.pdf) · [Markdown](RUNNING.md)
+
+Every version also has its own guide in the same three formats, `HOW_TO_RUN`, with its exact commands and the output to expect.
 
 ```bash
 cd 0001-two-sum/v2-one-pass-hash-map && make test   # one standalone project

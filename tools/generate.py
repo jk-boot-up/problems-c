@@ -14,8 +14,12 @@ import shutil
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
+sys.path.insert(0, str(TOOLS))
+import guide_format  # noqa: E402
+import run_guide  # noqa: E402
 MAX_VARIANTS = 5
 STAGES = json.loads((TOOLS / "content" / "stages.json").read_text(encoding="utf-8"))
 STAGE_OF = {t: i for i, (_, _, ts) in enumerate(STAGES) for t in ts}
@@ -127,7 +131,7 @@ def dir_name(p):
 
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text.strip("\n") + "\n", encoding="utf-8")
+    path.write_bytes(text if isinstance(text, bytes) else (text.strip("\n") + "\n").encode("utf-8"))
 
 
 def inline_md(t):
@@ -360,7 +364,8 @@ def problem_readme(p):
 ## Solutions
 
 {"Each folder below is a separate, self-contained C project, ordered from the simplest idea to the most efficient one." if many else "The folder below is a self-contained C project."}
-Open any of them on its own: it has its own Makefile, README, tests and animation.
+Open any of them on its own: it has its own Makefile, README, tests and animation, and a step-by-step guide on how to
+run it (`HOW_TO_RUN.md`, `.html` and `.pdf`).
 
 {variants_table(p)}
 """
@@ -393,8 +398,11 @@ def variant_readme(p, v, helpers):
 {rows}| `tests/test_{p['file']}.c` | Tests |
 | `tests/test.h`, `tests/mem_check.h` | Tiny test framework and leak check |
 | `animation/index.html` | Animated walkthrough with spoken narration |
+| `HOW_TO_RUN.md`, `.html`, `.pdf` | How to run this project, step by step |
 
 ## Build and test
+
+Step-by-step guide: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
 
 This folder is a standalone project. It needs only `make` and a C11 compiler (GCC or Clang).
 
@@ -436,6 +444,8 @@ def generate_problem(p):
         write(vd / ".gitignore", "build/")
         write(vd / "README.md", variant_readme(p, v, helpers))
         write(vd / "animation/index.html", animation_html(p, p["variants"], v, source))
+        for name, text in guide_format.files(run_guide.variant_guide(p, v, dir_name(p))).items():
+            write(vd / name, text)
     write(d / "README.md", problem_readme(p))
 
 
@@ -513,6 +523,7 @@ def generate_root(probs):
     write(ROOT / "README.md", readme.replace("__PROBLEMS__", str(len(probs))).replace("__VARIANTS__", str(sum(len(p["variants"]) for p in probs))).replace("__TABLE__", "\n".join(rows)))
     shutil.copy(TOOLS / "engine" / "root.mk", ROOT / "Makefile")
     write(ROOT / ".gitignore", "build/\n__pycache__/\n.DS_Store")
+    write(ROOT / ".gitattributes", "*.pdf binary")
 
 
 def main():

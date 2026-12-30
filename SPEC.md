@@ -27,6 +27,8 @@ off, a complexity chart, and Light, Medium and Dark themes.
 
 `index.html` (searchable) and `README.md` list every problem, version and animation in the best order for learning.
 
+In `index.html`, the problem titles and the version names open the animation player directly; separate "code" links open the project.
+
 ## 5. How to run each project
 
 * A step-by-step guide explains how to run every project and every version of it.

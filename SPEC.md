@@ -28,6 +28,8 @@ off, a complexity chart, and Light, Medium and Dark themes.
 The narration uses the voice "Amy" by default. She runs in the browser and comes from `https://jk-boot-up.github.io/voice/amy.js`, so she sounds the same on every computer; the list on the page also has the computer's own voices, which read when Amy cannot be loaded.
 The voice picked in the player is remembered.
 
+The walkthrough is driven by one player bar at the bottom, the same on all the websites (`https://jk-boot-up.github.io/player/player.js`): Back, Play, Next, a line to move along, and the sound. Voice, speed and colours are in its Settings. Offline, the page shows its own buttons.
+
 ## 4. Index
 
 `index.html` (searchable) and `README.md` list every problem, version and animation in the best order for learning.

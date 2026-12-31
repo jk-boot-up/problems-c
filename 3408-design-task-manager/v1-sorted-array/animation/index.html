@@ -176,6 +176,13 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #controls button.toggle.on{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
 #controls button.toggle:not(.on){color:var(--mut)}
 #controls select:disabled{opacity:.45}
+/* ---------- phones: the tabs stay on one line, and move sideways when they do not fit ---------- */
+@media (max-width:700px){
+nav.tabs{overflow-x:auto;scrollbar-width:none;padding:0 12px}
+nav.tabs button,nav.tabs a{white-space:nowrap;flex:none}
+nav.tabs button .n{display:none}
+nav.tabs .spacer{display:none}
+}
 </style>
 </head>
 <body>
@@ -310,6 +317,7 @@ void task_manager_free(TaskManager *m) {
   </section>
 </main>
 <script src="https://jk-boot-up.github.io/voice/amy.js"></script>
+<script src="https://jk-boot-up.github.io/player/player.js"></script>
 <script>
 window.PROBLEM = {"num": 3408, "title": "Design Task Manager", "idea": "Keep exactly one entry per task in a sorted array and remove it when something changes.", "time": "O(n)", "timeWhy": "per change in the worst case: the search takes O(log n), but `memmove` shifts the entries behind it. The top is the last entry, so `execTop` takes O(1).", "space": "O(n)", "spaceWhy": "one entry per task.", "tc": "logn", "sc": "n"};
 /*

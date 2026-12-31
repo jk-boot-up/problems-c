@@ -25,7 +25,7 @@ the same 1,100 problems with the same versions, written in C.
 Every version has `animation/index.html`, a single file that works offline: a step-by-step walkthrough with narration that can be turned
 off, a complexity chart, and Light, Medium and Dark themes.
 
-The narration uses the voice "Samantha" by default when the computer has it (Apple devices do), and otherwise another female English voice.
+The narration uses the voice "Amy" by default. She runs in the browser and comes from `https://jk-boot-up.github.io/voice/amy.js`, so she sounds the same on every computer; the list on the page also has the computer's own voices, which read when Amy cannot be loaded.
 The voice picked in the player is remembered.
 
 ## 4. Index
